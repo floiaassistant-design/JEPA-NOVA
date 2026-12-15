@@ -1707,3 +1707,105 @@ la vraie position côté simulateur. Comparer transfert immédiat, exigence
 de confirmations et correction réversible. Mesurer aussi le coût des
 échecs et les effets persistants d'une mauvaise observation. Réserver
 les obstacles pour un autre monde de validation.
+
+## E4e à E4g — observations erronées en navigation
+
+Base c09a38b, Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Commandes dans
+le README, hypothèses dans RESEARCH.md, mesures par graine dans
+reports/e4e.json à e4g.json. Entraînement E3d fin de 500 pas par graine,
+1 288 paramètres actifs, puis poids gelés. Les 60 codes restent distincts.
+Le vote borné E3r décode séparément chaque bouton. Les corrections sont
+programmées et oubliées après chaque trajet.
+
+Chaque condition réunit 56 couples réservés × 8 jeux complets × 5 graines
+soit 2 240 trajets appariés, partageant seulement 40 jeux et cinq modèles.
+Les tableaux portent sur les sons difficiles (H2+H3 sans fondamentale,
+bruit 0,4). Les rapports incluent les sons purs à bruit 0,1. Moyennes
+équilibrées, dispersion entre graines. Chaque expérience change de
+graines. Comparer les variantes au sein de chaque expérience.
+
+Départ exact. Après chaque commande le simulateur rapporte la vraie
+position ou une voisine directe. Le navigateur recalcule son itinéraire
+depuis le rapport retenu. Arrêt au but estimé, sans chemin ou à 12
+commandes. Le succès mesure la position physique à l'arrêt, y compris
+au plafond. Un faux arrêt signifie que le but déclaré est incorrect.
+Un graphe dégradé contient encore au moins une transition initialement
+correcte devenue fausse. Le compteur failed_commands additionne toutes
+les commandes des trajets échoués, extra les détours des seuls succès.
+
+### E4e — graines 365 à 369
+
+Une seule observation fausse, juste après la première commande. La
+confirmation exige une deuxième observation compatible du même bouton
+avant transfert, tout en corrigeant localement dès la première. La
+révocation restaure l'état précédent de la mémoire si aucun des quatre
+mouvements ne peut expliquer la transition suivante et ignore celle-ci.
+
+| Méthode | Succès | Graphe dégradé | Commandes sur échecs |
+|---|---:|---:|---:|
+| Immédiate | 80,36 ± 9,46 % | 82,72 % | 3 287 |
+| Confirmation | 80,09 ± 10,42 % | 81,07 % | 3 411 |
+| Révocation | 82,68 ± 8,40 % | 30,18 % | 2 623 |
+
+La révocation divise par plus de deux la fréquence de dégradation,
+mais le gain de 2,32 points manque le seuil de trois. Les trois méthodes
+donnent 3,21 % de faux arrêts. Sans erreur de position, l'immédiat
+et la révocation atteignent 92,01 %. Sur sons purs avec première erreur,
+la confirmation atteint 95,45 % contre 94,51 % pour l'immédiat.
+
+### E4f — graines 370 à 374
+
+Chaque lecture a 15 % de risque de signaler une voisine. Le contrôle
+sélectif vérifie toute surprise ou arrivée, par deux lectures de plus.
+Décision majoritaire, première lecture retenue si les trois diffèrent.
+
+| Erreurs indépendantes | Succès | Faux arrêts | Lectures par trajet |
+|---|---:|---:|---:|
+| Immédiate | 82,72 ± 4,67 % | 2,46 % | 4,37 |
+| Révocation | 83,17 ± 3,92 % | 2,50 % | 4,42 |
+| Systématique | 87,54 ± 4,79 % | 0,58 % | 11,22 |
+| Sélective | 87,59 ± 4,81 % | 0,62 % | 7,94 |
+
+Le gain sélectif de 4,87 points face à l'immédiat reste sous les cinq
+points prévus. Les deux autres critères passent avec 29,3 % de lectures
+en moins face au systématique et un écart de réussite de 0,05 point.
+Quand la deuxième lecture répète exactement la première, leur majorité
+est imposée. Les deux vérifications retombent à 82,72 % par construction.
+
+### E4g — graines 375 à 379
+
+Après chaque commande, la première lecture a le même risque de 15 %.
+À chaque instant suivant, le rapport précédent est conservé avec
+probabilité p, sinon une nouvelle lecture indépendante est tirée.
+Les observations restent sélectives, aux instants 0,1,2 ou 0,3,6.
+L'arrêt anticipé saute la dernière lecture si les deux premières
+concordent. Les tirages sont préparés par commande pour toutes les
+variantes afin de ne pas décaler les erreurs futures.
+
+| p | Vérification | Succès | Lectures par trajet | Intervalles attendus |
+|---|---|---:|---:|---:|
+| 0,65 | Consécutive | 89,60 ± 6,47 % | 10,37 | 5,60 |
+| 0,65 | Espacée | 91,92 ± 6,54 % | 9,67 | 15,46 |
+| 0,65 | Espacée avec arrêt | 91,92 ± 6,54 % | 7,78 | 9,78 |
+| 0,90 | Consécutive | 88,48 ± 6,18 % | 10,64 | 5,80 |
+| 0,90 | Espacée | 89,60 ± 6,86 % | 10,41 | 16,94 |
+| 0,90 | Espacée avec arrêt | 89,60 ± 6,86 % | 7,86 | 9,29 |
+
+Les critères passent en moyenne. Gains de 2,32 et 1,12 point en
+espaçant. À p = 0,65, 19,6 % de lectures économisées par arrêt anticipé
+face à l'espacement systématiquement mené à terme. Le vote est identique
+par construction. L'attente dépasse encore celle des lectures consécutives.
+Les lectures comptées correspondent aux demandes du navigateur, sans
+mesure de latence physique ni d'économie électrique. Le simulateur
+génère toute la série, même si certaines valeurs restent inutilisées.
+
+### Ressources et suite
+
+Secondes CPU moyennes par graine, entraînement puis évaluation complète :
+E4e 0,885 et 0,411, E4f 0,958 et 0,560, E4g 0,859 et 0,617.
+128 tests locaux réussis. Scores E4e à E4g reproduits hors temps.
+
+E4h : imposer un budget total commun aux mouvements et aux attentes.
+Comparer un contrôle limité aux arrivées à la vérification de toutes
+les surprises et tester la perte si le point se déplace pendant
+l'attente. Réserver les obstacles pour une validation indépendante.

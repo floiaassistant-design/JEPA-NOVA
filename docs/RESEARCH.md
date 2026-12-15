@@ -988,3 +988,51 @@ Hypothèse : sur H2+H3 dans chacun des deux jeux, gagner au moins deux
 points de réussite face au transfert et dépasser le hasard. Mesurer
 le nombre de recours, les détours et les échecs au plafond. Aucun
 accès aux transitions simulées avant d'agir.
+
+### E4e — observation temporairement fausse
+
+Graines 365–369, huit jeux complets mélangés, 56 couples réservés,
+sons purs à bruit 0,1 ou H2+H3 seules à bruit 0,4. Remplacer la
+première observation par une case voisine tirée hors de la vraie
+case. Comparer à l'observation exacte sur les mêmes trajets. Le
+simulateur reste seul détenteur de la position réelle et le succès
+exige un arrêt sur le vrai but. Plafond de 12 commandes. Comme en
+E4c, arrêt si aucun chemin prédit. Comparer la mise à jour immédiate,
+deux observations compatibles avant transfert global (correction locale
+immédiate) et la révocation de la dernière transition si la suivante
+est incompatible avec les quatre effets possibles du bouton. Dans ce
+cas ignorer aussi la transition qui signale le conflit. Hypothèses :
+sur H2+H3, gagner au moins trois points de succès par révocation et
+réduire de moitié la fréquence des trajets dont le graphe final
+contient une erreur nouvelle face à l'immédiat. Mesurer les fausses
+arrivées, les commandes perdues et les détours. Ne jamais partager
+la mémoire entre trajets.
+
+### E4f — relire la position en cas de surprise ou d'arrivée
+
+Graines 370–374, protocole E4e. À chaque commande, probabilité de
+15 % d'indiquer une case voisine. Comparer erreurs indépendantes et
+erreur identique sur les deux premières lectures, troisième indépendante.
+Préparer les tirages par numéro de commande et de lecture pour apparier
+les politiques. Comparer immédiat, révocation E4e, deux relectures
+systématiques et deux relectures seulement si la position diffère de
+la prévision ou indique le but. Majorité des trois, première lecture
+si toutes différentes. Les relectures ne déplacent pas le point.
+Hypothèses sur H2+H3 en bruit indépendant : gagner au moins cinq points
+face à l'immédiat, rester à deux points du systématique et économiser
+au moins 25 % des lectures totales par trajet. Si l'erreur se répète,
+anticiper la disparition du gain. Garder le plafond de 12 mouvements.
+
+### E4g — espacer les observations corrélées
+
+Graines 375–379, même navigation. Chaque commande ouvre une série
+de sept instants à position fixe. Première lecture erronée avec
+probabilité 0,15. À chaque instant suivant, conserver le rapport
+précédent avec probabilité 0,65 ou 0,9 selon la condition, sinon
+tirer une lecture indépendante de même loi. Vérification sélective
+par majorité aux instants 0,1,2 ou 0,3,6. Comparer à l'immédiat et
+à un arrêt anticipé si les deux premières lectures espacées concordent.
+Compter séparément lectures et intervalles d'attente. Hypothèses sur
+H2+H3 : gagner deux points en espaçant à persistance 0,65, gain
+moindre à 0,9. L'arrêt anticipé doit conserver les mêmes décisions
+et économiser au moins 15 % des lectures totales à 0,65.
