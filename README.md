@@ -198,3 +198,14 @@ pour les compromis sous bruit et les coûts CPU.
 
 La distance est codée par une règle explicite. Le [journal](docs/EXPERIMENTS.md)
 détaille la consommation CPU et les échecs sous bruit.
+
+## E3r et E4 — commandes successives et premiers trajets vers une cible
+
+- `python sequences.py` enchaîne quatre commandes sur deux axes et compare seize écarts sonores candidats. [E3r](reports/e3r.json).
+- `python planning.py` choisit des boutons pour atteindre une cible en cherchant dans le graphe prédit. [E4a](reports/e4a.json).
+- `python planning.py --compare` teste une affectation commune des boutons avec et sans doublons. [E4b](reports/e4b.json).
+
+Le prédicteur apprend les transitions à un pas. La recherche de trajet
+est programmée et utilise la galerie complète des images de la grille.
+Le [journal](docs/EXPERIMENTS.md) distingue succès final, trajet optimal
+en nombre de commandes et limites du décodage sonore.

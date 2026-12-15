@@ -900,3 +900,63 @@ Hypothèses : en sons purs au bruit faible gagner au moins quatre points
 sur un pas et maintenir plus de 90 % sur deux pas. En H2+H3 au bruit
 fort perdre au plus deux points en moyenne sur les deux distances.
 Comparer les deux seuils sans utiliser les cibles pour les choisir.
+
+### E3r — quatre commandes et seize écarts plausibles
+
+Graines 340–344. Sur chaque grille E3d, 256 séquences depuis les huit
+départs réservés. Quatre commandes d'axes alternés, premier axe,
+sens et distance tirés à pile ou face. Conserver les blocages contre
+les bords. Écoute fixe de 80 échantillons, écarts de 200/400 ou
+290/310 Hz autour du seuil de 300 Hz, sons purs ou H2+H3 seules,
+bruit 0,1 ou 0,4. Aucune correction par la position réelle en route.
+
+Comparer E3q facteurs 6 et 10 à un vote sur les 16 différences issues
+des quatre candidats de chaque note. Poids par note proportionnel à
+exp(score E3o moins maximum), pénalité de 2 en log pour un diviseur
+supérieur à un. Pondérer les couples par une préférence explicite pour
+les écarts de 150 à 450 Hz avec décroissance exponentielle sur 50 Hz
+hors de cette plage. Ablation sans cette préférence. Affecter chaque
+vote à l'une des quatre commandes signées. Mesurer sens, distance,
+destination après chaque commande et trajet exact aux quatre étapes.
+Comparer la projection dans la galerie complète au déroulement latent
+avec commandes exactes. Hypothèses : en H2+H3, gagner au moins 5 points
+de destination finale face au facteur 6 en moyenne et perdre au plus
+2 points face au facteur 10 sur sons purs. Tester le rôle des bords
+en distinguant commande comprise et destination atteinte.
+
+### E4a — recherche d'un trajet à partir des transitions prédites
+
+Graines 345–349, galerie complète des 60 images sans coordonnées
+fournies au planificateur. Huit boutons mélangés, chacun associé à
+un axe catégoriel et deux notes (200 ou 400 Hz d'écart). Coût unitaire
+par commande de un ou deux pas. Prévoir les transitions avec E3r
+(vote borné), projeter après chaque pas et chercher un trajet par
+parcours en largeur. Comparer à un choix glouton du voisin prédit
+le plus proche du but en distance latente. Arrêt sur boucle ou cible
+inaccessible. Exécuter le plan complet sans observation intermédiaire
+dans le simulateur, seul évaluateur des transitions réelles.
+
+56 couples ordonnés entre les huit départs et buts réservés. Huit
+jeux de boutons par graine et condition, partagés entre les couples.
+Contrôle avec commandes décodées exactement, sons purs ou H2+H3 seules,
+bruits 0,1 et 0,4. Mesurer succès final, absence de plan, succès avec
+nombre minimal de commandes selon le graphe réel, précision des arcs
+et temps CPU. Hypothèses : en sons purs à faible bruit, dépasser 85 %
+de succès optimal et gagner au moins 20 points de succès face au
+glouton en moyenne. Tester si le succès optimal reste supérieur à 70 %
+sur H2+H3 au bruit fort. Le parcours en largeur est fourni.
+
+### E4b — affectation commune des boutons
+
+Graines 350–354. Comparer à E4a sur les mêmes boutons un décodeur
+qui suppose que chaque axe offre une fois chacun des quatre mouvements
+signés. Maximiser la somme des logarithmes des votes bornés sur les 24
+permutations par axe. Cette contrainte est fournie au décodeur.
+Contrôle négatif : dupliquer une commande par axe à la place d'une
+autre, en conservant les deux sens et une commande de longueur un dans
+chaque sens. Comparer sur les mêmes 56 couples et huit jeux par graine.
+Critères : sur les jeux complets sans fondamentale à bruit fort, gagner
+au moins dix points de succès optimal en moyenne et ne pas perdre plus
+de deux points de succès sur sons purs à faible bruit. Anticiper une
+perte de succès sur jeux incomplets à faible bruit. Conserver les
+coûts et vérifier la dépendance au catalogue.
