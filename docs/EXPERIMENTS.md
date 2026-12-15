@@ -2202,3 +2202,63 @@ E1k à tester sur de nouvelles graines, atténuer la différence selon
 le bruit et la confiance directionnelle, avec copie et facteur fixe
 comme témoins. Varier ensuite la vitesse et réserver des films réels.
 E4o reste ouvert.
+
+### E1k à E1m — réduire l'erreur sous bruit et vitesse inconnue
+
+[Protocole](RESEARCH.md), [E1k et E1l](../reports/e1kl.json),
+[E1m](../reports/e1m.json). Données et dépendances E1e, spatial à
+240 paramètres réentraîné par graine, 250 pas. Deux observations
+bruitées, aucune galerie en entrée. Moyenne de l'erreur quadratique
+sur le code futur propre normalisé, pondération égale des scènes
+mobiles et immobiles. Les tableaux donnent cette erreur multipliée
+par un million, plus bas est meilleur. Cinq graines par série,
+écarts types entre graines. Les dessins réservés restent les mêmes.
+
+**E1k.** À 0,35, le produit des deux facteurs donne 1 557 ± 262 contre
+1 801 ± 358 avec E1j (−13,6 %), 1 564 ± 261 en copie et 1 542 ± 285
+à demi-amplitude. La marge seule atteint 1 515 ± 269. Le produit réduit
+trop les corrections. À 0,05 il conserve 81,5 % du gain de E1j sur
+la copie. Hypothèse partiellement satisfaite.
+
+**E1l.** Comparaisons appariées sur de nouvelles graines.
+
+| Bruit | Copie | E1j | Moitié | Produit E1k | Masque local |
+|---|---:|---:|---:|---:|---:|
+| 0,05 | 653 | 110 | 233 | 208 | 80 ± 22 |
+| 0,20 | 1 140 | 1 131 | 928 | 1 067 | 801 ± 177 |
+| 0,35 | 1 680 | 1 964 | 1 658 | 1 672 | 1 578 ± 279 |
+
+À 0,20, le masque gagne 13,7 % face à la moitié (12,7 à 14,9 %
+selon la graine) et 29,2 % face à E1j. Erreur mobile de 950 contre
+1 607 pour E1j, immobile de 652 contre 655. Ajouter la marge donne
+923, lisser le changement donne 953. Le masque aide aussi la référence
+lissée (118 contre 154 à demi-amplitude dans son propre espace).
+Le gain ne peut donc pas être attribué au seul apprentissage.
+La dispersion moyenne des codes observés du spatial reste entre
+0,76 et 0,91 sur E1k et E1l. Elle ne garantit pas la richesse du code.
+
+**E1m.** L'entraînement ne voit que des pas de trois pixels. Les douze
+translations sont programmées. Le modèle sélectionne celle qui aligne
+le mieux les changements observés. Toutes les variantes utilisent le
+même encodeur spatial et le même masque local, sauf la copie sans masque.
+
+| Pas réel | Copie | Opérateurs appris | 4 translations | 12 translations | Rappel E1j |
+|---|---:|---:|---:|---:|---:|
+| 1 | 764 | 805 | 808 | 728 ± 206 | 31,4 % |
+| 2 | 922 | 979 | 1 001 | 681 ± 188 | 87,9 % |
+| 3 | 962 | 663 | 662 | 664 ± 175 | 98,4 % |
+
+Aux pas 1 et 2 réunis, 704 ± 197 contre 904 ± 253 (−22,1 %)
+et 843 ± 224 en copie. Hypothèse atteinte. Au pas 3, légère hausse
+de 0,17 % face aux quatre translations. Temps CPU moyen par lot
+de 256 aux pas 1 et 2, 41,5 ms contre 30,8 ms, toutes les variantes
+de gain calculées ensemble par appel. Mesure indicative, ordre fixe.
+Les trois séries prennent respectivement 11,70, 12,36 et 14,25 s CPU
+sur un fil, hors chargement et initialisation.
+
+E1n à tester sur de nouvelles graines, détecter les déplacements d'un
+pixel avec plusieurs tailles de contraste, contrôler les fausses
+alertes et mesurer le coût face à E1m. Réserver des films indépendants.
+Les fonds sont encore immobiles et le bruit blanc. E4o reste ouvert.
+
+155 tests locaux réussis. E1k, E1l et E1m reproduits hors chronométrage.

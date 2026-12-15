@@ -11,7 +11,10 @@ from handwriting import MOVES, data, pick, render, trial
 from smoothing import Smooth
 
 
-def scenes(groups, seed, noise, texture, n=256):
+def scenes(groups, seed, noise, texture, n=256, step=3):
+    if step not in (1, 2, 3):
+        raise ValueError("step must be 1, 2 or 3")
+    moves = MOVES // 3 * step
     rng = torch.Generator().manual_seed(seed + 52000)
     pairs = []
     for group in groups:
@@ -31,10 +34,10 @@ def scenes(groups, seed, noise, texture, n=256):
     action = torch.randperm(n, generator=rng) % 4
     center = render(pair.flatten(0, 1), xy.flatten(0, 1), 0, rng).reshape(n, 2, 1, 24, 24)
     middle = bg + center.sum(1)
-    first = bg + center[idx, 1-who] + render(pair[idx, who], xy[idx, who] - MOVES[action], 0, rng)
+    first = bg + center[idx, 1-who] + render(pair[idx, who], xy[idx, who] - moves[action], 0, rng)
     order = torch.rand(n, 8, generator=rng).argsort(1)
     obj = (order // 4 + who[:, None]) % 2
-    new_xy = xy[idx[:, None], obj] + MOVES[order % 4]
+    new_xy = xy[idx[:, None], obj] + moves[order % 4]
     moving = render(pair[idx[:, None], obj].flatten(0, 1), new_xy.flatten(0, 1), 0, rng)
     gallery = bg[:, None] + center[idx[:, None], 1-obj] + moving.reshape(n, 8, 1, 24, 24)
     target = gallery[idx, (order == action[:, None]).long().argmax(1)]
