@@ -128,3 +128,46 @@ hors temps. E1c : comparer deux et trois axes après projection à budget
 comparable, pour deux points se déplaçant ensemble, avec scènes et retours
 réservés. Séparer erreurs d'identification et de dynamique. Conserver un
 monde indépendant pour validation avant toute revendication générale.
+
+## 15 décembre 2026 — E1c, deux points en translation commune
+
+Code 2a530192be3f280bcee7e8576102b89b024caa5a. [Rapport par graine](../reports/e1c.json).
+AMD EPYC 9V74 virtualisé, PyTorch 2.15.0+cpu, Python 3.12.16, un fil.
+Graines 30 à 34, 6016 trajets d'apprentissage et 2048 trajets de test par
+graine, 500 lots de 256. Voir RESEARCH.md. Pourcentages moyens, écarts-types
+échantillonnaux à un et quatre pas. Identification par comparaison de la
+scène avec elle-même dans la galerie, pour détecter les ambiguïtés.
+
+| Axes | Identification | 1 pas | 2 pas | 4 pas | 8 pas |
+|---|---:|---:|---:|---:|---:|
+| x,y | 58,75 | 58,44 ± 6,59 | 56,97 | 53,63 ± 7,06 | 52,27 |
+| x,y,x | 58,75 | 58,16 ± 6,15 | 57,35 | 54,50 ± 3,34 | 52,45 |
+| x,y,aléatoire | 99,22 | 60,16 ± 4,93 | 50,43 | 42,07 ± 5,81 | 47,79 |
+| x,y,diagonale | 100 | 97,74 ± 1,26 | 81,36 | 46,90 ± 11,57 | 47,47 |
+
+CPU moyen entraînement / évaluation en secondes, dans le même ordre :
+0,365 / 0,101 puis 0,368 / 0,094 puis 0,371 / 0,099 et 0,365 / 0,095.
+768 paramètres pour deux axes, 896 pour trois. Temps hors génération du
+monde et préparation des signatures, aucune conclusion de vitesse.
+
+La diagonale conserve 2016 codes distincts sur les cinq graines et gagne
+à un pas sur chacune (10009/10240 au total, essais corrélés). Rang effectif
+moyen 15,69 sur 16. Inverser la commande ramène la précision à 0,06 %.
+L'axe aléatoire dissocie la capacité à distinguer les scènes et à prédire
+leur mouvement. La géométrie des axes et les deux positions exactes sont
+fournies, sans perception d'images naturelles ni mouvement indépendant.
+
+Le diagnostic temporel échoue au critère à quatre pas. Les matrices
+apprises sur une seule étape peuvent accumuler des erreurs. Le test ne
+permet pas d'attribuer cette dérive à une cause précise. À huit pas, la
+simple copie du départ atteint 100 % puisque la grille boucle. Aucun test
+de planification. Les mesures à un pas ont été reproduites après ajout du
+diagnostic. Vingt tests locaux réussis.
+
+### Reprise E1d
+
+Comparer la perte à un pas à une perte combinant un et quatre pas sur les
+seules scènes d'apprentissage. Garder un témoin à coût CPU comparable,
+mesurer le compromis à un pas et tester des suites avec changements de
+direction sur de nouvelles graines. Conserver un monde indépendant avant
+validation et poursuivre ensuite les commandes linguistiques.

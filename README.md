@@ -35,3 +35,10 @@ modèle la géométrie de la grille. Les commandes restent catégorielles.
 - `python pairs.py` énumère les ambiguïtés de deux représentations spatiales avant apprentissage. [Diagnostic E1b](reports/e1b.json).
 
 La décomposition en lignes et colonnes est fournie au modèle. Il apprend les codes associés et la dynamique des commandes.
+
+## E1c — deux objets en mouvement
+
+`python motion.py > results-e1c.json` compare quatre représentations
+sur des écarts entre points réservés au test. La diagonale distingue les
+2016 scènes et améliore le premier pas. Son avantage disparaît à quatre
+pas sans nouvelle observation. [Mesures E1c](reports/e1c.json).
