@@ -1,0 +1,561 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "results": [
+    {
+      "seed": 285,
+      "steps": 500,
+      "cpu": 0.9574339279999995,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0520707368850708
+      },
+      "conditions": [
+        {
+          "harmonic": 1,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 1.0,
+            "mae_hz": 4.384166240692139,
+            "order": 1.0,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 1.0,
+            "mae_hz": 4.384166240692139,
+            "order": 1.0,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 1,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 1.0,
+            "mae_hz": 6.071800231933594,
+            "order": 1.0,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.9921875,
+            "mae_hz": 8.911115646362305,
+            "order": 0.9921875,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.734375,
+            "mae_hz": 467.37640380859375,
+            "order": 0.734375,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 1.0,
+            "mae_hz": 5.359975337982178,
+            "order": 1.0,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.765625,
+            "mae_hz": 440.64178466796875,
+            "order": 0.765625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.9765625,
+            "mae_hz": 15.002243041992188,
+            "order": 0.9765625,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.734375,
+            "mae_hz": 768.625732421875,
+            "order": 0.734375,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.734375,
+            "mae_hz": 768.625732421875,
+            "order": 0.734375,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.75,
+            "mae_hz": 765.787353515625,
+            "order": 0.75,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.7265625,
+            "mae_hz": 753.3626098632812,
+            "order": 0.7265625,
+            "ties": 0.0
+          }
+        }
+      ],
+      "evaluation_cpu": 0.02516212200000023
+    },
+    {
+      "seed": 286,
+      "steps": 500,
+      "cpu": 0.9078022680000002,
+      "train_pairs": 184,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.053771734237671
+      },
+      "conditions": [
+        {
+          "harmonic": 1,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 1.0,
+            "mae_hz": 4.427847862243652,
+            "order": 1.0,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 1.0,
+            "mae_hz": 4.427847862243652,
+            "order": 1.0,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 1,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 1.0,
+            "mae_hz": 5.487915992736816,
+            "order": 1.0,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.9921875,
+            "mae_hz": 8.495040893554688,
+            "order": 0.9921875,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.796875,
+            "mae_hz": 484.0260314941406,
+            "order": 0.796875,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.99609375,
+            "mae_hz": 5.635299205780029,
+            "order": 0.9921875,
+            "ties": 0.0078125
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.7890625,
+            "mae_hz": 469.0873718261719,
+            "order": 0.7890625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.96875,
+            "mae_hz": 26.552371978759766,
+            "order": 0.96875,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.7890625,
+            "mae_hz": 802.0584716796875,
+            "order": 0.7890625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.7890625,
+            "mae_hz": 802.0584716796875,
+            "order": 0.7890625,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.7890625,
+            "mae_hz": 774.177490234375,
+            "order": 0.7890625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.78125,
+            "mae_hz": 775.142578125,
+            "order": 0.78125,
+            "ties": 0.0
+          }
+        }
+      ],
+      "evaluation_cpu": 0.022782891000000305
+    },
+    {
+      "seed": 287,
+      "steps": 500,
+      "cpu": 0.8750064599999998,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0458908081054688
+      },
+      "conditions": [
+        {
+          "harmonic": 1,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 1.0,
+            "mae_hz": 4.10482120513916,
+            "order": 1.0,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 1.0,
+            "mae_hz": 4.10482120513916,
+            "order": 1.0,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 1,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 1.0,
+            "mae_hz": 6.5097455978393555,
+            "order": 1.0,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.984375,
+            "mae_hz": 10.92353630065918,
+            "order": 0.984375,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.7578125,
+            "mae_hz": 445.4700622558594,
+            "order": 0.7578125,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 1.0,
+            "mae_hz": 6.160829544067383,
+            "order": 1.0,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.765625,
+            "mae_hz": 442.6016845703125,
+            "order": 0.765625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.9765625,
+            "mae_hz": 30.702566146850586,
+            "order": 0.9765625,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.765625,
+            "mae_hz": 769.6596069335938,
+            "order": 0.765625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.765625,
+            "mae_hz": 769.6596069335938,
+            "order": 0.765625,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.765625,
+            "mae_hz": 769.3135986328125,
+            "order": 0.765625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.7578125,
+            "mae_hz": 763.09228515625,
+            "order": 0.7578125,
+            "ties": 0.0
+          }
+        }
+      ],
+      "evaluation_cpu": 0.020741911999999196
+    },
+    {
+      "seed": 288,
+      "steps": 500,
+      "cpu": 0.9836517560000004,
+      "train_pairs": 188,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0538368225097656
+      },
+      "conditions": [
+        {
+          "harmonic": 1,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 1.0,
+            "mae_hz": 4.124000549316406,
+            "order": 1.0,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 1.0,
+            "mae_hz": 4.124000549316406,
+            "order": 1.0,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 1,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 1.0,
+            "mae_hz": 5.636938095092773,
+            "order": 1.0,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 1.0,
+            "mae_hz": 7.301362037658691,
+            "order": 1.0,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.7265625,
+            "mae_hz": 457.8125305175781,
+            "order": 0.7265625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.99609375,
+            "mae_hz": 5.845057964324951,
+            "order": 0.9921875,
+            "ties": 0.0078125
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.703125,
+            "mae_hz": 446.72332763671875,
+            "order": 0.703125,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.98828125,
+            "mae_hz": 20.280174255371094,
+            "order": 0.984375,
+            "ties": 0.0078125
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.7265625,
+            "mae_hz": 765.3829345703125,
+            "order": 0.7265625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.7265625,
+            "mae_hz": 765.3829345703125,
+            "order": 0.7265625,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.7421875,
+            "mae_hz": 759.2589111328125,
+            "order": 0.7421875,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.7421875,
+            "mae_hz": 751.2633056640625,
+            "order": 0.7421875,
+            "ties": 0.0
+          }
+        }
+      ],
+      "evaluation_cpu": 0.022531255999999722
+    },
+    {
+      "seed": 289,
+      "steps": 500,
+      "cpu": 0.9703042130000004,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.052988052368164
+      },
+      "conditions": [
+        {
+          "harmonic": 1,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 1.0,
+            "mae_hz": 3.948331117630005,
+            "order": 1.0,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 1.0,
+            "mae_hz": 3.948331117630005,
+            "order": 1.0,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 1,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.99609375,
+            "mae_hz": 5.557109832763672,
+            "order": 0.9921875,
+            "ties": 0.0078125
+          },
+          "half": {
+            "accuracy": 0.97265625,
+            "mae_hz": 11.671528816223145,
+            "order": 0.96875,
+            "ties": 0.0078125
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.78125,
+            "mae_hz": 473.81427001953125,
+            "order": 0.78125,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.99609375,
+            "mae_hz": 5.2753400802612305,
+            "order": 0.9921875,
+            "ties": 0.0078125
+          }
+        },
+        {
+          "harmonic": 2,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.7734375,
+            "mae_hz": 466.5762939453125,
+            "order": 0.7734375,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.97265625,
+            "mae_hz": 24.74129295349121,
+            "order": 0.96875,
+            "ties": 0.0078125
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.1,
+          "fixed": {
+            "accuracy": 0.7890625,
+            "mae_hz": 786.21044921875,
+            "order": 0.7890625,
+            "ties": 0.0
+          },
+          "half": {
+            "accuracy": 0.7890625,
+            "mae_hz": 786.21044921875,
+            "order": 0.7890625,
+            "ties": 0.0
+          }
+        },
+        {
+          "harmonic": 3,
+          "sigma": 0.4,
+          "fixed": {
+            "accuracy": 0.79296875,
+            "mae_hz": 782.8403930664062,
+            "order": 0.7890625,
+            "ties": 0.0078125
+          },
+          "half": {
+            "accuracy": 0.77734375,
+            "mae_hz": 791.8218383789062,
+            "order": 0.7734375,
+            "ties": 0.0078125
+          }
+        }
+      ],
+      "evaluation_cpu": 0.022296866999999665
+    }
+  ]
+}
