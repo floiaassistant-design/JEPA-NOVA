@@ -400,3 +400,60 @@ E2g : varier la longueur des incises pendant l'apprentissage, équilibrer
 les positions et tester des longueurs réservées. Garder les scores de
 direction séparés de la dynamique. Examiner la dispersion du modèle du
 monde sur des graines nouvelles, en conservant une validation indépendante.
+
+## 15 décembre 2026 — E2g, longueurs et stabilité
+
+Code d4266c1557ca54e8f28b8b14ea2efbb0434a343b. AMD EPYC 9V74 virtualisé, Python 3.12.16,
+PyTorch 2.15.0+cpu, un fil. Protocole dans RESEARCH.md. Moyennes en %
+et écarts-types échantillonnaux par graine. Les 2016 codes restent distincts.
+
+### Langage — graines 110 à 114
+
+[Mesures](../reports/e2g.json). Monde E1d standard figé (896 paramètres,
+1,133 s CPU en moyenne). Lecteurs masqués à 312 coefficients chacun, dont
+quatre zéros fixes. CPU moyen de préparation et apprentissage 0,470 s
+à longueur fixe et 0,499 s à longueur variable. 300 mises à jour.
+Chaque longueur croise 96 phrases par position avec 512 scènes réservées.
+
+| Mots inconnus | Direction, fixe | Direction, variable | État, fixe | État, variable |
+|---|---:|---:|---:|---:|
+| 1 | 61,77 | 66,25 | 60,97 | 65,46 |
+| 3 | 81,15 | 70,31 | 80,10 | 69,48 |
+| 5 | 61,46 | 69,38 | 60,67 | 68,51 |
+| 7 | 60,73 | 66,77 | 59,97 | 65,95 |
+| Moyenne 1, 5 et 7 | 61,32 ± 9,21 | 67,47 ± 9,52 | 60,54 ± 8,51 | 66,64 ± 8,90 |
+
+Le critère de direction est atteint sur chaque graine. Le cas à trois
+mots, longueur vue par le témoin, régresse. Sur les longueurs inédites,
+la direction est correcte dans 54,31 % des cas quand le distracteur précède
+la cible contre 80,62 % après (témoin 52,15 et 70,49 %). Tous les mots
+inconnus sont codés par zéro. Les longueurs et les associations locales
+changent ensemble, sans preuve de compréhension sémantique.
+
+### Dynamique — deux séries séparées
+
+[Montée progressive](../reports/e2g-world.json) et [retour vers le premier
+pas](../reports/e2g-refocus.json). 500 lots identiques dans chaque paire.
+Temps moyens de la boucle seule. Les cinq scores catégoriels du volet
+langage ont été reproduits exactement dans la première série.
+
+| Graines | Perte | Un pas | Minimum à un pas | Quatre pas droits | s CPU |
+|---|---|---:|---:|---:|---:|
+| 110–119 | Standard | 98,44 ± 1,09 | 96,63 | 90,34 ± 7,48 | 1,099 |
+| 110–119 | Progressive | 98,24 ± 2,46 | 93,02 | 93,34 ± 5,10 | 1,111 |
+| 120–129 | Standard | 98,37 ± 1,46 | 96,04 | 90,00 ± 9,06 | 1,137 |
+| 120–129 | Progressive puis recentrée | 98,90 ± 1,44 | 95,36 | 88,61 ± 8,84 | 1,121 |
+
+Aucun programme ne relève le minimum à un pas. La première variante
+améliore la moyenne à quatre pas mais augmente la dispersion à un pas.
+La seconde sacrifie 1,40 point à quatre pas. Hors agrégats, la graine 100
+passe de 59,28 à 72,95 % à un pas avec la première variante et de 25,83
+à 45,41 % à quatre pas. L'échec reste partiel. Maintenir E1d comme référence.
+
+### Reprise
+
+45 tests locaux réussis. E2h : étudier le biais avant/après en plaçant
+le distracteur indépendamment dans chaque proposition. Comparer à une
+lecture bidirectionnelle à poids partagés. Sur la dynamique, dissocier
+initialisation et partition avec des graines croisées avant tout nouveau
+réglage. Conserver un monde indépendant pour validation finale.
