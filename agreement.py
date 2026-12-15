@@ -42,7 +42,7 @@ def full(raw):
     return agreement(raw, 512)
 
 
-def inferred(raw):
+def evidence(raw):
     """E3j: compare local maxima near multiples of the unrounded candidates."""
     size = 256
     power = torch.fft.rfft(raw, n=size).abs().square()
@@ -61,8 +61,13 @@ def inferred(raw):
     score = strength.masked_fill(strength < 0.16 * peak[..., None, None], 0).sum(-1)
     # A divided peak needs independent support in non-overlapping bands.
     score[..., 1:] = score[..., 1:].masked_fill(candidates[..., 1:] < 3, -1)
+    return candidates * (8000 / size), score, strength, peak
+
+
+def inferred(raw):
+    candidates, score, _, _ = evidence(raw)
     choice = score.argmax(-1, keepdim=True)
-    return candidates.gather(-1, choice).squeeze(-1) * (8000 / size)
+    return candidates.gather(-1, choice).squeeze(-1)
 
 
 if __name__ == "__main__":

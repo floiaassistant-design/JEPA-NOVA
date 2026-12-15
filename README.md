@@ -178,3 +178,14 @@ Chaque commande produit du JSON. Dans les rapports, `[2, 3]` inclut
 la fondamentale et `[0, 2, 3]` indique qu'elle a été supprimée.
 Les tests utilisent des signaux synthétiques. Voir le [journal](docs/EXPERIMENTS.md)
 pour les mesures de temps et les limites.
+
+## E3k à E3n — hypothèses de hauteur et composantes faibles
+
+- `python hypotheses.py` compare neuf couples de hauteurs sur petits écarts, grands sauts et changements de timbre. [E3k](reports/e3k.json).
+- `python residual.py` teste le retrait du son dominant. [E3l](reports/e3l.json).
+- `python transfer_audio.py` expose les limites du seuil initial sur sons purs. [E3m](reports/e3m.json).
+- `python transfer_audio.py --corrected` compare deux seuils et ajoute une quatrième hypothèse. [E3n](reports/e3n.json).
+
+Les rapports distinguent le déplacement correct (`accuracy`) de la
+restitution des deux hauteurs à 5 % près (`both`). Voir le [journal](docs/EXPERIMENTS.md)
+pour les compromis sous bruit et les coûts CPU.
