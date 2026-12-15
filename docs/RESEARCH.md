@@ -734,3 +734,49 @@ négatif : remplacer l'harmonique 2 par l'harmonique 3 avec les mêmes
 rapports et conserver seulement des fondamentales sous 1300 Hz pour
 éviter le repliement. Garder aussi la distribution E3f exacte pour les
 deux conditions principales. Mesurer l'erreur absolue de fréquence.
+
+### E3h — période et harmoniques simultanées
+
+Graines 290–294. Comparer à poids gelés le pic dominant, sa correction
+E3g et la première crête d'autocorrélation normalisée atteignant 90 %
+du maximum entre 6 et 28 échantillons, avec interpolation parabolique.
+Même registre pour tous les timbres (note basse 300–1100 Hz, écart
+20–180 Hz, fondamentale seule, avec H2, H3 ou les deux, coefficients
+indépendants uniformes de 0 à 2, énergie nominale normalisée). Bruit
+gaussien 0,1 ou 0,4. Conserver les amplitudes 0,5–1,5 et isoler les
+paires dont la note la plus faible est sous 0,75. Hypothèse : gagner
+au moins 10 points de destination sur E3g avec H2+H3 au bruit faible
+sur chaque graine, perdre au plus 2 points sur sons purs par graine
+et niveau de bruit. Mesurer aussi erreur absolue en Hz, confusions
+d'une octave (±0,1 octave autour du double ou de la moitié), temps
+CPU par note et dispersion. Réserver d'autres timbres et graines.
+
+### E3i — accord entre pics spectraux
+
+Après les échecs E3h, proposer trois fondamentales candidates à partir
+du maximum spectral divisé par 1, 2 et 3. Exiger une fondamentale
+observable (amplitude ≥ 40 % du maximum), chercher ses deux premiers
+multiples et additionner les puissances des pics soutenus. Garder la
+fréquence candidate de score maximal avec priorité au pic dominant
+en cas d'égalité. Comparer les FFT de 256 et 512 points aux lecteurs
+E3g et E3h sur les graines 295–299, protocole sonore identique.
+Hypothèses pour 256 points : gagner au moins 10 points sur E3g par
+graine avec H2+H3 au bruit faible, atteindre 90 % en moyenne sur ce
+mélange au bruit fort, rester à moins de 2 points de perte sur sons
+purs par niveau de bruit en moyenne et coûter moins de CPU que E3g.
+Inclure un contrôle négatif avec fondamentale absente, H2 et H3
+seules aux mêmes fréquences. Réserver les timbres naturels.
+
+### E3j — estimer la fréquence à partir du pic dominant
+
+Le test unitaire de 500 Hz avec H2 à 1,8 fois la pleine
+amplitude donne 468,75 Hz en E3i compact. Tester sur 300–304 une
+variante à 256 points qui évalue les multiples directement depuis le
+pic dominant divisé, sans déplacer l'ancre vers le pic faible. Autoriser
+une fondamentale absente quand H2 et H3 forment deux maxima locaux
+distincts soutenus (au moins 40 % de l'amplitude dominante). Comparer
+à E3i compact et complet. Hypothèses : sur le contrôle sans fondamentale
+à bruit faible, gagner 10 points en moyenne face au compact et réduire
+d'au moins 25 % l'erreur absolue moyenne. Avec fondamentale et H2+H3
+à faible bruit, réduire l'erreur de fréquence et perdre au plus 2 points
+de destination en moyenne. Ne pas modifier le résultat E3i.

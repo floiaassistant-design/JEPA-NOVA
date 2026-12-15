@@ -167,3 +167,14 @@ rapport JSON, les mesures de temps varient selon le processeur.
 
 Ces interventions sont codées explicitement. Les limites sur le bruit
 et sur la troisième harmonique figurent dans le [journal](docs/EXPERIMENTS.md).
+
+## E3h à E3j — plusieurs harmoniques simultanées
+
+- `python period.py` compare l'autocorrélation et les lecteurs spectraux sur un même registre. [E3h](reports/e3h.json).
+- `python agreement.py` compare deux tailles de FFT pour repérer les pics compatibles. [E3i](reports/e3i.json).
+- `python agreement.py --infer` estime la fondamentale par division du pic dominant. [E3j](reports/e3j.json).
+
+Chaque commande produit du JSON. Dans les rapports, `[2, 3]` inclut
+la fondamentale et `[0, 2, 3]` indique qu'elle a été supprimée.
+Les tests utilisent des signaux synthétiques. Voir le [journal](docs/EXPERIMENTS.md)
+pour les mesures de temps et les limites.
