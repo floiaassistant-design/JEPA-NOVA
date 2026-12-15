@@ -657,3 +657,41 @@ entraîné sur les sons initiaux avec le centre de gravité du spectre de
 puissance par fenêtre comme seul descripteur sonore. Cette caractéristique
 fournit une notion de hauteur. Hypothèse : il dépasse le premier lecteur
 sur les sons transposés sur chaque graine. Garder les scores initiaux.
+
+### E3b — registre, intervalle et bruit
+
+Hypothèse exploratoire fixée avant mesure : centrer les deux centres
+spectraux par leur moyenne (écart signé ± demi-intervalle) améliore le
+taux de destinations correctes face au lecteur E3a brut sur chacune des
+cinq graines 265–269 en moyenne équilibrée sur les conditions. Critère
+supplémentaire de robustesse : au moins 90 % dans chaque condition sur
+chaque graine. Conserver l'entraînement E3a (500 et 1250 Hz, 500 pas).
+Comparer aussi les spectres ordonnés. Tester 125/375, 125/250,
+1750/2000 et 1750/1875 Hz, bruit gaussien d'écart type 0,1 ou 0,4.
+Même scène, phases, amplitudes et réalisations de bruit avant mise à
+l'échelle. Mesurer aussi la fraction de paires dont le centre spectral
+respecte l'ordre physique. Le seuil fixe entre les fréquences apprises
+ne distingue aucun des deux ordres hors registre (50 % en choix équilibré).
+Conserver un environnement indépendant pour une validation ultérieure.
+
+### E3c — remplacer le centre par le pic
+
+Après E3b, hypothèse : sous bruit 0,4 le pic spectral centré gagne au
+moins dix points en moyenne sur les quatre paires E3b par rapport au
+centre spectral centré, sur chaque nouvelle graine 270–274. Garder les
+deux variantes à budget identique. Tester séparément le risque lié à
+la résolution de 125 Hz : 225/275 et 1725/1775 Hz partagent un même
+indice de pic idéal par paire. Hypothèse secondaire : le pic y reste
+sous 60 % en moyenne à bruit faible. Mesurer les égalités. Aucun ajustement
+des poids pendant les évaluations.
+
+### E3d — pic sur une grille plus fine
+
+Après les égalités observées en E3c, comparer deux grilles de calcul du
+pic (64 et 512 points, toujours 64 échantillons mesurés, complément par
+zéros). Diviser les indices par le facteur de suréchantillonnage pour
+garder les unités E3a. Même entraînement et mêmes conditions que E3c,
+graines 275–279. Hypothèse : dépasser 90 % sur la moyenne des deux
+paires proches à bruit faible sur chaque graine et maintenir au moins
+95 % en moyenne sur les quatre paires espacées à bruit fort. Quantifier
+le coût CPU et le taux d'égalité. Exploration sur les mêmes fréquences.

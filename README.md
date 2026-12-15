@@ -150,3 +150,12 @@ l'alerte uniquement.
 L'image indique le point de départ, un mot catégoriel donne l'axe et
 deux notes successives indiquent le sens. Les notes sont synthétiques.
 Le lecteur de hauteur utilise un descripteur spectral fourni.
+
+## E3b à E3d — comparer les notes hors du registre appris
+
+- `python intervals.py` compare le spectre, le centre spectral et leur variante à écart explicite. [E3b](reports/e3b.json).
+- `python intervals.py --peak` teste le pic sur des notes espacées et proches. [E3c](reports/e3c.json).
+- `python intervals.py --fine` affine la grille du pic à durée constante. [E3d](reports/e3d.json).
+
+Les scores mesurent la destination du point. Chaque commande imprime un
+rapport JSON, les mesures de temps varient selon le processeur.

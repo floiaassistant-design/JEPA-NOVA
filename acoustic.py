@@ -29,16 +29,26 @@ def grid(seed):
     return pairs, held.nonzero().flatten(), targets
 
 
-def tones(n, rng, frequencies=(500., 1250.)):
+def tones(n, rng, frequencies=(500., 1250.), noise=0.1):
     phase = torch.rand(n, 2, 1, generator=rng) * (2 * math.pi)
     amplitude = 0.5 + torch.rand(n, 2, 1, generator=rng)
     freq = torch.tensor(frequencies)[:, None]
     angle = 2 * math.pi * freq * torch.arange(64) / 8000
-    return amplitude * torch.sin(angle + phase) + 0.1 * torch.randn(n, 2, 64, generator=rng)
+    return amplitude * torch.sin(angle + phase) + noise * torch.randn(n, 2, 64, generator=rng)
 
 
-def spectrum(samples):
-    return F.normalize(torch.fft.rfft(samples).abs(), dim=-1)
+def spectrum(samples, mode=None):
+    return F.normalize(torch.fft.rfft(samples, n=512 if mode == "fine" else 64).abs(), dim=-1)
+
+
+def heights(audio, mode):
+    if mode in ("peak", "fine"):
+        values = audio.argmax(-1).to(audio.dtype) * (32 / (audio.size(-1) - 1))
+    else:
+        values = audio.square() @ torch.arange(audio.size(-1), dtype=audio.dtype)
+    if mode in ("delta", "peak", "fine"):
+        values = values - values.mean(1, keepdim=True)
+    return values
 
 
 class Predictor(nn.Module):
@@ -63,8 +73,8 @@ class Predictor(nn.Module):
         else:
             if mode == "pooled":
                 audio = audio.mean(1, keepdim=True).expand_as(audio)
-            if mode == "centroid":
-                audio = audio.square() @ torch.arange(33, dtype=audio.dtype)
+            if mode in ("centroid", "delta", "peak", "fine"):
+                audio = heights(audio, mode)
             axis = self.word(F.one_hot(action // 2, len(WORDS)).float()).softmax(1)
             sign = self.sound(audio.flatten(1)).softmax(1)
             route = (axis[:, :, None] * sign[:, None, :]).flatten(1)
@@ -77,7 +87,7 @@ def evaluate(model, held, targets, seed, mode):
     codes = model.encode(images)
     p = held.repeat_interleave(64)
     a = torch.arange(4).repeat(len(p) // 4)
-    base = spectrum(tones(len(p) // 4, torch.Generator().manual_seed(seed + 29000)))
+    base = spectrum(tones(len(p) // 4, torch.Generator().manual_seed(seed + 29000)), mode)
     audio = torch.stack((base, base.flip(1), base, base.flip(1)), 1).flatten(0, 1)
     y = targets[p, a]
     pred, _ = model(images[p], a, audio, mode)
@@ -98,11 +108,11 @@ def evaluate(model, held, targets, seed, mode):
     return result
 
 
-def trial(seed, mode, steps=500):
+def trial(seed, mode, steps=500, evaluator=evaluate):
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     train, held, targets = grid(seed)
-    model = Predictor(mode == "centroid")
+    model = Predictor(mode in ("centroid", "delta", "peak", "fine"))
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.003)
     rng = torch.Generator().manual_seed(seed + 28000)
     images = torch.eye(N)
@@ -110,7 +120,7 @@ def trial(seed, mode, steps=500):
     for _ in range(steps):
         p, a = train[torch.randint(len(train), (128,), generator=rng)].T
         samples = tones(len(a), rng)
-        audio = spectrum(torch.where((a % 2).bool()[:, None, None], samples.flip(1), samples))
+        audio = spectrum(torch.where((a % 2).bool()[:, None, None], samples.flip(1), samples), mode)
         pred, z = model(images[p], a, audio, mode)
         with torch.no_grad():
             future = model.encode(images[targets[p, a]])
@@ -121,7 +131,7 @@ def trial(seed, mode, steps=500):
     cpu = time.process_time() - start
     return dict(seed=seed, steps=steps, cpu=cpu, train_pairs=len(train),
                 parameters=sum(w.numel() for w in model.parameters() if w.grad is not None),
-                **evaluate(model, held, targets, seed, mode))
+                **evaluator(model, held, targets, seed, mode))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1247 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "results": {
+    "ordered": [
+      {
+        "seed": 265,
+        "steps": 500,
+        "cpu": 0.6055458790000001,
+        "train_pairs": 180,
+        "parameters": 1416,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.05928635597229,
+          "transposed": 0.5,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.0
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.75,
+            "accuracy": 0.50390625
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9765625,
+            "accuracy": 0.5
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.65625,
+            "accuracy": 0.51953125
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.953125,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.8984375,
+            "accuracy": 0.501953125
+          }
+        ],
+        "evaluation_cpu": 0.011298892000000116
+      },
+      {
+        "seed": 266,
+        "steps": 500,
+        "cpu": 0.5929821580000003,
+        "train_pairs": 182,
+        "parameters": 1416,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0538955926895142,
+          "transposed": 0.65234375,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.03125
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.482421875
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.6875,
+            "accuracy": 0.525390625
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.462890625
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.6015625,
+            "accuracy": 0.478515625
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.44921875
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.9609375,
+            "accuracy": 0.419921875
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.177734375
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.7734375,
+            "accuracy": 0.263671875
+          }
+        ],
+        "evaluation_cpu": 0.010392772999999966
+      },
+      {
+        "seed": 267,
+        "steps": 500,
+        "cpu": 0.5999149209999999,
+        "train_pairs": 184,
+        "parameters": 1416,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0629736185073853,
+          "transposed": 0.58984375,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.0
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5234375
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.8125,
+            "accuracy": 0.51171875
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9921875,
+            "accuracy": 0.494140625
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.6875,
+            "accuracy": 0.49609375
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.484375
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.49609375
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.51171875
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.921875,
+            "accuracy": 0.50390625
+          }
+        ],
+        "evaluation_cpu": 0.01093103499999959
+      },
+      {
+        "seed": 268,
+        "steps": 500,
+        "cpu": 0.5987356540000004,
+        "train_pairs": 184,
+        "parameters": 1416,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0571346282958984,
+          "transposed": 0.52734375,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.0
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.501953125
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.765625,
+            "accuracy": 0.5234375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9921875,
+            "accuracy": 0.515625
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.65625,
+            "accuracy": 0.576171875
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.52734375
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.9453125,
+            "accuracy": 0.580078125
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.875,
+            "accuracy": 0.517578125
+          }
+        ],
+        "evaluation_cpu": 0.010391001000000344
+      },
+      {
+        "seed": 269,
+        "steps": 500,
+        "cpu": 0.6233937730000001,
+        "train_pairs": 182,
+        "parameters": 1416,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0545830726623535,
+          "transposed": 0.302734375,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.0
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.84375
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.7734375,
+            "accuracy": 0.7421875
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9765625,
+            "accuracy": 0.59375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.65625,
+            "accuracy": 0.58203125
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.59765625
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.921875,
+            "accuracy": 0.529296875
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.455078125
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.8125,
+            "accuracy": 0.466796875
+          }
+        ],
+        "evaluation_cpu": 0.01127151199999954
+      }
+    ],
+    "centroid": [
+      {
+        "seed": 265,
+        "steps": 500,
+        "cpu": 0.629939544,
+        "train_pairs": 180,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0564569234848022,
+          "transposed": 1.0,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.0
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.75,
+            "accuracy": 0.748046875
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9765625,
+            "accuracy": 0.93359375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.65625,
+            "accuracy": 0.6484375
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.953125,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.8984375,
+            "accuracy": 0.5
+          }
+        ],
+        "evaluation_cpu": 0.013988766999999847
+      },
+      {
+        "seed": 266,
+        "steps": 500,
+        "cpu": 0.6230587089999995,
+        "train_pairs": 182,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0538215637207031,
+          "transposed": 1.0,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.0
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.6875,
+            "accuracy": 0.689453125
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.99609375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.6015625,
+            "accuracy": 0.58984375
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.9609375,
+            "accuracy": 0.80859375
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.650390625
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.7734375,
+            "accuracy": 0.6171875
+          }
+        ],
+        "evaluation_cpu": 0.010484700000000124
+      },
+      {
+        "seed": 267,
+        "steps": 500,
+        "cpu": 0.6119261840000005,
+        "train_pairs": 184,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0516161918640137,
+          "transposed": 1.0,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.0625
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.998046875
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.8125,
+            "accuracy": 0.76171875
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9921875,
+            "accuracy": 0.951171875
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.6875,
+            "accuracy": 0.6875
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.921875,
+            "accuracy": 0.5
+          }
+        ],
+        "evaluation_cpu": 0.010683786999999612
+      },
+      {
+        "seed": 268,
+        "steps": 500,
+        "cpu": 0.6622977900000002,
+        "train_pairs": 184,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.048948049545288,
+          "transposed": 1.0,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.0
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.765625,
+            "accuracy": 0.7265625
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9921875,
+            "accuracy": 0.9921875
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.65625,
+            "accuracy": 0.673828125
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.9453125,
+            "accuracy": 0.5078125
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.875,
+            "accuracy": 0.5
+          }
+        ],
+        "evaluation_cpu": 0.010603185999999098
+      },
+      {
+        "seed": 269,
+        "steps": 500,
+        "cpu": 0.6035699919999988,
+        "train_pairs": 182,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0552880764007568,
+          "transposed": 1.0,
+          "reverse": 0.0,
+          "reverse_target": 1.0,
+          "swapped_axis": 0.0,
+          "blank": 0.0
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.7734375,
+            "accuracy": 0.755859375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9765625,
+            "accuracy": 0.9765625
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.65625,
+            "accuracy": 0.64453125
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.921875,
+            "accuracy": 0.783203125
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.5
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.8125,
+            "accuracy": 0.580078125
+          }
+        ],
+        "evaluation_cpu": 0.010572610999998844
+      }
+    ],
+    "delta": [
+      {
+        "seed": 265,
+        "steps": 500,
+        "cpu": 0.6207292599999992,
+        "train_pairs": 180,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0512523651123047
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.75,
+            "accuracy": 0.751953125
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9765625,
+            "accuracy": 0.9609375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.65625,
+            "accuracy": 0.65625
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.953125,
+            "accuracy": 0.94921875
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.998046875
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.8984375,
+            "accuracy": 0.876953125
+          }
+        ],
+        "evaluation_cpu": 0.00838073799999961
+      },
+      {
+        "seed": 266,
+        "steps": 500,
+        "cpu": 0.6213977150000005,
+        "train_pairs": 182,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0521122217178345
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.998046875
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.6875,
+            "accuracy": 0.681640625
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.96484375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.6015625,
+            "accuracy": 0.5859375
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.9609375,
+            "accuracy": 0.9296875
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.96875
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.7734375,
+            "accuracy": 0.732421875
+          }
+        ],
+        "evaluation_cpu": 0.008065898999999987
+      },
+      {
+        "seed": 267,
+        "steps": 500,
+        "cpu": 0.6231021929999994,
+        "train_pairs": 184,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0629385709762573
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.8125,
+            "accuracy": 0.802734375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9921875,
+            "accuracy": 0.990234375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.6875,
+            "accuracy": 0.697265625
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 0.99609375
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.921875,
+            "accuracy": 0.904296875
+          }
+        ],
+        "evaluation_cpu": 0.008688254999999145
+      },
+      {
+        "seed": 268,
+        "steps": 500,
+        "cpu": 0.6130403130000008,
+        "train_pairs": 184,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.057626485824585
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.765625,
+            "accuracy": 0.763671875
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9921875,
+            "accuracy": 0.98828125
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.65625,
+            "accuracy": 0.65234375
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.9453125,
+            "accuracy": 0.951171875
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.875,
+            "accuracy": 0.859375
+          }
+        ],
+        "evaluation_cpu": 0.008129814000000124
+      },
+      {
+        "seed": 269,
+        "steps": 500,
+        "cpu": 0.6122795800000009,
+        "train_pairs": 182,
+        "parameters": 1288,
+        "control": {
+          "accuracy": 1.0,
+          "distinct": 60,
+          "std": 1.0537720918655396
+        },
+        "conditions": [
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 125,
+            "high": 375,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.7734375,
+            "accuracy": 0.771484375
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 0.9765625,
+            "accuracy": 0.970703125
+          },
+          {
+            "low": 125,
+            "high": 250,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.65625,
+            "accuracy": 0.65625
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 2000,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.921875,
+            "accuracy": 0.91796875
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.1,
+            "ties": 0.0,
+            "order": 1.0,
+            "accuracy": 1.0
+          },
+          {
+            "low": 1750,
+            "high": 1875,
+            "sigma": 0.4,
+            "ties": 0.0,
+            "order": 0.8125,
+            "accuracy": 0.8125
+          }
+        ],
+        "evaluation_cpu": 0.008787873000001056
+      }
+    ]
+  }
+}
