@@ -218,3 +218,13 @@ en nombre de commandes et limites du décodage sonore.
 Le simulateur fournit la case exacte après chaque commande. La mémoire
 est limitée au trajet courant. Le [journal](docs/EXPERIMENTS.md) détaille
 les détours, le coût et les limites de ces essais.
+
+## E4e à E4g — quand la position observée est fausse
+
+- `python observation.py` teste une première position fausse et la révocation d'une correction. [E4e](reports/e4e.json).
+- `python observation.py --check` compare relectures systématiques et sélectives. [E4f](reports/e4f.json).
+- `python observation.py --spaced` teste la persistance des erreurs, l'espacement et l'arrêt anticipé. [E4g](reports/e4g.json).
+
+La position réelle reste côté simulateur. Les lectures supplémentaires
+ne déplacent pas le point. Le [journal](docs/EXPERIMENTS.md) distingue
+le coût des mouvements, des observations et de l'attente simulée.
