@@ -1511,3 +1511,116 @@ inclure des intervalles proches du seuil et des commandes successives
 sur deux axes. Pour l'écoute sélective, tester la réutilisation des
 calculs du préfixe et des lots mixtes avant toute conclusion de coût.
 Réserver un autre monde pour validation.
+
+## E3r et E4a–b — des séquences imposées au choix d'un trajet
+
+Base 9baa9cb. Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Hypothèses
+dans RESEARCH.md, commandes dans le README et rapports par graine dans
+reports/e3r.json, e4a.json et e4b.json. Quinze entraînements E3d fin
+de 500 pas, 1 288 paramètres actifs, puis poids gelés. Les 60 codes
+visuels restent distincts. Moyennes équilibrées et écarts types entre
+cinq graines par expérience. Bruit gaussien d'écart type 0,1 ou 0,4.
+Le lecteur acoustique, le seuil de distance et la recherche sont
+programmés. Les sons sont synthétiques.
+
+### E3r — graines 340 à 344
+
+256 séquences par graine, réutilisées sur huit conditions. Départ
+réservé, quatre commandes alternant les axes, un ou deux pas par
+commande. Projection après chaque pas sur le code le plus proche
+parmi les 60 images. Aucune position réelle intermédiaire fournie.
+Avec commandes exactes, la projection donne 96,72 ± 7,34 % de cases
+finales correctes, contre 91,64 ± 13,01 % sans projection.
+
+Le vote pondère seize écarts issus des quatre diviseurs de chaque
+pic. Le vote borné favorise explicitement la plage 150–450 Hz. Tous
+les écarts réels (200/400 et 290/310 Hz) sont dans cette plage. H2+H3
+désigne deux harmoniques sans la fondamentale.
+
+| Case finale correcte | Sons purs | H2+H3 |
+|---|---:|---:|
+| Seuil 6 | 70,88 ± 6,15 % | 52,62 ± 3,78 % |
+| Seuil 10 | 91,60 ± 6,89 % | 43,81 ± 2,37 % |
+| Vote simple | 91,46 ± 6,87 % | 43,63 ± 2,58 % |
+| Vote borné | 91,88 ± 6,93 % | 55,64 ± 1,70 % |
+
+Le vote borné préserve les sons purs. Le gain de 3,02 points sur H2+H3
+échoue au critère de cinq points. Sur ces sons, le sens est correct
+dans 87,50 % des commandes, la distance dans 90,24 % et les deux
+dans 84,31 %. Les cases correctes après chaque commande passent de
+83,50 à 70,78 puis 62,68 et 55,64 %. Les quatre positions sont toutes
+correctes dans 53,91 % des séquences. Les bords bloquants et les erreurs
+qui se compensent permettent une bonne arrivée malgré une commande
+mal comprise. Le score final H2+H3 aux écarts 200/400 passe de 77,11 %
+à faible bruit à 32,03 % à bruit fort.
+
+### E4a — graines 345 à 349
+
+Chaque bouton associe un axe catégoriel à une paire de sons. Chaque
+jeu comporte huit boutons mélangés, utilisables plusieurs fois. Les
+écarts sont 200 et 400 Hz. Les images initiale et cible sont repérées
+par leurs indices dans la galerie. Le prédicteur calcule les 480
+transitions possibles et les projette dans cette galerie. Le parcours
+en largeur (BFS) cherche un nombre minimal de commandes dans ce graphe.
+Le glouton choisit le voisin le plus proche du but en distance latente
+et abandonne en cas de boucle. Le simulateur exécute ensuite le plan
+sans corriger les choix et mesure le minimum réel indépendamment.
+
+56 couples ordonnés de départ et de but entre les huit cases réservées,
+huit jeux de boutons par graine. Les 2 240 trajets par condition
+partagent donc seulement 40 jeux et cinq modèles. La recherche peut
+traverser des positions vues à l'entraînement. Les échecs incluent
+l'absence de chemin. Une commande de deux pas coûte autant qu'une
+commande d'un pas.
+
+| Indices sonores | Succès glouton | Succès BFS | Succès BFS optimal |
+|---|---:|---:|---:|
+| Décodage exact fourni | 56,43 % | 100 % | 100 % |
+| Purs, bruit 0,1 | 55,89 % | 99,06 ± 2,10 % | 98,35 ± 2,30 % |
+| Purs, bruit 0,4 | 56,43 % | 100 % | 100 % |
+| H2+H3, bruit 0,1 | 46,43 % | 85,22 ± 12,88 % | 74,15 ± 14,34 % |
+| H2+H3, bruit 0,4 | 32,01 % | 63,79 ± 13,93 % | 44,96 ± 9,21 % |
+
+Les deux critères sur tons purs passent. Le seuil de 70 % de succès
+optimal sur H2+H3 à bruit fort échoue. Dans ce cas 76,96 % des arcs
+sont corrects et aucun chemin prédit n'existe dans 2,10 % des cas.
+Sur les sons purs, 318 boutons sur 320 sont bien lus au bruit faible
+et 320 au bruit fort. Ce petit écart ne démontre aucun bénéfice du bruit.
+
+### E4b — graines 350 à 354
+
+La variante collective maximise la somme des logarithmes des votes
+sur les 24 permutations possibles par axe. Elle suppose les quatre
+mouvements distincts disponibles sur chaque axe. Le contrôle négatif
+remplace un déplacement de deux pas par un doublon d'un pas sur
+chaque axe, en conservant toutes les cibles accessibles.
+
+| Jeu et sons | Succès séparé | Succès collectif | Optimal séparé | Optimal collectif |
+|---|---:|---:|---:|---:|
+| Complet, purs, 0,1 | 99,06 % | 100 % | 98,53 % | 100 % |
+| Complet, H2+H3, 0,1 | 92,99 % | 98,57 % | 81,56 % | 98,57 % |
+| Complet, H2+H3, 0,4 | 59,38 % | 71,47 % | 44,87 % | 71,47 % |
+| Doublons, purs, 0,1 | 99,55 % | 47,05 % | 99,02 % | 47,05 % |
+| Doublons, H2+H3, 0,4 | 49,38 % | 35,89 % | 42,37 % | 35,89 % |
+
+Sur jeu complet et H2+H3 à bruit fort, le succès optimal passe de
+44,87 ± 8,56 % à 71,47 ± 6,77 %. Les critères passent, y compris
+la perte anticipée sur doublons. Conserver la contrainte uniquement
+si la composition du jeu est connue. Les rapports donnent des moyennes
+sur huit jeux par graine. correct_buttons est un nombre moyen sur huit.
+
+### Ressources et suite
+
+Secondes CPU moyennes par graine, entraînement puis évaluation complète :
+E3r 0,909 et 0,560, E4a 0,863 et 0,111, E4b 0,894 et 0,397.
+En E4a, sons purs peu bruités, environ 1,55 ms pour décoder et bâtir
+un graphe hors génération de sons et 11 µs par recherche BFS hors
+exécution et évaluation. Ces coûts dépendent de la machine et de la
+taille de grille.
+
+117 tests locaux réussis. E3r et E4a–b reproduits hors chronométrage.
+E4c : tester une correction après observation de la case atteinte
+quand un bouton contredit la prédiction, sans supposer de catalogue
+complet. Comparer à une simple nouvelle recherche sans correction,
+avec même plafond de commandes, compter détours et échecs. Réserver
+des agencements avec obstacles pour une validation indépendante.

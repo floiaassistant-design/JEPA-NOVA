@@ -1,0 +1,636 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "results": [
+    {
+      "seed": 345,
+      "steps": 500,
+      "cpu": 0.8517485910000002,
+      "train_pairs": 184,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0527045726776123
+      },
+      "pairs": 56,
+      "conditions": [
+        {
+          "kind": "ideal",
+          "sigma": 0.0,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1004432.75,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 9777.459821428572
+          },
+          "greedy": {
+            "success": 0.7857142857142857,
+            "optimal": 0.7142857142857143,
+            "absent": 0.21428571428571427,
+            "cpu_ns_query": 2627.169642857143
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1595257.625,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 10005.723214285714
+          },
+          "greedy": {
+            "success": 0.7857142857142857,
+            "optimal": 0.7142857142857143,
+            "absent": 0.21428571428571427,
+            "cpu_ns_query": 2726.7410714285716
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1430612.25,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 9845.261160714286
+          },
+          "greedy": {
+            "success": 0.7857142857142857,
+            "optimal": 0.7142857142857143,
+            "absent": 0.21428571428571427,
+            "cpu_ns_query": 2581.901785714286
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 7.625,
+          "edges": 0.9562499970197678,
+          "build_ns": 1434041.375,
+          "bfs": {
+            "success": 0.9308035714285714,
+            "optimal": 0.8883928571428571,
+            "absent": 0.0,
+            "cpu_ns_query": 10292.379464285714
+          },
+          "greedy": {
+            "success": 0.7276785714285714,
+            "optimal": 0.6361607142857143,
+            "absent": 0.24776785714285715,
+            "cpu_ns_query": 2619.151785714286
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 6,
+          "edges": 0.7708333283662796,
+          "build_ns": 1418066.375,
+          "bfs": {
+            "success": 0.7366071428571429,
+            "optimal": 0.5133928571428571,
+            "absent": 0.0,
+            "cpu_ns_query": 10119.622767857143
+          },
+          "greedy": {
+            "success": 0.49330357142857145,
+            "optimal": 0.39955357142857145,
+            "absent": 0.3794642857142857,
+            "cpu_ns_query": 2946.8683035714284
+          }
+        }
+      ],
+      "evaluation_cpu": 0.10587810600000003
+    },
+    {
+      "seed": 346,
+      "steps": 500,
+      "cpu": 0.8606084230000004,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.067611575126648
+      },
+      "pairs": 56,
+      "conditions": [
+        {
+          "kind": "ideal",
+          "sigma": 0.0,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1066020.75,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 12167.738839285714
+          },
+          "greedy": {
+            "success": 0.4642857142857143,
+            "optimal": 0.4642857142857143,
+            "absent": 0.5357142857142857,
+            "cpu_ns_query": 2604.9308035714284
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 7.875,
+          "edges": 0.9895833358168602,
+          "build_ns": 1560454.375,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 0.9642857142857143,
+            "absent": 0.0,
+            "cpu_ns_query": 11739.709821428572
+          },
+          "greedy": {
+            "success": 0.4642857142857143,
+            "optimal": 0.44642857142857145,
+            "absent": 0.5357142857142857,
+            "cpu_ns_query": 2793.064732142857
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1513570.875,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 11587.58705357143
+          },
+          "greedy": {
+            "success": 0.4642857142857143,
+            "optimal": 0.4642857142857143,
+            "absent": 0.5357142857142857,
+            "cpu_ns_query": 2624.1964285714284
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 7.625,
+          "edges": 0.953125,
+          "build_ns": 1464807.125,
+          "bfs": {
+            "success": 0.9575892857142857,
+            "optimal": 0.8482142857142857,
+            "absent": 0.0,
+            "cpu_ns_query": 11924.678571428572
+          },
+          "greedy": {
+            "success": 0.4419642857142857,
+            "optimal": 0.41964285714285715,
+            "absent": 0.5401785714285714,
+            "cpu_ns_query": 3181.542410714286
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 6,
+          "edges": 0.7614583298563957,
+          "build_ns": 1527844.75,
+          "bfs": {
+            "success": 0.609375,
+            "optimal": 0.43080357142857145,
+            "absent": 0.0,
+            "cpu_ns_query": 12080.308035714286
+          },
+          "greedy": {
+            "success": 0.2767857142857143,
+            "optimal": 0.234375,
+            "absent": 0.5647321428571428,
+            "cpu_ns_query": 2817.683035714286
+          }
+        }
+      ],
+      "evaluation_cpu": 0.113660694
+    },
+    {
+      "seed": 347,
+      "steps": 500,
+      "cpu": 0.8753442319999998,
+      "train_pairs": 178,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.059985637664795
+      },
+      "pairs": 56,
+      "conditions": [
+        {
+          "kind": "ideal",
+          "sigma": 0.0,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1024857.25,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 11447.428571428572
+          },
+          "greedy": {
+            "success": 0.39285714285714285,
+            "optimal": 0.39285714285714285,
+            "absent": 0.6071428571428571,
+            "cpu_ns_query": 2664.3839285714284
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1473207.125,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 11148.475446428572
+          },
+          "greedy": {
+            "success": 0.39285714285714285,
+            "optimal": 0.39285714285714285,
+            "absent": 0.6071428571428571,
+            "cpu_ns_query": 2823.5558035714284
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1482166.625,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 11903.88392857143
+          },
+          "greedy": {
+            "success": 0.39285714285714285,
+            "optimal": 0.39285714285714285,
+            "absent": 0.6071428571428571,
+            "cpu_ns_query": 2698.0758928571427
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 7.375,
+          "edges": 0.9281249940395355,
+          "build_ns": 1476498.125,
+          "bfs": {
+            "success": 0.9464285714285714,
+            "optimal": 0.7924107142857143,
+            "absent": 0.0,
+            "cpu_ns_query": 11106.129464285714
+          },
+          "greedy": {
+            "success": 0.34375,
+            "optimal": 0.31919642857142855,
+            "absent": 0.640625,
+            "cpu_ns_query": 2799.6116071428573
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 6.25,
+          "edges": 0.7958333268761635,
+          "build_ns": 1501371.5,
+          "bfs": {
+            "success": 0.7991071428571428,
+            "optimal": 0.5647321428571428,
+            "absent": 0.049107142857142856,
+            "cpu_ns_query": 10957.85267857143
+          },
+          "greedy": {
+            "success": 0.28125,
+            "optimal": 0.23660714285714285,
+            "absent": 0.6696428571428571,
+            "cpu_ns_query": 2848.4375
+          }
+        }
+      ],
+      "evaluation_cpu": 0.11067047099999971
+    },
+    {
+      "seed": 348,
+      "steps": 500,
+      "cpu": 0.8587686240000005,
+      "train_pairs": 180,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0559409856796265
+      },
+      "pairs": 56,
+      "conditions": [
+        {
+          "kind": "ideal",
+          "sigma": 0.0,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1041802.125,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 10754.404017857143
+          },
+          "greedy": {
+            "success": 0.48214285714285715,
+            "optimal": 0.48214285714285715,
+            "absent": 0.5178571428571429,
+            "cpu_ns_query": 3233.9910714285716
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1584660.375,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 10854.50892857143
+          },
+          "greedy": {
+            "success": 0.48214285714285715,
+            "optimal": 0.48214285714285715,
+            "absent": 0.5178571428571429,
+            "cpu_ns_query": 2608.7946428571427
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1567642.75,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 10878.31919642857
+          },
+          "greedy": {
+            "success": 0.48214285714285715,
+            "optimal": 0.48214285714285715,
+            "absent": 0.5178571428571429,
+            "cpu_ns_query": 2724.0714285714284
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 6.875,
+          "edges": 0.8697916716337204,
+          "build_ns": 1505108.375,
+          "bfs": {
+            "success": 0.7410714285714286,
+            "optimal": 0.6026785714285714,
+            "absent": 0.05133928571428571,
+            "cpu_ns_query": 10121.341517857143
+          },
+          "greedy": {
+            "success": 0.3504464285714286,
+            "optimal": 0.32142857142857145,
+            "absent": 0.546875,
+            "cpu_ns_query": 2892.1004464285716
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 6.125,
+          "edges": 0.7708333358168602,
+          "build_ns": 1449076.25,
+          "bfs": {
+            "success": 0.6071428571428571,
+            "optimal": 0.4107142857142857,
+            "absent": 0.05580357142857143,
+            "cpu_ns_query": 10853.504464285714
+          },
+          "greedy": {
+            "success": 0.28794642857142855,
+            "optimal": 0.24330357142857142,
+            "absent": 0.5602678571428572,
+            "cpu_ns_query": 3080.1875
+          }
+        }
+      ],
+      "evaluation_cpu": 0.1113817500000005
+    },
+    {
+      "seed": 349,
+      "steps": 500,
+      "cpu": 0.8665721839999998,
+      "train_pairs": 176,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0641322135925293
+      },
+      "pairs": 56,
+      "conditions": [
+        {
+          "kind": "ideal",
+          "sigma": 0.0,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1003603.125,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 11422.408482142857
+          },
+          "greedy": {
+            "success": 0.6964285714285714,
+            "optimal": 0.5892857142857143,
+            "absent": 0.30357142857142855,
+            "cpu_ns_query": 3239.372767857143
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 7.875,
+          "edges": 0.9895833358168602,
+          "build_ns": 1526742.25,
+          "bfs": {
+            "success": 0.953125,
+            "optimal": 0.953125,
+            "absent": 0.0,
+            "cpu_ns_query": 11075.122767857143
+          },
+          "greedy": {
+            "success": 0.6696428571428571,
+            "optimal": 0.5669642857142857,
+            "absent": 0.3102678571428571,
+            "cpu_ns_query": 3245.950892857143
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 8,
+          "edges": 1.0,
+          "build_ns": 1465141.25,
+          "bfs": {
+            "success": 1.0,
+            "optimal": 1.0,
+            "absent": 0.0,
+            "cpu_ns_query": 11293.736607142857
+          },
+          "greedy": {
+            "success": 0.6964285714285714,
+            "optimal": 0.5892857142857143,
+            "absent": 0.30357142857142855,
+            "cpu_ns_query": 3136.1651785714284
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 7,
+          "edges": 0.8885416686534882,
+          "build_ns": 1537981,
+          "bfs": {
+            "success": 0.6852678571428571,
+            "optimal": 0.5758928571428571,
+            "absent": 0.0,
+            "cpu_ns_query": 11430.546875
+          },
+          "greedy": {
+            "success": 0.4575892857142857,
+            "optimal": 0.36607142857142855,
+            "absent": 0.36160714285714285,
+            "cpu_ns_query": 3310.908482142857
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "duplicate": false,
+          "joint": false,
+          "decks": 8,
+          "correct_buttons": 5.75,
+          "edges": 0.7489583343267441,
+          "build_ns": 1500078.375,
+          "bfs": {
+            "success": 0.4375,
+            "optimal": 0.328125,
+            "absent": 0.0,
+            "cpu_ns_query": 11411.877232142857
+          },
+          "greedy": {
+            "success": 0.2611607142857143,
+            "optimal": 0.21875,
+            "absent": 0.40401785714285715,
+            "cpu_ns_query": 3121.921875
+          }
+        }
+      ],
+      "evaluation_cpu": 0.11158983999999972
+    }
+  ]
+}

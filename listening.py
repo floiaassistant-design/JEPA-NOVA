@@ -35,13 +35,18 @@ def conditions(seed, n):
             yield name, sigma, clean + sigma * noise, freq
 
 
-def read(raw, rank=False, factor=6):
+def evidence(raw, factor):
     freq, strength, _, power = components(raw, True, 4)
     threshold = factor * power[..., 1:-1].median(-1).values.clamp_min(1e-10) / math.log(2)
     ratio = strength / threshold[..., None, None]
     ratio = ratio.masked_fill(torch.eye(4, dtype=torch.bool), 0)
     ratio = ratio.masked_fill(freq[..., None] < 3, 0)
     scores = (ratio * (ratio > 1)).sum(-1)
+    return freq, ratio, scores
+
+
+def read(raw, rank=False, factor=6):
+    freq, ratio, scores = evidence(raw, factor)
     chosen = scores.argmax(-1, keepdim=True)
     hz = freq.gather(-1, chosen).squeeze(-1) * (8000 / 256)
     if not rank:
