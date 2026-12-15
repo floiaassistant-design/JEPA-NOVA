@@ -55,7 +55,7 @@ class MatrixModel(nn.Module):
 
     @staticmethod
     def pairs(w):
-        return torch.stack((w, w.transpose(1, 2)), dim=1).reshape(4, 16, 16)
+        return torch.stack((w, w.transpose(1, 2)), dim=1).flatten(0, 1)
 
     def forward(self, image, action):
         z = self.encoder(image)
