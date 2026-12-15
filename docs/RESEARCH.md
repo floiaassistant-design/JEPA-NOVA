@@ -102,3 +102,36 @@ cases distinctes. Énumérer toutes les paires non ordonnées. Comparer les
 signatures entières avant projection et la borne de reconnaissance exacte
 sous loi uniforme (nombre de signatures / 2016). Test déterministe exhaustif,
 sans apprentissage. Aucune conclusion directe sur la prédiction temporelle.
+
+## E1c — protocole fixé avant exécution, 15 décembre 2026
+
+Deux points indiscernables se déplacent ensemble d'un pas sur le tore
+8×8. Les 2016 scènes ont quatre successeurs. Grouper par décalage entre
+points, au signe près. Réserver huit groupes de 64 scènes tirés sans remise
+par graine (30 à 34). Les trois petits groupes de 32 restent en apprentissage.
+Aucune scène réservée, même en cible ou en trajet inverse, pendant
+l'apprentissage. Test exhaustif de 2048 trajets par graine, galerie des
+2016 scènes. Validation finale sur un autre environnement à conserver.
+
+Comparer les marges x,y seules à x,y,x+y modulo 8, à x,y,x (capacité
+identique) et à x,y avec une troisième répartition aléatoire équilibrée
+et fixe des pixels. Projection apprise vers 16 dimensions et matrices
+liées d'E0b. Même initialisation des matrices et mêmes lots par graine.
+AdamW 0,003, 500 pas de 256 exemples avec remise, perte E0 régularisée.
+
+Hypothèses par graine : la diagonale conserve 2016 vecteurs distincts
+après apprentissage et bat les trois témoins en prédiction exacte.
+Distinguer le nombre de vecteurs distincts, la reconnaissance de la
+scène elle-même et la prédiction du futur. En cas d'égalité de distance
+à 1e-8 près, partager le crédit uniformément. Vérifier la dépendance
+à l'action en donnant la commande inverse. Mesures exploratoires.
+
+### E1c — diagnostic temporel ajouté après le test à un pas
+
+Sans modifier l'apprentissage, réinjecter la prédiction latente sans
+décodage intermédiaire pour 2, 4 et 8 répétitions de la même commande.
+Évaluer les mêmes 2048 départs, galerie et règle d'égalité inchangées.
+Hypothèse descriptive : la diagonale reste devant les trois témoins
+à quatre pas pour chaque graine. À huit pas, la cible est le départ,
+donc la persistance atteint 100 %. Ce dernier score mesure la fermeture
+du cycle, pas une capacité de planification.
