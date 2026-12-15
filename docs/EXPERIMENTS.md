@@ -1624,3 +1624,86 @@ quand un bouton contredit la prédiction, sans supposer de catalogue
 complet. Comparer à une simple nouvelle recherche sans correction,
 avec même plafond de commandes, compter détours et échecs. Réserver
 des agencements avec obstacles pour une validation indépendante.
+
+## E4c et E4d — retour d'observation et correction des boutons
+
+Base cdfeb7c. Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Commandes
+dans le README, critères dans RESEARCH.md, rapports par graine dans
+reports/e4c.json et e4d.json. Chaque graine reprend E3d fin (500 pas,
+1 288 paramètres actifs), puis les poids restent gelés. Les 60 codes
+visuels sont distincts. Le vote individuel E3r décode chaque bouton.
+
+Pour chaque condition, 56 couples de cases réservées × 8 jeux mélangés
+× 5 graines donnent 2 240 trajets appariés. Les trajets partagent
+40 jeux et cinq modèles. La dispersion est l'écart type entre graines.
+Les doublons remplacent un bouton de deux pas par un bouton d'un pas
+par axe. Les buts restent accessibles. Sons purs à bruit 0,1 ou H2+H3
+sans fondamentale à bruit 0,4. Ces conditions font varier deux facteurs
+à la fois. Comparer les méthodes sur une même condition.
+
+La case exacte est fournie après chaque commande. La recherche est
+relancée depuis cette case. Une commande vaut une unité, même pour deux
+pas. Plafond de 12 unités, mémoire réinitialisée par trajet. Le graphe
+réel sert uniquement à exécuter le bouton et à calculer le minimum de
+référence. L'axe est connu. Les règles de correction sont programmées.
+
+### E4c — graines 355 à 359
+
+La mémoire locale remplace une transition à la case observée. Le
+transfert élimine en plus les mouvements incompatibles pour ce bouton
+parmi quatre colonnes prédites sur son axe. Si une seule colonne reste,
+elle est appliquée à toute la grille, en respectant les observations.
+Un effet ambigu au bord peut ainsi attendre une observation ultérieure.
+
+| H2+H3 | Méthode | Succès | Optimal | Sans chemin | Plafond |
+|---|---|---:|---:|---:|---:|
+| Complet | Recalcul | 74,06 ± 12,95 % | 50,49 % | 2,10 % | 23,84 % |
+| Complet | Locale | 86,70 ± 7,97 % | 50,49 % | 2,10 % | 11,21 % |
+| Complet | Transfert | 94,02 ± 5,35 % | 51,83 % | 3,17 % | 2,81 % |
+| Doublons | Recalcul | 70,27 ± 17,96 % | 55,22 % | 3,21 % | 26,52 % |
+| Doublons | Locale | 79,11 ± 15,25 % | 55,22 % | 3,21 % | 17,68 % |
+| Doublons | Transfert | 92,19 ± 8,22 % | 56,21 % | 3,62 % | 4,20 % |
+
+Les critères sont atteints. Sur sons purs le transfert atteint 100 %
+dans les deux jeux. Sur H2+H3, il réduit les arrêts au plafond mais
+laisse davantage d'impasses prédites. Les succès coûtent en moyenne
+1,06 et 1,01 commande supplémentaire par rapport au minimum réel.
+
+### E4d — graines 360 à 364
+
+En cas d'impasse seulement, essayer au hasard un bouton encore inconnu
+sur la case ou rechercher un chemin dans l'union des effets compatibles.
+Ce chemin optimiste peut combiner des hypothèses contradictoires. Seule
+sa première commande est jouée avant révision. Le plafond reste inchangé.
+
+| H2+H3 | Méthode | Succès | Optimal | Recours totaux | Détour moyen |
+|---|---|---:|---:|---:|---:|
+| Complet | Transfert | 92,63 ± 6,51 % | 39,60 % | 0 | 1,44 |
+| Complet | Hasard | 96,83 ± 3,44 % | 40,00 % | 459 | 1,57 |
+| Complet | Exploration | 97,59 ± 3,09 % | 39,87 % | 311 | 1,60 |
+| Doublons | Transfert | 86,70 ± 7,35 % | 41,88 % | 0 | 1,27 |
+| Doublons | Hasard | 94,64 ± 3,86 % | 42,77 % | 938 | 1,51 |
+| Doublons | Exploration | 96,34 ± 2,93 % | 44,02 % | 544 | 1,47 |
+
+Optimal est la part de tous les trajets réussis au coût minimal.
+Détour moyen = somme des commandes excédentaires sur les seuls succès
+divisée par leur nombre. Les recours comptent les commandes exploratoires,
+parfois plusieurs par trajet. Les échecs de l'exploration atteignent tous
+le plafond. Les critères passent en moyenne, mais les gains sur le hasard
+restent modestes (+0,76 et +1,70 point). Sur sons purs les trois méthodes
+réussissent tous les trajets. Le retour exact et la stabilité des boutons
+limitent la portée des conclusions.
+
+### Ressources et reprise
+
+Secondes CPU moyennes par graine, entraînement puis évaluation complète :
+E4c 0,854 et 0,307, E4d 0,885 et 0,346. Sur H2+H3, la navigation E4d
+coûte 73,6 µs par trajet complet contre 52,8 au hasard et 91,8 µs
+avec doublons contre 59,8 au hasard, hors construction des graphes.
+121 tests locaux réussis. E4c et E4d reproduits hors chronométrage.
+
+E4e : injecter des observations temporairement erronées en gardant
+la vraie position côté simulateur. Comparer transfert immédiat, exigence
+de confirmations et correction réversible. Mesurer aussi le coût des
+échecs et les effets persistants d'une mauvaise observation. Réserver
+les obstacles pour un autre monde de validation.

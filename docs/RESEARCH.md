@@ -960,3 +960,31 @@ au moins dix points de succès optimal en moyenne et ne pas perdre plus
 de deux points de succès sur sons purs à faible bruit. Anticiper une
 perte de succès sur jeux incomplets à faible bruit. Conserver les
 coûts et vérifier la dépendance au catalogue.
+
+### E4c — correction pendant le trajet
+
+Graines 355–359. Référence E4a avec vote borné individuel. Huit jeux
+mélangés, complets ou avec doublons E4b, 56 couples réservés chacun.
+Sons purs à bruit 0,1 et H2+H3 seules à bruit 0,4. Limite de 12
+commandes, arrêt sur but ou absence de chemin. Après chaque commande,
+observer exactement la case atteinte. Comparer le recalcul seul à
+la mémorisation de la transition locale et à l'élimination des sens
+et distances incompatibles avec les observations du bouton. Ne
+transférer à toute la grille qu'une hypothèse unique, en conservant
+les observations locales. Aucun partage entre trajets. Hypothèse :
+sur H2+H3 gagner au moins 10 points de succès face au recalcul et
+3 points face à la mémoire locale dans chaque type de jeu, sans
+perdre plus de deux points sur sons purs. Mesurer aussi succès optimal,
+détours parmi les succès, échecs par plafond et absence de chemin.
+
+### E4d — impasse prédite et exploration
+
+Graines 360–364, mêmes conditions et plafond E4c. Après une impasse
+prédite, autoriser une recherche sur toutes les transitions encore
+compatibles, en respectant les observations déjà faites. Exécuter
+seulement le premier bouton puis recalculer. Comparer au transfert
+E4c et à l'essai aléatoire d'un bouton encore inconnu sur la case.
+Hypothèse : sur H2+H3 dans chacun des deux jeux, gagner au moins deux
+points de réussite face au transfert et dépasser le hasard. Mesurer
+le nombre de recours, les détours et les échecs au plafond. Aucun
+accès aux transitions simulées avant d'agir.

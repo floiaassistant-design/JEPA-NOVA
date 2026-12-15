@@ -209,3 +209,12 @@ Le prédicteur apprend les transitions à un pas. La recherche de trajet
 est programmée et utilise la galerie complète des images de la grille.
 Le [journal](docs/EXPERIMENTS.md) distingue succès final, trajet optimal
 en nombre de commandes et limites du décodage sonore.
+
+## E4c et E4d — corriger une erreur en cours de trajet
+
+- `python feedback.py` compare le recalcul seul, la correction locale et la révision du bouton sur toute la grille. [E4c](reports/e4c.json).
+- `python feedback.py --explore` compare deux stratégies pour sortir d'une impasse prédite. [E4d](reports/e4d.json).
+
+Le simulateur fournit la case exacte après chaque commande. La mémoire
+est limitée au trajet courant. Le [journal](docs/EXPERIMENTS.md) détaille
+les détours, le coût et les limites de ces essais.
