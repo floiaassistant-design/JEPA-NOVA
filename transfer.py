@@ -58,6 +58,9 @@ class LocalReader(nn.Module):
         if self.training and self.rng is not None:
             mask = torch.rand(len(self.index) + 1, generator=self.rng) < 0.25
             x = x.masked_fill((x > 0) & mask[x.clamp_min(0)], 0)
+        return self.read(x)
+
+    def read(self, x):
         tokens = F.pad(x.clamp_min(0), (5, 0)).unfold(-1, 6, 1)
         local = self.net(self.embedding(tokens).flatten(-2))
         return (local * (x >= 0).unsqueeze(-1)).sum(-2)

@@ -99,10 +99,10 @@ def evaluate(model, images, rows, held):
     return result
 
 
-def train_model(variant, seed, steps, auxiliary=None):
+def train_model(variant, seed, steps, auxiliary=None, *, init_seed=None, split_seed=None):
     torch.set_num_threads(1)
-    torch.manual_seed(seed)
-    pairs, train, test, held = world(seed)
+    torch.manual_seed(seed if init_seed is None else init_seed)
+    pairs, train, test, held = world(seed if split_seed is None else split_seed)
     images = summarize(pairs, variant, seed)
     model = MatrixModel(True)
     model.encoder = torch.nn.Linear(images.shape[1], 16, bias=False)
