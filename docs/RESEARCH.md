@@ -135,3 +135,43 @@ Hypothèse descriptive : la diagonale reste devant les trois témoins
 à quatre pas pour chaque graine. À huit pas, la cible est le départ,
 donc la persistance atteint 100 %. Ce dernier score mesure la fermeture
 du cycle, pas une capacité de planification.
+
+## E1d — protocole avant essais, 15 décembre 2026
+
+Conserver le modèle diagonal E1c, 896 paramètres, séparation par écart,
+AdamW, lot, graines nouvelles 40 à 44. Comparer 500 mises à jour à un pas
+à 500 mises à jour supervisées dans le latent à un et quatre pas. Perte
+prédictive moyenne des deux horizons, régularisation inchangée. À quatre
+pas, répéter la commande A (AAAA) ou choisir à parts égales en espérance
+AAAA et AABB, B étant l'une des deux directions perpendiculaires. Cibles
+calculées uniquement dans les transitions d'apprentissage. Calibrer un
+témoin à un pas plus long avant lecture des scores par temps CPU sur la
+graine 39, arrondi à 25 mises à jour. Viser ±15 % du coût moyen.
+
+Critère principal : la perte mixte dépasse les deux témoins à quatre pas
+en ligne droite sur chacune des cinq graines sans perdre plus de deux
+points en moyenne à un pas face au témoin à coût voisin. Mesurer aussi
+AAAB et ABAB, suites absentes de l'apprentissage explicite, pour les deux
+sens de virage. ABAB atteint la même destination que AABB. AAAB teste
+un déplacement net différent. Pas de nouvelle observation ni de décodage
+intermédiaire. Conserver les diagnostics de diversité et de boucle E1c.
+Ces graines ne constituent pas une validation finale indépendante.
+
+Calibrage après 30 pas de chauffe, graine 39, 500 mises à jour :
+0,384 s à un pas, 1,122 s en ligne droite, 1,178 s en mixte.
+Témoin fixé à 1500 mises à jour d'après la moyenne des deux coûts longs.
+
+## E1d bis — variante structurelle après les résultats E1d
+
+Tester sur les graines 50 à 54 une pénalité de retour dans l'espace
+latent. Pour chaque matrice W, minimiser la moyenne par dimension de
+la norme de Frobenius au carré de WWᵀ − I. La commande inverse utilise
+déjà Wᵀ. Addition à la perte initiale avec poids 1. Le but est de
+limiter les déformations répétées sans calculer quatre états par exemple.
+Cette contrainte impose une dynamique isométrique adaptée aux translations,
+sans garantie qu'elle convienne à des actions irréversibles.
+
+Comparer à un pas et au mixte sur 500 mises à jour chacun. Critère :
+dépasser le témoin simple à quatre pas sur chaque graine et approcher
+le mixte à deux points près ou mieux en moyenne avec moins de CPU.
+Même protocole, pas d'ajustement après mesure.

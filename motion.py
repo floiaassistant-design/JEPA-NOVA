@@ -99,7 +99,7 @@ def evaluate(model, images, rows, held):
     return result
 
 
-def trial(variant, seed, steps=500):
+def train_model(variant, seed, steps, auxiliary=None):
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     pairs, train, test, held = world(seed)
@@ -109,20 +109,31 @@ def trial(variant, seed, steps=500):
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.003)
     rng = torch.Generator().manual_seed(seed + 7000)
     actions = torch.eye(4)
+    if auxiliary is not None:
+        auxiliary.prepare(train, len(images))
     start = time.process_time()
     for _ in range(steps):
         p, a, q = train[torch.randint(len(train), (256,), generator=rng)].T
         pred, z = model(images[p], actions[a])
         with torch.no_grad():
             future = model.encoder(images[q])
-        loss = F.mse_loss(pred, future) + regularizer(z)
+        loss = F.mse_loss(pred, future)
+        if auxiliary is not None:
+            loss = auxiliary.combine(loss, model, images, pred, a, q)
+        loss = loss + regularizer(z)
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
     cpu = time.process_time() - start
+    return model, images, test, held, cpu
+
+
+def trial(variant, seed, steps=500):
+    model, images, test, held, cpu = train_model(variant, seed, steps)
+    start = time.process_time()
     metrics = evaluate(model, images, test, held)
     return dict(seed=seed, steps=steps, parameters=sum(p.numel() for p in model.parameters()),
-                train_cpu=cpu, eval_cpu=time.process_time() - start - cpu, **metrics)
+                train_cpu=cpu, eval_cpu=time.process_time() - start, **metrics)
 
 
 def main():
