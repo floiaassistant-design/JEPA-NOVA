@@ -45,3 +45,41 @@ Sept tests locaux réussis. E0c avant E1 : regrouper les deux sens d'une arête
 dans la même partition, tester de nouvelles graines et une permutation erronée
 des paires comme contrôle. Conserver un jeu final indépendant. Comparer ensuite
 un encodeur spatial au MLP sur des positions inédites. Voir RESEARCH.md.
+
+## 15 décembre 2026 — E0c, trajets réservés dans les deux sens
+
+Code fb08501ba952cab2ddce6a80bddd1e27ff702a1c, [rapport](../reports/e0c.json).
+Même environnement CPU que E0b. Voir grouped.py et RESEARCH.md.
+Graines 10 à 14, 300 pas. Moyennes et écarts-types échantillonnaux sur
+5 graines. Temps CPU moyen par essai comme E0b, hors contrôles perturbés.
+
+| Variante | Train % | Test % ± écart-type | Rang | Paramètres appris | s CPU |
+|---|---:|---:|---:|---:|---:|
+| Libres | 99,69 | 3,44 ± 1,71 | 14,10 | 6224 | 0,308 |
+| Liées | 90,21 | 4,69 ± 3,66 | 11,46 | 5712 | 0,294 |
+| Paires erronées | 66,56 | 2,81 ± 3,20 | 12,25 | 5712 | 0,312 |
+| Périodique apprise | 99,79 | 99,69 ± 0,70 | 13,65 | 768 | 0,239 |
+| Pixels mélangés | 29,38 | 0,94 ± 1,40 | 13,05 | 768 | 0,219 |
+| Périodique fixe | 100 | 98,13 ± 4,19 | 16 | 512 | 0,129 |
+
+Les trois dernières variantes stockent aussi 4096 octets de base fixe.
+Les matrices liées seules échouent au critère de gain systématique.
+La variante périodique apprise bat ses deux témoins sur chaque graine.
+Elle passe de 6/320 avant entraînement à 319/320. Inverser les commandes
+ou décaler uniquement l'image ramène séparément le score à zéro. Le
+modèle utilise donc les deux entrées sur cette tâche. Les 320 essais
+cumulés ne sont pas indépendants.
+
+Contrôle ajouté ensuite, sans ajustement des hyperparamètres. La base
+fixe passe de 3 à 314 succès sur 320. Elle manque le seuil de 95 % sur
+la graine 11 (58/64). Une grande partie de la performance est accessible
+en apprenant uniquement les matrices. La géométrie torique est fournie
+et les translations ont une représentation linéaire en sinus et cosinus.
+Aucune démonstration de découverte autonome de cette structure, de
+compréhension linguistique ou de transfert à des images naturelles.
+
+Dix tests locaux réussis. Toutes les métriques E0b hors temps sont
+identiques après extraction de la boucle commune. Prochaine étape E1 :
+réserver des positions, retirer les transitions qui les touchent de
+l'apprentissage, varier l'apparence et comparer avec un encodeur spatial
+appris sans grille périodique fournie. Garder une validation indépendante.
