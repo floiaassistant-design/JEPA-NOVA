@@ -293,3 +293,18 @@ python filmed.py "$d" --controls
 Le script compare les codes visuels prédits aux codes réels. Aucun
 son traité. Les deux séquences de test restent hors du dépôt.
 Les rapports contiennent les empreintes des fichiers et images décodées.
+
+### Combinaison causale sur quatre vidéos
+
+Pour [E1v-c](reports/e1vc.json), conserver les deux fichiers précédents
+dans le même dossier temporaire et ajouter les deux séquences de test.
+
+```bash
+curl -fL https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/vtest.avi -o "$d/vtest.avi"
+curl -fL https://raw.githubusercontent.com/imageio/imageio-binaries/master/images/cockatoo.mp4 -o "$d/cockatoo.mp4"
+python blend_video.py "$d"
+```
+
+Comparer les SHA-256 du rapport avant de comparer les scores. La méthode
+ajuste deux coefficients à partir des seules prévisions passées dont
+le résultat est visible. Voir le [journal](docs/EXPERIMENTS.md).

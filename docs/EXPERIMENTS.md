@@ -2309,3 +2309,41 @@ chargement, décodage et initialisation. Reproduction exacte hors temps.
 causalement les deux propositions par moindres carrés régularisés,
 puis tester sur d'autres films réservés, sans ajuster sur ces films.
 E1n et E4o restent ouverts.
+
+### E1v-c — deux coefficients ajustés pendant la lecture
+
+[Protocole et sources](RESEARCH.md), [mesures par graine](../reports/e1vc.json).
+Même encodeur que E1v, 240 paramètres entraînés sur chiffres, cinq
+graines. Les deux coefficients se calculent avec cinq sommes de produits
+sur les prévisions échues. La solution teste l'intérieur et les quatre
+bords du carré unité. Aucun accès aux cibles à venir dans ces sommes.
+Le script traite les vidéos en lots et conserve les tenseurs en mémoire.
+
+Variation en % de l'erreur quadratique du code futur face à la copie
+au pas 1, moyenne des ratios et écart type entre graines. Une valeur
+négative indique une amélioration. Les deux premières vidéos étaient
+connues, les deux dernières réservées à ce test.
+
+| Vidéo | Triplets | Banque ajustée | Différence ajustée | Moyenne simple | Combinaison |
+|---|---:|---:|---:|---:|---:|
+| Bikes | 248 | −15,07 | +0,17 | −13,16 | −15,21 ± 1,94 |
+| Carphone | 118 | −1,45 | −6,99 | −5,07 | −7,00 ± 2,96 |
+| Piétons (vtest) | 793 | −3,32 | −25,16 | −21,06 | −27,14 ± 1,64 |
+| Cacatoès | 278 | −20,94 | −3,86 | −18,35 | −22,28 ± 2,71 |
+
+Hypothèse principale satisfaite. Face au meilleur témoin individuel
+de chaque graine sur le film entier, l'erreur baisse de 2,65 ± 0,55 %
+sur vtest et 1,70 ± 0,21 % sur le cacatoès. Gain sur les cinq graines
+dans chaque cas. Au pas 3, ces écarts deviennent −0,55 % et +0,04 %.
+L'avantage sur le meilleur témoin ne se maintient donc pas partout.
+Les codes observés ont une dispersion moyenne de 0,078 et 0,353 au
+pas 1 sur les deux nouvelles séquences. Pas de conclusion sémantique,
+ni de généralisation à partir de deux films et de triplets chevauchants.
+
+15,29 s CPU sur un fil pour les cinq entraînements et évaluations hors
+décodage et initialisation. Calcul des coefficients seul au pas 1,
+2,10 ms par film vtest et 1,07 ms par film cacatoès en moyenne.
+160 tests locaux réussis, dont retard causal, colinéarité et contraintes
+aux bords. Reproduction exacte hors temps. E1v-d à tester, comparer
+l'historique complet à une mémoire décroissante lors des changements
+de plan, puis valider sur de nouveaux films. E1n et E4o restent ouverts.

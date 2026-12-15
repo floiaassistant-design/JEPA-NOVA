@@ -1287,3 +1287,26 @@ Sur les mêmes films, graines 460–464, ajouter deux facteurs fixes
 causal de la différence sans translation. Le réglage causal de la
 banque bat-il chaque facteur fixe et le réglage sans translation au
 pas 1 sur les deux vidéos ? Données déjà vues, diagnostic uniquement.
+
+### E1v-c — combiner deux prévisions sans regarder la suite
+
+Reprendre E1v à l'identique pour le décodage, les pas 1 et 3, le
+spatial E1e entraîné sur chiffres seulement, graines 465–469. Référence
+sur Bikes et Carphone, puis deux séquences réservées au test de cette
+règle sans ajuster ses paramètres sur les résultats. Fichiers de test
+[OpenCV 4.x](https://github.com/opencv/opencv/blob/4.x/samples/data/vtest.avi)
+et [ImageIO](https://github.com/imageio/imageio-binaries/blob/master/images/cockatoo.mp4),
+[documentation](https://imageio.readthedocs.io/en/v2.37.3/user_guide/standardimages.html).
+Versions identifiées par SHA-256 dans le rapport. Licence propre à chaque
+vidéo non confirmée. Benchmark local uniquement, aucun média redistribué.
+
+Deux propositions de changement du code courant, banque E1m et
+différence temporelle directe. Minimiser la somme des résidus carrés
+sur les prévisions dont la cible est déjà observée, avec une pénalité
+quadratique de 1 % de la trace de la matrice de Gram, coefficients dans
+[0,1] indépendamment. Départ nul par film et pas. Témoins copie, gains
+causaux individuels E1v-b et moyenne des deux prédictions ajustées.
+Hypothèse principale au pas 1, le mélange réduit l'erreur quadratique
+latente face à la copie sur chacun des deux nouveaux films sans dépasser
+de plus de 1 % le meilleur témoin individuel ajusté sur chacun.
+Comparer les ratios par graine et le temps CPU. Pas 3 secondaire.
