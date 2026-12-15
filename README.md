@@ -59,3 +59,12 @@ trois lecteurs de consignes synthétiques. Exemple réservé au test :
 La scène est fournie sous forme de positions exactes. Le lecteur sélectionne
 une des quatre commandes apprises. Les verbes inconnus restent une limite.
 [Résultats E2](reports/e2.json) et [journal](docs/EXPERIMENTS.md).
+
+## E2c et E2d — consignes avec des directions parasites
+
+- `python context.py > results-e2c.json` compare six lecteurs sur les graines 70 à 74. [Résultats E2c](reports/e2c.json).
+- `python context.py --extension > results-e2d.json` compare deux mémoires sur les graines 80 à 84. [Résultats E2d](reports/e2d.json).
+
+Les deux scores par condition indiquent la direction choisie et l'état
+futur prédit. Le lecteur élargi utilise les mots autour d'une direction.
+Lorsque tous les indices de l'incise changent, il perd son avantage.

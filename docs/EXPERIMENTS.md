@@ -269,3 +269,68 @@ traverse des incises de longueur variable sans confondre les propositions.
 Comparer à la fenêtre et à un témoin lexical, isoler les verbes inconnus
 et tester des distracteurs. Garder une géométrie indépendante pour la
 validation finale et distinguer perception, choix de commande et dynamique.
+
+## 15 décembre 2026 — E2c et E2d, mémoire des consignes
+
+Code 6796331e4ec3f438b9106108bae49302b075aa74. Python 3.12.16, PyTorch 2.15.0+cpu, AMD EPYC
+9V74 virtualisé, un fil. Modèle diagonal mixte de 896 paramètres, figé après
+500 mises à jour. 300 mises à jour par lecteur. Scènes et formulations de
+test réservées. Les 2016 états restent distincts sur les dix exécutions.
+Les lecteurs reçoivent les mêmes lots dans chaque comparaison. Les
+mémoires utilisent des listes de verbes, directions et connecteurs fournies.
+En revanche, le rôle des verbes et les poids de contexte sont appris à partir
+des transitions. Voir RESEARCH.md pour les hypothèses et le protocole.
+
+### E2c — graines 70 à 74
+
+[Rapport E2c](../reports/e2c.json). Précision sur l'état futur en %, moyenne
+et écart-type échantillonnal sur cinq graines, positions avant et après
+pondérées également. Chaque position croise 96 phrases et 512 scènes de
+test par graine. Les observations sont corrélées. Temps CPU moyen de
+préparation et apprentissage du lecteur, hors évaluation et monde (1,129 s).
+
+| Lecteur | Poids ajoutés | Mots neutres | Incise avec panneau | CPU (s) |
+|---|---:|---:|---:|---:|
+| Mots | 40 | 48,11 | 24,03 ± 1,18 | 0,112 |
+| Fenêtre | 112 | 33,74 | 64,97 ± 3,58 | 0,126 |
+| Fenêtre filtrée | 112 | 96,20 | 48,16 ± 2,68 | 0,124 |
+| Dernière direction | 64 | 96,20 | 48,16 ± 2,71 | 0,120 |
+| Toutes les directions | 64 | 96,20 | 48,27 ± 2,68 | 0,123 |
+| Mot précédent pondéré | 73 | 96,20 | 96,20 ± 5,67 | 0,164 |
+
+Le filtrage suffit sur les mots neutres. La dernière direction seule réussit
+quand la direction parasite précède la cible et échoue quand elle la suit.
+Le lecteur pondéré satisfait le critère à chaque graine et rejoint la référence
+catégorielle sur « panneau ». Le poids appris pour ce mot est proche de 0,075.
+Avec « signal », la précision moyenne tombe à 72,12 %. Les verbes inconnus
+donnent 25 % de directions correctes, comme l'absence de texte.
+
+### E2d — graines 80 à 84
+
+[Rapport E2d](../reports/e2d.json). Les deux lecteurs voient le même monde
+par graine (1,139 s CPU en moyenne). Les lignes se comparent entre elles,
+pas directement aux graines E2c. Les valeurs cue_weights sont les sigmoïdes
+des coefficients individuels. La mémoire élargie additionne les coefficients
+avant sigmoïde sur chaque segment.
+
+| Lecteur | Poids ajoutés | Panneau % | Signal % | Incise entièrement changée % | CPU (s) |
+|---|---:|---:|---:|---:|---:|
+| Mot précédent | 73 | 98,79 ± 1,04 | 74,12 ± 0,86 | 74,12 ± 0,86 | 0,165 |
+| Segment | 75 | 98,79 ± 1,04 | 98,79 ± 1,04 | 49,44 ± 0,70 | 0,187 |
+
+Critère satisfait sur les cinq graines. « Malgré le grand signal » conserve
+des indices appris avec « malgré le panneau ». Avec « nonobstant ce signal »
+et un contexte final différent, le gain s'inverse. La mémoire étendue ne
+démontre donc pas une compréhension du synonyme. Les verbes inconnus
+restent hors du lexique et la sélection retombe à 25 %.
+
+### Reprise
+
+35 tests locaux réussis après correction d'un décalage d'un mot dans le
+test des incises, sans modification des phrases. Scores E2c reproduits hors
+temps après ajout d'E2d. E2e : séparer les effets du déterminant, de la
+préposition et de la position de l'incise. Tester l'apprentissage sur
+plusieurs formulations avec familles lexicales entièrement réservées et
+comparer à une référence ignorant les mots inconnus. Préserver une autre
+géométrie pour validation indépendante. Les scènes sont encore fournies
+sous forme de coordonnées et la syntaxe est contrôlée.
