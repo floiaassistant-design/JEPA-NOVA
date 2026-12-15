@@ -2061,3 +2061,90 @@ E4o : imposer un budget partagé et réserver les confirmations aux
 passages dont la réouverture raccourcirait un trajet. Varier le moment
 de réouverture et la corrélation des erreurs avant de réintroduire
 les commandes sonores.
+
+## E1e à E1g — perception à partir de chiffres manuscrits
+
+Base 3250e8c. Retour à la perception en parallèle du programme E4o.
+Python 3.12.16, PyTorch 2.15.0+cpu, scikit-learn 1.8.0, un fil.
+Commandes et attribution UCI dans le README, hypothèses dans RESEARCH.md,
+mesures par graine dans reports/e1e.json, e1f.json et e1g.json.
+Ces lecteurs sont des prototypes séparés du modèle de navigation E4.
+
+### Données et métriques
+
+Dans la copie UCI de load_digits, 1 443 dessins de 0 à 7 pour
+l'apprentissage, 174 dessins de 8 et 180 de 9 réservés. Aucun doublon
+exact entre partitions. Les étiquettes servent à séparer les groupes
+et à choisir les distracteurs. Le réseau ne reçoit ni étiquette de
+chiffre ni coordonnées. Les scripteurs peuvent se retrouver dans les
+deux partitions. Les dessins 8×8 divisés par 16 sont placés sur fond
+nul 24×24. Bruit gaussien indépendant sur toute l'image, sans écrêtage.
+
+256 requêtes par graine et niveau de bruit, avec remise. Huit candidats
+mélangés, deux écritures d'un même chiffre à quatre positions. Le succès
+conjoint exige le bon dessin à la bonne position, chance uniforme 12,5 %.
+Plus proche code par distance euclidienne, crédit partagé en cas
+d'égalité. Moyennes et écarts types entre cinq graines. La tâche ne
+mesure ni la lecture du chiffre ni la génération de pixels.
+
+### E1e — direction fournie, graines 415 à 419
+
+250 mises à jour Adam de 32 paires, taux 0,01, bruit 0,05, déplacement
+de trois pixels. Code cible détaché. Les codes sont de norme unitaire.
+Le dense régularise variance et covariance. Le spatial appris pénalise
+une somme des variances inférieure à 0,9. Les variantes spatiales
+apprennent quatre noyaux 7×7, le spatial appris ajoute un encodeur
+3×3 à quatre canaux puis 1×1. Les codes spatiaux ont 576 composantes
+contre 32 pour le dense. Les architectures et régularisations diffèrent.
+
+| Modèle | Paramètres | Bruit 0,05 | Bruit 0,20 | CPU entraînement |
+|---|---:|---:|---:|---:|
+| Dense | 22 528 | 91,41 ± 1,51 % | 63,13 ± 2,37 % | 0,312 s |
+| Pixels fixes | 196 | 99,92 ± 0,17 % | 87,42 ± 0,58 % | 0,391 s |
+| Spatial appris | 240 | 100 % | 97,11 ± 1,67 % | 1,855 s |
+
+Le seuil de 90 % passe mais le gain sur le dense à bruit faible
+reste à 8,59 points, sous les dix prévus. À bruit 0,20 le gain face
+aux pixels fixes atteint 9,69 points. La direction est retrouvée à
+100 % pour les trois modèles, les erreurs portent sur le dessin.
+Permuter les actions donne 0 % de succès conjoint. La dispersion
+moyenne du spatial vaut 0,875 et 0,902. Peu de paramètres ne garantit
+pas un entraînement plus rapide.
+
+### E1f et E1g — direction masquée, graines 420 à 424
+
+Même entraînement avec actions. Au test, les deux premières images
+seules déterminent lequel des quatre opérateurs explique le mieux la
+deuxième. On le réapplique pour choisir la troisième. La variante fusion
+moyenne le code de la deuxième image et sa prédiction avant ce dernier
+pas. Le contrôle classique applique quatre translations exactes avec
+remplissage nul. E1g réutilise les mêmes séquences pour une comparaison
+exploratoire avec filtre binomial 3×3 et seuil facultatif à 0,15.
+
+| Lecteur | Bruit 0,20 | Bruit 0,35 | Bruit 0,35 avec fusion |
+|---|---:|---:|---:|
+| Translation exacte | 89,92 ± 1,60 % | 70,08 % | 76,33 % |
+| Pixels et opérateurs appris | 88,91 ± 0,76 % | 72,11 % | 76,02 % |
+| Spatial appris | 97,50 ± 1,25 % | 82,03 ± 3,11 % | 85,70 % |
+| Lissage seul | 80,55 ± 1,88 % | 65,16 % | 66,33 % |
+| Lissage et seuil | 96,48 ± 0,92 % | 80,23 ± 2,00 % | 82,19 % |
+
+Tous atteignent 100 % à bruit 0,05. Les trois critères E1f passent.
+À bruit 0,35 le spatial retrouve le mouvement dans 98,52 % des cas.
+Remplacer la cible par un virage non annoncé de 90 degrés ramène le
+succès conjoint à 0,31 % et à 0 % aux deux autres bruits. Le lissage
+seul échoue au critère E1g. Ajouter le seuil donne un résultat proche
+du réseau à bruit 0,20, écart de 1,02 point sans fusion. La comparaison
+ne démontre pas de supériorité générale de la méthode apprise.
+
+E1f, CPU moyen d'entraînement 1,816 s pour le spatial et 0,385 s pour
+les pixels fixes. Évaluation des trois bruits, génération et galerie
+comprises, 0,487 s pour le spatial, 0,086 s pour les pixels, 0,113 s
+pour la translation exacte et 0,143 s pour le lissage avec seuil.
+Les méthodes fixes ne nécessitent aucun entraînement.
+
+148 tests locaux réussis. E1e à E1g reproduits hors chronométrage.
+E1h : ajouter un objet immobile et des fonds structurés, tester
+l'inférence du mouvement local contre la translation de toute la scène.
+Réserver des séquences filmées indépendantes pour la validation.
+E4o reste ouvert sur les budgets de vérification des passages.

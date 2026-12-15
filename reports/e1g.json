@@ -1,0 +1,601 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "sklearn": "1.8.0",
+  "runs": {
+    "0.0": [
+      {
+        "seed": 420,
+        "threshold": 0.0,
+        "parameters": 0,
+        "evaluation_cpu": 0.1894733660000001,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.7722702026367188
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.8125,
+              "direction": 1.0,
+              "drawing": 0.8125
+            },
+            "fused": {
+              "joint": 0.82421875,
+              "direction": 1.0,
+              "drawing": 0.82421875
+            },
+            "supplied": 0.8125,
+            "turn": 0.0,
+            "dispersion": 0.8252244591712952
+          },
+          {
+            "noise": 0.35,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.6875,
+              "direction": 1.0,
+              "drawing": 0.6875
+            },
+            "fused": {
+              "joint": 0.6953125,
+              "direction": 1.0,
+              "drawing": 0.6953125
+            },
+            "supplied": 0.6875,
+            "turn": 0.0,
+            "dispersion": 0.8835377097129822
+          }
+        ]
+      },
+      {
+        "seed": 421,
+        "threshold": 0.0,
+        "parameters": 0,
+        "evaluation_cpu": 0.14611916899999988,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.781319260597229
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.8046875,
+              "direction": 1.0,
+              "drawing": 0.8046875
+            },
+            "fused": {
+              "joint": 0.8203125,
+              "direction": 1.0,
+              "drawing": 0.8203125
+            },
+            "supplied": 0.8046875,
+            "turn": 0.0,
+            "dispersion": 0.832537055015564
+          },
+          {
+            "noise": 0.35,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.63671875,
+              "direction": 1.0,
+              "drawing": 0.63671875
+            },
+            "fused": {
+              "joint": 0.66015625,
+              "direction": 1.0,
+              "drawing": 0.66015625
+            },
+            "supplied": 0.63671875,
+            "turn": 0.0,
+            "dispersion": 0.8882747292518616
+          }
+        ]
+      },
+      {
+        "seed": 422,
+        "threshold": 0.0,
+        "parameters": 0,
+        "evaluation_cpu": 0.1443940910000001,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.7768950462341309
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.83203125,
+              "direction": 1.0,
+              "drawing": 0.83203125
+            },
+            "fused": {
+              "joint": 0.828125,
+              "direction": 1.0,
+              "drawing": 0.828125
+            },
+            "supplied": 0.83203125,
+            "turn": 0.0,
+            "dispersion": 0.8304307460784912
+          },
+          {
+            "noise": 0.35,
+            "inferred": 0.99609375,
+            "score": {
+              "joint": 0.6796875,
+              "direction": 0.99609375,
+              "drawing": 0.68359375
+            },
+            "fused": {
+              "joint": 0.67578125,
+              "direction": 0.99609375,
+              "drawing": 0.6796875
+            },
+            "supplied": 0.68359375,
+            "turn": 0.0,
+            "dispersion": 0.8890053629875183
+          }
+        ]
+      },
+      {
+        "seed": 423,
+        "threshold": 0.0,
+        "parameters": 0,
+        "evaluation_cpu": 0.14292086699999995,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.7773858904838562
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.78125,
+              "direction": 1.0,
+              "drawing": 0.78125
+            },
+            "fused": {
+              "joint": 0.81640625,
+              "direction": 1.0,
+              "drawing": 0.81640625
+            },
+            "supplied": 0.78125,
+            "turn": 0.0,
+            "dispersion": 0.8313427567481995
+          },
+          {
+            "noise": 0.35,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.609375,
+              "direction": 1.0,
+              "drawing": 0.609375
+            },
+            "fused": {
+              "joint": 0.65625,
+              "direction": 1.0,
+              "drawing": 0.65625
+            },
+            "supplied": 0.609375,
+            "turn": 0.0,
+            "dispersion": 0.8891324400901794
+          }
+        ]
+      },
+      {
+        "seed": 424,
+        "threshold": 0.0,
+        "parameters": 0,
+        "evaluation_cpu": 0.14097148499999967,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.7856934070587158
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.796875,
+              "direction": 1.0,
+              "drawing": 0.796875
+            },
+            "fused": {
+              "joint": 0.8359375,
+              "direction": 1.0,
+              "drawing": 0.8359375
+            },
+            "supplied": 0.796875,
+            "turn": 0.0,
+            "dispersion": 0.8374608755111694
+          },
+          {
+            "noise": 0.35,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.64453125,
+              "direction": 1.0,
+              "drawing": 0.64453125
+            },
+            "fused": {
+              "joint": 0.62890625,
+              "direction": 1.0,
+              "drawing": 0.62890625
+            },
+            "supplied": 0.64453125,
+            "turn": 0.0,
+            "dispersion": 0.8933188915252686
+          }
+        ]
+      }
+    ],
+    "0.15": [
+      {
+        "seed": 420,
+        "threshold": 0.15,
+        "parameters": 0,
+        "evaluation_cpu": 0.14115451799999956,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.8219334483146667
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.95703125,
+              "direction": 1.0,
+              "drawing": 0.95703125
+            },
+            "fused": {
+              "joint": 0.984375,
+              "direction": 1.0,
+              "drawing": 0.984375
+            },
+            "supplied": 0.95703125,
+            "turn": 0.0,
+            "dispersion": 0.8202729821205139
+          },
+          {
+            "noise": 0.35,
+            "inferred": 0.99609375,
+            "score": {
+              "joint": 0.80859375,
+              "direction": 0.99609375,
+              "drawing": 0.80859375
+            },
+            "fused": {
+              "joint": 0.84765625,
+              "direction": 0.99609375,
+              "drawing": 0.84765625
+            },
+            "supplied": 0.80859375,
+            "turn": 0.0,
+            "dispersion": 0.8084475994110107
+          }
+        ]
+      },
+      {
+        "seed": 421,
+        "threshold": 0.15,
+        "parameters": 0,
+        "evaluation_cpu": 0.1385848919999999,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.8298853039741516
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.9609375,
+              "direction": 1.0,
+              "drawing": 0.9609375
+            },
+            "fused": {
+              "joint": 0.96484375,
+              "direction": 1.0,
+              "drawing": 0.96484375
+            },
+            "supplied": 0.9609375,
+            "turn": 0.0,
+            "dispersion": 0.8278835415840149
+          },
+          {
+            "noise": 0.35,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.8046875,
+              "direction": 1.0,
+              "drawing": 0.8046875
+            },
+            "fused": {
+              "joint": 0.80859375,
+              "direction": 1.0,
+              "drawing": 0.80859375
+            },
+            "supplied": 0.8046875,
+            "turn": 0.0,
+            "dispersion": 0.8154988288879395
+          }
+        ]
+      },
+      {
+        "seed": 422,
+        "threshold": 0.15,
+        "parameters": 0,
+        "evaluation_cpu": 0.14754626399999982,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.8248094916343689
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.98046875,
+              "direction": 1.0,
+              "drawing": 0.98046875
+            },
+            "fused": {
+              "joint": 0.9765625,
+              "direction": 1.0,
+              "drawing": 0.9765625
+            },
+            "supplied": 0.98046875,
+            "turn": 0.0,
+            "dispersion": 0.8240054249763489
+          },
+          {
+            "noise": 0.35,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.82421875,
+              "direction": 1.0,
+              "drawing": 0.82421875
+            },
+            "fused": {
+              "joint": 0.8359375,
+              "direction": 1.0,
+              "drawing": 0.8359375
+            },
+            "supplied": 0.82421875,
+            "turn": 0.0,
+            "dispersion": 0.8121203780174255
+          }
+        ]
+      },
+      {
+        "seed": 423,
+        "threshold": 0.15,
+        "parameters": 0,
+        "evaluation_cpu": 0.14629335800000032,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.8257427215576172
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.9609375,
+              "direction": 1.0,
+              "drawing": 0.9609375
+            },
+            "fused": {
+              "joint": 0.98046875,
+              "direction": 1.0,
+              "drawing": 0.98046875
+            },
+            "supplied": 0.9609375,
+            "turn": 0.0,
+            "dispersion": 0.8244510293006897
+          },
+          {
+            "noise": 0.35,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.76953125,
+              "direction": 1.0,
+              "drawing": 0.76953125
+            },
+            "fused": {
+              "joint": 0.78515625,
+              "direction": 1.0,
+              "drawing": 0.78515625
+            },
+            "supplied": 0.76953125,
+            "turn": 0.0,
+            "dispersion": 0.8123636245727539
+          }
+        ]
+      },
+      {
+        "seed": 424,
+        "threshold": 0.15,
+        "parameters": 0,
+        "evaluation_cpu": 0.1430260730000006,
+        "results": [
+          {
+            "noise": 0.05,
+            "inferred": 1.0,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "fused": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "supplied": 1.0,
+            "turn": 0.0,
+            "dispersion": 0.8313180804252625
+          },
+          {
+            "noise": 0.2,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.96484375,
+              "direction": 1.0,
+              "drawing": 0.96484375
+            },
+            "fused": {
+              "joint": 0.98046875,
+              "direction": 1.0,
+              "drawing": 0.98046875
+            },
+            "supplied": 0.96484375,
+            "turn": 0.0,
+            "dispersion": 0.8296473622322083
+          },
+          {
+            "noise": 0.35,
+            "inferred": 1.0,
+            "score": {
+              "joint": 0.8046875,
+              "direction": 1.0,
+              "drawing": 0.8046875
+            },
+            "fused": {
+              "joint": 0.83203125,
+              "direction": 1.0,
+              "drawing": 0.83203125
+            },
+            "supplied": 0.8046875,
+            "turn": 0.0,
+            "dispersion": 0.8171179890632629
+          }
+        ]
+      }
+    ]
+  }
+}

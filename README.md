@@ -255,3 +255,18 @@ précise le coût et la part de trajets optimaux.
 La position et les commandes restent exactes. Seuls les contrôles locaux
 des passages mémorisés peuvent être faux. Le [journal](docs/EXPERIMENTS.md)
 précise le coût des observations et les limites du protocole.
+
+## E1e à E1g — premiers dessins manuscrits réels
+
+Ces trois expériences utilisent la dépendance facultative scikit-learn
+1.8.0 (`python -m pip install scikit-learn==1.8.0`) et PyTorch CPU.
+Les tests unitaires restent exécutables avec PyTorch seul.
+
+- `python handwriting.py` prédit le code d'un dessin déplacé à partir d'une commande. [E1e](reports/e1e.json).
+- `python clips.py` déduit le mouvement entre deux images et cherche la troisième parmi huit candidats. [E1f](reports/e1f.json).
+- `python smoothing.py` compare un lissage fixe et un seuillage. [E1g](reports/e1g.json).
+
+Source : E. Alpaydin et C. Kaynak (1998), [Optical Recognition of
+Handwritten Digits](https://doi.org/10.24432/C50P49), UCI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Les dessins sont normalisés, déplacés et bruités. Aucun fichier de
+données ni poids ajouté. Le mouvement est simulé. Voir le [journal](docs/EXPERIMENTS.md).

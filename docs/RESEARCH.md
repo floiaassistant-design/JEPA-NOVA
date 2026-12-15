@@ -1134,3 +1134,52 @@ par la lecture unique face à la mémoire permanente. En dynamique elle
 réduit le nombre moyen de commandes d'au moins 5 % face à la mémoire
 permanente sans perdre plus d'un point de succès. Mesurer aussi les
 fausses réouvertures et le coût des lectures.
+
+### E1e — silhouettes manuscrites et mouvement simulé
+
+En parallèle de la piste E4o, reprendre la perception. Graines 415–419.
+Données d'E. Alpaydin et C. Kaynak (1998), Optical Recognition of
+Handwritten Digits, UCI, [DOI](https://doi.org/10.24432/C50P49),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Copie
+load_digits de scikit-learn, valeurs divisées par 16, translation dans
+24×24 et bruit gaussien indépendant. Former nos propres partitions
+dans cette copie du test UCI. Classes 0 à 7 pour apprendre et 8 et 9
+pour évaluer. Aucun résultat comparable à la classification UCI.
+
+Prédire le code futur à partir d'une image et d'une action parmi
+quatre, déplacements de trois pixels. 250 mises à jour de 32 paires,
+bruit 0,05. Comparer un code dense de 32 valeurs, un code spatial
+appris par convolution et un code spatial à pixels fixes. Noyaux
+locaux de prédiction 7×7 appris, aucune translation codée à la main
+dans le réseau. Cible détachée, codes normalisés. 256 requêtes par
+graine et niveau de bruit (0,05 et 0,20), huit candidats mélangés :
+deux dessins différents de la même classe à chacune des quatre
+positions. Mesurer dessin, direction et les deux, ablation de l'action
+par permutation cyclique, dispersion, calcul et taille. Hypothèses :
+à bruit faible le spatial appris dépasse 90 % et gagne dix points
+sur le dense. À bruit fort il gagne cinq points sur les pixels fixes.
+Réserver d'autres sources pour validation.
+
+### E1f — deux images, direction masquée
+
+Graines 420–424, mêmes partitions que E1e, nouveaux tirages. Reprendre
+l'entraînement à une transition. À l'évaluation, fournir les deux
+premières images, choisir l'opérateur qui prédit le mieux la deuxième
+puis le réutiliser pour prédire la troisième. Comparer à une translation
+exacte des pixels dans les quatre directions, au lecteur pixels E1e
+et à l'action véritable. Contrôle négatif : changer de direction de
+90 degrés au dernier instant sans indice. Bruits 0,05, 0,20 et 0,35.
+Hypothèses en mouvement uniforme à bruit 0,20 : dépasser 90 % de succès
+conjoint et gagner cinq points face à la translation exacte des pixels.
+À bruit 0,35, tester une fusion à poids égaux du code observé et du code
+prédit de la deuxième image pour gagner au moins deux points sur le
+spatial seul. Pas de nouvelle population de scripteurs.
+
+### E1g — contrôle classique après E1f
+
+Comparaison exploratoire sur les mêmes séquences E1f. Lisser chaque
+image avant la translation exacte avec le noyau fixe [1,2,1] produit
+extérieur normalisé, avec ou sans soustraction du bruit de fond par
+seuil fixe 0,15 suivi de ReLU. Aucun ajustement sur les scores.
+Hypothèse : le lissage seul réduit de moitié l'écart de succès conjoint
+avec le spatial appris à bruit 0,20. Comparer les coûts en évaluation.
