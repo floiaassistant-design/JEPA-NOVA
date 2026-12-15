@@ -68,3 +68,11 @@ une des quatre commandes apprises. Les verbes inconnus restent une limite.
 Les deux scores par condition indiquent la direction choisie et l'état
 futur prédit. Le lecteur élargi utilise les mots autour d'une direction.
 Lorsque tous les indices de l'incise changent, il perd son avantage.
+
+## E2e et E2f — indices lexicaux et masquage
+
+- `python transfer.py > results-e2e.json` remplace séparément les trois mots qui introduisent une direction parasite. [Mesures E2e](reports/e2e.json).
+- `python transfer.py --mask > results-e2f.json` compare le même lecteur avec et sans masquage de mots à l'entraînement. [Mesures E2f](reports/e2f.json).
+
+Les rapports distinguent le choix de la direction et la prédiction du
+mouvement. Les deux positions de l'incise sont évaluées séparément.

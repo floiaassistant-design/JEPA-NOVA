@@ -334,3 +334,69 @@ plusieurs formulations avec familles lexicales entièrement réservées et
 comparer à une référence ignorant les mots inconnus. Préserver une autre
 géométrie pour validation indépendante. Les scènes sont encore fournies
 sous forme de coordonnées et la syntaxe est contrôlée.
+
+## 15 décembre 2026 — E2e et E2f
+
+Code 348604c43a8ce242d79c487c9cae2140785b8567. AMD EPYC 9V74 virtualisé, Python 3.12.16,
+PyTorch 2.15.0+cpu, un fil. Modèle diagonal mixte de 896 paramètres,
+500 mises à jour, figé pendant les 300 pas de chaque lecteur. Les 2016
+codes restent distincts. Chaque condition croise 96 phrases et 512 scènes
+réservées pour chaque position de l'incise. Les pourcentages portent sur
+l'état futur, moyennes des deux positions puis des cinq graines, avec
+écart-type échantillonnal. Voir RESEARCH.md pour les critères.
+
+### E2e — graines 90 à 94
+
+[Rapport E2e](../reports/e2e.json). Les bits des conditions indiquent le
+remplacement de « malgré », « le » et « panneau », dans cet ordre. Temps
+CPU moyens de préparation et apprentissage des lecteurs, hors évaluation
+et entraînement du monde (1,186 s).
+
+| Lecteur | Paramètres ajoutés | Mots connus % | Trois mots inconnus % | s CPU |
+|---|---:|---:|---:|---:|
+| Fenêtre filtrée | 112 | 49,57 ± 0,71 | 49,57 ± 0,71 | 0,125 |
+| Segment E2d | 78 | 99,25 ± 1,06 | 49,73 ± 0,38 | 0,207 |
+| Réseau local | 300 | 99,25 ± 1,06 | 45,93 ± 13,67 | 0,555 |
+
+La mémoire E2d conserve 99,25 % dès qu'un seul indice reste familier.
+Chaque remplacement coûte en moyenne 12,38 points après équilibrage des
+deux autres facteurs. La chute se concentre sur le remplacement simultané.
+Le réseau local sans rôles fournis échoue au critère. Effets moyens des
+trois remplacements dans l'ordre : −8,63, −15,82 et −24,90 points.
+Ces différences sont propres à ce vocabulaire artificiel. Le réseau
+compte 300 coefficients dont quatre zéros fixes pour les mots inconnus.
+
+### E2f — graines 100 à 104
+
+[Rapport E2f](../reports/e2f.json). Même réseau local et mêmes lots par
+paire, avec ou sans masquage aléatoire de 25 % des types en espérance.
+Aucun masquage à l'évaluation. CPU moyen du monde 1,156 s, lecteurs
+0,491 et 0,470 s. Aucun gain de vitesse établi.
+
+| Incise | Sans masquage % | Avec masquage % |
+|---|---:|---:|
+| Trois mots connus | 90,26 ± 18,46 | 87,11 ± 19,30 |
+| Deux mots inconnus | 49,34 ± 12,62 | 56,98 ± 12,03 |
+| Trois mots inconnus | 50,06 ± 12,64 | 73,24 ± 14,49 |
+| Quatre mots inconnus | 45,38 ± 11,10 | 62,15 ± 12,82 |
+| Cinq mots inconnus | 36,64 ± 8,89 | 56,54 ± 12,70 |
+
+Critère atteint sur les trois mots inconnus, gain sur chaque graine et
+perte moyenne de 3,15 points sur les mots connus. La bonne direction
+passe de 54,48 % à 81,04 % avec trois mots inconnus. Le modèle masqué
+prédit mieux l'état si la direction parasite suit la cible (83,85 %)
+que si elle la précède (62,64 %). Le nombre de mots reste un indice
+important. Tous les mots inconnus ont le même vecteur nul. Le résultat
+ne démontre donc pas une compréhension des synonymes.
+
+La graine 100 atteint seulement 59,28 % avec la commande catégorielle
+contre 96,53 à 100 % pour les quatre autres. Cet échec est conservé.
+Ne pas comparer directement E2e et E2f, leurs mondes diffèrent.
+
+### Reprise
+
+41 tests locaux réussis et scores E2e reproduits après ajout d'E2f.
+E2g : varier la longueur des incises pendant l'apprentissage, équilibrer
+les positions et tester des longueurs réservées. Garder les scores de
+direction séparés de la dynamique. Examiner la dispersion du modèle du
+monde sur des graines nouvelles, en conservant une validation indépendante.

@@ -70,7 +70,7 @@ def events(sentence, last=False, span=False):
 
 
 class Reader(torch.nn.Module):
-    def __init__(self, mode):
+    def __init__(self, mode, groups=None):
         super().__init__()
         if mode not in MODES + ("span",):
             raise ValueError(mode)
@@ -83,7 +83,7 @@ class Reader(torch.nn.Module):
         self.weights = torch.nn.Parameter(torch.zeros(width, 4))
         if mode in ("gated", "span"):
             self.cues = sorted({
-                cue for group in training() for sentence in group
+                cue for group in (training() if groups is None else groups) for sentence in group
                 for _, cues in events(sentence, span=mode == "span") for cue in cues
             })
             self.gate = torch.nn.Parameter(torch.zeros(len(self.cues)))
@@ -130,8 +130,8 @@ class Reader(torch.nn.Module):
         return x @ self.weights
 
 
-def fit(reader, train, z, forecasts, seed, steps):
-    x = reader.encode(training())
+def fit(reader, train, z, forecasts, seed, steps, groups=None):
+    x = reader.encode(training() if groups is None else groups)
     rng = torch.Generator().manual_seed(seed + 11000)
     optimizer = torch.optim.Adam(reader.parameters(), lr=0.05)
     for _ in range(steps):
