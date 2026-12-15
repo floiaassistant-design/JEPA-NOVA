@@ -171,3 +171,51 @@ seules scènes d'apprentissage. Garder un témoin à coût CPU comparable,
 mesurer le compromis à un pas et tester des suites avec changements de
 direction sur de nouvelles graines. Conserver un monde indépendant avant
 validation et poursuivre ensuite les commandes linguistiques.
+
+## 15 décembre 2026 — E1d, apprentissage à deux horizons
+
+Code 6a62cf2314b4a389b1f37e7c52a60b29965be46c, [mesures par graine](../reports/e1d.json).
+AMD EPYC 9V74 virtualisé, PyTorch 2.15.0+cpu, Python 3.12.16, un fil.
+Même modèle diagonal de 896 paramètres. Moyennes sur les graines 40 à 44,
+écart-type échantillonnal à quatre pas. Temps CPU moyen de la boucle seule.
+Les commandes A et B sont perpendiculaires. Évaluation sur 2048 départs
+par graine en ligne droite, 4096 par motif de virage, essais corrélés.
+
+| Perte et mises à jour | 1 pas % | AAAA % | AAAB % | ABAB % | s CPU |
+|---|---:|---:|---:|---:|---:|
+| Un pas, 500 | 98,12 | 47,77 ± 18,45 | 50,61 | 51,12 | 0,381 |
+| Un pas, 1500 | 99,38 | 87,21 ± 17,40 | 86,43 | 87,05 | 1,233 |
+| Un et quatre, droit, 500 | 96,93 | 93,18 ± 4,44 | 76,44 | 63,72 | 1,068 |
+| Un et quatre, mixte, 500 | 98,09 | 93,93 ± 3,96 | 90,13 | 90,70 | 1,098 |
+
+Le coût moyen du mixte est inférieur de 10,9 % à celui du témoin long,
+dans la tolérance fixée. Gain moyen de 6,72 points sur AAAA et perte de
+1,29 point à un pas. Le critère principal échoue : le mixte gagne contre
+le témoin long seulement sur les graines 41 et 42. Il dépasse toutefois
+le témoin court sur les cinq. L'apprentissage en ligne droite seule
+transfère mal aux virages. Le mixte voit AABB, qui aboutit au même endroit
+que ABAB sur cette grille. Les commandes sont fournies, sans planification.
+
+### E1d bis — pénalité de retour, graines 50 à 54
+
+| Variante, 500 mises à jour | 1 pas % | AAAA % | s CPU |
+|---|---:|---:|---:|
+| Un pas | 98,00 | 41,47 ± 6,04 | 0,364 |
+| Mixte | 98,02 | 91,52 ± 4,05 | 1,065 |
+| Retour | 97,42 | 27,73 ± 14,00 | 0,402 |
+
+La pénalité échoue sur quatre graines face au témoin simple. Les 2016
+codes restent distincts. Préserver les longueurs ne suffit pas à imposer
+les bonnes directions. Le poids choisi peut aussi gêner l'optimisation,
+hypothèse non tranchée. Conserver le mixte comme référence provisoire.
+Le témoin long n'a pas été répété sur cette seconde série.
+
+### Reprise
+
+25 tests locaux réussis. E1c reproduit hors temps après mutualisation de
+l'entraînement. Mesures initiales E1d conservées, reproduites hors temps
+à l'ajout de l'extension. E2 : comparer des commandes textuelles à la
+référence catégorielle mixte, séparer formulations et scènes réservées,
+inclure des contrôles de mots mélangés et de commande absente. Prévoir
+une validation indépendante sur une autre géométrie. Les essais actuels
+restent limités à deux points qui se déplacent ensemble sur une grille.

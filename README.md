@@ -42,3 +42,11 @@ La décomposition en lignes et colonnes est fournie au modèle. Il apprend les c
 sur des écarts entre points réservés au test. La diagonale distingue les
 2016 scènes et améliore le premier pas. Son avantage disparaît à quatre
 pas sans nouvelle observation. [Mesures E1c](reports/e1c.json).
+
+## E1d — anticiper plusieurs commandes
+
+`python horizon.py > results-e1d.json` compare l'entraînement à un pas,
+à deux horizons et avec une pénalité de retour. [Mesures E1d](reports/e1d.json).
+Le modèle mixte atteint 93,93 % à quatre pas sur les graines 40 à 44.
+Le témoin à coût voisin reste meilleur sur trois des cinq graines.
+Voir le journal pour les virages, les limites et la seconde série.
