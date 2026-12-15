@@ -2347,3 +2347,52 @@ décodage et initialisation. Calcul des coefficients seul au pas 1,
 aux bords. Reproduction exacte hors temps. E1v-d à tester, comparer
 l'historique complet à une mémoire décroissante lors des changements
 de plan, puis valider sur de nouveaux films. E1n et E4o restent ouverts.
+
+### E1v-d — faut-il oublier après une coupe ?
+
+[Protocole](RESEARCH.md), [mesures](../reports/e1vd.json).
+Six films ramenés à 32×24, 240 paramètres entraînés sur chiffres.
+Raccords construits sans réentraînement, pas 1, cinq graines. La coupe
+est inconnue du prédicteur. On mesure après l'apparition de la première
+image du nouveau plan. Variations de l'erreur quadratique latente face
+à E1v-c recalculé aux mêmes dimensions. Moyenne des erreurs sur les
+raccords du groupe avant calcul du ratio par graine. Les valeurs
+négatives indiquent une amélioration.
+
+| Raccords | Prévisions | Copie | Demi-vie 8 | Remise à zéro |
+|---|---|---:|---:|---:|
+| 12 connus par leurs sources | 1 à 12 | −17,36 % | −10,44 % | −36,51 % |
+| 12 connus par leurs sources | 13 à 47 | +27,55 % | −3,74 % | −4,62 % |
+| 2 réservés | 1 à 12 | −20,33 % | +18,46 ± 20,14 % | −33,84 ± 17,53 % |
+| 2 réservés | 13 à 47 | +22,46 % | −6,88 % | −13,82 % |
+
+Les 14 coupes ajoutées sont détectées. Les films originaux ne sont
+pas annotés. Quatre alertes sur Bikes, aucune sur les cinq autres.
+Sur les deux nouveaux films intacts, la remise à zéro est donc identique
+à la mémoire complète. Elle atteint le critère annoncé. La décroissance
+échoue sur l'erreur précoce. Forte asymétrie des raccords réservés,
+−6,72 % de tree vers david et −91,79 % en sens inverse pour la remise
+à zéro. La copie seule donne déjà −91,80 % dans ce dernier sens.
+Les deux raccords ne constituent pas une validation large.
+
+### E1v-e — effet propre de la remise à zéro
+
+[Contrôles](../reports/e1ve.json). Les cinq autres graines sur les
+mêmes films donnent −17,90 % pour la remise à zéro sur les douze
+premières prévisions tree/david, contre −10,43 % pour la copie limitée
+à l'instant de détection et −11,60 % en excluant en plus les deux
+triplets mixtes de l'ajustement. Rapport des baisses absolues moyennes
+pour la copie ponctuelle et la remise à zéro de 58,71 %, sous les 80 %
+attendus. Les trois méthodes donnent −78,78 % sur la première prévision.
+Sur les onze suivantes, la remise à zéro apporte −8,61 % sur ces deux
+raccords mais +9,49 % sur les douze autres. Sur ces derniers, la copie
+ponctuelle gagne sur les douze premières prévisions (−41,85 % contre
+−37,73 %). Aucun choix universel établi. Sur Bikes intact, remise à
+zéro +0,32 %, copie ponctuelle −0,16 %.
+
+CPU sur un fil hors initialisation et décodage, 16,24 s puis 15,92 s.
+164 tests locaux réussis. Les deux séries sont reproduites hors temps.
+E1v-f à tester, garder une mémoire de secours et la comparer en ligne
+à la mémoire réinitialisée, avec copie ponctuelle comme témoin. Prévoir
+des coupes naturelles annotées et des mouvements rapides sans coupe
+pour mesurer les fausses alertes. E1n et E4o restent ouverts.

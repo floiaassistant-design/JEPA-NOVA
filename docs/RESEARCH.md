@@ -1310,3 +1310,38 @@ Hypothèse principale au pas 1, le mélange réduit l'erreur quadratique
 latente face à la copie sur chacun des deux nouveaux films sans dépasser
 de plus de 1 % le meilleur témoin individuel ajusté sur chacun.
 Comparer les ratios par graine et le temps CPU. Pas 3 secondaire.
+
+### E1v-d — mémoire et changements de plan
+
+Graines 470–474, pas 1, même entraînement et sources E1v-c. Deux vidéos
+réservées [tree](https://github.com/opencv/opencv/blob/4.x/samples/data/tree.avi)
+et [david](https://github.com/opencv/opencv_extra/blob/4.x/testdata/cv/tracking/david/data/david.webm)
+des tests OpenCV 4.x. SHA-256 dans le rapport. Licence individuelle non
+confirmée, benchmark local uniquement, aucun média redistribué.
+
+Restreindre la largeur à 32 par interpolation bilinéaire après E1v.
+Comparer l'historique complet à une demi-vie de 8 prévisions et à une
+réinitialisation si la différence absolue moyenne entre deux images
+dépasse 0,15 et six fois celle du changement précédent. Ignorer pour
+l'ajustement les triplets qui traversent cette rupture détectée.
+Mesurer séparément les films intacts et les raccords artificiels.
+Pour chaque paire ordonnée des quatre anciens films entre eux, puis
+des deux réservés entre eux, joindre les 64 dernières images du premier
+aux 48 premières du second. Aucune position de coupe fournie au modèle.
+Erreur latente sur les 12 premières prédictions après avoir vu la
+première image du nouveau plan, puis les 35 suivantes. Exclure la
+prédiction de la coupe elle-même. Hypothèse pour chaque variante,
+réduire de 5 % l'erreur précoce moyenne des deux raccords réservés
+face à la mémoire complète et limiter à 1 % la dégradation sur chaque
+nouveau film intact. Comparer aussi la copie et le coût CPU.
+
+### E1v-e — isoler l'effet du premier instant
+
+Après E1v-d, mêmes données déjà vues, graines 475–479. Diagnostic
+exploratoire. Comparer à la remise à zéro une copie ponctuelle à la
+détection (aucun changement de mémoire) puis la même copie en écartant
+aussi les deux triplets contaminés des sommes sans effacer le passé.
+Mesurer séparément la première prévision, les onze suivantes et les
+35 dernières. Hypothèse, la copie ponctuelle récupère au moins 80 %
+de la baisse absolue d'erreur précoce moyenne de la remise à zéro sur
+les deux raccords tree/david. Examiner les effets tardifs et films intacts.
