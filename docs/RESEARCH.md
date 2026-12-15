@@ -1183,3 +1183,44 @@ extérieur normalisé, avec ou sans soustraction du bruit de fond par
 seuil fixe 0,15 suivi de ReLU. Aucun ajustement sur les scores.
 Hypothèse : le lissage seul réduit de moitié l'écart de succès conjoint
 avec le spatial appris à bruit 0,20. Comparer les coûts en évaluation.
+
+### E1h — deux dessins et un fond structuré
+
+Graines 425–429. Reprendre le spatial E1e sans réentraînement sur
+les scènes composées. Deux dessins de la même classe réservée, dont
+un immobile. Deux images observées et huit suites mélangées (lequel
+des deux bouge, dans quelle direction). Bruits 0,05 et 0,20, fond
+nul ou texture fixe, 256 séquences par condition. Comparer translation
+globale E1f, conservation de la deuxième image et extrapolation locale.
+Estimer la direction par le gain d'alignement positif sur les zones qui
+changent. Prédire la prochaine différence en déplaçant la précédente.
+Comparer opérateurs appris et translation exacte après lissage E1g.
+Mesurer aussi l'erreur quadratique sur la variation réelle et sur
+les pixels statiques. Hypothèses : en texture à 0,20, le spatial local
+gagne 20 points sur la translation globale et dépasse 75 % de succès.
+Le lissage local doit réduire de moitié l'erreur statique face au global.
+Réserver les films naturels. Source et licence identiques à E1e.
+
+### E1i — faut-il extrapoler ?
+
+Graines 430–434. Pour chaque scène texturée, comparer un déplacement
+et une immobilité complète avec le même bruit (0,20 ou 0,35).
+Avant toute galerie, détecter le mouvement par corrélation des différences
+entre pixels voisins. Sous bruit blanc indépendant de variance v dans
+la différence, la somme de P produits a pour écart type v√P.
+Estimer v par le carré de la médiane absolue divisée par 0,67449 avant
+élévation au carré. Seuil fixé à 5 écarts types estimés. Hypothèse à
+0,20 pour le spatial E1h, moins de 1 % de fausses alertes, rappel
+supérieur à 90 % et baisse de 20 % de l'erreur latente moyenne équilibrée
+face à l'extrapolation systématique. Comparer aussi copie et lissage.
+
+### E1j — contraste local de déplacement
+
+Graines 435–439, mêmes paires que dans le protocole E1i, générées à neuf.
+Le signal est local et de signes opposés au départ et à l'arrivée.
+Comparer E1i à la différence maximale absolue de deux sommes de blocs
+3×3 adjacents, horizontalement ou verticalement. Diviser par √18 fois
+l'écart type robuste E1i. Seuil fixe de 4,7 pour les 836 comparaisons
+par scène, sans supposer leur indépendance. Hypothèse à 0,35, gagner
+30 points de rappel et rester sous 1 % de fausses alertes. Vérifier
+aussi si le rappel accru réduit l'erreur de prédiction.
