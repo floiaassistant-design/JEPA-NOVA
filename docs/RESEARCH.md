@@ -1224,3 +1224,37 @@ l'écart type robuste E1i. Seuil fixe de 4,7 pour les 836 comparaisons
 par scène, sans supposer leur indépendance. Hypothèse à 0,35, gagner
 30 points de rappel et rester sous 1 % de fausses alertes. Vérifier
 aussi si le rappel accru réduit l'erreur de prédiction.
+
+### E1k — amortir la prédiction
+
+Graines 440–444, paires E1j (256 par graine), bruits 0,05, 0,20 et
+0,35, texture 0,6. Garder la décision de contraste. Comparer copie,
+extrapolation entière, demi-amplitude et gain adaptatif. Estimer la
+part de signal par 1 − variance robuste du bruit / énergie moyenne de
+la différence brute, bornée entre 0 et 1. Multiplier par la racine
+de la marge relative entre les deux meilleures directions E1h.
+Ablations de chaque facteur. Hypothèse à 0,35, réduire l'erreur
+quadratique latente spatiale équilibrée de 10 % face à E1j et battre
+la copie et la demi-amplitude. À 0,05 conserver au moins 80 % du gain
+de E1j face à la copie. Vérifier la dispersion et le témoin lissé.
+
+### E1l — localiser l'amortissement
+
+Graines 445–449, même protocole. Estimer la part de signal sur fenêtres
+5×5 avant translation du changement latent. Comparer au gain global
+E1k, au masque local seul et à une moyenne locale fixe 3×3 appliquée
+au changement. Hypothèse à 0,20, le masque seul réduit d'au moins
+10 % l'erreur spatiale équilibrée face à la demi-amplitude et bat
+le gain global. Contrôler le coût et les erreurs sur scènes immobiles.
+
+### E1m — transfert à une vitesse inconnue
+
+Graines 450–454, mêmes paires, bruit 0,20 et déplacements de 1, 2
+ou 3 pixels. Apprentissage spatial inchangé à 3 pixels. Tester le masque
+E1l avec opérateurs appris, quatre translations fixes de 3 pixels ou
+douze translations exactes (quatre directions pour chaque pas). Garder
+le même encodeur et la même détection E1j. Hypothèse aux pas 1 et 2
+réunis, la recherche sur douze translations diminue d'au moins 5 %
+l'erreur équilibrée face aux quatre translations fixes et bat la copie.
+Mesurer le coût, le rappel et le transfert au pas 3. Le pas réel
+n'est communiqué qu'au simulateur.

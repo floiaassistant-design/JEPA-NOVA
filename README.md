@@ -268,6 +268,8 @@ Les tests unitaires restent exécutables avec PyTorch seul.
 - `python scenes.py` suit un dessin parmi deux sur fond texturé. [E1h](reports/e1h.json).
 - `python stillness.py` teste les scènes immobiles sans galerie. [E1i](reports/e1i.json).
 - `python contrast.py` compare deux détecteurs sur les mêmes paires. [E1j](reports/e1j.json).
+- `python damping.py` compare atténuation globale et locale. [E1k et E1l](reports/e1kl.json).
+- `python speed.py` teste le transfert à des vitesses inconnues. [E1m](reports/e1m.json).
 
 Source : E. Alpaydin et C. Kaynak (1998), [Optical Recognition of
 Handwritten Digits](https://doi.org/10.24432/C50P49), UCI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
