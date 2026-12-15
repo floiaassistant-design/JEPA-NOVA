@@ -1,0 +1,483 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "sklearn": "1.8.0",
+  "train": 1443,
+  "held": [
+    174,
+    180
+  ],
+  "runs": {
+    "dense": [
+      {
+        "seed": 415,
+        "steps": 250,
+        "parameters": 22528,
+        "cpu": 0.30779711300000034,
+        "evaluation_cpu": 0.05091179999999973,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 0.92578125,
+              "direction": 1.0,
+              "drawing": 0.92578125
+            },
+            "swapped": 0.0,
+            "copy": 0.08984375,
+            "dispersion": 0.6880121231079102
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.61328125,
+              "direction": 1.0,
+              "drawing": 0.61328125
+            },
+            "swapped": 0.0,
+            "copy": 0.1328125,
+            "dispersion": 0.7684968709945679
+          }
+        ]
+      },
+      {
+        "seed": 416,
+        "steps": 250,
+        "parameters": 22528,
+        "cpu": 0.31019934899999946,
+        "evaluation_cpu": 0.023174082000000595,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 0.90234375,
+              "direction": 1.0,
+              "drawing": 0.90234375
+            },
+            "swapped": 0.0,
+            "copy": 0.10546875,
+            "dispersion": 0.6733818650245667
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.64453125,
+              "direction": 1.0,
+              "drawing": 0.64453125
+            },
+            "swapped": 0.0,
+            "copy": 0.12109375,
+            "dispersion": 0.7536669969558716
+          }
+        ]
+      },
+      {
+        "seed": 417,
+        "steps": 250,
+        "parameters": 22528,
+        "cpu": 0.2941892319999999,
+        "evaluation_cpu": 0.022150379000000164,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 0.89453125,
+              "direction": 1.0,
+              "drawing": 0.89453125
+            },
+            "swapped": 0.0,
+            "copy": 0.1328125,
+            "dispersion": 0.6713724732398987
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.60546875,
+              "direction": 1.0,
+              "drawing": 0.60546875
+            },
+            "swapped": 0.0,
+            "copy": 0.12890625,
+            "dispersion": 0.7494869232177734
+          }
+        ]
+      },
+      {
+        "seed": 418,
+        "steps": 250,
+        "parameters": 22528,
+        "cpu": 0.3112055570000001,
+        "evaluation_cpu": 0.02305486599999984,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 0.91796875,
+              "direction": 1.0,
+              "drawing": 0.91796875
+            },
+            "swapped": 0.0,
+            "copy": 0.09765625,
+            "dispersion": 0.6873753070831299
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.62890625,
+              "direction": 1.0,
+              "drawing": 0.62890625
+            },
+            "swapped": 0.0,
+            "copy": 0.15625,
+            "dispersion": 0.765749454498291
+          }
+        ]
+      },
+      {
+        "seed": 419,
+        "steps": 250,
+        "parameters": 22528,
+        "cpu": 0.3346807329999999,
+        "evaluation_cpu": 0.02398178599999934,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 0.9296875,
+              "direction": 1.0,
+              "drawing": 0.9296875
+            },
+            "swapped": 0.0,
+            "copy": 0.11328125,
+            "dispersion": 0.6366258859634399
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.6640625,
+              "direction": 1.0,
+              "drawing": 0.6640625
+            },
+            "swapped": 0.0,
+            "copy": 0.125,
+            "dispersion": 0.7084684371948242
+          }
+        ]
+      }
+    ],
+    "pixels": [
+      {
+        "seed": 415,
+        "steps": 250,
+        "parameters": 196,
+        "cpu": 0.39945076000000057,
+        "evaluation_cpu": 0.08151280999999955,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "swapped": 0.0,
+            "copy": 0.09375,
+            "dispersion": 0.6402350068092346
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.8671875,
+              "direction": 1.0,
+              "drawing": 0.8671875
+            },
+            "swapped": 0.0,
+            "copy": 0.08984375,
+            "dispersion": 0.8435250520706177
+          }
+        ]
+      },
+      {
+        "seed": 416,
+        "steps": 250,
+        "parameters": 196,
+        "cpu": 0.39198150100000007,
+        "evaluation_cpu": 0.05013842899999954,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "swapped": 0.0,
+            "copy": 0.0625,
+            "dispersion": 0.6366849541664124
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.8828125,
+              "direction": 1.0,
+              "drawing": 0.8828125
+            },
+            "swapped": 0.0,
+            "copy": 0.09375,
+            "dispersion": 0.8410389423370361
+          }
+        ]
+      },
+      {
+        "seed": 417,
+        "steps": 250,
+        "parameters": 196,
+        "cpu": 0.4026035050000001,
+        "evaluation_cpu": 0.04240399300000064,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "swapped": 0.0,
+            "copy": 0.078125,
+            "dispersion": 0.6434099674224854
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.87109375,
+              "direction": 1.0,
+              "drawing": 0.87109375
+            },
+            "swapped": 0.0,
+            "copy": 0.171875,
+            "dispersion": 0.8450342416763306
+          }
+        ]
+      },
+      {
+        "seed": 418,
+        "steps": 250,
+        "parameters": 196,
+        "cpu": 0.38016091099999905,
+        "evaluation_cpu": 0.03613263599999961,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 0.99609375,
+              "direction": 1.0,
+              "drawing": 0.99609375
+            },
+            "swapped": 0.0,
+            "copy": 0.0859375,
+            "dispersion": 0.6392031311988831
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.875,
+              "direction": 1.0,
+              "drawing": 0.875
+            },
+            "swapped": 0.0,
+            "copy": 0.12890625,
+            "dispersion": 0.8411844372749329
+          }
+        ]
+      },
+      {
+        "seed": 419,
+        "steps": 250,
+        "parameters": 196,
+        "cpu": 0.3787406769999997,
+        "evaluation_cpu": 0.03973092300000047,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "swapped": 0.0,
+            "copy": 0.0625,
+            "dispersion": 0.6447588205337524
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.875,
+              "direction": 1.0,
+              "drawing": 0.875
+            },
+            "swapped": 0.0,
+            "copy": 0.1015625,
+            "dispersion": 0.844643235206604
+          }
+        ]
+      }
+    ],
+    "spatial": [
+      {
+        "seed": 415,
+        "steps": 250,
+        "parameters": 240,
+        "cpu": 1.8864223019999997,
+        "evaluation_cpu": 0.2690587269999991,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "swapped": 0.0,
+            "copy": 0.0859375,
+            "dispersion": 0.9067933559417725
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.94921875,
+              "direction": 1.0,
+              "drawing": 0.94921875
+            },
+            "swapped": 0.0,
+            "copy": 0.078125,
+            "dispersion": 0.9269165992736816
+          }
+        ]
+      },
+      {
+        "seed": 416,
+        "steps": 250,
+        "parameters": 240,
+        "cpu": 1.912077965,
+        "evaluation_cpu": 0.36188879200000024,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "swapped": 0.0,
+            "copy": 0.08984375,
+            "dispersion": 0.8657559156417847
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.98046875,
+              "direction": 1.0,
+              "drawing": 0.98046875
+            },
+            "swapped": 0.0,
+            "copy": 0.09375,
+            "dispersion": 0.8667322397232056
+          }
+        ]
+      },
+      {
+        "seed": 417,
+        "steps": 250,
+        "parameters": 240,
+        "cpu": 1.8091799480000006,
+        "evaluation_cpu": 0.3417413109999998,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "swapped": 0.0,
+            "copy": 0.05859375,
+            "dispersion": 0.8852903842926025
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.9921875,
+              "direction": 1.0,
+              "drawing": 0.9921875
+            },
+            "swapped": 0.0,
+            "copy": 0.08203125,
+            "dispersion": 0.9046682715415955
+          }
+        ]
+      },
+      {
+        "seed": 418,
+        "steps": 250,
+        "parameters": 240,
+        "cpu": 1.8335153930000008,
+        "evaluation_cpu": 0.36753391199999896,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "swapped": 0.0,
+            "copy": 0.08984375,
+            "dispersion": 0.8815967440605164
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.97265625,
+              "direction": 1.0,
+              "drawing": 0.97265625
+            },
+            "swapped": 0.0,
+            "copy": 0.109375,
+            "dispersion": 0.9208232164382935
+          }
+        ]
+      },
+      {
+        "seed": 419,
+        "steps": 250,
+        "parameters": 240,
+        "cpu": 1.8317497449999998,
+        "evaluation_cpu": 0.5485391919999998,
+        "results": [
+          {
+            "noise": 0.05,
+            "score": {
+              "joint": 1.0,
+              "direction": 1.0,
+              "drawing": 1.0
+            },
+            "swapped": 0.0,
+            "copy": 0.08203125,
+            "dispersion": 0.8378512859344482
+          },
+          {
+            "noise": 0.2,
+            "score": {
+              "joint": 0.9609375,
+              "direction": 1.0,
+              "drawing": 0.9609375
+            },
+            "swapped": 0.0,
+            "copy": 0.1015625,
+            "dispersion": 0.8886210918426514
+          }
+        ]
+      }
+    ]
+  }
+}
