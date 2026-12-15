@@ -28,3 +28,10 @@ Exécuter `python grouped.py > results-e0c.json` pour comparer six variantes
 sur cinq graines avec des allers-retours entièrement réservés.
 [Résultats détaillés](reports/e0c.json). L'encodage périodique fournit au
 modèle la géométrie de la grille. Les commandes restent catégorielles.
+
+## E1 — positions réservées et deux objets
+
+- `python positions.py > results-e1a.json` compare cinq modèles sur un rectangle absent de l'apprentissage et une forme inédite. [Mesures E1a](reports/e1a.json).
+- `python pairs.py` énumère les ambiguïtés de deux représentations spatiales avant apprentissage. [Diagnostic E1b](reports/e1b.json).
+
+La décomposition en lignes et colonnes est fournie au modèle. Il apprend les codes associés et la dynamique des commandes.

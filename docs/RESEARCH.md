@@ -72,3 +72,33 @@ budget. Comparer aux scores initiaux avant apprentissage des matrices.
 Hypothèse de suffisance pratique sur ce banc si la base fixe atteint au
 moins 95 % sur chaque graine. Ce contrôle modifie aussi l'initialisation
 de la projection. La pénalité de variance est constante pour la base fixe.
+
+## E1a — protocole avant mesure, 15 décembre 2026
+
+Sur la grille E0, retirer tout trajet touchant un rectangle 4×2 translaté
+aléatoirement avec bouclage (graines 20 à 24). Évaluer séparément entrée,
+sortie et mouvement interne au rectangle. Huit centres absents des deux
+côtés de l'entraînement. Les lignes et colonnes restent connues.
+Points d'intensité 0,6 et 1 à l'entraînement, point 0,8 et croix inédite
+(centre 0,8, quatre voisins 0,2) au test. Normaliser chaque image par sa
+somme. Les candidats sont toujours les 64 points simples, même pour la
+croix. Aucune croix à l'entraînement. AdamW 0,003, 300 pas, lot entier.
+
+Hypothèse principale : remplacer le MLP par une somme de codes de ligne
+et de colonne appris, sans fréquence ni ordre cyclique imposés, augmente
+la précision sur points à chaque graine. Comparer aux matrices liées E0c
+avec MLP et base périodique apprise, et à la prédiction directe des pixels
+par matrices liées (identité sans pénalité). Contrôle supplémentaire :
+mélanger la correspondance pixels/cases avant la factorisation. Mesurer
+le transfert aux croix et l'effet d'une commande opposée. Analyse exploratoire,
+aucun ajustement sur ces mesures. Réserver un autre monde pour validation.
+
+## E1b — diagnostic structurel décidé après E1a
+
+Deux points identiques peuvent échanger leurs colonnes sans modifier les
+sommes de lignes et de colonnes. Hypothèse : ajouter une diagonale cyclique
+(x+y modulo 8) distingue davantage de scènes, voire les 2016 paires de
+cases distinctes. Énumérer toutes les paires non ordonnées. Comparer les
+signatures entières avant projection et la borne de reconnaissance exacte
+sous loi uniforme (nombre de signatures / 2016). Test déterministe exhaustif,
+sans apprentissage. Aucune conclusion directe sur la prédiction temporelle.
