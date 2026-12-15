@@ -2452,3 +2452,57 @@ E1v-f et E1v-g reproduits à l'identique hors temps. Diagnostic de
 l'image 76 de Bikes à 32×24, différence moyenne absolue 0,1926 après
 0,0696. Le critère absolu 0,15 passe, mais le rapport 2,77 est
 inférieur au seuil de 6. Ne pas calibrer sur cette seule coupe.
+
+### E1v-h — détecter les coupes franches
+
+[Protocole et sources](RESEARCH.md), [mesures](../reports/e1vh.json).
+Détection déterministe sur les images 32×24. Prédiction par le spatial
+E1e à 240 paramètres, mémoire réinitialisée E1v-d, cinq graines.
+Le détecteur historique trouve 1/6 coupe sur le nouvel extrait.
+La médiane seule avec les anciens seuils donne aussi 1/6. Le seuil
+absolu abaissé seul et la règle robuste atteignent chacun 6/6 sans
+alerte supplémentaire. L'erreur quadratique latente diminue de
+32,07 ± 7,75 % face à l'historique sur les 72 prévisions après coupe
+et de 4,87 ± 0,67 % sur l'extrait entier (écarts types entre graines).
+Sur Bikes la règle robuste manque toujours la coupe 76, résultat 4/5.
+Sur dudek et faceocc2, la règle robuste ne produit aucune alerte à
+vitesse normale, mais trois au pas 4 contre 57 pour le seuil absolu
+seul et zéro pour l'historique. Le critère de prédiction est atteint,
+celui des alertes échoue. Deux alertes sur testvideo avec chaque règle,
+sans score de rappel pour les fondus.
+
+### E1v-i — changement local ou distribué
+
+[Mesures](../reports/e1vi.json). Sur le même montage, un second extrait
+précédemment inutilisé apporte six autres coupes dont deux séparées de
+deux images. La règle hybride trouve 17/17 sur les trois extraits,
+avec quatre alertes supplémentaires sur le second extrait (indices
+relatifs 126, 128, 130 et 132). La règle large seule donne 16/17
+et trois alertes supplémentaires. La règle hybride déclenche aussi
+41 alertes aux pas 4 réunis et une à vitesse normale sur les contrôles.
+Hypothèse rejetée. Variation de l'erreur précoce hybride face au témoin
+historique de −3,97 % sur Bikes, −29,28 % sur le premier extrait et
+0 % sur le second. Le coût des alertes hors de ces fenêtres peut être
+masqué par cette mesure. Sur le second extrait entier, +0,03 ± 0,75 %.
+Temps CPU E1v-h et E1v-i, 11,63 et 11,70 s pour les cinq entraînements
+et évaluations de chaque série hors décodage et initialisation.
+
+### E1v-j — vérifier la ressemblance avant de signaler la coupe
+
+[Mesures](../reports/e1vj.json). Sur les mêmes candidats, la corrélation
+centrée simple donne 16/17 coupes et manque l'image 1176. La variante
+décalée donne 17/17 sans alerte supplémentaire sur les trois extraits.
+Les deux filtres éliminent toutes les alertes sur les contrôles aux deux
+cadences, dont les 41 au pas 4. Ils gardent les deux alertes non évaluées
+de testvideo. Coût CPU indicatif total hors décodage, 9,52 ms pour
+les candidats puis 1,92 ms en corrélation simple ou 5,95 ms avec
+recherche de décalage. Aucun paramètre entraîné dans ces détecteurs.
+
+Critères atteints sur données réutilisées. Le cadrage central change
+aussi entre les variantes, impossible d'attribuer le gain au seul
+décalage. Aucune mesure de prédiction E1v-j. Conserver la règle
+historique comme référence. E1v-k à mener sur un montage indépendant
+avec seuils gelés et contrôle à cadrage égal, mesurer l'effet sur la
+prédiction et les fausses alertes en cas de panoramique. E1n et E4o
+restent ouverts. 173 tests locaux réussis, trois séries reproduites
+hors chronométrage.

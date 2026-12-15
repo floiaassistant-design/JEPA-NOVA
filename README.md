@@ -341,3 +341,28 @@ done
 python dual_memory.py "$d"
 python dual_memory.py "$d" --controls
 ```
+
+### Détection des changements de plan
+
+Pour [E1v-h](reports/e1vh.json), garder bikes.mp4, dudek.webm et
+faceocc2.webm dans le dossier temporaire. Ajouter les deux ressources
+de test PySceneDetect et vérifier les empreintes des fichiers du rapport.
+
+```bash
+for k in goldeneye testvideo
+do
+  curl -fL "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/resources/tests/resources/$k.mp4" -o "$d/$k.mp4"
+done
+python cut_history.py "$d"
+```
+
+Les indices du rapport commencent à zéro et sont relatifs à l'extrait
+pour goldeneye.mp4. Ajouter 1199 pour retrouver l'image du fichier.
+
+Pour [E1v-i](reports/e1vi.json), utiliser `python cut_history.py "$d" --spatial`.
+La clé `second` désigne la partie précédente du même film, décalage 850.
+Les deux tests utilisent uniquement la luminance.
+
+Pour [E1v-j](reports/e1vj.json), exécuter `python cut_similarity.py "$d"`.
+Les indices sont comparables aux annotations du rapport E1v-i.
+Ce diagnostic de détection ne nécessite aucun entraînement.
