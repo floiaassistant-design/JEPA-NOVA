@@ -978,3 +978,76 @@ comparer des références rares et imparfaites, distinguer les alertes
 des politiques d'abstention et chiffrer la couverture. Revenir ensuite
 aux représentations multimodales sur une géométrie différente, en
 préservant un environnement indépendant pour la validation finale.
+
+## 15 décembre 2026 — E2o et E3a
+
+Code 20125169ba77f0487ff5a184360288d3a00e3593. Python 3.12.16, PyTorch 2.15.0+cpu, AMD EPYC
+9V74 virtualisé, un fil. Protocoles dans RESEARCH.md.
+
+### E2o — clôture de la surveillance
+
+[Mesures](../reports/e2o.json), graines 250 à 254. Monde E1d mixte
+896 paramètres, 2016 codes distincts, 500 pas, 1,140 s CPU en moyenne
+et 0,066 s pour la simulation. Les alertes entraînent l'abstention pour
+tout un bloc de 384 réponses. Risque calculé parmi les réponses données
+en phase de choc, agrégé sur les cinq graines.
+
+| Références | Alertes stables / 40 | Chocs détectés / 30 | Couverture en choc | Erreur en choc |
+|---|---:|---:|---:|---:|
+| Aucune | 0 | 0 | 100 % | 37,42 % |
+| 12 exactes | 3 | 28 | 6,67 % | 41,54 % |
+| 24 exactes | 2 | 28 | 6,67 % | 35,29 % |
+| 12 bruitées | 4 | 20 | 33,33 % | 38,05 % |
+| 24 bruitées | 2 | 21 | 30 % | 37,12 % |
+| 12 dépendantes | 0 | 2 | 93,33 % | 37,29 % |
+| 24 dépendantes | 0 | 2 | 93,33 % | 37,50 % |
+
+Le critère des 24 références indépendantes bruitées est atteint juste
+au seuil de détection. L'abstention réduit la couverture et ne montre
+pas d'amélioration nette de l'exactitude conditionnelle. Seuls deux
+blocs affectés restent avec les références exactes. Copier une réponse
+contrôlée une fois sur deux masque presque tous les chocs. Clore cet axe
+exploratoire sans déployer de politique automatique.
+
+### E3a — mouvement conditionné par une image, un axe et deux tons
+
+[Mesures](../reports/e3a.json), graines 260 à 264. Entraînement à zéro
+sur la nouvelle grille, sans transfert des poids E2. Huit positions
+intérieures réservées par graine, 32 trajets de test et 16 paires sonores
+par position et axe, soit 512 prédictions par graine. Les états réservés
+figurent dans la galerie de 60 images candidates à l'évaluation. Les 60
+codes restent distincts. La commande complète est utilisée pour générer
+les sons et les cibles. Dans les variantes audio, le lecteur textuel ne
+reçoit que l'indice de l'axe. Un test vérifie l'absence de fuite du signe.
+
+| Variante | Paramètres actifs | Notes initiales % | Nouvelles notes % | s CPU |
+|---|---:|---:|---:|---:|
+| Commande complète fournie | 1280 | 100 ± 0 | — | 0,518 |
+| Spectres moyennés | 1416 | 50 ± 0 | — | 0,614 |
+| Spectres ordonnés | 1416 | 100 ± 0 | 70,55 ± 20,52 | 0,606 |
+| Centre de gravité spectral | 1288 | 100 ± 0 | 100 ± 0 | 0,648 |
+
+Moyenne et écart-type échantillonnal. Temps CPU moyen des 500 mises à
+jour, génération et analyse des sons comprises. Aucun gain de temps
+démontré pour le lecteur compact. L'ordre des deux notes est nécessaire
+dans ce protocole : leur moyenne donne exactement la même entrée pour
+les deux destinations. Inverser les fenêtres inverse la prédiction dans
+100 % des cas pour les deux lecteurs temporels. Changer l'axe seul ramène
+l'exactitude initiale à zéro. Effacer l'image donne 0 % pour les spectres
+ordonnés et 1,25 % pour le lecteur compact.
+
+Le lecteur ordonné échoue au critère de transposition. Le lecteur compact
+le dépasse sur chaque graine en fournissant explicitement la moyenne des
+indices fréquentiels pondérée par la puissance. Deux paires de fréquences
+ne suffisent pas à démontrer l'apprentissage général d'une relation
+montante ou descendante. Une règle de seuil pourrait suffire. Les mots
+sont deux catégories et les notes précèdent l'action. Aucun test de parole,
+de sons naturels ou de prédiction du son futur.
+
+### Reprise
+
+88 tests locaux réussis. Mesures initiales E3a reproduites hors temps
+après ajout de la transposition. E3b : utiliser des paires disjointes
+entièrement plus graves ou plus aiguës, faire varier l'intervalle et le
+bruit et comparer à une différence explicite entre hauteurs. Garder un
+monde indépendant pour validation finale.
