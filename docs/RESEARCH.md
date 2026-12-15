@@ -1104,3 +1104,33 @@ trois méthodes. Limite de 12 commandes. Hypothèses : sur passages,
 gagner au moins cinq points de réussite face à l'inférence de case
 et réduire les blocages face au local. Sur cases, perdre au plus cinq
 points face à l'inférence de case. Rapporter les faux blocages inférés.
+
+### E4m — cartes mixtes et réouverture
+
+Graines 405–409. Huit cartes par graine, cinq cases bloquées hors
+départs et buts, six passages fermés et douze autres fermés soit
+durablement soit pendant les deux premières commandes. Connexité
+exigée même avant réouverture. Même plafond E4k de douze commandes
+et positions et commandes exactes. Comparer mémoire permanente,
+oubli après deux commandes supplémentaires, et vérification exacte
+des seuls passages mémorisés adjacents avant chaque décision. Cette
+dernière reçoit un signal local supplémentaire, mesurer son usage.
+Hypothèses sur cartes dynamiques : gagner au moins deux points de
+réussite et réduire de moitié les décisions sous-optimales après
+réouverture face à la mémoire permanente. Sur cartes statiques,
+tester si l'oubli augmente les blocages. Mesurer aussi les décisions
+sous-optimales avec souvenir périmé et les temps de calcul.
+
+### E4n — fausses réouvertures
+
+Après E4m, graines 410–414. Même protocole mixte, rapport local inversé
+avec probabilité 0,1. Comparer mémoire permanente, lecture unique et
+deux confirmations positives successives au même instant (seconde
+lecture seulement après réponse positive). Tirages indépendants indexés
+par carte, trajet, commande, passage et lecture. Contrôle avec deuxième
+lecture identique à la première. Hypothèses : en statique la double
+confirmation indépendante récupère au moins la moitié des succès perdus
+par la lecture unique face à la mémoire permanente. En dynamique elle
+réduit le nombre moyen de commandes d'au moins 5 % face à la mémoire
+permanente sans perdre plus d'un point de succès. Mesurer aussi les
+fausses réouvertures et le coût des lectures.

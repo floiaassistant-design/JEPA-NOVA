@@ -1,0 +1,6282 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "limit": 12,
+  "results": [
+    {
+      "seed": 405,
+      "steps": 500,
+      "cpu": 0.9343567839999998,
+      "train_pairs": 184,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0540852546691895
+      },
+      "maps": [
+        {
+          "walls": [
+            1,
+            19,
+            37,
+            52,
+            53
+          ],
+          "fixed": [
+            [
+              12,
+              22
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              31,
+              32
+            ]
+          ],
+          "temporary": [
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 60,
+              "commands": 244,
+              "collisions": 61,
+              "later": 144,
+              "detours": 43,
+              "stale_detours": 0,
+              "cpu": 0.00732147999999988
+            },
+            "expire": {
+              "success": 41,
+              "checks": 0,
+              "rebuilds": 150,
+              "commands": 290,
+              "collisions": 92,
+              "later": 190,
+              "detours": 128,
+              "stale_detours": 0,
+              "cpu": 0.011904544000000072
+            },
+            "local": {
+              "success": 54,
+              "checks": 78,
+              "rebuilds": 60,
+              "commands": 244,
+              "collisions": 61,
+              "later": 144,
+              "detours": 43,
+              "stale_detours": 0,
+              "cpu": 0.007098828999999807
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 45,
+              "commands": 214,
+              "collisions": 45,
+              "later": 114,
+              "detours": 33,
+              "stale_detours": 31,
+              "cpu": 0.0056931759999998555
+            },
+            "expire": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 76,
+              "commands": 204,
+              "collisions": 41,
+              "later": 104,
+              "detours": 25,
+              "stale_detours": 16,
+              "cpu": 0.005546627999999831
+            },
+            "local": {
+              "success": 56,
+              "checks": 47,
+              "rebuilds": 38,
+              "commands": 181,
+              "collisions": 38,
+              "later": 81,
+              "detours": 10,
+              "stale_detours": 4,
+              "cpu": 0.004047805999999987
+            }
+          }
+        },
+        {
+          "walls": [
+            13,
+            29,
+            51,
+            52,
+            58
+          ],
+          "fixed": [
+            [
+              24,
+              25
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              46,
+              47
+            ]
+          ],
+          "temporary": [
+            [
+              2,
+              12
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              53,
+              54
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 45,
+              "checks": 0,
+              "rebuilds": 119,
+              "commands": 343,
+              "collisions": 123,
+              "later": 243,
+              "detours": 136,
+              "stale_detours": 0,
+              "cpu": 0.012749652000000111
+            },
+            "expire": {
+              "success": 34,
+              "checks": 0,
+              "rebuilds": 207,
+              "commands": 369,
+              "collisions": 167,
+              "later": 269,
+              "detours": 208,
+              "stale_detours": 0,
+              "cpu": 0.018458191999999762
+            },
+            "local": {
+              "success": 45,
+              "checks": 151,
+              "rebuilds": 119,
+              "commands": 343,
+              "collisions": 123,
+              "later": 243,
+              "detours": 136,
+              "stale_detours": 0,
+              "cpu": 0.014591634999999936
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 58,
+              "commands": 233,
+              "collisions": 58,
+              "later": 133,
+              "detours": 45,
+              "stale_detours": 44,
+              "cpu": 0.008088311999999931
+            },
+            "expire": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 92,
+              "commands": 219,
+              "collisions": 58,
+              "later": 119,
+              "detours": 34,
+              "stale_detours": 28,
+              "cpu": 0.008126899999999715
+            },
+            "local": {
+              "success": 56,
+              "checks": 57,
+              "rebuilds": 49,
+              "commands": 181,
+              "collisions": 49,
+              "later": 81,
+              "detours": 11,
+              "stale_detours": 6,
+              "cpu": 0.004562632999999927
+            }
+          }
+        },
+        {
+          "walls": [
+            3,
+            11,
+            29,
+            46,
+            49
+          ],
+          "fixed": [
+            [
+              26,
+              36
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              53,
+              54
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "temporary": [
+            [
+              5,
+              15
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              47,
+              48
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 94,
+              "commands": 326,
+              "collisions": 94,
+              "later": 224,
+              "detours": 91,
+              "stale_detours": 0,
+              "cpu": 0.01076672000000034
+            },
+            "expire": {
+              "success": 38,
+              "checks": 0,
+              "rebuilds": 159,
+              "commands": 359,
+              "collisions": 141,
+              "later": 257,
+              "detours": 194,
+              "stale_detours": 0,
+              "cpu": 0.01456490499999985
+            },
+            "local": {
+              "success": 55,
+              "checks": 115,
+              "rebuilds": 94,
+              "commands": 326,
+              "collisions": 94,
+              "later": 224,
+              "detours": 91,
+              "stale_detours": 0,
+              "cpu": 0.010627152000000084
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 82,
+              "commands": 292,
+              "collisions": 82,
+              "later": 190,
+              "detours": 75,
+              "stale_detours": 40,
+              "cpu": 0.009371212000000018
+            },
+            "expire": {
+              "success": 38,
+              "checks": 0,
+              "rebuilds": 139,
+              "commands": 329,
+              "collisions": 131,
+              "later": 227,
+              "detours": 182,
+              "stale_detours": 13,
+              "cpu": 0.01335623599999991
+            },
+            "local": {
+              "success": 56,
+              "checks": 97,
+              "rebuilds": 80,
+              "commands": 276,
+              "collisions": 79,
+              "later": 174,
+              "detours": 65,
+              "stale_detours": 30,
+              "cpu": 0.011814789999999853
+            }
+          }
+        },
+        {
+          "walls": [
+            5,
+            21,
+            24,
+            53,
+            59
+          ],
+          "fixed": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              55,
+              56
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              4
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              50,
+              51
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 50,
+              "checks": 0,
+              "rebuilds": 84,
+              "commands": 278,
+              "collisions": 87,
+              "later": 176,
+              "detours": 78,
+              "stale_detours": 0,
+              "cpu": 0.011314014999999955
+            },
+            "expire": {
+              "success": 39,
+              "checks": 0,
+              "rebuilds": 203,
+              "commands": 314,
+              "collisions": 167,
+              "later": 212,
+              "detours": 169,
+              "stale_detours": 0,
+              "cpu": 0.020639339000000145
+            },
+            "local": {
+              "success": 50,
+              "checks": 138,
+              "rebuilds": 84,
+              "commands": 278,
+              "collisions": 87,
+              "later": 176,
+              "detours": 78,
+              "stale_detours": 0,
+              "cpu": 0.00971698700000001
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 53,
+              "checks": 0,
+              "rebuilds": 65,
+              "commands": 254,
+              "collisions": 68,
+              "later": 152,
+              "detours": 59,
+              "stale_detours": 39,
+              "cpu": 0.008530471000000261
+            },
+            "expire": {
+              "success": 51,
+              "checks": 0,
+              "rebuilds": 129,
+              "commands": 251,
+              "collisions": 74,
+              "later": 149,
+              "detours": 70,
+              "stale_detours": 10,
+              "cpu": 0.009750005999999978
+            },
+            "local": {
+              "success": 56,
+              "checks": 58,
+              "rebuilds": 50,
+              "commands": 217,
+              "collisions": 50,
+              "later": 115,
+              "detours": 22,
+              "stale_detours": 0,
+              "cpu": 0.005765884999999749
+            }
+          }
+        },
+        {
+          "walls": [
+            5,
+            11,
+            45,
+            55,
+            56
+          ],
+          "fixed": [
+            [
+              2,
+              12
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              44,
+              54
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              13
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 33,
+              "commands": 167,
+              "collisions": 33,
+              "later": 71,
+              "detours": 17,
+              "stale_detours": 0,
+              "cpu": 0.004081916999999713
+            },
+            "expire": {
+              "success": 52,
+              "checks": 0,
+              "rebuilds": 58,
+              "commands": 179,
+              "collisions": 41,
+              "later": 83,
+              "detours": 39,
+              "stale_detours": 0,
+              "cpu": 0.005340220000000784
+            },
+            "local": {
+              "success": 56,
+              "checks": 45,
+              "rebuilds": 33,
+              "commands": 167,
+              "collisions": 33,
+              "later": 71,
+              "detours": 17,
+              "stale_detours": 0,
+              "cpu": 0.006701677999999767
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 26,
+              "commands": 156,
+              "collisions": 26,
+              "later": 60,
+              "detours": 15,
+              "stale_detours": 2,
+              "cpu": 0.0057067870000002685
+            },
+            "expire": {
+              "success": 52,
+              "checks": 0,
+              "rebuilds": 53,
+              "commands": 172,
+              "collisions": 38,
+              "later": 76,
+              "detours": 46,
+              "stale_detours": 2,
+              "cpu": 0.00813933799999944
+            },
+            "local": {
+              "success": 56,
+              "checks": 35,
+              "rebuilds": 26,
+              "commands": 152,
+              "collisions": 26,
+              "later": 56,
+              "detours": 13,
+              "stale_detours": 0,
+              "cpu": 0.0033396020000004967
+            }
+          }
+        },
+        {
+          "walls": [
+            8,
+            9,
+            22,
+            23,
+            57
+          ],
+          "fixed": [
+            [
+              20,
+              21
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              44,
+              54
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              4
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              29,
+              39
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              47,
+              48
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 45,
+              "checks": 0,
+              "rebuilds": 106,
+              "commands": 317,
+              "collisions": 109,
+              "later": 215,
+              "detours": 100,
+              "stale_detours": 0,
+              "cpu": 0.0120164100000002
+            },
+            "expire": {
+              "success": 39,
+              "checks": 0,
+              "rebuilds": 173,
+              "commands": 329,
+              "collisions": 141,
+              "later": 227,
+              "detours": 166,
+              "stale_detours": 0,
+              "cpu": 0.016644590999999487
+            },
+            "local": {
+              "success": 45,
+              "checks": 138,
+              "rebuilds": 106,
+              "commands": 317,
+              "collisions": 109,
+              "later": 215,
+              "detours": 100,
+              "stale_detours": 0,
+              "cpu": 0.01193442900000008
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 71,
+              "commands": 259,
+              "collisions": 71,
+              "later": 157,
+              "detours": 56,
+              "stale_detours": 26,
+              "cpu": 0.008306526999999342
+            },
+            "expire": {
+              "success": 50,
+              "checks": 0,
+              "rebuilds": 111,
+              "commands": 262,
+              "collisions": 83,
+              "later": 160,
+              "detours": 83,
+              "stale_detours": 9,
+              "cpu": 0.009157243999999842
+            },
+            "local": {
+              "success": 56,
+              "checks": 73,
+              "rebuilds": 65,
+              "commands": 236,
+              "collisions": 65,
+              "later": 134,
+              "detours": 40,
+              "stale_detours": 6,
+              "cpu": 0.007109524999999728
+            }
+          }
+        },
+        {
+          "walls": [
+            10,
+            19,
+            22,
+            45,
+            56
+          ],
+          "fixed": [
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              47,
+              48
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              29,
+              39
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              44,
+              54
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 44,
+              "commands": 198,
+              "collisions": 44,
+              "later": 98,
+              "detours": 22,
+              "stale_detours": 0,
+              "cpu": 0.005288043000000187
+            },
+            "expire": {
+              "success": 48,
+              "checks": 0,
+              "rebuilds": 100,
+              "commands": 234,
+              "collisions": 75,
+              "later": 134,
+              "detours": 73,
+              "stale_detours": 0,
+              "cpu": 0.00850412100000053
+            },
+            "local": {
+              "success": 56,
+              "checks": 52,
+              "rebuilds": 44,
+              "commands": 198,
+              "collisions": 44,
+              "later": 98,
+              "detours": 22,
+              "stale_detours": 0,
+              "cpu": 0.005591195000000049
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 44,
+              "commands": 198,
+              "collisions": 44,
+              "later": 98,
+              "detours": 25,
+              "stale_detours": 9,
+              "cpu": 0.005350927000000283
+            },
+            "expire": {
+              "success": 48,
+              "checks": 0,
+              "rebuilds": 100,
+              "commands": 234,
+              "collisions": 75,
+              "later": 134,
+              "detours": 76,
+              "stale_detours": 3,
+              "cpu": 0.009644849999999927
+            },
+            "local": {
+              "success": 56,
+              "checks": 51,
+              "rebuilds": 46,
+              "commands": 192,
+              "collisions": 44,
+              "later": 92,
+              "detours": 22,
+              "stale_detours": 3,
+              "cpu": 0.010429847999999353
+            }
+          }
+        },
+        {
+          "walls": [
+            1,
+            11,
+            35,
+            45,
+            59
+          ],
+          "fixed": [
+            [
+              4,
+              14
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              55,
+              56
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 56,
+              "commands": 222,
+              "collisions": 56,
+              "later": 124,
+              "detours": 43,
+              "stale_detours": 0,
+              "cpu": 0.0067813570000003764
+            },
+            "expire": {
+              "success": 47,
+              "checks": 0,
+              "rebuilds": 81,
+              "commands": 231,
+              "collisions": 75,
+              "later": 133,
+              "detours": 91,
+              "stale_detours": 0,
+              "cpu": 0.008001813999999996
+            },
+            "local": {
+              "success": 54,
+              "checks": 71,
+              "rebuilds": 56,
+              "commands": 222,
+              "collisions": 56,
+              "later": 124,
+              "detours": 43,
+              "stale_detours": 0,
+              "cpu": 0.006858892000000338
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 54,
+              "commands": 216,
+              "collisions": 54,
+              "later": 118,
+              "detours": 42,
+              "stale_detours": 9,
+              "cpu": 0.006735749000000624
+            },
+            "expire": {
+              "success": 47,
+              "checks": 0,
+              "rebuilds": 77,
+              "commands": 225,
+              "collisions": 73,
+              "later": 127,
+              "detours": 90,
+              "stale_detours": 2,
+              "cpu": 0.0077152460000000644
+            },
+            "local": {
+              "success": 54,
+              "checks": 68,
+              "rebuilds": 55,
+              "commands": 212,
+              "collisions": 54,
+              "later": 114,
+              "detours": 40,
+              "stale_detours": 7,
+              "cpu": 0.006200721999999992
+            }
+          }
+        }
+      ],
+      "evaluation_cpu": 0.5141409959999996
+    },
+    {
+      "seed": 406,
+      "steps": 500,
+      "cpu": 0.8992101149999998,
+      "train_pairs": 180,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0610121488571167
+      },
+      "maps": [
+        {
+          "walls": [
+            21,
+            28,
+            40,
+            52,
+            54
+          ],
+          "fixed": [
+            [
+              4,
+              14
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              25,
+              35
+            ]
+          ],
+          "temporary": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              48,
+              49
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 53,
+              "checks": 0,
+              "rebuilds": 71,
+              "commands": 277,
+              "collisions": 71,
+              "later": 171,
+              "detours": 64,
+              "stale_detours": 0,
+              "cpu": 0.009319525999999634
+            },
+            "expire": {
+              "success": 42,
+              "checks": 0,
+              "rebuilds": 150,
+              "commands": 311,
+              "collisions": 98,
+              "later": 205,
+              "detours": 141,
+              "stale_detours": 0,
+              "cpu": 0.012449244999999998
+            },
+            "local": {
+              "success": 53,
+              "checks": 96,
+              "rebuilds": 71,
+              "commands": 277,
+              "collisions": 71,
+              "later": 171,
+              "detours": 64,
+              "stale_detours": 0,
+              "cpu": 0.00895965999999948
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 37,
+              "commands": 208,
+              "collisions": 37,
+              "later": 102,
+              "detours": 17,
+              "stale_detours": 15,
+              "cpu": 0.005392518999999929
+            },
+            "expire": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 66,
+              "commands": 207,
+              "collisions": 36,
+              "later": 101,
+              "detours": 16,
+              "stale_detours": 13,
+              "cpu": 0.0065896610000004685
+            },
+            "local": {
+              "success": 56,
+              "checks": 41,
+              "rebuilds": 35,
+              "commands": 184,
+              "collisions": 34,
+              "later": 78,
+              "detours": 2,
+              "stale_detours": 0,
+              "cpu": 0.003932915000000037
+            }
+          }
+        },
+        {
+          "walls": [
+            1,
+            34,
+            43,
+            48,
+            52
+          ],
+          "fixed": [
+            [
+              7,
+              17
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              45,
+              55
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              38,
+              39
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 32,
+              "checks": 0,
+              "rebuilds": 194,
+              "commands": 465,
+              "collisions": 209,
+              "later": 359,
+              "detours": 228,
+              "stale_detours": 0,
+              "cpu": 0.022866254000000197
+            },
+            "expire": {
+              "success": 20,
+              "checks": 0,
+              "rebuilds": 307,
+              "commands": 497,
+              "collisions": 266,
+              "later": 391,
+              "detours": 337,
+              "stale_detours": 0,
+              "cpu": 0.03067577200000038
+            },
+            "local": {
+              "success": 32,
+              "checks": 288,
+              "rebuilds": 194,
+              "commands": 465,
+              "collisions": 209,
+              "later": 359,
+              "detours": 228,
+              "stale_detours": 0,
+              "cpu": 0.022432559000000296
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 49,
+              "checks": 0,
+              "rebuilds": 126,
+              "commands": 365,
+              "collisions": 128,
+              "later": 259,
+              "detours": 139,
+              "stale_detours": 102,
+              "cpu": 0.016248662000000635
+            },
+            "expire": {
+              "success": 45,
+              "checks": 0,
+              "rebuilds": 208,
+              "commands": 346,
+              "collisions": 136,
+              "later": 240,
+              "detours": 121,
+              "stale_detours": 36,
+              "cpu": 0.018501155000000047
+            },
+            "local": {
+              "success": 52,
+              "checks": 126,
+              "rebuilds": 98,
+              "commands": 285,
+              "collisions": 99,
+              "later": 179,
+              "detours": 66,
+              "stale_detours": 20,
+              "cpu": 0.01348818200000057
+            }
+          }
+        },
+        {
+          "walls": [
+            20,
+            35,
+            42,
+            43,
+            45
+          ],
+          "fixed": [
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              51,
+              52
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              49,
+              59
+            ],
+            [
+              55,
+              56
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 48,
+              "checks": 0,
+              "rebuilds": 75,
+              "commands": 285,
+              "collisions": 76,
+              "later": 179,
+              "detours": 80,
+              "stale_detours": 0,
+              "cpu": 0.009787282000000452
+            },
+            "expire": {
+              "success": 42,
+              "checks": 0,
+              "rebuilds": 116,
+              "commands": 299,
+              "collisions": 99,
+              "later": 193,
+              "detours": 141,
+              "stale_detours": 0,
+              "cpu": 0.011448694999999454
+            },
+            "local": {
+              "success": 48,
+              "checks": 104,
+              "rebuilds": 75,
+              "commands": 285,
+              "collisions": 76,
+              "later": 179,
+              "detours": 80,
+              "stale_detours": 0,
+              "cpu": 0.009372654999999952
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 50,
+              "commands": 237,
+              "collisions": 51,
+              "later": 131,
+              "detours": 43,
+              "stale_detours": 15,
+              "cpu": 0.00701248000000021
+            },
+            "expire": {
+              "success": 49,
+              "checks": 0,
+              "rebuilds": 86,
+              "commands": 253,
+              "collisions": 69,
+              "later": 147,
+              "detours": 82,
+              "stale_detours": 0,
+              "cpu": 0.008797308000000115
+            },
+            "local": {
+              "success": 54,
+              "checks": 53,
+              "rebuilds": 52,
+              "commands": 237,
+              "collisions": 51,
+              "later": 131,
+              "detours": 43,
+              "stale_detours": 4,
+              "cpu": 0.0072496639999997115
+            }
+          }
+        },
+        {
+          "walls": [
+            10,
+            18,
+            21,
+            37,
+            43
+          ],
+          "fixed": [
+            [
+              7,
+              8
+            ],
+            [
+              14,
+              24
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              46,
+              56
+            ]
+          ],
+          "temporary": [
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              47,
+              48
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 52,
+              "checks": 0,
+              "rebuilds": 105,
+              "commands": 342,
+              "collisions": 106,
+              "later": 234,
+              "detours": 80,
+              "stale_detours": 0,
+              "cpu": 0.012627960999999743
+            },
+            "expire": {
+              "success": 42,
+              "checks": 0,
+              "rebuilds": 193,
+              "commands": 366,
+              "collisions": 134,
+              "later": 258,
+              "detours": 140,
+              "stale_detours": 0,
+              "cpu": 0.020459460999999735
+            },
+            "local": {
+              "success": 52,
+              "checks": 130,
+              "rebuilds": 105,
+              "commands": 342,
+              "collisions": 106,
+              "later": 234,
+              "detours": 80,
+              "stale_detours": 0,
+              "cpu": 0.012649832999999333
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 64,
+              "commands": 262,
+              "collisions": 64,
+              "later": 154,
+              "detours": 37,
+              "stale_detours": 26,
+              "cpu": 0.007775736999999339
+            },
+            "expire": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 118,
+              "commands": 263,
+              "collisions": 67,
+              "later": 155,
+              "detours": 37,
+              "stale_detours": 14,
+              "cpu": 0.009528496000000608
+            },
+            "local": {
+              "success": 56,
+              "checks": 67,
+              "rebuilds": 59,
+              "commands": 241,
+              "collisions": 59,
+              "later": 133,
+              "detours": 21,
+              "stale_detours": 0,
+              "cpu": 0.0069442989999997096
+            }
+          }
+        },
+        {
+          "walls": [
+            15,
+            35,
+            41,
+            45,
+            58
+          ],
+          "fixed": [
+            [
+              12,
+              13
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "temporary": [
+            [
+              2,
+              3
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 51,
+              "checks": 0,
+              "rebuilds": 104,
+              "commands": 343,
+              "collisions": 108,
+              "later": 237,
+              "detours": 85,
+              "stale_detours": 0,
+              "cpu": 0.012866204999999908
+            },
+            "expire": {
+              "success": 42,
+              "checks": 0,
+              "rebuilds": 200,
+              "commands": 367,
+              "collisions": 139,
+              "later": 261,
+              "detours": 155,
+              "stale_detours": 0,
+              "cpu": 0.017559362999999273
+            },
+            "local": {
+              "success": 51,
+              "checks": 131,
+              "rebuilds": 104,
+              "commands": 343,
+              "collisions": 108,
+              "later": 237,
+              "detours": 85,
+              "stale_detours": 0,
+              "cpu": 0.012550605999999576
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 75,
+              "commands": 293,
+              "collisions": 75,
+              "later": 187,
+              "detours": 64,
+              "stale_detours": 35,
+              "cpu": 0.010484318999999687
+            },
+            "expire": {
+              "success": 47,
+              "checks": 0,
+              "rebuilds": 141,
+              "commands": 316,
+              "collisions": 102,
+              "later": 210,
+              "detours": 122,
+              "stale_detours": 24,
+              "cpu": 0.012708210999999636
+            },
+            "local": {
+              "success": 56,
+              "checks": 86,
+              "rebuilds": 76,
+              "commands": 262,
+              "collisions": 75,
+              "later": 156,
+              "detours": 44,
+              "stale_detours": 0,
+              "cpu": 0.007191336999999187
+            }
+          }
+        },
+        {
+          "walls": [
+            5,
+            13,
+            34,
+            45,
+            52
+          ],
+          "fixed": [
+            [
+              16,
+              26
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              46,
+              56
+            ]
+          ],
+          "temporary": [
+            [
+              1,
+              11
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              58,
+              59
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 38,
+              "checks": 0,
+              "rebuilds": 137,
+              "commands": 373,
+              "collisions": 145,
+              "later": 267,
+              "detours": 156,
+              "stale_detours": 0,
+              "cpu": 0.01620151199999942
+            },
+            "expire": {
+              "success": 37,
+              "checks": 0,
+              "rebuilds": 230,
+              "commands": 380,
+              "collisions": 182,
+              "later": 274,
+              "detours": 186,
+              "stale_detours": 0,
+              "cpu": 0.022399579000000003
+            },
+            "local": {
+              "success": 38,
+              "checks": 208,
+              "rebuilds": 137,
+              "commands": 373,
+              "collisions": 145,
+              "later": 267,
+              "detours": 156,
+              "stale_detours": 0,
+              "cpu": 0.019011405000000536
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 52,
+              "checks": 0,
+              "rebuilds": 100,
+              "commands": 326,
+              "collisions": 101,
+              "later": 220,
+              "detours": 75,
+              "stale_detours": 44,
+              "cpu": 0.012459440000000654
+            },
+            "expire": {
+              "success": 46,
+              "checks": 0,
+              "rebuilds": 176,
+              "commands": 335,
+              "collisions": 128,
+              "later": 229,
+              "detours": 131,
+              "stale_detours": 12,
+              "cpu": 0.01619442100000068
+            },
+            "local": {
+              "success": 51,
+              "checks": 130,
+              "rebuilds": 104,
+              "commands": 323,
+              "collisions": 106,
+              "later": 217,
+              "detours": 75,
+              "stale_detours": 19,
+              "cpu": 0.012013125999999374
+            }
+          }
+        },
+        {
+          "walls": [
+            10,
+            15,
+            24,
+            50,
+            53
+          ],
+          "fixed": [
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              47,
+              48
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "temporary": [
+            [
+              2,
+              12
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              55,
+              56
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 53,
+              "checks": 0,
+              "rebuilds": 91,
+              "commands": 321,
+              "collisions": 91,
+              "later": 211,
+              "detours": 65,
+              "stale_detours": 0,
+              "cpu": 0.010830824999999322
+            },
+            "expire": {
+              "success": 42,
+              "checks": 0,
+              "rebuilds": 187,
+              "commands": 353,
+              "collisions": 150,
+              "later": 243,
+              "detours": 147,
+              "stale_detours": 0,
+              "cpu": 0.016779271999999956
+            },
+            "local": {
+              "success": 53,
+              "checks": 121,
+              "rebuilds": 91,
+              "commands": 321,
+              "collisions": 91,
+              "later": 211,
+              "detours": 65,
+              "stale_detours": 0,
+              "cpu": 0.01035231300000028
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 64,
+              "commands": 252,
+              "collisions": 65,
+              "later": 142,
+              "detours": 36,
+              "stale_detours": 27,
+              "cpu": 0.008078006999999943
+            },
+            "expire": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 117,
+              "commands": 254,
+              "collisions": 70,
+              "later": 144,
+              "detours": 43,
+              "stale_detours": 16,
+              "cpu": 0.009944044999999235
+            },
+            "local": {
+              "success": 54,
+              "checks": 81,
+              "rebuilds": 68,
+              "commands": 237,
+              "collisions": 68,
+              "later": 127,
+              "detours": 27,
+              "stale_detours": 4,
+              "cpu": 0.007221952000000087
+            }
+          }
+        },
+        {
+          "walls": [
+            7,
+            13,
+            23,
+            24,
+            48
+          ],
+          "fixed": [
+            [
+              8,
+              9
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              29,
+              39
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              53,
+              54
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              4
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              45,
+              55
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 43,
+              "checks": 0,
+              "rebuilds": 120,
+              "commands": 367,
+              "collisions": 125,
+              "later": 259,
+              "detours": 130,
+              "stale_detours": 0,
+              "cpu": 0.013858963999999752
+            },
+            "expire": {
+              "success": 30,
+              "checks": 0,
+              "rebuilds": 255,
+              "commands": 417,
+              "collisions": 215,
+              "later": 309,
+              "detours": 238,
+              "stale_detours": 0,
+              "cpu": 0.023707427000000614
+            },
+            "local": {
+              "success": 43,
+              "checks": 182,
+              "rebuilds": 120,
+              "commands": 367,
+              "collisions": 125,
+              "later": 259,
+              "detours": 130,
+              "stale_detours": 0,
+              "cpu": 0.014613627999999323
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 49,
+              "checks": 0,
+              "rebuilds": 103,
+              "commands": 340,
+              "collisions": 104,
+              "later": 232,
+              "detours": 102,
+              "stale_detours": 61,
+              "cpu": 0.012227704999999922
+            },
+            "expire": {
+              "success": 47,
+              "checks": 0,
+              "rebuilds": 183,
+              "commands": 332,
+              "collisions": 117,
+              "later": 224,
+              "detours": 118,
+              "stale_detours": 25,
+              "cpu": 0.01675125999999949
+            },
+            "local": {
+              "success": 50,
+              "checks": 135,
+              "rebuilds": 103,
+              "commands": 323,
+              "collisions": 105,
+              "later": 215,
+              "detours": 96,
+              "stale_detours": 13,
+              "cpu": 0.011639530000000065
+            }
+          }
+        }
+      ],
+      "evaluation_cpu": 0.7026413849999997
+    },
+    {
+      "seed": 407,
+      "steps": 500,
+      "cpu": 0.8669220130000008,
+      "train_pairs": 180,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0449650287628174
+      },
+      "maps": [
+        {
+          "walls": [
+            4,
+            14,
+            17,
+            51,
+            55
+          ],
+          "fixed": [
+            [
+              24,
+              25
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              41,
+              42
+            ]
+          ],
+          "temporary": [
+            [
+              5,
+              6
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 39,
+              "checks": 0,
+              "rebuilds": 153,
+              "commands": 415,
+              "collisions": 157,
+              "later": 307,
+              "detours": 142,
+              "stale_detours": 0,
+              "cpu": 0.018684076999999633
+            },
+            "expire": {
+              "success": 31,
+              "checks": 0,
+              "rebuilds": 261,
+              "commands": 452,
+              "collisions": 212,
+              "later": 344,
+              "detours": 226,
+              "stale_detours": 0,
+              "cpu": 0.024756317999999666
+            },
+            "local": {
+              "success": 39,
+              "checks": 228,
+              "rebuilds": 153,
+              "commands": 415,
+              "collisions": 157,
+              "later": 307,
+              "detours": 142,
+              "stale_detours": 0,
+              "cpu": 0.01749152200000026
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 48,
+              "checks": 0,
+              "rebuilds": 117,
+              "commands": 350,
+              "collisions": 121,
+              "later": 242,
+              "detours": 92,
+              "stale_detours": 36,
+              "cpu": 0.014584804000000062
+            },
+            "expire": {
+              "success": 47,
+              "checks": 0,
+              "rebuilds": 191,
+              "commands": 354,
+              "collisions": 126,
+              "later": 246,
+              "detours": 118,
+              "stale_detours": 15,
+              "cpu": 0.016535278000000098
+            },
+            "local": {
+              "success": 47,
+              "checks": 157,
+              "rebuilds": 126,
+              "commands": 358,
+              "collisions": 129,
+              "later": 250,
+              "detours": 98,
+              "stale_detours": 18,
+              "cpu": 0.015072721000000122
+            }
+          }
+        },
+        {
+          "walls": [
+            0,
+            20,
+            36,
+            39,
+            49
+          ],
+          "fixed": [
+            [
+              14,
+              15
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              52,
+              53
+            ],
+            [
+              54,
+              55
+            ]
+          ],
+          "temporary": [
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              47,
+              48
+            ],
+            [
+              47,
+              57
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 35,
+              "checks": 0,
+              "rebuilds": 146,
+              "commands": 393,
+              "collisions": 151,
+              "later": 289,
+              "detours": 178,
+              "stale_detours": 0,
+              "cpu": 0.01739954499999996
+            },
+            "expire": {
+              "success": 33,
+              "checks": 0,
+              "rebuilds": 250,
+              "commands": 397,
+              "collisions": 184,
+              "later": 293,
+              "detours": 210,
+              "stale_detours": 0,
+              "cpu": 0.022555982000000085
+            },
+            "local": {
+              "success": 35,
+              "checks": 196,
+              "rebuilds": 146,
+              "commands": 393,
+              "collisions": 151,
+              "later": 289,
+              "detours": 178,
+              "stale_detours": 0,
+              "cpu": 0.01769029800000066
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 81,
+              "commands": 300,
+              "collisions": 81,
+              "later": 196,
+              "detours": 61,
+              "stale_detours": 22,
+              "cpu": 0.010382939000000313
+            },
+            "expire": {
+              "success": 48,
+              "checks": 0,
+              "rebuilds": 152,
+              "commands": 310,
+              "collisions": 100,
+              "later": 206,
+              "detours": 96,
+              "stale_detours": 8,
+              "cpu": 0.013750712999999415
+            },
+            "local": {
+              "success": 56,
+              "checks": 94,
+              "rebuilds": 73,
+              "commands": 272,
+              "collisions": 73,
+              "later": 168,
+              "detours": 39,
+              "stale_detours": 0,
+              "cpu": 0.009336611000000161
+            }
+          }
+        },
+        {
+          "walls": [
+            8,
+            26,
+            35,
+            49,
+            52
+          ],
+          "fixed": [
+            [
+              30,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              48,
+              58
+            ],
+            [
+              54,
+              55
+            ]
+          ],
+          "temporary": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              14,
+              24
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              46,
+              47
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 46,
+              "checks": 0,
+              "rebuilds": 103,
+              "commands": 359,
+              "collisions": 105,
+              "later": 253,
+              "detours": 112,
+              "stale_detours": 0,
+              "cpu": 0.01295206300000018
+            },
+            "expire": {
+              "success": 34,
+              "checks": 0,
+              "rebuilds": 178,
+              "commands": 399,
+              "collisions": 152,
+              "later": 293,
+              "detours": 195,
+              "stale_detours": 0,
+              "cpu": 0.016803037999999937
+            },
+            "local": {
+              "success": 46,
+              "checks": 131,
+              "rebuilds": 103,
+              "commands": 359,
+              "collisions": 105,
+              "later": 253,
+              "detours": 112,
+              "stale_detours": 0,
+              "cpu": 0.0122831880000005
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 62,
+              "commands": 284,
+              "collisions": 62,
+              "later": 178,
+              "detours": 57,
+              "stale_detours": 25,
+              "cpu": 0.008097865999999954
+            },
+            "expire": {
+              "success": 47,
+              "checks": 0,
+              "rebuilds": 111,
+              "commands": 298,
+              "collisions": 84,
+              "later": 192,
+              "detours": 101,
+              "stale_detours": 11,
+              "cpu": 0.010422268000000123
+            },
+            "local": {
+              "success": 56,
+              "checks": 76,
+              "rebuilds": 65,
+              "commands": 271,
+              "collisions": 63,
+              "later": 165,
+              "detours": 48,
+              "stale_detours": 2,
+              "cpu": 0.006871079999999807
+            }
+          }
+        },
+        {
+          "walls": [
+            9,
+            17,
+            19,
+            24,
+            28
+          ],
+          "fixed": [
+            [
+              13,
+              23
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              55,
+              56
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              48,
+              58
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 43,
+              "checks": 0,
+              "rebuilds": 130,
+              "commands": 400,
+              "collisions": 138,
+              "later": 290,
+              "detours": 140,
+              "stale_detours": 0,
+              "cpu": 0.015482301000000476
+            },
+            "expire": {
+              "success": 30,
+              "checks": 0,
+              "rebuilds": 280,
+              "commands": 441,
+              "collisions": 210,
+              "later": 331,
+              "detours": 228,
+              "stale_detours": 0,
+              "cpu": 0.024252097999999833
+            },
+            "local": {
+              "success": 43,
+              "checks": 192,
+              "rebuilds": 130,
+              "commands": 400,
+              "collisions": 138,
+              "later": 290,
+              "detours": 140,
+              "stale_detours": 0,
+              "cpu": 0.014985902000000273
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 49,
+              "checks": 0,
+              "rebuilds": 106,
+              "commands": 352,
+              "collisions": 110,
+              "later": 242,
+              "detours": 97,
+              "stale_detours": 33,
+              "cpu": 0.012346651999999736
+            },
+            "expire": {
+              "success": 40,
+              "checks": 0,
+              "rebuilds": 214,
+              "commands": 379,
+              "collisions": 151,
+              "later": 269,
+              "detours": 145,
+              "stale_detours": 9,
+              "cpu": 0.017585522000000076
+            },
+            "local": {
+              "success": 49,
+              "checks": 143,
+              "rebuilds": 106,
+              "commands": 340,
+              "collisions": 107,
+              "later": 230,
+              "detours": 89,
+              "stale_detours": 6,
+              "cpu": 0.011742433000000219
+            }
+          }
+        },
+        {
+          "walls": [
+            5,
+            17,
+            22,
+            33,
+            41
+          ],
+          "fixed": [
+            [
+              3,
+              13
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              45,
+              55
+            ]
+          ],
+          "temporary": [
+            [
+              2,
+              3
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              53,
+              54
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 50,
+              "checks": 0,
+              "rebuilds": 103,
+              "commands": 339,
+              "collisions": 106,
+              "later": 235,
+              "detours": 97,
+              "stale_detours": 0,
+              "cpu": 0.013083157999999706
+            },
+            "expire": {
+              "success": 37,
+              "checks": 0,
+              "rebuilds": 211,
+              "commands": 371,
+              "collisions": 165,
+              "later": 267,
+              "detours": 174,
+              "stale_detours": 0,
+              "cpu": 0.01933259399999976
+            },
+            "local": {
+              "success": 50,
+              "checks": 133,
+              "rebuilds": 103,
+              "commands": 339,
+              "collisions": 106,
+              "later": 235,
+              "detours": 97,
+              "stale_detours": 0,
+              "cpu": 0.013241775000000011
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 67,
+              "commands": 272,
+              "collisions": 67,
+              "later": 168,
+              "detours": 44,
+              "stale_detours": 8,
+              "cpu": 0.008369001000000154
+            },
+            "expire": {
+              "success": 42,
+              "checks": 0,
+              "rebuilds": 185,
+              "commands": 326,
+              "collisions": 120,
+              "later": 222,
+              "detours": 117,
+              "stale_detours": 7,
+              "cpu": 0.015035025000000424
+            },
+            "local": {
+              "success": 55,
+              "checks": 82,
+              "rebuilds": 66,
+              "commands": 263,
+              "collisions": 66,
+              "later": 159,
+              "detours": 39,
+              "stale_detours": 1,
+              "cpu": 0.007940571999999868
+            }
+          }
+        },
+        {
+          "walls": [
+            6,
+            15,
+            47,
+            50,
+            53
+          ],
+          "fixed": [
+            [
+              17,
+              27
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              36,
+              46
+            ]
+          ],
+          "temporary": [
+            [
+              0,
+              10
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              48,
+              49
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 33,
+              "checks": 0,
+              "rebuilds": 138,
+              "commands": 381,
+              "collisions": 149,
+              "later": 273,
+              "detours": 184,
+              "stale_detours": 0,
+              "cpu": 0.018213347000000546
+            },
+            "expire": {
+              "success": 33,
+              "checks": 0,
+              "rebuilds": 214,
+              "commands": 381,
+              "collisions": 157,
+              "later": 273,
+              "detours": 189,
+              "stale_detours": 0,
+              "cpu": 0.019460954000000363
+            },
+            "local": {
+              "success": 33,
+              "checks": 205,
+              "rebuilds": 138,
+              "commands": 381,
+              "collisions": 149,
+              "later": 273,
+              "detours": 184,
+              "stale_detours": 0,
+              "cpu": 0.016738761000000046
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 70,
+              "commands": 282,
+              "collisions": 70,
+              "later": 174,
+              "detours": 44,
+              "stale_detours": 34,
+              "cpu": 0.00888346600000034
+            },
+            "expire": {
+              "success": 50,
+              "checks": 0,
+              "rebuilds": 145,
+              "commands": 300,
+              "collisions": 86,
+              "later": 192,
+              "detours": 67,
+              "stale_detours": 9,
+              "cpu": 0.012730244000000113
+            },
+            "local": {
+              "success": 56,
+              "checks": 75,
+              "rebuilds": 65,
+              "commands": 260,
+              "collisions": 64,
+              "later": 152,
+              "detours": 27,
+              "stale_detours": 7,
+              "cpu": 0.008408218000000467
+            }
+          }
+        },
+        {
+          "walls": [
+            0,
+            3,
+            31,
+            50,
+            58
+          ],
+          "fixed": [
+            [
+              4,
+              14
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              45,
+              55
+            ]
+          ],
+          "temporary": [
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              14,
+              24
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              29,
+              39
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              48,
+              49
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 58,
+              "commands": 267,
+              "collisions": 58,
+              "later": 163,
+              "detours": 30,
+              "stale_detours": 0,
+              "cpu": 0.007588958999999562
+            },
+            "expire": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 99,
+              "commands": 267,
+              "collisions": 58,
+              "later": 163,
+              "detours": 30,
+              "stale_detours": 0,
+              "cpu": 0.008336330999999753
+            },
+            "local": {
+              "success": 55,
+              "checks": 69,
+              "rebuilds": 58,
+              "commands": 267,
+              "collisions": 58,
+              "later": 163,
+              "detours": 30,
+              "stale_detours": 0,
+              "cpu": 0.007696839000000288
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 31,
+              "commands": 209,
+              "collisions": 31,
+              "later": 105,
+              "detours": 10,
+              "stale_detours": 8,
+              "cpu": 0.004872224000000536
+            },
+            "expire": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 54,
+              "commands": 209,
+              "collisions": 31,
+              "later": 105,
+              "detours": 10,
+              "stale_detours": 8,
+              "cpu": 0.005044330000000485
+            },
+            "local": {
+              "success": 56,
+              "checks": 30,
+              "rebuilds": 30,
+              "commands": 194,
+              "collisions": 30,
+              "later": 90,
+              "detours": 2,
+              "stale_detours": 0,
+              "cpu": 0.003418420000000033
+            }
+          }
+        },
+        {
+          "walls": [
+            0,
+            9,
+            14,
+            37,
+            50
+          ],
+          "fixed": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              41,
+              51
+            ]
+          ],
+          "temporary": [
+            [
+              18,
+              28
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              53,
+              54
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 49,
+              "checks": 0,
+              "rebuilds": 133,
+              "commands": 390,
+              "collisions": 135,
+              "later": 284,
+              "detours": 119,
+              "stale_detours": 0,
+              "cpu": 0.015669889999999853
+            },
+            "expire": {
+              "success": 31,
+              "checks": 0,
+              "rebuilds": 276,
+              "commands": 451,
+              "collisions": 209,
+              "later": 345,
+              "detours": 254,
+              "stale_detours": 0,
+              "cpu": 0.026275499999999674
+            },
+            "local": {
+              "success": 49,
+              "checks": 176,
+              "rebuilds": 133,
+              "commands": 390,
+              "collisions": 135,
+              "later": 284,
+              "detours": 119,
+              "stale_detours": 0,
+              "cpu": 0.016086491000000258
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 86,
+              "commands": 313,
+              "collisions": 86,
+              "later": 207,
+              "detours": 60,
+              "stale_detours": 29,
+              "cpu": 0.010869192999999555
+            },
+            "expire": {
+              "success": 51,
+              "checks": 0,
+              "rebuilds": 169,
+              "commands": 325,
+              "collisions": 104,
+              "later": 219,
+              "detours": 80,
+              "stale_detours": 11,
+              "cpu": 0.014276175000000002
+            },
+            "local": {
+              "success": 56,
+              "checks": 92,
+              "rebuilds": 81,
+              "commands": 298,
+              "collisions": 81,
+              "later": 192,
+              "detours": 48,
+              "stale_detours": 4,
+              "cpu": 0.009481405999999915
+            }
+          }
+        }
+      ],
+      "evaluation_cpu": 0.7398371030000002
+    },
+    {
+      "seed": 408,
+      "steps": 500,
+      "cpu": 0.8463941510000002,
+      "train_pairs": 178,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0582293272018433
+      },
+      "maps": [
+        {
+          "walls": [
+            11,
+            19,
+            37,
+            47,
+            51
+          ],
+          "fixed": [
+            [
+              8,
+              18
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              45,
+              55
+            ]
+          ],
+          "temporary": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              41,
+              42
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 45,
+              "checks": 0,
+              "rebuilds": 118,
+              "commands": 350,
+              "collisions": 123,
+              "later": 240,
+              "detours": 116,
+              "stale_detours": 0,
+              "cpu": 0.013116898999999904
+            },
+            "expire": {
+              "success": 38,
+              "checks": 0,
+              "rebuilds": 199,
+              "commands": 380,
+              "collisions": 153,
+              "later": 270,
+              "detours": 174,
+              "stale_detours": 0,
+              "cpu": 0.01730691699999909
+            },
+            "local": {
+              "success": 45,
+              "checks": 163,
+              "rebuilds": 118,
+              "commands": 350,
+              "collisions": 123,
+              "later": 240,
+              "detours": 116,
+              "stale_detours": 0,
+              "cpu": 0.012986075000000596
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 68,
+              "commands": 275,
+              "collisions": 68,
+              "later": 165,
+              "detours": 49,
+              "stale_detours": 27,
+              "cpu": 0.007946791999998482
+            },
+            "expire": {
+              "success": 47,
+              "checks": 0,
+              "rebuilds": 137,
+              "commands": 310,
+              "collisions": 98,
+              "later": 200,
+              "detours": 115,
+              "stale_detours": 18,
+              "cpu": 0.01125145099999969
+            },
+            "local": {
+              "success": 56,
+              "checks": 74,
+              "rebuilds": 70,
+              "commands": 259,
+              "collisions": 69,
+              "later": 149,
+              "detours": 42,
+              "stale_detours": 7,
+              "cpu": 0.006913562999999456
+            }
+          }
+        },
+        {
+          "walls": [
+            14,
+            17,
+            31,
+            49,
+            52
+          ],
+          "fixed": [
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              45,
+              55
+            ]
+          ],
+          "temporary": [
+            [
+              1,
+              11
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              43,
+              44
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 50,
+              "checks": 0,
+              "rebuilds": 122,
+              "commands": 373,
+              "collisions": 123,
+              "later": 265,
+              "detours": 113,
+              "stale_detours": 0,
+              "cpu": 0.013487710999999791
+            },
+            "expire": {
+              "success": 33,
+              "checks": 0,
+              "rebuilds": 256,
+              "commands": 414,
+              "collisions": 171,
+              "later": 306,
+              "detours": 204,
+              "stale_detours": 0,
+              "cpu": 0.020432149999999538
+            },
+            "local": {
+              "success": 50,
+              "checks": 164,
+              "rebuilds": 122,
+              "commands": 373,
+              "collisions": 123,
+              "later": 265,
+              "detours": 113,
+              "stale_detours": 0,
+              "cpu": 0.013544997000000336
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 68,
+              "commands": 271,
+              "collisions": 68,
+              "later": 163,
+              "detours": 49,
+              "stale_detours": 44,
+              "cpu": 0.008188571000001588
+            },
+            "expire": {
+              "success": 52,
+              "checks": 0,
+              "rebuilds": 125,
+              "commands": 279,
+              "collisions": 74,
+              "later": 171,
+              "detours": 69,
+              "stale_detours": 28,
+              "cpu": 0.01009163500000021
+            },
+            "local": {
+              "success": 56,
+              "checks": 65,
+              "rebuilds": 55,
+              "commands": 210,
+              "collisions": 54,
+              "later": 102,
+              "detours": 7,
+              "stale_detours": 1,
+              "cpu": 0.0053579370000012005
+            }
+          }
+        },
+        {
+          "walls": [
+            10,
+            22,
+            30,
+            32,
+            54
+          ],
+          "fixed": [
+            [
+              16,
+              26
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              58,
+              59
+            ]
+          ],
+          "temporary": [
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              42,
+              52
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 49,
+              "checks": 0,
+              "rebuilds": 82,
+              "commands": 284,
+              "collisions": 83,
+              "later": 176,
+              "detours": 78,
+              "stale_detours": 0,
+              "cpu": 0.009721844000001312
+            },
+            "expire": {
+              "success": 42,
+              "checks": 0,
+              "rebuilds": 148,
+              "commands": 307,
+              "collisions": 119,
+              "later": 199,
+              "detours": 134,
+              "stale_detours": 0,
+              "cpu": 0.013843580999999716
+            },
+            "local": {
+              "success": 49,
+              "checks": 109,
+              "rebuilds": 82,
+              "commands": 284,
+              "collisions": 83,
+              "later": 176,
+              "detours": 78,
+              "stale_detours": 0,
+              "cpu": 0.009790205999999912
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 39,
+              "commands": 210,
+              "collisions": 39,
+              "later": 102,
+              "detours": 23,
+              "stale_detours": 19,
+              "cpu": 0.0051552859999990375
+            },
+            "expire": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 72,
+              "commands": 217,
+              "collisions": 48,
+              "later": 109,
+              "detours": 31,
+              "stale_detours": 16,
+              "cpu": 0.006611132999999825
+            },
+            "local": {
+              "success": 56,
+              "checks": 48,
+              "rebuilds": 41,
+              "commands": 190,
+              "collisions": 41,
+              "later": 82,
+              "detours": 12,
+              "stale_detours": 0,
+              "cpu": 0.00371270800000012
+            }
+          }
+        },
+        {
+          "walls": [
+            3,
+            40,
+            43,
+            53,
+            55
+          ],
+          "fixed": [
+            [
+              2,
+              12
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              58,
+              59
+            ]
+          ],
+          "temporary": [
+            [
+              10,
+              20
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              46,
+              47
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 52,
+              "checks": 0,
+              "rebuilds": 105,
+              "commands": 356,
+              "collisions": 108,
+              "later": 246,
+              "detours": 104,
+              "stale_detours": 0,
+              "cpu": 0.011704475999998465
+            },
+            "expire": {
+              "success": 38,
+              "checks": 0,
+              "rebuilds": 189,
+              "commands": 388,
+              "collisions": 143,
+              "later": 278,
+              "detours": 186,
+              "stale_detours": 0,
+              "cpu": 0.015583551999998946
+            },
+            "local": {
+              "success": 52,
+              "checks": 136,
+              "rebuilds": 105,
+              "commands": 356,
+              "collisions": 108,
+              "later": 246,
+              "detours": 104,
+              "stale_detours": 0,
+              "cpu": 0.011707651000000041
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 55,
+              "commands": 243,
+              "collisions": 55,
+              "later": 133,
+              "detours": 35,
+              "stale_detours": 35,
+              "cpu": 0.006700876000000022
+            },
+            "expire": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 87,
+              "commands": 235,
+              "collisions": 56,
+              "later": 125,
+              "detours": 31,
+              "stale_detours": 21,
+              "cpu": 0.007918698999999307
+            },
+            "local": {
+              "success": 56,
+              "checks": 56,
+              "rebuilds": 51,
+              "commands": 204,
+              "collisions": 49,
+              "later": 94,
+              "detours": 7,
+              "stale_detours": 7,
+              "cpu": 0.004972764000001462
+            }
+          }
+        },
+        {
+          "walls": [
+            9,
+            31,
+            41,
+            42,
+            51
+          ],
+          "fixed": [
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              35,
+              36
+            ]
+          ],
+          "temporary": [
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              45,
+              55
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 49,
+              "checks": 0,
+              "rebuilds": 75,
+              "commands": 282,
+              "collisions": 79,
+              "later": 172,
+              "detours": 77,
+              "stale_detours": 0,
+              "cpu": 0.008922264000000624
+            },
+            "expire": {
+              "success": 45,
+              "checks": 0,
+              "rebuilds": 162,
+              "commands": 299,
+              "collisions": 103,
+              "later": 189,
+              "detours": 96,
+              "stale_detours": 0,
+              "cpu": 0.013452608999999782
+            },
+            "local": {
+              "success": 49,
+              "checks": 110,
+              "rebuilds": 75,
+              "commands": 282,
+              "collisions": 79,
+              "later": 172,
+              "detours": 77,
+              "stale_detours": 0,
+              "cpu": 0.00893866800000076
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 53,
+              "checks": 0,
+              "rebuilds": 57,
+              "commands": 263,
+              "collisions": 57,
+              "later": 153,
+              "detours": 47,
+              "stale_detours": 17,
+              "cpu": 0.007205598000000535
+            },
+            "expire": {
+              "success": 50,
+              "checks": 0,
+              "rebuilds": 122,
+              "commands": 266,
+              "collisions": 75,
+              "later": 156,
+              "detours": 68,
+              "stale_detours": 8,
+              "cpu": 0.010045275999999603
+            },
+            "local": {
+              "success": 53,
+              "checks": 81,
+              "rebuilds": 60,
+              "commands": 253,
+              "collisions": 59,
+              "later": 143,
+              "detours": 42,
+              "stale_detours": 5,
+              "cpu": 0.0067187929999992235
+            }
+          }
+        },
+        {
+          "walls": [
+            1,
+            2,
+            23,
+            28,
+            42
+          ],
+          "fixed": [
+            [
+              13,
+              14
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              53,
+              54
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 46,
+              "checks": 0,
+              "rebuilds": 113,
+              "commands": 347,
+              "collisions": 114,
+              "later": 239,
+              "detours": 93,
+              "stale_detours": 0,
+              "cpu": 0.012708750999999907
+            },
+            "expire": {
+              "success": 39,
+              "checks": 0,
+              "rebuilds": 199,
+              "commands": 366,
+              "collisions": 148,
+              "later": 258,
+              "detours": 139,
+              "stale_detours": 0,
+              "cpu": 0.01679268200000017
+            },
+            "local": {
+              "success": 46,
+              "checks": 156,
+              "rebuilds": 113,
+              "commands": 347,
+              "collisions": 114,
+              "later": 239,
+              "detours": 93,
+              "stale_detours": 0,
+              "cpu": 0.013049088000000708
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 82,
+              "commands": 304,
+              "collisions": 82,
+              "later": 196,
+              "detours": 49,
+              "stale_detours": 7,
+              "cpu": 0.009485232000001176
+            },
+            "expire": {
+              "success": 43,
+              "checks": 0,
+              "rebuilds": 162,
+              "commands": 333,
+              "collisions": 115,
+              "later": 225,
+              "detours": 119,
+              "stale_detours": 3,
+              "cpu": 0.013596093000000309
+            },
+            "local": {
+              "success": 56,
+              "checks": 104,
+              "rebuilds": 84,
+              "commands": 301,
+              "collisions": 83,
+              "later": 193,
+              "detours": 48,
+              "stale_detours": 5,
+              "cpu": 0.009271242999998819
+            }
+          }
+        },
+        {
+          "walls": [
+            9,
+            27,
+            42,
+            44,
+            51
+          ],
+          "fixed": [
+            [
+              7,
+              17
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              58,
+              59
+            ]
+          ],
+          "temporary": [
+            [
+              1,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              54,
+              55
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 46,
+              "checks": 0,
+              "rebuilds": 124,
+              "commands": 364,
+              "collisions": 124,
+              "later": 254,
+              "detours": 100,
+              "stale_detours": 0,
+              "cpu": 0.013888058000000925
+            },
+            "expire": {
+              "success": 35,
+              "checks": 0,
+              "rebuilds": 215,
+              "commands": 394,
+              "collisions": 167,
+              "later": 284,
+              "detours": 192,
+              "stale_detours": 0,
+              "cpu": 0.018985846999999723
+            },
+            "local": {
+              "success": 46,
+              "checks": 176,
+              "rebuilds": 124,
+              "commands": 364,
+              "collisions": 124,
+              "later": 254,
+              "detours": 100,
+              "stale_detours": 0,
+              "cpu": 0.01387215300000122
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 58,
+              "commands": 251,
+              "collisions": 58,
+              "later": 141,
+              "detours": 30,
+              "stale_detours": 25,
+              "cpu": 0.006988885000000167
+            },
+            "expire": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 96,
+              "commands": 248,
+              "collisions": 58,
+              "later": 138,
+              "detours": 28,
+              "stale_detours": 16,
+              "cpu": 0.007833663000001323
+            },
+            "local": {
+              "success": 56,
+              "checks": 57,
+              "rebuilds": 57,
+              "commands": 233,
+              "collisions": 53,
+              "later": 123,
+              "detours": 19,
+              "stale_detours": 11,
+              "cpu": 0.0058599739999998235
+            }
+          }
+        },
+        {
+          "walls": [
+            11,
+            17,
+            34,
+            52,
+            59
+          ],
+          "fixed": [
+            [
+              14,
+              15
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              48,
+              58
+            ],
+            [
+              53,
+              54
+            ]
+          ],
+          "temporary": [
+            [
+              0,
+              10
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              47,
+              48
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 46,
+              "checks": 0,
+              "rebuilds": 121,
+              "commands": 367,
+              "collisions": 127,
+              "later": 259,
+              "detours": 109,
+              "stale_detours": 0,
+              "cpu": 0.013596202000000446
+            },
+            "expire": {
+              "success": 38,
+              "checks": 0,
+              "rebuilds": 212,
+              "commands": 386,
+              "collisions": 167,
+              "later": 278,
+              "detours": 184,
+              "stale_detours": 0,
+              "cpu": 0.018109111999999428
+            },
+            "local": {
+              "success": 46,
+              "checks": 167,
+              "rebuilds": 121,
+              "commands": 367,
+              "collisions": 127,
+              "later": 259,
+              "detours": 109,
+              "stale_detours": 0,
+              "cpu": 0.013674568999999082
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 71,
+              "commands": 275,
+              "collisions": 71,
+              "later": 167,
+              "detours": 42,
+              "stale_detours": 30,
+              "cpu": 0.008399125000000396
+            },
+            "expire": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 119,
+              "commands": 272,
+              "collisions": 72,
+              "later": 164,
+              "detours": 41,
+              "stale_detours": 14,
+              "cpu": 0.009172877000001023
+            },
+            "local": {
+              "success": 56,
+              "checks": 80,
+              "rebuilds": 67,
+              "commands": 248,
+              "collisions": 66,
+              "later": 140,
+              "detours": 24,
+              "stale_detours": 7,
+              "cpu": 0.007173801000000424
+            }
+          }
+        }
+      ],
+      "evaluation_cpu": 0.5895014080000003
+    },
+    {
+      "seed": 409,
+      "steps": 500,
+      "cpu": 0.8200171899999997,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0636409521102905
+      },
+      "maps": [
+        {
+          "walls": [
+            7,
+            15,
+            40,
+            43,
+            44
+          ],
+          "fixed": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              23,
+              24
+            ]
+          ],
+          "temporary": [
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              52,
+              53
+            ],
+            [
+              58,
+              59
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 40,
+              "checks": 0,
+              "rebuilds": 154,
+              "commands": 397,
+              "collisions": 160,
+              "later": 291,
+              "detours": 137,
+              "stale_detours": 0,
+              "cpu": 0.017347538000000995
+            },
+            "expire": {
+              "success": 32,
+              "checks": 0,
+              "rebuilds": 279,
+              "commands": 421,
+              "collisions": 198,
+              "later": 315,
+              "detours": 232,
+              "stale_detours": 0,
+              "cpu": 0.023855336999998755
+            },
+            "local": {
+              "success": 40,
+              "checks": 208,
+              "rebuilds": 154,
+              "commands": 397,
+              "collisions": 160,
+              "later": 291,
+              "detours": 137,
+              "stale_detours": 0,
+              "cpu": 0.017291072999999102
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 80,
+              "commands": 277,
+              "collisions": 80,
+              "later": 171,
+              "detours": 43,
+              "stale_detours": 40,
+              "cpu": 0.009373245000000807
+            },
+            "expire": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 132,
+              "commands": 266,
+              "collisions": 75,
+              "later": 160,
+              "detours": 32,
+              "stale_detours": 18,
+              "cpu": 0.010120659000000032
+            },
+            "local": {
+              "success": 56,
+              "checks": 81,
+              "rebuilds": 73,
+              "commands": 237,
+              "collisions": 73,
+              "later": 131,
+              "detours": 15,
+              "stale_detours": 1,
+              "cpu": 0.007138808000000552
+            }
+          }
+        },
+        {
+          "walls": [
+            7,
+            19,
+            23,
+            39,
+            41
+          ],
+          "fixed": [
+            [
+              10,
+              20
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              50,
+              51
+            ]
+          ],
+          "temporary": [
+            [
+              0,
+              10
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              45,
+              55
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 52,
+              "checks": 0,
+              "rebuilds": 140,
+              "commands": 380,
+              "collisions": 142,
+              "later": 272,
+              "detours": 97,
+              "stale_detours": 0,
+              "cpu": 0.016703008000000352
+            },
+            "expire": {
+              "success": 32,
+              "checks": 0,
+              "rebuilds": 240,
+              "commands": 427,
+              "collisions": 187,
+              "later": 319,
+              "detours": 232,
+              "stale_detours": 0,
+              "cpu": 0.021299260999999348
+            },
+            "local": {
+              "success": 52,
+              "checks": 200,
+              "rebuilds": 140,
+              "commands": 380,
+              "collisions": 142,
+              "later": 272,
+              "detours": 97,
+              "stale_detours": 0,
+              "cpu": 0.015460879000000816
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 80,
+              "commands": 308,
+              "collisions": 80,
+              "later": 200,
+              "detours": 57,
+              "stale_detours": 22,
+              "cpu": 0.009438934000000287
+            },
+            "expire": {
+              "success": 45,
+              "checks": 0,
+              "rebuilds": 146,
+              "commands": 337,
+              "collisions": 108,
+              "later": 229,
+              "detours": 121,
+              "stale_detours": 12,
+              "cpu": 0.012243068000000079
+            },
+            "local": {
+              "success": 56,
+              "checks": 92,
+              "rebuilds": 78,
+              "commands": 289,
+              "collisions": 78,
+              "later": 181,
+              "detours": 44,
+              "stale_detours": 0,
+              "cpu": 0.008414328000000637
+            }
+          }
+        },
+        {
+          "walls": [
+            5,
+            18,
+            19,
+            29,
+            36
+          ],
+          "fixed": [
+            [
+              12,
+              22
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              55,
+              56
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "temporary": [
+            [
+              15,
+              16
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              48,
+              49
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 43,
+              "checks": 0,
+              "rebuilds": 138,
+              "commands": 394,
+              "collisions": 142,
+              "later": 288,
+              "detours": 133,
+              "stale_detours": 0,
+              "cpu": 0.015774556000000217
+            },
+            "expire": {
+              "success": 28,
+              "checks": 0,
+              "rebuilds": 287,
+              "commands": 445,
+              "collisions": 222,
+              "later": 339,
+              "detours": 240,
+              "stale_detours": 0,
+              "cpu": 0.024887923999999728
+            },
+            "local": {
+              "success": 43,
+              "checks": 209,
+              "rebuilds": 138,
+              "commands": 394,
+              "collisions": 142,
+              "later": 288,
+              "detours": 133,
+              "stale_detours": 0,
+              "cpu": 0.015767094999999287
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 64,
+              "commands": 269,
+              "collisions": 64,
+              "later": 163,
+              "detours": 33,
+              "stale_detours": 30,
+              "cpu": 0.007799673000000951
+            },
+            "expire": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 123,
+              "commands": 276,
+              "collisions": 67,
+              "later": 170,
+              "detours": 39,
+              "stale_detours": 25,
+              "cpu": 0.009155189999999536
+            },
+            "local": {
+              "success": 56,
+              "checks": 67,
+              "rebuilds": 58,
+              "commands": 240,
+              "collisions": 58,
+              "later": 134,
+              "detours": 14,
+              "stale_detours": 0,
+              "cpu": 0.005713165999999603
+            }
+          }
+        },
+        {
+          "walls": [
+            5,
+            20,
+            44,
+            50,
+            54
+          ],
+          "fixed": [
+            [
+              1,
+              2
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              51,
+              52
+            ]
+          ],
+          "temporary": [
+            [
+              1,
+              11
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              52,
+              53
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 40,
+              "checks": 0,
+              "rebuilds": 143,
+              "commands": 398,
+              "collisions": 147,
+              "later": 292,
+              "detours": 130,
+              "stale_detours": 0,
+              "cpu": 0.016367388999999122
+            },
+            "expire": {
+              "success": 31,
+              "checks": 0,
+              "rebuilds": 240,
+              "commands": 428,
+              "collisions": 195,
+              "later": 322,
+              "detours": 226,
+              "stale_detours": 0,
+              "cpu": 0.021611076000001006
+            },
+            "local": {
+              "success": 40,
+              "checks": 223,
+              "rebuilds": 143,
+              "commands": 398,
+              "collisions": 147,
+              "later": 292,
+              "detours": 130,
+              "stale_detours": 0,
+              "cpu": 0.016074783000000537
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 55,
+              "checks": 0,
+              "rebuilds": 80,
+              "commands": 293,
+              "collisions": 81,
+              "later": 187,
+              "detours": 59,
+              "stale_detours": 48,
+              "cpu": 0.00957332299999969
+            },
+            "expire": {
+              "success": 48,
+              "checks": 0,
+              "rebuilds": 143,
+              "commands": 303,
+              "collisions": 98,
+              "later": 197,
+              "detours": 100,
+              "stale_detours": 24,
+              "cpu": 0.01211869299999968
+            },
+            "local": {
+              "success": 56,
+              "checks": 92,
+              "rebuilds": 80,
+              "commands": 257,
+              "collisions": 77,
+              "later": 151,
+              "detours": 31,
+              "stale_detours": 3,
+              "cpu": 0.007757899999999651
+            }
+          }
+        },
+        {
+          "walls": [
+            24,
+            38,
+            44,
+            54,
+            55
+          ],
+          "fixed": [
+            [
+              0,
+              1
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              42,
+              52
+            ]
+          ],
+          "temporary": [
+            [
+              11,
+              21
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              51,
+              52
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 37,
+              "checks": 0,
+              "rebuilds": 161,
+              "commands": 428,
+              "collisions": 170,
+              "later": 322,
+              "detours": 167,
+              "stale_detours": 0,
+              "cpu": 0.018457911000000493
+            },
+            "expire": {
+              "success": 23,
+              "checks": 0,
+              "rebuilds": 309,
+              "commands": 476,
+              "collisions": 264,
+              "later": 370,
+              "detours": 293,
+              "stale_detours": 0,
+              "cpu": 0.027782353999999287
+            },
+            "local": {
+              "success": 37,
+              "checks": 253,
+              "rebuilds": 161,
+              "commands": 428,
+              "collisions": 170,
+              "later": 322,
+              "detours": 167,
+              "stale_detours": 0,
+              "cpu": 0.018080148000001017
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 94,
+              "commands": 325,
+              "collisions": 94,
+              "later": 219,
+              "detours": 88,
+              "stale_detours": 48,
+              "cpu": 0.010926147999999358
+            },
+            "expire": {
+              "success": 41,
+              "checks": 0,
+              "rebuilds": 185,
+              "commands": 350,
+              "collisions": 131,
+              "later": 244,
+              "detours": 156,
+              "stale_detours": 20,
+              "cpu": 0.016214360000001093
+            },
+            "local": {
+              "success": 55,
+              "checks": 108,
+              "rebuilds": 87,
+              "commands": 290,
+              "collisions": 87,
+              "later": 184,
+              "detours": 62,
+              "stale_detours": 6,
+              "cpu": 0.009451591000001258
+            }
+          }
+        },
+        {
+          "walls": [
+            1,
+            8,
+            18,
+            34,
+            57
+          ],
+          "fixed": [
+            [
+              2,
+              12
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              47,
+              48
+            ]
+          ],
+          "temporary": [
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              14,
+              24
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              29,
+              39
+            ],
+            [
+              44,
+              54
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 44,
+              "checks": 0,
+              "rebuilds": 104,
+              "commands": 328,
+              "collisions": 106,
+              "later": 224,
+              "detours": 105,
+              "stale_detours": 0,
+              "cpu": 0.01201873400000153
+            },
+            "expire": {
+              "success": 39,
+              "checks": 0,
+              "rebuilds": 191,
+              "commands": 346,
+              "collisions": 137,
+              "later": 242,
+              "detours": 141,
+              "stale_detours": 0,
+              "cpu": 0.016636799999998786
+            },
+            "local": {
+              "success": 44,
+              "checks": 137,
+              "rebuilds": 104,
+              "commands": 328,
+              "collisions": 106,
+              "later": 224,
+              "detours": 105,
+              "stale_detours": 0,
+              "cpu": 0.012012614999999727
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 54,
+              "commands": 242,
+              "collisions": 54,
+              "later": 138,
+              "detours": 28,
+              "stale_detours": 10,
+              "cpu": 0.006674245999999329
+            },
+            "expire": {
+              "success": 53,
+              "checks": 0,
+              "rebuilds": 105,
+              "commands": 253,
+              "collisions": 65,
+              "later": 149,
+              "detours": 49,
+              "stale_detours": 6,
+              "cpu": 0.008574075999998598
+            },
+            "local": {
+              "success": 56,
+              "checks": 62,
+              "rebuilds": 54,
+              "commands": 233,
+              "collisions": 53,
+              "later": 129,
+              "detours": 22,
+              "stale_detours": 1,
+              "cpu": 0.006222003999999615
+            }
+          }
+        },
+        {
+          "walls": [
+            4,
+            25,
+            32,
+            36,
+            44
+          ],
+          "fixed": [
+            [
+              9,
+              19
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              41,
+              42
+            ]
+          ],
+          "temporary": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              46,
+              56
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 44,
+              "checks": 0,
+              "rebuilds": 141,
+              "commands": 409,
+              "collisions": 148,
+              "later": 301,
+              "detours": 126,
+              "stale_detours": 0,
+              "cpu": 0.015854534999999004
+            },
+            "expire": {
+              "success": 34,
+              "checks": 0,
+              "rebuilds": 244,
+              "commands": 430,
+              "collisions": 197,
+              "later": 322,
+              "detours": 206,
+              "stale_detours": 0,
+              "cpu": 0.0212566479999996
+            },
+            "local": {
+              "success": 44,
+              "checks": 211,
+              "rebuilds": 141,
+              "commands": 409,
+              "collisions": 148,
+              "later": 301,
+              "detours": 126,
+              "stale_detours": 0,
+              "cpu": 0.015607366999999428
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 54,
+              "checks": 0,
+              "rebuilds": 99,
+              "commands": 332,
+              "collisions": 99,
+              "later": 224,
+              "detours": 72,
+              "stale_detours": 48,
+              "cpu": 0.01125964400000079
+            },
+            "expire": {
+              "success": 52,
+              "checks": 0,
+              "rebuilds": 166,
+              "commands": 323,
+              "collisions": 101,
+              "later": 215,
+              "detours": 75,
+              "stale_detours": 19,
+              "cpu": 0.013056027999999387
+            },
+            "local": {
+              "success": 55,
+              "checks": 105,
+              "rebuilds": 90,
+              "commands": 306,
+              "collisions": 90,
+              "later": 198,
+              "detours": 51,
+              "stale_detours": 9,
+              "cpu": 0.009576216999999332
+            }
+          }
+        },
+        {
+          "walls": [
+            3,
+            7,
+            11,
+            22,
+            41
+          ],
+          "fixed": [
+            [
+              1,
+              2
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              45,
+              55
+            ]
+          ],
+          "temporary": [
+            [
+              15,
+              25
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "static": {
+            "permanent": {
+              "success": 53,
+              "checks": 0,
+              "rebuilds": 100,
+              "commands": 322,
+              "collisions": 100,
+              "later": 218,
+              "detours": 80,
+              "stale_detours": 0,
+              "cpu": 0.01172182200000016
+            },
+            "expire": {
+              "success": 42,
+              "checks": 0,
+              "rebuilds": 206,
+              "commands": 349,
+              "collisions": 150,
+              "later": 245,
+              "detours": 148,
+              "stale_detours": 0,
+              "cpu": 0.017198805999999678
+            },
+            "local": {
+              "success": 53,
+              "checks": 153,
+              "rebuilds": 100,
+              "commands": 322,
+              "collisions": 100,
+              "later": 218,
+              "detours": 80,
+              "stale_detours": 0,
+              "cpu": 0.011201867999998782
+            }
+          },
+          "dynamic": {
+            "permanent": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 48,
+              "commands": 227,
+              "collisions": 48,
+              "later": 123,
+              "detours": 27,
+              "stale_detours": 25,
+              "cpu": 0.006085020000000441
+            },
+            "expire": {
+              "success": 56,
+              "checks": 0,
+              "rebuilds": 85,
+              "commands": 222,
+              "collisions": 47,
+              "later": 118,
+              "detours": 23,
+              "stale_detours": 21,
+              "cpu": 0.006945350999998823
+            },
+            "local": {
+              "success": 56,
+              "checks": 51,
+              "rebuilds": 43,
+              "commands": 190,
+              "collisions": 42,
+              "later": 86,
+              "detours": 3,
+              "stale_detours": 0,
+              "cpu": 0.003857042000001698
+            }
+          }
+        }
+      ],
+      "evaluation_cpu": 0.7138835429999997
+    }
+  ]
+}

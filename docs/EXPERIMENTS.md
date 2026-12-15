@@ -1977,3 +1977,87 @@ E4m : combiner passages et cases sur une même carte, introduire des
 blocages temporaires et comparer mémoire permanente, expiration et
 réouverture sur observation. Mesurer les faux détours, le temps de
 recalcul et la réussite avant de réintroduire les commandes sonores.
+
+## E4m et E4n — passages temporaires sur cartes mixtes
+
+Base d22d9ae, Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Commandes dans
+le README, hypothèses dans RESEARCH.md, mesures par carte dans
+reports/e4m.json et e4n.json. Chaque expérience comprend cinq graines,
+huit cartes connexes par graine et 56 couples de positions réservées
+par carte, soit 2 240 trajets appariés par condition. Moyennes et écarts
+types entre graines. Les 60 codes restent distincts après 500 pas E3d
+fin par graine (1 288 paramètres actifs, gelés pendant la navigation).
+
+Chaque carte comporte cinq cases bloquées et 18 passages fermés. Dans
+la variante dynamique, douze de ces passages rouvrent après la deuxième
+commande de chaque trajet. Le navigateur ignore la carte et le calendrier.
+Il reçoit des positions et commandes exactes. La mémoire des passages
+bloqués repart de zéro pour chaque trajet de douze commandes maximum.
+La recherche, l'inférence des blocages et les règles de mémoire sont
+programmées. Les contrôles locaux accèdent à une information supplémentaire
+sur les seuls passages mémorisés adjacents à la position actuelle.
+
+### E4m — graines 405 à 409
+
+| Mémoire | Succès statique | Succès dynamique | Commandes en dynamique | Contrôles en dynamique |
+|---|---:|---:|---:|---:|
+| Permanente | 83,53 ± 5,90 % | 97,50 ± 1,92 % | 10 832 | 0 |
+| Oubli après deux commandes supplémentaires | 66,43 ± 6,38 % | 89,20 ± 2,63 % | 11 193 | 0 |
+| Vérification locale exacte | 83,53 ± 5,90 % | 98,08 ± 1,92 % | 9 935 | 3 177 |
+
+En statique, l'expiration augmente les commandes bloquées de 4 533 à
+6 250. En dynamique, la vérification locale gagne 13 arrivées, soit
+0,58 point, sous le seuil de deux. Une décision sous-optimale après
+réouverture ne réduit pas le nombre minimal de commandes restant dans
+le graphe réel. Cette mesure inclut les blocages. Elle passe de 2 059
+sur 6 606 décisions à 1 430 sur 5 709 (31,17 % à 25,05 %). Le critère
+de réduction de moitié échoue. Les décisions sous-optimales avec au
+moins un souvenir périmé passent de 1 195 à 217. Cette coïncidence
+ne prouve pas que le souvenir cause le détour.
+
+Une première version du capteur consultait toujours l'extrémité de
+plus petit indice. Depuis une case occupée, elle pouvait signaler
+une ouverture fictive. Le contrôle exige désormais un passage dans
+les deux sens. Essais rejoués après correction et test dédié ajouté.
+
+### E4n — graines 410 à 414
+
+Le capteur inverse sa réponse avec probabilité 0,1. Après une réponse
+positive seulement, demander une seconde lecture au même instant.
+Les tirages sont appariés par trajet, commande et passage. Le contrôle
+répété réutilise la même réponse. Une fausse réouverture est la suppression
+d'un souvenir de blocage alors que le passage reste fermé.
+
+| Mémoire en dynamique | Arrivées | Fausses réouvertures | Vraies réouvertures | Lectures |
+|---|---:|---:|---:|---:|
+| Permanente | 97,41 ± 2,13 % | 0 | 0 | 0 |
+| Lecture unique | 98,13 ± 1,64 % | 240 | 496 | 2 893 |
+| Confirmation indépendante | 98,66 ± 1,27 % | 19 | 444 | 3 416 |
+| Réponse répétée | 98,13 ± 1,64 % | 240 | 496 | 3 629 |
+
+La double lecture indépendante réduit les fausses réouvertures de
+92,1 % face à la lecture unique, avec moins de vraies réouvertures
+enregistrées. Ces comptes dépendent des chemins parcourus. Le gain
+d'arrivée représente 12 trajets sur 2 240 face à la lecture unique.
+En statique, les succès passent de 84,91 % en mémoire permanente à
+83,66 % en lecture unique et 84,82 % avec confirmation indépendante.
+Les deux critères passent en moyenne. En dynamique, la confirmation
+demande 9 331 commandes contre 10 014 en mémoire permanente (−6,82 %).
+
+### Coût et suite
+
+Les lectures sont gratuites dans le plafond de douze commandes. Si
+elles coûtaient chacune 0,20 commande, les 3 416 lectures absorberaient
+les 683 commandes économisées face à la mémoire permanente sur ces
+trajets. Ce calcul a posteriori ne simule pas de limite commune.
+Temps CPU de navigation dynamique par trajet en E4n, incluant la
+simulation et les recalculs : 136,5 µs en mémoire permanente, 125,8 µs
+en lecture unique, 128,1 µs avec confirmation indépendante. Secondes
+CPU moyennes par graine, entraînement puis évaluation : E4m 0,873 et
+0,652, E4n 0,890 et 0,743.
+
+143 tests locaux réussis. E4m et E4n reproduits hors chronométrage.
+E4o : imposer un budget partagé et réserver les confirmations aux
+passages dont la réouverture raccourcirait un trajet. Varier le moment
+de réouverture et la corrélation des erreurs avant de réintroduire
+les commandes sonores.
