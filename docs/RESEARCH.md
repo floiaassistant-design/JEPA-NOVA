@@ -567,3 +567,46 @@ inversion, et inversion de la fiabilité de C seule, invisible dans A/B.
 Critère exploratoire : sur chaque graine la correction améliore le score
 estimé en inversion complète et ne perd pas plus d'un point en régime
 stable. Le mode de changement possible est explicitement fourni.
+
+## E2n — protocole avant essais, 15 décembre 2026
+
+Graines 240 à 244, monde E1d mixte figé, 500 pas. Reprendre les
+substitutions E2l mais isoler la surveillance sur trois sources initialement
+indépendantes à 10 % d'erreurs chacune. Calibrer leurs trois désaccords
+sur 1536 épisodes d'apprentissage (4608 consultations). Mélanger les
+6144 épisodes réservés et former huit blocs de 768. Dans chaque bloc,
+384 épisodes de surveillance sans étiquettes puis 384 requêtes distinctes
+avec une réponse par requête. Pas d'utilisation des résultats futurs.
+
+Comparer AB seule, rotation AB/AC/BC (384 paires chacune des deux
+politiques par bloc), rotation réduite (192 paires). Alerte si la hausse
+maximale du désaccord dépasse 10 points. En rotation isoler la source
+commune aux deux paires ayant le plus augmenté et consulter les deux
+autres à tour de rôle. Avec AB seule, basculer sur C lors d'une alerte
+puisque A et B restent indissociables. Sans alerte, tourner entre les
+trois sources. Recalcul à chaque bloc sans mémoire. Mesurer aussi la
+précision sans surveillance.
+
+Deux blocs stables, puis dégrader A, B ou C de 10 à 40 % d'erreurs,
+brusquement ou par incréments de cinq points. Témoins : stabilité
+et choc partagé à partir du bloc 3 (30 % de substitutions communes
+aux trois sources, sinon erreurs indépendantes habituelles). Critère :
+en moyenne sur les six dégradations isolées et les six blocs affectés,
+la rotation complète doit dépasser AB en précision de réponse sur
+chaque graine, avec au plus 5 % de fausses alertes sur les blocs du
+témoin stable. Comparer détection, identification et budget réduit.
+Les observations simulées sont préproduites pour apparier les stratégies.
+
+### E2n bis — après l'échec sur les erreurs communes
+
+Graines 245 à 249. Refaire la comparaison et vérifier si la rotation
+réduite reste à moins d'un point de la rotation complète en moyenne sur
+les dégradations isolées. Ajouter un diagnostic de référence au budget
+réduit : vérifier les 24 premières réponses individuelles des 192 paires
+(une par paire, sources équilibrées) à partir des cibles du simulateur,
+sans consulter les requêtes à évaluer. Seuil fixé à 6 erreurs sur 24.
+Comparer au signal de hausse des désaccords seul sur le choc partagé et
+le témoin stable. Critère : au moins 80 % des blocs affectés signalés et
+au plus 10 % de fausses alertes stables sur les cinq graines cumulées.
+Diagnostic uniquement, aucune correction de réponse. Les cibles supposées
+fiables ont un coût distinct. Pas de généralisation hors simulateur.
