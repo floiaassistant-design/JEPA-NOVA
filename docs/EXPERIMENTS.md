@@ -918,3 +918,63 @@ E2n : comparer à budget égal une surveillance tournante des trois paires
 et une surveillance A/B seule. Tester les changements isolés de chaque
 source et les dégradations graduelles. Séparer coût de calibrage et coût
 de surveillance. Préserver une géométrie indépendante avant validation.
+
+## 15 décembre 2026 — E2n, surveillance tournante
+
+Code d86ce33b4d3bcc3112541a461702c94338c353c3. Python 3.12.16, PyTorch 2.15.0+cpu, AMD EPYC
+9V74 virtualisé, un fil. Monde mixte E1d, 896 paramètres, 500 pas,
+2016 codes distincts sur les dix graines. Protocole dans RESEARCH.md.
+Précisions de direction en %, moyennes et écarts-types échantillonnaux
+entre graines. Les scénarios partagent les mêmes tirages par graine.
+
+### Dégradation isolée — graines 240 à 244
+
+[Rapport](../reports/e2n.json). Chaque colonne de dégradation agrège les
+trois sources et les six blocs affectés, 384 requêtes distinctes des
+épisodes de surveillance par bloc. Les sources sont simulées et chacune
+illustre les trois autres verbes. Les alertes ne consultent aucune cible.
+
+| Politique | Paires par bloc | Brusque | Progressive | Ensemble |
+|---|---:|---:|---:|---:|
+| Aucune | 0 | 80,20 | 84,33 | 82,26 ± 0,90 |
+| AB fixe | 384 | 86,62 | 87,73 | 87,17 ± 0,67 |
+| Rotation | 384 | 89,92 | 89,49 | 89,71 ± 0,39 |
+| Rotation réduite | 192 | 89,92 | 89,41 | 89,67 ± 0,34 |
+
+La rotation complète dépasse AB sur chaque graine et ne déclenche aucune
+fausse alerte sur 40 blocs stables. Elle identifie la source dégradée
+sur 100 % des blocs brusques et 75,56 % des blocs progressifs. AB peut
+se replier sur C mais ne distingue pas A de B. Sur le choc partagé, les
+quatre politiques donnent 63,09 % de bonnes réponses sans détection.
+Le détecteur ne surveille que les hausses de désaccord.
+
+### Vérification indépendante des paramètres sur de nouvelles graines
+
+[Rapport complémentaire](../reports/e2n-reference.json), graines 245 à 249,
+même simulateur. Sur les dégradations isolées, AB atteint 87,16 ± 0,53 %,
+la rotation 89,64 ± 0,65 % et sa version réduite 89,61 ± 0,68 %.
+L'écart moyen reste sous un point. La version réduite signale toutefois
+3 des 40 blocs stables contre 0 pour la complète. Sur les erreurs
+communes, la version réduite seule ne signale aucun des 30 blocs affectés.
+Avec 24 références par bloc et alerte dès six erreurs, le diagnostic
+supplémentaire en signale 28 sur 30, avec 0 fausse alerte sur 40 blocs
+stables. Ces références sont supposées exactes. Elles ne servent ni à
+désigner une source fiable ni à corriger les réponses. La précision sur
+le choc partagé reste à 63,23 %. Les mesures ne valident pas le dispositif
+sur des données réelles.
+
+### Coûts et reprise
+
+Calibrage commun de 4608 consultations par graine, puis 768 ou 384
+consultations de surveillance et 384 consultations de réponse par bloc.
+Le contrôle étiqueté vérifie 24 réponses déjà collectées. Le budget
+de surveillance diminue de moitié et le total hors calibrage d'un tiers.
+Ces budgets sont simulés. Le programme précalcule les scénarios. Temps
+CPU moyens monde / calibrage / simulation, respectivement 1,107 / 0,010 /
+0,063 s pour la première série et 1,073 / 0,011 / 0,060 s pour la seconde.
+
+83 tests locaux réussis et scores E2n reproduits hors temps. E2o :
+comparer des références rares et imparfaites, distinguer les alertes
+des politiques d'abstention et chiffrer la couverture. Revenir ensuite
+aux représentations multimodales sur une géométrie différente, en
+préservant un environnement indépendant pour la validation finale.

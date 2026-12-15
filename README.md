@@ -132,3 +132,12 @@ taux d'abstention et les limites.
 - `python reliability.py --drift > results-drift.json` teste une inversion des contextes et le changement isolé d'une source. [Mesures complémentaires](reports/e2m-drift.json).
 
 Les sources et leurs changements sont simulés. Le détecteur ne surveille que les désaccords de A et B.
+
+## E2n — surveillance de trois sources
+
+- `python monitoring.py > results-e2n.json` compare une paire fixe et deux budgets de rotation. [Résultats E2n](reports/e2n.json).
+- `python monitoring.py --reference > results-reference.json` évalue sur cinq autres graines un contrôle de 24 réponses connues par bloc. [Résultats complémentaires](reports/e2n-reference.json).
+
+Une erreur commune peut passer inaperçue quand les sources restent d'accord.
+Les références fiables sont fournies par le simulateur et servent à donner
+l'alerte uniquement.
