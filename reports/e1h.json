@@ -1,0 +1,1112 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "sklearn": "1.8.0",
+  "runs": [
+    {
+      "seed": 425,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 1.9471324799999996,
+      "evaluation_cpu": 1.1412311070000003,
+      "results": [
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.13671875,
+                "object": 0.55078125,
+                "direction": 0.23828125,
+                "static_mse": 0.00038978352677077055,
+                "moving_mse": 0.013060227036476135
+              },
+              "global_move": {
+                "joint": 0.4453125,
+                "object": 0.4453125,
+                "direction": 1.0,
+                "static_mse": 0.0016367117641493678,
+                "moving_mse": 0.0004032727738376707
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 7.109674334060401e-05,
+                "moving_mse": 0.00038608547765761614
+              },
+              "cpu": 0.47654495299999944
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.09765625,
+                "object": 0.45703125,
+                "direction": 0.25390625,
+                "static_mse": 3.4787561162374914e-05,
+                "moving_mse": 0.011599265970289707
+              },
+              "global_move": {
+                "joint": 0.546875,
+                "object": 0.546875,
+                "direction": 0.97265625,
+                "static_mse": 0.0011559384874999523,
+                "moving_mse": 0.00042705165105871856
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.3889804904465564e-05,
+                "moving_mse": 0.00010043678776128218
+              },
+              "cpu": 0.039137590000000166
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.11328125,
+                "object": 0.51171875,
+                "direction": 0.20703125,
+                "static_mse": 0.000354620220605284,
+                "moving_mse": 0.0078090643510222435
+              },
+              "global_move": {
+                "joint": 0.4609375,
+                "object": 0.4609375,
+                "direction": 0.99609375,
+                "static_mse": 0.0014472376788035035,
+                "moving_mse": 0.0005666480865329504
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00012131798575865105,
+                "moving_mse": 0.00024150271201506257
+              },
+              "cpu": 0.11878579399999989
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.14453125,
+                "object": 0.47265625,
+                "direction": 0.26171875,
+                "static_mse": 3.112794365733862e-05,
+                "moving_mse": 0.0035946378484368324
+              },
+              "global_move": {
+                "joint": 0.484375,
+                "object": 0.4921875,
+                "direction": 0.96875,
+                "static_mse": 0.0006402567378245294,
+                "moving_mse": 0.0003450809745118022
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.815566429286264e-05,
+                "moving_mse": 2.7248683181824163e-05
+              },
+              "cpu": 0.03800282999999993
+            }
+          }
+        ],
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.14453125,
+                "object": 0.5625,
+                "direction": 0.25390625,
+                "static_mse": 0.0006352915079332888,
+                "moving_mse": 0.012788287363946438
+              },
+              "global_move": {
+                "joint": 0.45703125,
+                "object": 0.4609375,
+                "direction": 0.99609375,
+                "static_mse": 0.00171943090390414,
+                "moving_mse": 0.0014451890019699931
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.0007986591081134975,
+                "moving_mse": 0.003434513695538044
+              },
+              "cpu": 0.12017166700000015
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.12890625,
+                "object": 0.484375,
+                "direction": 0.2578125,
+                "static_mse": 8.35042301332578e-05,
+                "moving_mse": 0.011523041874170303
+              },
+              "global_move": {
+                "joint": 0.53515625,
+                "object": 0.53515625,
+                "direction": 0.95703125,
+                "static_mse": 0.0011605287436395884,
+                "moving_mse": 0.0008527482859790325
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00015335367061197758,
+                "moving_mse": 0.0010546981357038021
+              },
+              "cpu": 0.03895571899999961
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.14453125,
+                "object": 0.546875,
+                "direction": 0.2578125,
+                "static_mse": 0.0007662341231480241,
+                "moving_mse": 0.0073852697387337685
+              },
+              "global_move": {
+                "joint": 0.453125,
+                "object": 0.45703125,
+                "direction": 0.984375,
+                "static_mse": 0.0016262097051367164,
+                "moving_mse": 0.0012533171102404594
+              },
+              "local": {
+                "joint": 0.99609375,
+                "object": 1.0,
+                "direction": 0.99609375,
+                "static_mse": 0.001259818789549172,
+                "moving_mse": 0.0021294481121003628
+              },
+              "cpu": 0.11987761899999949
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.109375,
+                "object": 0.4921875,
+                "direction": 0.2265625,
+                "static_mse": 0.00011143591837026179,
+                "moving_mse": 0.003570315893739462
+              },
+              "global_move": {
+                "joint": 0.5,
+                "object": 0.51171875,
+                "direction": 0.95703125,
+                "static_mse": 0.0006889463984407485,
+                "moving_mse": 0.00046896698768250644
+              },
+              "local": {
+                "joint": 0.99609375,
+                "object": 1.0,
+                "direction": 0.99609375,
+                "static_mse": 0.000237523257965222,
+                "moving_mse": 0.00031763105653226376
+              },
+              "cpu": 0.04140539600000004
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "seed": 426,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 1.8855856479999993,
+      "evaluation_cpu": 0.9576844840000014,
+      "results": [
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.12890625,
+                "object": 0.50390625,
+                "direction": 0.24609375,
+                "static_mse": 0.00023041560780256987,
+                "moving_mse": 0.014599895104765892
+              },
+              "global_move": {
+                "joint": 0.52734375,
+                "object": 0.52734375,
+                "direction": 1.0,
+                "static_mse": 0.0015929753426462412,
+                "moving_mse": 0.00045492153731174767
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00011609653302002698,
+                "moving_mse": 0.0005236275028437376
+              },
+              "cpu": 0.3132205170000013
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.13671875,
+                "object": 0.53125,
+                "direction": 0.23828125,
+                "static_mse": 3.350908446009271e-05,
+                "moving_mse": 0.011405767872929573
+              },
+              "global_move": {
+                "joint": 0.47265625,
+                "object": 0.4765625,
+                "direction": 0.984375,
+                "static_mse": 0.0011731244157999754,
+                "moving_mse": 0.00033628143137320876
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.3915075214754324e-05,
+                "moving_mse": 0.0001058748530340381
+              },
+              "cpu": 0.038765806999998986
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.12109375,
+                "object": 0.45703125,
+                "direction": 0.26171875,
+                "static_mse": 0.00020440123626030982,
+                "moving_mse": 0.009915332309901714
+              },
+              "global_move": {
+                "joint": 0.515625,
+                "object": 0.515625,
+                "direction": 1.0,
+                "static_mse": 0.0013113650493323803,
+                "moving_mse": 0.0005525386659428477
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00012906485062558204,
+                "moving_mse": 0.0003203741798643023
+              },
+              "cpu": 0.17348808700000085
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.140625,
+                "object": 0.515625,
+                "direction": 0.26171875,
+                "static_mse": 2.9763716156594455e-05,
+                "moving_mse": 0.0035458519123494625
+              },
+              "global_move": {
+                "joint": 0.515625,
+                "object": 0.53515625,
+                "direction": 0.953125,
+                "static_mse": 0.0006344926077872515,
+                "moving_mse": 0.0004238635010551661
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.819464159780182e-05,
+                "moving_mse": 2.8986720280954614e-05
+              },
+              "cpu": 0.03772084000000042
+            }
+          }
+        ],
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.1171875,
+                "object": 0.47265625,
+                "direction": 0.25,
+                "static_mse": 0.0007151208119466901,
+                "moving_mse": 0.013516269624233246
+              },
+              "global_move": {
+                "joint": 0.49609375,
+                "object": 0.49609375,
+                "direction": 0.98828125,
+                "static_mse": 0.0016994959441944957,
+                "moving_mse": 0.0017379726050421596
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.0012890978250652552,
+                "moving_mse": 0.003924576099961996
+              },
+              "cpu": 0.11626761399999985
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.140625,
+                "object": 0.5390625,
+                "direction": 0.2578125,
+                "static_mse": 8.27782932901755e-05,
+                "moving_mse": 0.011382624506950378
+              },
+              "global_move": {
+                "joint": 0.4765625,
+                "object": 0.48046875,
+                "direction": 0.96875,
+                "static_mse": 0.001176212215796113,
+                "moving_mse": 0.0008191478555090725
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00015521577734034508,
+                "moving_mse": 0.0011263129999861121
+              },
+              "cpu": 0.03860752099999942
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.12890625,
+                "object": 0.44140625,
+                "direction": 0.2890625,
+                "static_mse": 0.000708902720361948,
+                "moving_mse": 0.009076107293367386
+              },
+              "global_move": {
+                "joint": 0.5078125,
+                "object": 0.515625,
+                "direction": 0.98828125,
+                "static_mse": 0.001461430569179356,
+                "moving_mse": 0.0013515802565962076
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.001337088760919869,
+                "moving_mse": 0.0023853438906371593
+              },
+              "cpu": 0.1174551319999999
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.1328125,
+                "object": 0.49609375,
+                "direction": 0.25390625,
+                "static_mse": 0.00011050789908040315,
+                "moving_mse": 0.0035240682773292065
+              },
+              "global_move": {
+                "joint": 0.51171875,
+                "object": 0.5390625,
+                "direction": 0.93359375,
+                "static_mse": 0.0006756304064765573,
+                "moving_mse": 0.0005713584832847118
+              },
+              "local": {
+                "joint": 0.99609375,
+                "object": 0.99609375,
+                "direction": 1.0,
+                "static_mse": 0.00023762488854117692,
+                "moving_mse": 0.00033511067158542573
+              },
+              "cpu": 0.03825757000000074
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "seed": 427,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 1.8155532880000003,
+      "evaluation_cpu": 1.1477816470000004,
+      "results": [
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.1328125,
+                "object": 0.5234375,
+                "direction": 0.25,
+                "static_mse": 0.00038484620745293796,
+                "moving_mse": 0.012701568193733692
+              },
+              "global_move": {
+                "joint": 0.4765625,
+                "object": 0.4765625,
+                "direction": 1.0,
+                "static_mse": 0.001540141529403627,
+                "moving_mse": 0.0006056111305952072
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 9.033526293933392e-05,
+                "moving_mse": 0.0006849027122370899
+              },
+              "cpu": 0.3162174190000009
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.09765625,
+                "object": 0.48046875,
+                "direction": 0.21875,
+                "static_mse": 3.3942600566660985e-05,
+                "moving_mse": 0.011576587334275246
+              },
+              "global_move": {
+                "joint": 0.53125,
+                "object": 0.53125,
+                "direction": 0.98046875,
+                "static_mse": 0.0011580911232158542,
+                "moving_mse": 0.0005091214552521706
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.5580564650008455e-05,
+                "moving_mse": 0.00012352403427939862
+              },
+              "cpu": 0.037607110999999804
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.12109375,
+                "object": 0.546875,
+                "direction": 0.234375,
+                "static_mse": 0.00037972722202539444,
+                "moving_mse": 0.009800611063838005
+              },
+              "global_move": {
+                "joint": 0.4609375,
+                "object": 0.4609375,
+                "direction": 1.0,
+                "static_mse": 0.0014696852304041386,
+                "moving_mse": 0.0006925161578692496
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00014441960956901312,
+                "moving_mse": 0.0004480391799006611
+              },
+              "cpu": 0.14323404299999964
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.1015625,
+                "object": 0.48828125,
+                "direction": 0.26171875,
+                "static_mse": 3.0121331292320974e-05,
+                "moving_mse": 0.003546004183590412
+              },
+              "global_move": {
+                "joint": 0.5,
+                "object": 0.51171875,
+                "direction": 0.9453125,
+                "static_mse": 0.0006280571105889976,
+                "moving_mse": 0.0004901927895843983
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.874000190582592e-05,
+                "moving_mse": 2.9490209271898493e-05
+              },
+              "cpu": 0.03758256500000101
+            }
+          }
+        ],
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.14453125,
+                "object": 0.51171875,
+                "direction": 0.265625,
+                "static_mse": 0.0008405414992012084,
+                "moving_mse": 0.011767656542360783
+              },
+              "global_move": {
+                "joint": 0.48046875,
+                "object": 0.48046875,
+                "direction": 1.0,
+                "static_mse": 0.0016375671839341521,
+                "moving_mse": 0.0020546235609799623
+              },
+              "local": {
+                "joint": 0.98828125,
+                "object": 1.0,
+                "direction": 0.98828125,
+                "static_mse": 0.0012261668452993035,
+                "moving_mse": 0.004638692829757929
+              },
+              "cpu": 0.11701997399999975
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.12109375,
+                "object": 0.50390625,
+                "direction": 0.2265625,
+                "static_mse": 8.334549056598917e-05,
+                "moving_mse": 0.011599704623222351
+              },
+              "global_move": {
+                "joint": 0.515625,
+                "object": 0.515625,
+                "direction": 0.96875,
+                "static_mse": 0.0011524517321959138,
+                "moving_mse": 0.0009656597394496202
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00015155982691794634,
+                "moving_mse": 0.001109468750655651
+              },
+              "cpu": 0.0376054890000006
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.12109375,
+                "object": 0.5703125,
+                "direction": 0.23828125,
+                "static_mse": 0.0008679942693561316,
+                "moving_mse": 0.00896889716386795
+              },
+              "global_move": {
+                "joint": 0.4609375,
+                "object": 0.46484375,
+                "direction": 0.98828125,
+                "static_mse": 0.0016186011489480734,
+                "moving_mse": 0.0016235585790127516
+              },
+              "local": {
+                "joint": 0.99609375,
+                "object": 0.99609375,
+                "direction": 0.99609375,
+                "static_mse": 0.0014211642555892467,
+                "moving_mse": 0.0029037196654826403
+              },
+              "cpu": 0.31964389000000004
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.109375,
+                "object": 0.46484375,
+                "direction": 0.25390625,
+                "static_mse": 0.00011246553913224488,
+                "moving_mse": 0.003561833407729864
+              },
+              "global_move": {
+                "joint": 0.48828125,
+                "object": 0.5234375,
+                "direction": 0.92578125,
+                "static_mse": 0.0006696307100355625,
+                "moving_mse": 0.0006500857416540384
+              },
+              "local": {
+                "joint": 0.99609375,
+                "object": 0.99609375,
+                "direction": 0.99609375,
+                "static_mse": 0.00024244918313343078,
+                "moving_mse": 0.0003259469522163272
+              },
+              "cpu": 0.04614592199999912
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "seed": 428,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 1.8991980109999993,
+      "evaluation_cpu": 0.9737944889999994,
+      "results": [
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.1328125,
+                "object": 0.46875,
+                "direction": 0.29296875,
+                "static_mse": 0.0003083617484662682,
+                "moving_mse": 0.014734573662281036
+              },
+              "global_move": {
+                "joint": 0.53515625,
+                "object": 0.53515625,
+                "direction": 1.0,
+                "static_mse": 0.0016641768161207438,
+                "moving_mse": 0.00042318555642850697
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 8.33290905575268e-05,
+                "moving_mse": 0.0005727278185077012
+              },
+              "cpu": 0.3352683929999998
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.1171875,
+                "object": 0.47265625,
+                "direction": 0.234375,
+                "static_mse": 3.3128289942396805e-05,
+                "moving_mse": 0.011533387936651707
+              },
+              "global_move": {
+                "joint": 0.54296875,
+                "object": 0.54296875,
+                "direction": 0.984375,
+                "static_mse": 0.001152913086116314,
+                "moving_mse": 0.00035924819530919194
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.3553514691011515e-05,
+                "moving_mse": 9.862093429546803e-05
+              },
+              "cpu": 0.040512226000000595
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.09375,
+                "object": 0.4609375,
+                "direction": 0.2109375,
+                "static_mse": 0.0003511708928272128,
+                "moving_mse": 0.012510851956903934
+              },
+              "global_move": {
+                "joint": 0.515625,
+                "object": 0.515625,
+                "direction": 0.99609375,
+                "static_mse": 0.0016445282381027937,
+                "moving_mse": 0.0006085060886107385
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00020468633738346398,
+                "moving_mse": 0.0005601446609944105
+              },
+              "cpu": 0.1302972320000002
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.13671875,
+                "object": 0.48046875,
+                "direction": 0.25,
+                "static_mse": 3.0217963285394944e-05,
+                "moving_mse": 0.003525201231241226
+              },
+              "global_move": {
+                "joint": 0.5390625,
+                "object": 0.5546875,
+                "direction": 0.94140625,
+                "static_mse": 0.0006097432342357934,
+                "moving_mse": 0.0004403735511004925
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.8254904716741294e-05,
+                "moving_mse": 2.840771048795432e-05
+              },
+              "cpu": 0.04030364600000169
+            }
+          }
+        ],
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.12890625,
+                "object": 0.47265625,
+                "direction": 0.265625,
+                "static_mse": 0.0006964229396544397,
+                "moving_mse": 0.01423952728509903
+              },
+              "global_move": {
+                "joint": 0.49609375,
+                "object": 0.49609375,
+                "direction": 0.99609375,
+                "static_mse": 0.0017617433331906796,
+                "moving_mse": 0.002053936244919896
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.0011031980393454432,
+                "moving_mse": 0.004964626394212246
+              },
+              "cpu": 0.1309525580000006
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.10546875,
+                "object": 0.4765625,
+                "direction": 0.22265625,
+                "static_mse": 8.31450306577608e-05,
+                "moving_mse": 0.011453282088041306
+              },
+              "global_move": {
+                "joint": 0.5,
+                "object": 0.5,
+                "direction": 0.97265625,
+                "static_mse": 0.0011563916923478246,
+                "moving_mse": 0.000789671263191849
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00015387576422654092,
+                "moving_mse": 0.0010625494178384542
+              },
+              "cpu": 0.04014069300000145
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.1015625,
+                "object": 0.4609375,
+                "direction": 0.23046875,
+                "static_mse": 0.0010689531918615103,
+                "moving_mse": 0.011062471196055412
+              },
+              "global_move": {
+                "joint": 0.49609375,
+                "object": 0.49609375,
+                "direction": 0.99609375,
+                "static_mse": 0.0018819610122591257,
+                "moving_mse": 0.001885333564132452
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.0019757687114179134,
+                "moving_mse": 0.0037057525478303432
+              },
+              "cpu": 0.12470968299999896
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.1171875,
+                "object": 0.4765625,
+                "direction": 0.25390625,
+                "static_mse": 0.00011165583418915048,
+                "moving_mse": 0.0035129792522639036
+              },
+              "global_move": {
+                "joint": 0.54296875,
+                "object": 0.55859375,
+                "direction": 0.94140625,
+                "static_mse": 0.0006554793217219412,
+                "moving_mse": 0.0005360495415516198
+              },
+              "local": {
+                "joint": 0.99609375,
+                "object": 1.0,
+                "direction": 0.99609375,
+                "static_mse": 0.00023755057191010565,
+                "moving_mse": 0.00032450485741719604
+              },
+              "cpu": 0.03914056400000021
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "seed": 429,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 1.8206965570000015,
+      "evaluation_cpu": 0.9374983310000005,
+      "results": [
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.10546875,
+                "object": 0.46484375,
+                "direction": 0.2578125,
+                "static_mse": 0.00029976715450175107,
+                "moving_mse": 0.013844477012753487
+              },
+              "global_move": {
+                "joint": 0.5390625,
+                "object": 0.5390625,
+                "direction": 1.0,
+                "static_mse": 0.0015466500772163272,
+                "moving_mse": 0.0005204842891544104
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 7.188029121607542e-05,
+                "moving_mse": 0.0006108822417445481
+              },
+              "cpu": 0.3407133089999981
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.1484375,
+                "object": 0.53515625,
+                "direction": 0.25390625,
+                "static_mse": 3.5212604416301474e-05,
+                "moving_mse": 0.01143881119787693
+              },
+              "global_move": {
+                "joint": 0.46484375,
+                "object": 0.46484375,
+                "direction": 0.97265625,
+                "static_mse": 0.0011554805096238852,
+                "moving_mse": 0.0004592101613525301
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.4348593140312005e-05,
+                "moving_mse": 0.00011485785944387317
+              },
+              "cpu": 0.03741598699999926
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.05,
+            "spatial": {
+              "copy": {
+                "joint": 0.1484375,
+                "object": 0.51171875,
+                "direction": 0.28515625,
+                "static_mse": 0.00036811025347560644,
+                "moving_mse": 0.00979431252926588
+              },
+              "global_move": {
+                "joint": 0.46484375,
+                "object": 0.46484375,
+                "direction": 1.0,
+                "static_mse": 0.0015243154484778643,
+                "moving_mse": 0.0006115499418228865
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00016727537149563432,
+                "moving_mse": 0.00042583566391840577
+              },
+              "cpu": 0.13987278899999822
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.1328125,
+                "object": 0.53515625,
+                "direction": 0.25,
+                "static_mse": 3.056204877793789e-05,
+                "moving_mse": 0.0035433978773653507
+              },
+              "global_move": {
+                "joint": 0.47265625,
+                "object": 0.4765625,
+                "direction": 0.9765625,
+                "static_mse": 0.0006365075241774321,
+                "moving_mse": 0.0003515754942782223
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 1.811964830267243e-05,
+                "moving_mse": 2.7831722036353312e-05
+              },
+              "cpu": 0.0382510190000005
+            }
+          }
+        ],
+        [
+          {
+            "texture": 0.0,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.11328125,
+                "object": 0.421875,
+                "direction": 0.296875,
+                "static_mse": 0.0007516707410104573,
+                "moving_mse": 0.012953458353877068
+              },
+              "global_move": {
+                "joint": 0.52734375,
+                "object": 0.52734375,
+                "direction": 0.99609375,
+                "static_mse": 0.0016585963312536478,
+                "moving_mse": 0.0019351579248905182
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.0011720991460606456,
+                "moving_mse": 0.004382411018013954
+              },
+              "cpu": 0.10142746100000011
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.125,
+                "object": 0.46875,
+                "direction": 0.26171875,
+                "static_mse": 8.3628372522071e-05,
+                "moving_mse": 0.011439253576099873
+              },
+              "global_move": {
+                "joint": 0.52734375,
+                "object": 0.53515625,
+                "direction": 0.95703125,
+                "static_mse": 0.0011461907997727394,
+                "moving_mse": 0.0009508628281764686
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.0001534905022708699,
+                "moving_mse": 0.001065885997377336
+              },
+              "cpu": 0.03821974400000272
+            }
+          },
+          {
+            "texture": 0.6,
+            "noise": 0.2,
+            "spatial": {
+              "copy": {
+                "joint": 0.140625,
+                "object": 0.484375,
+                "direction": 0.30859375,
+                "static_mse": 0.000917758618015796,
+                "moving_mse": 0.008920404128730297
+              },
+              "global_move": {
+                "joint": 0.515625,
+                "object": 0.515625,
+                "direction": 0.9921875,
+                "static_mse": 0.0016906089149415493,
+                "moving_mse": 0.0016304610762745142
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.0016021435149013996,
+                "moving_mse": 0.0029755854047834873
+              },
+              "cpu": 0.11734882500000055
+            },
+            "smooth": {
+              "copy": {
+                "joint": 0.08984375,
+                "object": 0.48828125,
+                "direction": 0.2265625,
+                "static_mse": 0.0001108724536607042,
+                "moving_mse": 0.00354653038084507
+              },
+              "global_move": {
+                "joint": 0.484375,
+                "object": 0.5,
+                "direction": 0.9453125,
+                "static_mse": 0.0006770145264454186,
+                "moving_mse": 0.0005267512751743197
+              },
+              "local": {
+                "joint": 1.0,
+                "object": 1.0,
+                "direction": 1.0,
+                "static_mse": 0.00023617326223757118,
+                "moving_mse": 0.00030371331376954913
+              },
+              "cpu": 0.03856233300000156
+            }
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -2148,3 +2148,57 @@ E1h : ajouter un objet immobile et des fonds structurés, tester
 l'inférence du mouvement local contre la translation de toute la scène.
 Réserver des séquences filmées indépendantes pour la validation.
 E4o reste ouvert sur les budgets de vérification des passages.
+
+### E1h à E1j — où et quand extrapoler ?
+
+Même source et dépendances que E1e. Voir [protocole](RESEARCH.md),
+[scènes](../reports/e1h.json), [immobilité](../reports/e1i.json)
+et [contraste](../reports/e1j.json). Chaque série réentraîne le spatial
+E1e (240 paramètres, 250 pas sur un seul dessin à la fois). Les règles de
+mouvement et de détection sont programmées, sans paramètres entraînés.
+Moyennes ± écarts types entre cinq graines. Les dessins de test sont
+réutilisés, les scènes sont simulées, aucune validation indépendante.
+
+**E1h.** À bruit 0,20 avec texture, succès conjoint parmi huit suites
+sur 5 × 256 scènes (hasard 12,5 %).
+
+| Représentation | Copie | Translation globale | Différence déplacée |
+|---|---:|---:|---:|
+| Spatiale apprise | 12,73 ± 1,72 % | 48,67 ± 2,81 % | 99,84 ± 0,21 % |
+| Lissage fixe et seuil 0,15 | 11,17 ± 1,55 % | 50,55 ± 2,35 % | 99,69 ± 0,17 % |
+
+La translation globale apprise retrouve la direction dans 98,98 % des
+cas mais le bon objet dans 48,98 %. L'extrapolation locale gagne
+51,17 points de succès conjoint. Avec le lissage, l'erreur statique
+passe de 0,000673 à 0,000238. Hypothèses atteintes. Avec le spatial,
+l'erreur sur les zones qui changent augmente de 0,001549 à 0,002820.
+Ces erreurs portent sur les codes normalisés aux positions définies
+par la différence des images propres. Comparer les règles à encodeur
+constant. Le classement masque une partie des erreurs de prédiction.
+
+**E1i.** 256 paires par graine et niveau de bruit. Une scène immobile et
+une en mouvement partagent leur deuxième image et leurs bruits. Aucun
+candidat fourni au prédicteur. Le détecteur par pixels voisins ne donne
+aucune fausse alerte observée mais le rappel vaut 77,19 ± 1,19 % à 0,20
+et 5,39 ± 1,39 % à 0,35. À 0,20, l'erreur spatiale équilibrée passe de
+0,001622 à 0,001131 (−30,2 %), proche de la copie (0,001151).
+Le seuil de rappel de 90 % est manqué. Le bruit sur tout le fond
+peut masquer un signal limité à quelques dizaines de pixels.
+
+**E1j.** Nouvelles paires identiques entre détecteurs. À 0,20, le
+rappel passe de 77,11 ± 2,27 % à 97,42 ± 1,19 %. À 0,35 il passe de
+6,09 ± 1,34 % à 60,31 ± 3,81 %, avec 6 fausses alertes sur 1 280
+scènes immobiles (0,47 ± 0,64 %) contre zéro. Les deux seuils
+sont atteints en moyenne. Pourtant à 0,35 l'erreur spatiale équilibrée
+augmente de 0,001761 à 0,002038, face à 0,001737 en copie. Même sens
+pour le lissage (0,000394 à 0,000405). Détecter un déplacement ne suffit
+pas pour extrapoler sa différence bruitée. La taille des blocs exploite
+le pas connu de trois pixels, le bruit est blanc, le fond immobile.
+
+Temps CPU cumulés par série sur un fil, apprentissage et évaluation,
+hors chargement et initialisation, 14,53 s, 10,36 s et 12,35 s.
+151 tests locaux réussis. Les trois séries sont reproduites hors temps.
+E1k à tester sur de nouvelles graines, atténuer la différence selon
+le bruit et la confiance directionnelle, avec copie et facteur fixe
+comme témoins. Varier ensuite la vitesse et réserver des films réels.
+E4o reste ouvert.
