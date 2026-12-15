@@ -246,3 +246,12 @@ Les coûts CPU sont mesurés séparément dans le [journal](docs/EXPERIMENTS.md)
 Les tests d'obstacles utilisent des commandes et des positions exactes.
 Les cartes sont absentes de l'entraînement. Le [journal](docs/EXPERIMENTS.md)
 précise le coût et la part de trajets optimaux.
+
+## E4m et E4n — passages qui rouvrent
+
+- `python reopening.py` compare mémoire permanente, expiration et observation locale sur cartes mixtes. [E4m](reports/e4m.json).
+- `python reopening.py --noisy` teste les confirmations indépendantes ou répétées avec 10 % d'erreurs. [E4n](reports/e4n.json).
+
+La position et les commandes restent exactes. Seuls les contrôles locaux
+des passages mémorisés peuvent être faux. Le [journal](docs/EXPERIMENTS.md)
+précise le coût des observations et les limites du protocole.
