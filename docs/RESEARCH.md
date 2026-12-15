@@ -695,3 +695,42 @@ graines 275–279. Hypothèse : dépasser 90 % sur la moyenne des deux
 paires proches à bruit faible sur chaque graine et maintenir au moins
 95 % en moyenne sur les quatre paires espacées à bruit fort. Quantifier
 le coût CPU et le taux d'égalité. Exploration sur les mêmes fréquences.
+
+### E3e — intervention sur les poids gelés d'E3d
+
+Rejouer les graines 275–279, vérifier les douze scores E3d par graine.
+Sur les mêmes poids, remplacer uniquement à l'inférence le demi-écart
+centré par 3 fois son signe (750 Hz / 2 / 125 Hz, zéro conservé).
+Hypothèse : ramener sous 1 % les erreurs de destination conditionnelles
+à un ordre strict correct sur chaque graine, dépasser 95 % sur les
+paires proches à faible bruit et perdre au plus un point sur les paires
+espacées à bruit fort. Quantifier la probabilité maximale du routeur
+sonore, sans l'interpréter comme une probabilité de réussite.
+
+### E3f — intervalles continus et timbre variable
+
+Graines 280–284, même entraînement. Tirer 128 paires par graine,
+fondamentale basse uniforme entre 300 et 1400 Hz, écart uniforme entre
+20 et 180 Hz. Comparer sinusoïdes et mélange de fondamentale et
+deuxième harmonique, coefficient indépendant par note entre 0 et 2,
+énergie nominale conservée. Bruits 0,1 et 0,4. Phases et tirages
+appariés. Hypothèses : moins de 1 % d'erreurs conditionnelles pour
+l'écart fixe par graine et par timbre, mais perte de plus de 10 points
+d'exactitude globale en moyenne avec les harmoniques à bruit faible.
+Contrôle par oracle de sens sur les mêmes images. Garder un autre
+monde et de nouveaux sons pour toute validation finale.
+
+### E3g — vérifier la présence d'une fondamentale sous le pic
+
+Après E3f, tester sur les graines 285–289 une correction déterministe.
+Autour de la moitié de l'indice du pic maximal (arrondi au plus proche,
+±2 cases sur 512 points), retenir le maximum local de cette bande si
+son amplitude atteint 40 % du pic. Ce seuil est inférieur au rapport
+minimal nominal de 1/2 du simulateur. Garder la magnitude fixe. Comparer
+sur les mêmes poids à E3f. Hypothèse : gagner au moins 10 points sur
+chaque graine avec harmonique 2 à faible bruit, perdre au plus 2 points
+sur chaque graine sur les sons purs à chaque niveau de bruit. Contrôle
+négatif : remplacer l'harmonique 2 par l'harmonique 3 avec les mêmes
+rapports et conserver seulement des fondamentales sous 1300 Hz pour
+éviter le repliement. Garder aussi la distribution E3f exacte pour les
+deux conditions principales. Mesurer l'erreur absolue de fréquence.

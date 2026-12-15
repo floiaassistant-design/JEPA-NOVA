@@ -38,17 +38,18 @@ def tones(n, rng, frequencies=(500., 1250.), noise=0.1):
 
 
 def spectrum(samples, mode=None):
-    return F.normalize(torch.fft.rfft(samples, n=512 if mode == "fine" else 64).abs(), dim=-1)
+    return F.normalize(torch.fft.rfft(samples, n=512 if mode in ("fine", "fixed") else 64).abs(), dim=-1)
 
 
 def heights(audio, mode):
-    if mode in ("peak", "fine"):
+    if mode in ("peak", "fine", "fixed"):
         values = audio.argmax(-1).to(audio.dtype) * (32 / (audio.size(-1) - 1))
     else:
         values = audio.square() @ torch.arange(audio.size(-1), dtype=audio.dtype)
-    if mode in ("delta", "peak", "fine"):
+    if mode in ("delta", "peak", "fine", "fixed"):
         values = values - values.mean(1, keepdim=True)
-    return values
+    # Inference intervention on a fine model, in units of 125 Hz.
+    return 3 * values.sign() if mode == "fixed" else values
 
 
 class Predictor(nn.Module):
@@ -73,7 +74,7 @@ class Predictor(nn.Module):
         else:
             if mode == "pooled":
                 audio = audio.mean(1, keepdim=True).expand_as(audio)
-            if mode in ("centroid", "delta", "peak", "fine"):
+            if mode in ("centroid", "delta", "peak", "fine", "fixed"):
                 audio = heights(audio, mode)
             axis = self.word(F.one_hot(action // 2, len(WORDS)).float()).softmax(1)
             sign = self.sound(audio.flatten(1)).softmax(1)
@@ -112,7 +113,7 @@ def trial(seed, mode, steps=500, evaluator=evaluate):
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     train, held, targets = grid(seed)
-    model = Predictor(mode in ("centroid", "delta", "peak", "fine"))
+    model = Predictor(mode in ("centroid", "delta", "peak", "fine", "fixed"))
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.003)
     rng = torch.Generator().manual_seed(seed + 28000)
     images = torch.eye(N)

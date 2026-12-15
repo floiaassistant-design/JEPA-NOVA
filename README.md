@@ -159,3 +159,11 @@ Le lecteur de hauteur utilise un descripteur spectral fourni.
 
 Les scores mesurent la destination du point. Chaque commande imprime un
 rapport JSON, les mesures de temps varient selon le processeur.
+
+## E3e à E3g — distinguer les erreurs de lecture et de déplacement
+
+- `python routing.py` compare l'écart mesuré et un écart fixe de même signe, à poids identiques, sur les notes E3d puis sur des fréquences continues. [E3e et E3f](reports/e3ef.json).
+- `python harmonics.py` cherche une fondamentale autour de la moitié du pic dominant. [E3g](reports/e3g.json).
+
+Ces interventions sont codées explicitement. Les limites sur le bruit
+et sur la troisième harmonique figurent dans le [journal](docs/EXPERIMENTS.md).

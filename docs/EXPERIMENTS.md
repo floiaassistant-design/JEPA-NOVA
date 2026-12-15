@@ -1121,3 +1121,91 @@ erreurs malgré un ordre correct. Vérifier ensuite des intervalles
 aléatoires hors grille et des timbres complexes sur données réservées.
 Ces essais réutilisent des fréquences synthétiques et un monde simple.
 Aucune validation sur parole ou sons naturels.
+
+## E3e à E3g — isoler lecture audio et choix du déplacement
+
+Base 584aa0c. Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Commandes
+dans le README, hypothèses dans RESEARCH.md, mesures par graine dans
+reports/e3ef.json et reports/e3g.json. Chaque graine reprend E3d fin
+depuis zéro (500 pas, 1 288 paramètres actifs). Les variantes partagent
+ensuite les mêmes poids gelés et les mêmes signaux. Par condition et
+graine, 128 paires × deux ordres × deux axes. Les 512 décisions sont
+appariées. Moyennes équilibrées, dispersion indiquée en écart type
+entre les cinq graines. Sur les 15 entraînements, les 60 codes visuels
+restent distincts et les fréquences apprises donnent 100 %.
+
+### E3e — graines 275 à 279
+
+Les 60 exactitudes de référence E3d sont reproduites. La transformation
+fixe remplace chaque demi-écart centré par trois fois son signe, avec
+zéro en cas d'égalité. Elle fournit l'échelle de l'entraînement. Le sens
+vient des pics observés. Seul le contrôle oracle utilise le sens attendu.
+
+| Destination correcte (%) | Écart mesuré | Écart fixe |
+|---|---:|---:|
+| Proches, bruit 0,1 | 90,51 ± 10,92 | 100 ± 0 |
+| Proches, bruit 0,4 | 88,61 ± 11,88 | 99,96 ± 0,09 |
+| Espacées, bruit 0,4 | 98,43 ± 3,22 | 100 ± 0 |
+
+La graine 276 passe de 71,97 à 100 % sur les proches à bruit faible.
+Dans ce groupe, toutes graines confondues, le poids maximal moyen des
+deux voies sonores passe de 0,552 à 0,937. L'entrée linéaire sans biais
+suivie de softmax tend vers deux poids égaux quand l'écart tend vers
+zéro. L'intervention suffit à corriger toutes les erreurs observées
+avec ordre strict correct. Les trois critères sont atteints. Attention,
+la magnitude fixe amplifie aussi un ordre erroné.
+
+### E3f — graines 280 à 284
+
+| Destination correcte (%) | Écart mesuré | Écart fixe |
+|---|---:|---:|
+| Sons purs, bruit 0,1 | 97,54 ± 2,30 | 100 ± 0 |
+| Sons purs, bruit 0,4 | 97,19 ± 2,35 | 99,69 ± 0,33 |
+| Harmonique 2, bruit 0,1 | 75,31 ± 4,29 | 75,94 ± 3,88 |
+| Harmonique 2, bruit 0,4 | 76,09 ± 2,76 | 76,72 ± 2,51 |
+
+Les deux hypothèses sont satisfaites. Zéro erreur de destination avec
+ordre strict correct pour l'écart fixe. Le contrôle oracle atteint
+100 % en E3e et E3f. Le pic dominant peut correspondre à un multiple
+de la fondamentale. À bruit faible avec harmonique 2, seulement 75,94 %
+des paires restent dans l'ordre et aucune égalité n'est observée.
+
+### E3g — graines 285 à 289
+
+Les deux lecteurs utilisent la magnitude fixe. Si un pic autour de la
+moitié de la fréquence dominante atteint 40 % de son amplitude, la
+variante corrigée retient ce pic inférieur. Ce seuil dépend du simulateur.
+
+| Son et bruit | Pic dominant (%) | Correction (%) |
+|---|---:|---:|
+| Pur, 0,1 | 100 ± 0 | 100 ± 0 |
+| Pur, 0,4 | 99,92 ± 0,17 | 98,83 ± 1,03 |
+| Harmonique 2, 0,1 | 75,94 ± 3,00 | 99,77 ± 0,21 |
+| Harmonique 2, 0,4 | 75,94 ± 3,29 | 97,66 ± 0,73 |
+| Harmonique 3, 0,1 | 76,09 ± 2,95 | 76,09 ± 2,95 |
+| Harmonique 3, 0,4 | 76,80 ± 2,27 | 75,70 ± 2,32 |
+
+Le gain sur la deuxième harmonique dépasse dix points sur chaque
+graine à bruit faible. L'erreur absolue moyenne de fréquence passe de
+465,7 à 5,7 Hz. Le critère de préservation des sons purs échoue à
+bruit fort sur la graine 289 (−2,34 points). Aucune amélioration sur
+la troisième harmonique. Pour ce contrôle, la note basse est tirée entre
+300 et 1100 Hz au lieu de 300 et 1400 Hz, afin de rester sous Nyquist.
+Comparer les deux lecteurs dans chaque ligne, le registre change entre
+types d'harmoniques.
+
+### Coût et reprise
+
+Secondes CPU moyennes par graine, boucle d'entraînement puis évaluation
+complète des variantes et diagnostics réunis. E3e 0,841 et 0,048,
+E3f 0,913 et 0,019, E3g 0,939 et 0,023. Les nombres de conditions
+diffèrent. 97 tests locaux réussis. E3e/f reproduits hors temps.
+
+E3h : comparer à une estimation de période par autocorrélation normalisée
+sur un registre commun, avec harmoniques 2 et 3 simultanées, sons purs
+et bruit. Mesurer les erreurs d'octave et le coût par note. Conserver
+le cas de faible amplitude et réserver des timbres indépendants. La
+règle de signe convient ici car la distance à parcourir est constante.
+Tester séparément un monde où la taille de l'intervalle porte une
+information utile avant toute adoption générale. Aucune mesure sur
+enregistrement naturel.
