@@ -325,3 +325,19 @@ Les positions des raccords servent uniquement au calcul des scores.
 
 Pour isoler l'effet de la copie ponctuelle à la coupe, exécuter
 `python video_memory.py "$d" --controls`. [Résultats E1v-e](reports/e1ve.json).
+
+### Double mémoire vidéo
+
+Ajouter ces deux vidéos au dossier temporaire des six films E1v-d.
+Les mesures par graine sont dans [E1v-f](reports/e1vf.json) et
+[E1v-g](reports/e1vg.json). Comparer les empreintes des fichiers
+d'entrée avant de comparer les scores.
+
+```bash
+for k in dudek faceocc2
+do
+  curl -fL "https://raw.githubusercontent.com/opencv/opencv_extra/4.x/testdata/cv/tracking/$k/data/$k.webm" -o "$d/$k.webm"
+done
+python dual_memory.py "$d"
+python dual_memory.py "$d" --controls
+```

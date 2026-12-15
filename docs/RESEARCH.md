@@ -1345,3 +1345,39 @@ Mesurer séparément la première prévision, les onze suivantes et les
 35 dernières. Hypothèse, la copie ponctuelle récupère au moins 80 %
 de la baisse absolue d'erreur précoce moyenne de la remise à zéro sur
 les deux raccords tree/david. Examiner les effets tardifs et films intacts.
+
+### E1v-f — conserver une mémoire de secours
+
+Graines 480–484, protocole E1v-d. Reprendre les 14 raccords, ajouter
+deux films réservés OpenCV 4.x
+[dudek](https://github.com/opencv/opencv_extra/blob/4.x/testdata/cv/tracking/dudek/data/dudek.webm)
+et [faceocc2](https://github.com/opencv/opencv_extra/blob/4.x/testdata/cv/tracking/faceocc2/data/faceocc2.webm).
+Licence individuelle non confirmée, test local, aucune redistribution.
+Cinq blocs non chevauchants de 112 images par film, à partir de
+0, 112, 224, 336, 448. Joindre 64 images du premier et les 48 dernières
+du bloc correspondant de l'autre dans les deux sens. Tester aussi les
+deux vidéos intactes et sous-échantillonnées par quatre, sans montage
+ajouté. Inspection par échantillonnage, absence de coupe présumée.
+Sur Bikes, repères manuels par mosaïque et vérification des différences
+d'images, indices de début de plan 30, 76, 137, 187, 242 (base zéro).
+Évaluer la détection exacte et les prévisions suivantes disponibles.
+
+Mémoire longue E1v-e skip et courte reset, avec copie à la détection.
+Combiner par régression scalaire bornée sur les seules erreurs déjà
+observées depuis la dernière alerte. Priorité égale en l'absence
+d'information. Comparer à la moyenne fixe, la copie ponctuelle et
+l'historique complet. Hypothèse sur les dix nouveaux raccords, diminuer
+d'au moins 2 % l'erreur moyenne des 12 premières prévisions face au
+reset et battre la moyenne fixe. Examiner les 35 suivantes et limiter
+la régression face au reset à 1 % sur chaque film sous-échantillonné.
+
+### E1v-g — diagnostic du démarrage
+
+Après E1v-f, graines 485–489, données identiques déjà examinées.
+Comparer le mélange initial égal à une priorité courte quand les
+propositions n'ont pas encore divergé. Ajouter une variante qui
+pénalise le carré du poids long par 25 % de la somme des erreurs
+quadratiques courtes échues dans le plan. Hypothèse exploratoire,
+le démarrage court ramène l'excès d'erreur des dix nouveaux raccords
+sous 1 % face à reset tout en conservant au moins 5 % de gain sur les
+14 anciens. Isoler la deuxième prévision, première divergence possible.
