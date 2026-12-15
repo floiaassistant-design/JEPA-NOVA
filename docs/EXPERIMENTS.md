@@ -1412,3 +1412,102 @@ d'ambiguïté. Mesurer coût, couverture et erreurs sur sons purs, mélanges
 et changements de timbre, avec un budget fixe d'échantillons comme
 contrôle. Tester ensuite une distance de déplacement variable. Garder
 un monde indépendant et des enregistrements naturels pour validation.
+
+## E3o à E3q — durée d'écoute et distance variable
+
+Base 9ffae31. Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Commandes dans
+le README, hypothèses dans RESEARCH.md, mesures par graine dans
+reports/e3o.json, e3p.json et e3q.json. Pour chaque graine, 500 pas
+d'entraînement E3d fin puis poids gelés. Les 60 codes visuels restent
+distincts. Les comparaisons sont appariées dans chaque expérience.
+Moyennes équilibrées sur les conditions puis les cinq graines, avec
+écart type entre graines. Bruit gaussien d'écart type 0,1 ou 0,4.
+H2 et H3 désignent les composantes à deux et trois fois la fréquence
+nominale. Aucun enregistrement naturel.
+
+### E3o — graines 325 à 329
+
+Huit conditions par graine, 128 paires par condition, deux ordres et
+deux axes. Le lecteur E3n utilise quatre candidats et l'énergie totale
+du résidu. Les autres variantes estiment le bruit par la médiane des
+puissances résiduelles hors extrémités, divisée par ln(2). Les pics
+intérieurs restent dans le calcul, la médiane limite leur influence.
+La sélection privilégie une composante près du seuil ou une faible
+marge relative entre les deux meilleurs scores, pour au moins une note.
+
+| Politique | Échantillons distincts par note | Destination (%) | Deux hauteurs à 5 % (%) | CPU par note |
+|---|---:|---:|---:|---:|
+| E3n | 64 | 88,65 ± 2,08 | 76,21 | 3,32 µs |
+| Fixe | 64 | 90,55 ± 1,50 | 79,53 | 4,97 µs |
+| Fixe | 80 | 91,64 ± 1,34 | 82,13 | 5,11 µs |
+| Fixe | 128 | 92,83 ± 1,53 | 85,43 | 5,51 µs |
+| Aléatoire | 80 | 91,17 ± 1,39 | 81,05 | 7,42 µs |
+| Sélective | 80 | 91,68 ± 1,44 | 82,71 | 7,57 µs |
+
+Les deux sélections réexaminent 32 paires sur 128. Les 64 premières
+valeurs sont recalculées pour ces paires, soit 96 échantillons traités
+en moyenne par note pour 80 distincts. La sélection couvre 40,70 % des
+erreurs initiales contre 25,41 % au hasard (erreurs ciblées divisées
+par toutes les erreurs à 64). Le gain de 0,51 point sur le hasard
+échoue au critère d'un point. L'écart de 0,04 point face à 80 fixes
+ne justifie pas le surcoût. Le CPU dépasse même 128 fixes. Mesure des
+lecteurs seuls, médiane de cinq séries de trois appels après échauffement
+sur 256 notes, puis moyenne sur les lots. Les lots sont homogènes et le
+classement exige le lot entier. Aucune mesure de latence en direct ni
+d'énergie électrique. Retenir 80 fixes pour la comparaison suivante.
+
+### E3p — graines 330 à 334
+
+Le son indique le sens et l'écart absolu distingue un pas (200 Hz)
+de deux (400 Hz) avec un seuil imposé de 300 Hz. Le mot donne l'axe.
+Le modèle a appris des transitions à un pas uniquement. On réapplique
+le même opérateur au code prédit ou au code le plus proche dans la
+galerie des 60 images. Cette projection suppose une galerie complète
+disponible, sans accès à la destination correcte. Les départs réservés
+permettant deux pas dans la direction testée donnent 368 à 416 exemples
+par condition et graine. Le nombre de pas est équilibré. Les directions
+peuvent dépendre de la position par exclusion des bords.
+
+| Sons purs, bruit 0,1 | Un seul appel | Répétition latente | Avec projection |
+|---|---:|---:|---:|
+| Un pas demandé | 95,45 % | 88,35 ± 0,99 % | 88,35 ± 0,99 % |
+| Deux pas demandés | 0 % | 92,80 ± 4,59 % | 94,91 ± 0,42 % |
+
+Le seuil de 90 % sur deux pas est franchi, mais la perte sur un pas
+dépasse deux points. Avec sens et distance exacts, la répétition latente
+atteint 97,69 % sur deux pas et la projection 100 %. Le gain de 2,31
+points vient d'une seule graine. Le modèle ne choisit pas de plan et
+n'apprend pas la convention de distance. Sans fondamentale, au bruit
+fort, la projection donne 59,46 % sur un pas et 80,34 % sur deux.
+
+### E3q — graines 335 à 339
+
+Même observation fixe et même projection, en faisant varier le facteur
+du seuil spectral. Le seuil de distance reste à 300 Hz.
+
+| Destination (%) | Facteur 6 | Facteur 10 |
+|---|---:|---:|
+| Sons purs, bruit 0,1, un pas | 88,92 ± 0,54 | 98,52 ± 0,28 |
+| Sons purs, bruit 0,1, deux pas | 95,11 ± 1,54 | 99,81 ± 0,11 |
+| H2 et H3 seules, bruit 0,4, un pas | 59,19 ± 2,54 | 43,75 ± 3,22 |
+| H2 et H3 seules, bruit 0,4, deux pas | 81,22 ± 0,91 | 75,79 ± 1,52 |
+
+Les deux critères sur sons purs passent. Le critère de préservation
+échoue avec une perte moyenne de 10,44 points. Sur un pas sans
+fondamentale au bruit fort, la distance seule est correcte à 50,30 %
+avec le facteur 10. Aucun remplacement général du seuil. Sur ces cinq
+graines la projection et la répétition latente donnent les mêmes scores.
+
+### Ressources et suite
+
+1 288 paramètres actifs. Secondes CPU moyennes par graine, entraînement
+puis évaluation complète : E3o 0,875 et 1,255 avec chronométrages répétés,
+E3p 0,884 et 0,062, E3q 0,920 et 0,117. Les durées dépendent du matériel.
+
+112 tests locaux réussis. E3n à E3q reproduits hors chronométrage. E3r : comparer un lecteur qui conserve
+plusieurs écarts plausibles à la décision dure sur une seule paire de
+hauteurs. Contrôler séparément le sens, la distance et la destination,
+inclure des intervalles proches du seuil et des commandes successives
+sur deux axes. Pour l'écoute sélective, tester la réutilisation des
+calculs du préfixe et des lots mixtes avant toute conclusion de coût.
+Réserver un autre monde pour validation.

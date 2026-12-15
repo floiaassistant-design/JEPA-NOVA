@@ -69,6 +69,9 @@ class Predictor(nn.Module):
 
     def forward(self, image, action, audio, mode):
         z = self.encode(image)
+        return self.advance(z, action, audio, mode), z
+
+    def advance(self, z, action, audio, mode):
         if mode == "oracle":
             route = F.one_hot(action, 4).float()
         else:
@@ -79,7 +82,7 @@ class Predictor(nn.Module):
             axis = self.word(F.one_hot(action // 2, len(WORDS)).float()).softmax(1)
             sign = self.sound(audio.flatten(1)).softmax(1)
             route = (axis[:, :, None] * sign[:, None, :]).flatten(1)
-        return torch.einsum("bi,ba,aij->bj", z, route, self.operators), z
+        return torch.einsum("bi,ba,aij->bj", z, route, self.operators)
 
 
 @torch.no_grad()

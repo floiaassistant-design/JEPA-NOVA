@@ -849,3 +849,54 @@ Comparer à E3j et E3l. Hypothèses : à faible bruit, dépasser 95 %
 sur sons purs et 90 % sur H2+H3 sans fondamentale avec le seuil
 corrigé. Gagner au moins 10 points sur H2+H3+H4 avec quatre candidats
 par rapport à trois, à faible bruit. Vérifier la perte au bruit fort.
+
+### E3o — seconde observation sélective à budget fixé
+
+Graines 325–329, E3d fin gelé, signe E3e. Notes synthétiques continues
+de 128 échantillons, fréquence basse 300–750 Hz, écart 20–180 Hz.
+Sons purs, H2+H3 seules, H2+H3+H4 seules, et H1 manquante sur une
+note tirée au hasard avec H2+H3. Bruit 0,1 ou 0,4. Même phase et même
+réalisation du bruit entre préfixes. Référence E3n à quatre candidats
+sur 64 échantillons. Remplacer son seuil par six fois la médiane des
+puissances résiduelles hors extrémités divisée par ln(2), estimation
+robuste au petit nombre de pics forts.
+
+Comparer 64, 80 et 128 échantillons par note. Par lot de 128 paires,
+relire les deux notes sur 128 échantillons pour les 32 paires les plus
+ambiguës d'après les 64 premiers. Priorité aux scores proches du seuil
+ou à deux candidats presque à égalité. Contrôle aléatoire de même
+taille. Les deux politiques consomment 80 échantillons distincts en
+moyenne par note. Hypothèses : en moyenne équilibrée gagner au moins
+un point de destination sur le tirage aléatoire et dépasser 80 fixes,
+avec moins de temps CPU que 128 fixes. Mesurer aussi la fraction
+des erreurs initiales ciblée, les deux hauteurs à 5 % et le coût de
+recalcul. Aucun accès à la fin du signal pour la sélection.
+
+### E3p — distance variable par composition sans réentraînement
+
+Graines 330–334. Garder l'entraînement E3d fin à un pas et ses huit
+départs réservés. Évaluer uniquement les couples départ-direction
+réservés permettant deux pas sans toucher la limite avant le second.
+Deux distances équilibrées. La convention fournie est un pas pour
+200 Hz d'écart et deux pour 400 Hz, seuil à 300 Hz. Fréquence basse
+300–750 Hz, tons purs ou H2+H3 seules. Bruit 0,1 ou 0,4. Lecture
+fixe E3o à 80 échantillons, signe E3e, axe catégoriel. Comparer un pas,
+la répétition de l'opérateur dans l'espace latent et la projection
+du premier résultat sur le code visuel le plus proche avant répétition.
+Mesurer aussi la composition avec distance et direction exactes.
+Hypothèses : en sons purs à bruit faible dépasser 90 % de destination
+sur deux pas en moyenne par composition latente et perdre au plus
+deux points sur un pas. Tester si la projection améliore d'au moins
+deux points les deux pas avec indications exactes. La règle de distance
+est imposée, aucune revendication d'apprentissage du nombre de pas.
+
+### E3q — limiter les faux multiples
+
+Après E3p, nouvelles graines 335–339. Comparaison sur les mêmes poids
+de la médiane E3o et d'un seuil de dix fois la médiane divisée par
+ln(2), au lieu de six. Même préfixe de 80 échantillons. Conserver
+la projection après le premier pas pour la mesure principale.
+Hypothèses : en sons purs au bruit faible gagner au moins quatre points
+sur un pas et maintenir plus de 90 % sur deux pas. En H2+H3 au bruit
+fort perdre au plus deux points en moyenne sur les deux distances.
+Comparer les deux seuils sans utiliser les cibles pour les choisir.

@@ -19,7 +19,7 @@ def remove_tone(raw, index):
     return raw - (raw * u).sum(-1, keepdim=True) * u - (raw * v).sum(-1, keepdim=True) * v
 
 
-def estimate(raw, subtract, *, corrected=False, count=3):
+def components(raw, subtract, count):
     power = torch.fft.rfft(raw, n=256).abs().square()
     index = power.argmax(-1)
     neighborhood = (index[..., None] + torch.arange(-1, 2)).clamp(0, 128)
@@ -36,7 +36,12 @@ def estimate(raw, subtract, *, corrected=False, count=3):
     valid = (bins > 0) & (bins < 128)
     energy = power.gather(-1, bins.clamp(0, 128).flatten(-3)).reshape_as(bins)
     strength = energy.masked_fill(~valid, 0).amax(-1)
-    # The dominant peak is common evidence for all three candidates.
+    return freq, strength, raw, power
+
+
+def estimate(raw, subtract, *, corrected=False, count=3):
+    freq, strength, raw, _ = components(raw, subtract, count)
+    # The dominant peak is common evidence for all candidates.
     # Preserve the failed E3l/m threshold for reproducibility.
     threshold = 6 * raw.square().sum(-1) if corrected else 12 * raw.square().mean(-1)
     supported = (strength > threshold[..., None, None]) & ~torch.eye(count, dtype=torch.bool)
