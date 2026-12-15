@@ -1381,3 +1381,56 @@ quadratiques courtes échues dans le plan. Hypothèse exploratoire,
 le démarrage court ramène l'excès d'erreur des dix nouveaux raccords
 sous 1 % face à reset tout en conservant au moins 5 % de gain sur les
 14 anciens. Isoler la deuxième prévision, première divergence possible.
+
+### E1v-h — détecter une coupe malgré le mouvement précédent
+
+Jeu de diagnostic Bikes déjà vu et test réservé sur les images
+1199 à 1679 incluses de goldeneye.mp4 du
+[dépôt de tests PySceneDetect](https://github.com/Breakthrough/PySceneDetect/tree/resources/tests/resources).
+Vérification visuelle par mosaïques de chaque image, indices de début
+de plan 1226, 1260, 1281, 1334, 1365 et 1590 (base 0). Les cinq
+premiers sont également dans les [tests](https://github.com/Breakthrough/PySceneDetect/blob/main/tests/test_detectors.py)
+de détection rapide. Testvideo.mp4 du même dépôt, fondus et transitions
+progressives, compter les alertes sans assimiler les fondus à des
+coupes franches annotées. Licence individuelle non confirmée, mesures
+locales uniquement, empreintes SHA-256 dans le rapport. Contrôles de
+mouvement E1v-f aux pas 1 et 4. Même décodage 32×24.
+
+Pour la différence moyenne absolue d, médiane m des 9 différences
+précédentes et médiane des écarts absolus à m (MAD). Au démarrage,
+répéter la première valeur disponible. Comparer E1v-d, remplacement
+du seul précédent par m, seuil absolu 0,08 seul, puis règle complète
+d > max(0,08, 3m + 3 MAD). Pas de latence supplémentaire.
+Hypothèse, au moins 5/6 coupes exactes sur le nouvel extrait avec au
+plus une fausse alerte, aucune alerte sur les deux contrôles aux deux
+cadences. Vérifier si la remise à zéro E1v-d pilotée par la nouvelle
+règle réduit l'erreur quadratique latente de 2 % sur les 12 prévisions
+suivant les coupes, comparée au détecteur historique. Cinq graines
+490–494 pour la prédiction, détection déterministe sans poids appris.
+
+### E1v-i — changement réparti dans l'image
+
+Diagnostic après E1v-h, graines 495–499. Même source, ajouter l'extrait
+850–1199 exclusif du même montage, annoté visuellement avant calcul.
+Débuts de plan 876, 1019, 1055, 1099, 1174, 1176. Deux coupes très
+rapprochées, tronquer les fenêtres de prévision avant la coupe suivante.
+Ne pas assimiler cet extrait à un nouveau film indépendant.
+Diviser en 12 blocs de 8×8. Compter les blocs dont la différence
+moyenne absolue dépasse 0,06. Si d dépasse 0,08, accepter avec au moins
+8 blocs, ou avec au moins 5 si le critère robuste E1v-h passe.
+Comparer au seul seuil de 8 blocs. Hypothèse exploratoire, récupérer
+la coupe 76 de Bikes, au moins 5/6 sur chaque extrait, au plus une
+alerte supplémentaire par extrait et moins de 3 sur les deux vidéos
+sous-échantillonnées réunies. Contrôler le coût et la prédiction.
+
+### E1v-j — contrôle de ressemblance sans apprentissage
+
+Même corpus déjà vu, diagnostic uniquement. Reprendre les candidats
+hybrides E1v-i et calculer la corrélation centrée entre les images
+entières. Comparer à la meilleure corrélation avec décalages de ±2
+pixels sur les deux axes, zone centrale commune 20×28. Conserver la
+coupe si la corrélation est inférieure à 0,5. Si les deux zones sont
+uniformes, corrélation indéfinie remplacée par zéro. Hypothèse, au
+moins 16/17 coupes, au plus une alerte en trop sur les extraits annotés
+et moins de trois alertes au pas 4. Mesurer le coût sur un fil et
+la détection seule sans entraînement ni réajustement des seuils.

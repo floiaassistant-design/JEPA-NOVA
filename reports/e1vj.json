@@ -1,0 +1,198 @@
+{
+  "torch": "2.15.0+cpu",
+  "sources": {
+    "bikes.mp4": {
+      "sha256": "91028f9d6c72cc8137d8bd05678bdfcf5ab7c8fd9d7b77de70ce7a3ade257bb5",
+      "decoded_sha256": "ce69e1787b20aa54bb84193826dadf88576ce352cb69f2e820a230ee5299be20",
+      "shape": [
+        250,
+        1,
+        24,
+        56
+      ]
+    },
+    "goldeneye.mp4": {
+      "sha256": "7262e7b13e8a3bfd389b9188b6c62583b9ba2a2fd35207862faed19d4f0ae5a1",
+      "decoded_sha256": "54d66af78990637f41ca67b7b8c33ac42e1ef7b99b045b0de00d79b9bc7b90f4",
+      "shape": [
+        1980,
+        1,
+        24,
+        56
+      ]
+    },
+    "testvideo.mp4": {
+      "sha256": "26775661b477bd739b3ba870aed04737179518abaf2a6e516ace6c94957aaa47",
+      "decoded_sha256": "c2e95561ad43b35798a87531eda9a693e3f79d37daf1924030ab9c0c4b4a62a4",
+      "shape": [
+        720,
+        1,
+        24,
+        42
+      ]
+    },
+    "dudek.webm": {
+      "sha256": "679c95a22c71e259971ccaaabf805fdba55c70e224b28eafa7536b7989c722e1",
+      "decoded_sha256": "7371647dd6a4392b5b0e4f2d2069cce1811fce5720c905a02a267cc546b7fbc8",
+      "shape": [
+        1145,
+        1,
+        24,
+        36
+      ]
+    },
+    "faceocc2.webm": {
+      "sha256": "5ffedeca4fb3acfd65e6f6aa71f016f748628727be1e24914fde2198b42089c5",
+      "decoded_sha256": "631ed979c5cad7f8ffe2051ce74f56ea23c803c7af9ff4a7d9e55ab01b7852ee",
+      "shape": [
+        812,
+        1,
+        24,
+        32
+      ]
+    }
+  },
+  "results": {
+    "bikes.mp4": {
+      "cpu": 0.0011857150000000871,
+      "transitions": 249,
+      "centered": {
+        "cpu": 0.00039142299999994634,
+        "indices": [
+          30,
+          76,
+          137,
+          187,
+          242
+        ]
+      },
+      "shifted": {
+        "cpu": 0.0008449779999999407,
+        "indices": [
+          30,
+          76,
+          137,
+          187,
+          242
+        ]
+      }
+    },
+    "second": {
+      "cpu": 0.0011292510000000533,
+      "transitions": 348,
+      "centered": {
+        "cpu": 0.0003755389999999803,
+        "indices": [
+          26,
+          169,
+          205,
+          249,
+          324
+        ]
+      },
+      "shifted": {
+        "cpu": 0.0007646089999999717,
+        "indices": [
+          26,
+          169,
+          205,
+          249,
+          324,
+          326
+        ]
+      }
+    },
+    "goldeneye.mp4": {
+      "cpu": 0.0007769159999999609,
+      "transitions": 480,
+      "centered": {
+        "cpu": 0.00013043400000012362,
+        "indices": [
+          27,
+          61,
+          82,
+          135,
+          166,
+          391
+        ]
+      },
+      "shifted": {
+        "cpu": 0.0008011930000000334,
+        "indices": [
+          27,
+          61,
+          82,
+          135,
+          166,
+          391
+        ]
+      }
+    },
+    "testvideo.mp4": {
+      "cpu": 0.0014780509999998692,
+      "transitions": 719,
+      "centered": {
+        "cpu": 0.00025298700000009333,
+        "indices": [
+          30,
+          180
+        ]
+      },
+      "shifted": {
+        "cpu": 0.0007111590000001833,
+        "indices": [
+          30,
+          180
+        ]
+      }
+    },
+    "dudek.webm": {
+      "cpu": 0.002523897000000108,
+      "transitions": 1144,
+      "centered": {
+        "cpu": 2.6510000000090628e-05,
+        "indices": []
+      },
+      "shifted": {
+        "cpu": 5.228000000023769e-06,
+        "indices": []
+      }
+    },
+    "dudek.webm@4": {
+      "cpu": 0.0005595440000001339,
+      "transitions": 286,
+      "centered": {
+        "cpu": 0.00038373099999988725,
+        "indices": []
+      },
+      "shifted": {
+        "cpu": 0.0014049710000001436,
+        "indices": []
+      }
+    },
+    "faceocc2.webm": {
+      "cpu": 0.0014657119999998969,
+      "transitions": 811,
+      "centered": {
+        "cpu": 0.0002463370000000964,
+        "indices": []
+      },
+      "shifted": {
+        "cpu": 0.0006615249999999406,
+        "indices": []
+      }
+    },
+    "faceocc2.webm@4": {
+      "cpu": 0.00039994500000006816,
+      "transitions": 202,
+      "centered": {
+        "cpu": 0.00011780499999991534,
+        "indices": []
+      },
+      "shifted": {
+        "cpu": 0.0007555749999998973,
+        "indices": []
+      }
+    }
+  }
+}
