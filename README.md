@@ -107,3 +107,12 @@ possibles pour deux verbes inconnus. Le modèle observe un déplacement
 sur un axe, puis interprète des consignes sur l'autre. Un deuxième essai
 sépare les effets des exemples avec repères et du masquage des incises.
 [Résultats E2j](reports/e2j.json) et [journal scientifique](docs/EXPERIMENTS.md).
+
+## E2k — déduire une commande manquante
+
+- `python uncertainty.py > results-e2k.json` compare le modèle latent à une référence géométrique sur 24 dictionnaires et teste le mélange des exemples de repères. [Résultats E2k](reports/e2k.json).
+- `python uncertainty.py --verify > results-verify.json` simule une vérification sélective en présence d'erreurs. [Résultats de vérification](reports/e2k-verify.json).
+
+Les quatre pseudo-verbes sont des identifiants. Le modèle reçoit la règle
+selon laquelle chacun correspond à une direction différente. Une erreur
+systématique compatible avec cette règle peut rester indétectable.

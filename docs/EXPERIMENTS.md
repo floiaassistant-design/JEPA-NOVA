@@ -683,3 +683,84 @@ sont ambigus ou contradictoires. Inclure une référence géométrique simple
 et mesurer l'incertitude. Pour les repères, comparer un mélange équilibré
 des deux types d'exemples sur de nouvelles graines. Conserver un monde
 indépendant pour la validation finale.
+
+## 15 décembre 2026 — E2k, incertitude sur une commande manquante
+
+Code a96d1f28fa584cb1ef523df5001733df7f055219. Python 3.12.16, PyTorch 2.15.0+cpu, AMD EPYC
+9V74 virtualisé, un fil. Modèle diagonal mixte de 896 paramètres, figé
+après 500 pas. Les 2016 états restent distincts. Voir RESEARCH.md.
+Moyennes sur cinq graines et écarts-types échantillonnaux. Les 6144
+épisodes par graine partagent leur modèle et peuvent réutiliser les scènes.
+
+### Dictionnaires — graines 190 à 194
+
+[Mesures](../reports/e2k.json). Les 24 permutations sont équiprobables.
+Les mots sont des identifiants sans analyse linguistique. Le verbe
+demandé est toujours absent des exemples. Le modèle latent identifie
+la translation observée, puis une règle bayésienne explicite déduit
+la direction manquante par élimination. La confiance est la probabilité
+maximale calculée avec les vraisemblances imposées, sans calibrage appris.
+Les précisions incluent les décisions sous le seuil de 80 % et partagent
+les égalités. La colonne abstention donne la part sous ce seuil.
+
+| Démonstrations | Direction % | État futur % | Confiance % | Abstention % | Brier |
+|---|---:|---:|---:|---:|---:|
+| Aucune | 25,00 | 24,17 | 25,00 | 100 | 0,750 |
+| Un verbe | 33,33 | 32,23 | 33,00 | 100 | 0,667 |
+| Deux verbes | 49,99 | 48,33 | 48,99 | 100 | 0,501 |
+| Trois verbes | 99,94 ± 0,09 | 96,61 | 96,91 | 0,06 | 0,002 |
+| Contradiction visible | 49,97 ± 0,04 | 48,31 | 49,03 | 99,90 | 0,501 |
+| Substitution silencieuse | 0,02 ± 0,04 | 0,03 | 96,91 | 0,07 | 1,919 |
+
+Critère atteint sur les cinq graines. La géométrie directe atteint
+100 % avec trois verbes, 50 % en contradiction et 0 % en substitution
+silencieuse. Elle est suffisante sur cette grille. Les deux méthodes
+utilisent le même prédicteur latent pour l'état futur. Le remplacement
+silencieux est construit pour produire un autre dictionnaire cohérent.
+Le monde prend 1,180 s CPU en moyenne et les six conditions ensemble
+0,069 s en latent ou 0,060 s en géométrie, hors préparation des prédictions.
+
+### Repères
+
+Lecteur de 312 coefficients, 300 lots. Précisions de direction en %.
+
+| Entraînement | Ordinaire | Difficile | s CPU |
+|---|---:|---:|---:|
+| Incise masquée | 81,56 ± 5,50 | 28,75 ± 12,43 | 0,572 |
+| Incise masquée et repère | 65,35 ± 4,49 | 89,90 ± 4,59 | 0,609 |
+| Mélange équilibré | 82,31 ± 2,04 | 82,29 ± 6,82 | 0,599 |
+
+Le mélange améliore le minimum des deux précisions sur chaque graine.
+Le garder comme témoin polyvalent. La recette spécialisée reste devant
+sur le contrôle difficile en moyenne.
+
+### Vérification sélective — graines 200 à 204
+
+[Mesures](../reports/e2k-verify.json). Substitutions indépendantes à 10 %.
+Le troisième exemple est compté seulement si les deux premiers votes
+divergent pour un verbe. Les neuf observations sont simulées à l'avance
+pour comparer les stratégies sur les mêmes données. Le nombre d'exemples
+utilisés ne mesure donc pas une économie CPU. Erreurs confiantes en %
+de tous les épisodes, seuil 80 %.
+
+| Stratégie | Exemples | Direction % | Erreurs confiantes % |
+|---|---:|---:|---:|
+| Un par verbe | 3 | 81,75 ± 0,21 | 8,64 |
+| Deux par verbe | 6 | 88,69 ± 0,36 | 1,60 |
+| Sélective | 6,56 | 96,66 ± 0,21 | 1,04 |
+| Trois par verbe | 9 | 96,93 ± 0,22 | 1,02 |
+
+Critère atteint sur les cinq graines. Environ 27 % d'exemples en moins
+qu'avec neuf, pour 0,28 point de précision en moins. Quand la même
+substitution trompeuse persiste, la stratégie sélective donne 100 %
+d'erreurs confiantes. Le contrôle viole l'hypothèse d'erreurs indépendantes.
+Temps CPU moyen du monde 1,099 s, comparaison des quatre stratégies
+0,076 s pour le bruit indépendant et 0,056 s pour le contrôle persistant.
+
+### Reprise
+
+68 tests locaux réussis. E2l : tester la vérification à partir d'une
+seconde source indépendante contre les erreurs persistantes. Faire
+varier la corrélation des erreurs, et inclure des dictionnaires avec
+synonymes pour mesurer le coût d'une bijection supposée à tort. Conserver
+une géométrie indépendante avant validation générale.

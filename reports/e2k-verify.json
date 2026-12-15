@@ -1,0 +1,363 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "tokens": [
+    "naler",
+    "piver",
+    "sumer",
+    "tolver"
+  ],
+  "runs": [
+    {
+      "seed": 200,
+      "steps": 500,
+      "world_cpu": 1.221151474,
+      "episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "independent": {
+        "single": {
+          "direction": 0.8182508680555557,
+          "requests": 3.0,
+          "abstain": 0.18294270833333334,
+          "confident_error": 0.0849609375,
+          "brier": 0.25912207229446993
+        },
+        "double": {
+          "direction": 0.8839518229166666,
+          "requests": 6.0,
+          "abstain": 0.18294270833333334,
+          "confident_error": 0.018229166666666668,
+          "brier": 0.13289864208054128
+        },
+        "adaptive": {
+          "direction": 0.9644368489583334,
+          "requests": 6.5673828125,
+          "abstain": 0.04736328125,
+          "confident_error": 0.01123046875,
+          "brier": 0.04632193481829281
+        },
+        "triple": {
+          "direction": 0.9671223958333334,
+          "requests": 9.0,
+          "abstain": 0.0419921875,
+          "confident_error": 0.010904947916666666,
+          "brier": 0.042783357305543585
+        },
+        "cpu": 0.15244429699999973
+      },
+      "persistent": {
+        "single": {
+          "direction": 0.0004069010416666667,
+          "requests": 3.0,
+          "abstain": 0.0011393229166666667,
+          "confident_error": 0.9988606770833334,
+          "brier": 1.7298219728762758
+        },
+        "double": {
+          "direction": 8.138020833333333e-05,
+          "requests": 6.0,
+          "abstain": 0.0003255208333333333,
+          "confident_error": 0.9996744791666666,
+          "brier": 1.9885832710660936
+        },
+        "adaptive": {
+          "direction": 0.0,
+          "requests": 6.001790364583333,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.989030914442181
+        },
+        "triple": {
+          "direction": 0.0,
+          "requests": 9.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.9995062730206454
+        },
+        "cpu": 0.06267115699999959
+      }
+    },
+    {
+      "seed": 201,
+      "steps": 500,
+      "world_cpu": 1.1108100260000002,
+      "episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "independent": {
+        "single": {
+          "direction": 0.8201768663194445,
+          "requests": 3.0,
+          "abstain": 0.18180338541666666,
+          "confident_error": 0.08414713541666667,
+          "brier": 0.2562639744970561
+        },
+        "double": {
+          "direction": 0.8903537326388888,
+          "requests": 6.0,
+          "abstain": 0.18196614583333334,
+          "confident_error": 0.013997395833333334,
+          "brier": 0.12375634716782481
+        },
+        "adaptive": {
+          "direction": 0.96826171875,
+          "requests": 6.558268229166667,
+          "abstain": 0.043294270833333336,
+          "confident_error": 0.009928385416666666,
+          "brier": 0.04158348003549609
+        },
+        "triple": {
+          "direction": 0.9711100260416666,
+          "requests": 9.0,
+          "abstain": 0.0390625,
+          "confident_error": 0.009440104166666666,
+          "brier": 0.038281066051990824
+        },
+        "cpu": 0.055805826999999475
+      },
+      "persistent": {
+        "single": {
+          "direction": 0.0,
+          "requests": 3.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.7309298021136994
+        },
+        "double": {
+          "direction": 0.0,
+          "requests": 6.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.989063696218391
+        },
+        "adaptive": {
+          "direction": 0.0,
+          "requests": 6.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.989063696218391
+        },
+        "triple": {
+          "direction": 0.0,
+          "requests": 9.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.9995936095160933
+        },
+        "cpu": 0.05393424899999921
+      }
+    },
+    {
+      "seed": 202,
+      "steps": 500,
+      "world_cpu": 1.0373230429999998,
+      "episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "independent": {
+        "single": {
+          "direction": 0.8159450954861112,
+          "requests": 3.0,
+          "abstain": 0.18359375,
+          "confident_error": 0.08740234375,
+          "brier": 0.26298074146574374
+        },
+        "double": {
+          "direction": 0.8839246961805557,
+          "requests": 6.0,
+          "abstain": 0.185546875,
+          "confident_error": 0.01708984375,
+          "brier": 0.131816858203607
+        },
+        "adaptive": {
+          "direction": 0.96435546875,
+          "requests": 6.56689453125,
+          "abstain": 0.048665364583333336,
+          "confident_error": 0.011067708333333334,
+          "brier": 0.04612342050259485
+        },
+        "triple": {
+          "direction": 0.9669596354166666,
+          "requests": 9.0,
+          "abstain": 0.042643229166666664,
+          "confident_error": 0.01123046875,
+          "brier": 0.04304900043441482
+        },
+        "cpu": 0.05568286300000036
+      },
+      "persistent": {
+        "single": {
+          "direction": 0.0,
+          "requests": 3.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.7309298021136994
+        },
+        "double": {
+          "direction": 0.0,
+          "requests": 6.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.989063696218391
+        },
+        "adaptive": {
+          "direction": 0.0,
+          "requests": 6.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.989063696218391
+        },
+        "triple": {
+          "direction": 0.0,
+          "requests": 9.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.9995936095160933
+        },
+        "cpu": 0.054439692999999956
+      }
+    },
+    {
+      "seed": 203,
+      "steps": 500,
+      "world_cpu": 1.0822708930000005,
+      "episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "independent": {
+        "single": {
+          "direction": 0.8184678819444443,
+          "requests": 3.0,
+          "abstain": 0.18310546875,
+          "confident_error": 0.08528645833333333,
+          "brier": 0.2589155981431446
+        },
+        "double": {
+          "direction": 0.8912760416666666,
+          "requests": 6.0,
+          "abstain": 0.17838541666666666,
+          "confident_error": 0.013671875,
+          "brier": 0.12302032175973139
+        },
+        "adaptive": {
+          "direction": 0.968994140625,
+          "requests": 6.563151041666667,
+          "abstain": 0.0419921875,
+          "confident_error": 0.009765625,
+          "brier": 0.040303206354814686
+        },
+        "triple": {
+          "direction": 0.971435546875,
+          "requests": 9.0,
+          "abstain": 0.037760416666666664,
+          "confident_error": 0.009602864583333334,
+          "brier": 0.037758627627370346
+        },
+        "cpu": 0.057201884999999564
+      },
+      "persistent": {
+        "single": {
+          "direction": 0.0,
+          "requests": 3.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.7309298021136994
+        },
+        "double": {
+          "direction": 0.0,
+          "requests": 6.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.989063696218391
+        },
+        "adaptive": {
+          "direction": 0.0,
+          "requests": 6.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.989063696218391
+        },
+        "triple": {
+          "direction": 0.0,
+          "requests": 9.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.9995936095160933
+        },
+        "cpu": 0.053985155999999535
+      }
+    },
+    {
+      "seed": 204,
+      "steps": 500,
+      "world_cpu": 1.0457354589999994,
+      "episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "independent": {
+        "single": {
+          "direction": 0.8148600260416666,
+          "requests": 3.0,
+          "abstain": 0.1806640625,
+          "confident_error": 0.09033203125,
+          "brier": 0.2659166624854016
+        },
+        "double": {
+          "direction": 0.8851725260416666,
+          "requests": 6.0,
+          "abstain": 0.18359375,
+          "confident_error": 0.016764322916666668,
+          "brier": 0.1307276299657076
+        },
+        "adaptive": {
+          "direction": 0.9667154947916666,
+          "requests": 6.561848958333333,
+          "abstain": 0.045735677083333336,
+          "confident_error": 0.009928385416666666,
+          "brier": 0.04283081961645607
+        },
+        "triple": {
+          "direction": 0.9700520833333334,
+          "requests": 9.0,
+          "abstain": 0.041341145833333336,
+          "confident_error": 0.009765625,
+          "brier": 0.04007110060468105
+        },
+        "cpu": 0.05889911100000056
+      },
+      "persistent": {
+        "single": {
+          "direction": 0.0,
+          "requests": 3.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.7309298021136994
+        },
+        "double": {
+          "direction": 0.0,
+          "requests": 6.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.989063696218391
+        },
+        "adaptive": {
+          "direction": 0.0,
+          "requests": 6.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.989063696218391
+        },
+        "triple": {
+          "direction": 0.0,
+          "requests": 9.0,
+          "abstain": 0.0,
+          "confident_error": 1.0,
+          "brier": 1.9995936095160933
+        },
+        "cpu": 0.053854659999998944
+      }
+    }
+  ]
+}
