@@ -1307,3 +1307,108 @@ notes en conservant plusieurs hypothèses de hauteur. Contrôler le risque
 d'exploiter l'écart borné en évaluant aussi des sauts de plus d'une
 octave et des changements de timbre entre notes. Conserver un jeu final
 indépendant. Aucune validation sur parole ou musique enregistrée.
+
+## E3k à E3n — décision commune et retrait du pic dominant
+
+Base 6e3c5c8, Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Hypothèses et
+critères dans RESEARCH.md, commandes dans le README, résultats par graine
+dans reports/e3k.json à reports/e3n.json. Chaque graine reprend E3d fin
+(500 pas, 1 288 paramètres actifs). Lecteurs programmés, poids gelés et
+routage E3e fixe. Les 60 codes visuels restent distincts. Inversion des
+notes vérifiée directement pour chaque lecteur et chaque lot.
+
+128 paires par condition et graine, deux axes et deux ordres, donc
+512 décisions appariées. Moyennes équilibrées sur cinq graines, dispersion
+en écart type entre graines. Les tableaux rapportent les destinations
+correctes en %. Le champ both exige deux fréquences à 5 % près de leur
+cible. Bruit gaussien d'écart type 0,1 ou 0,4. H2, H3 et H4 désignent
+les multiples 2, 3 et 4 de la fréquence de base. Comparer les variantes
+sur les mêmes graines à l'intérieur de chaque expérience.
+
+### E3k — graines 305 à 309
+
+Pour chaque paire, les trois diviseurs possibles du pic dominant de
+chaque note forment neuf couples. Le contrôle indépendant pénalise les
+divisions. La proximité favorise les intervalles courts. L'accord de
+timbre favorise des composantes présentes aux mêmes rangs. Ces règles
+sont explicites. Le lecteur ne voit ni la cible ni le type de paire.
+
+| Faible bruit | E3j | Indépendant | Proximité | Accord de timbre |
+|---|---:|---:|---:|---:|
+| Petits écarts, H2+H3 seules | 70,47 | 70,47 | 88,36 | 79,53 |
+| Grands sauts, H2+H3 seules | 87,58 | 87,58 | 81,25 | 100 |
+| Petits écarts, changement de timbre | 79,77 | 79,77 | 94,61 | 77,73 |
+
+L'accord de timbre gagne 9,06 points sur la première ligne mais la
+restitution des deux hauteurs reste à 37,34 %. Pour les grands sauts
+sans fondamentale, elle reste à 35,62 % malgré les 100 % de destinations
+correctes. Le critère de préservation échoue avec changement de timbre
+sur petits écarts (−2,11 points en moyenne sur les bruits). La proximité
+améliore la restitution des deux hauteurs à 79,22 % sur la première ligne
+mais pénalise les sauts dépassant une octave.
+
+### E3l — graines 310 à 314
+
+Après interpolation du pic dominant, ajuster puis retirer une sinusoïde
+par projection sur deux vecteurs orthonormés. Chercher dans le résidu
+les multiples qui départagent les diviseurs. La variante sans retrait
+utilise la même interpolation et les mêmes bandes sur le son initial.
+
+| H2+H3 seules | E3j | Proximité | Sans retrait | Retrait |
+|---|---:|---:|---:|---:|
+| Petit écart, bruit 0,1 | 70,31 | 88,20 | 95,31 | 97,03 ± 0,65 |
+| Petit écart, bruit 0,4 | 71,41 | 89,45 | 90,94 | 91,88 ± 1,88 |
+| Grand saut, bruit 0,1 | 86,56 | 81,25 | 99,69 | 99,06 ± 0,65 |
+| Grand saut, bruit 0,4 | 88,13 | 82,34 | 97,34 | 97,19 ± 0,89 |
+
+Sur la première ligne, both passe de 34,69 à 94,84 % face à E3j.
+Les critères passent, y compris en changement de timbre. L'ablation
+montre que le retrait apporte seulement 1,72 point de destination
+supplémentaire sur cette ligne. Temps par note de 1,85 µs sans retrait,
+3,33 avec retrait, 1,91 pour E3j. Le seuil initial est conservé pour
+reproduire l'échec suivant.
+
+### E3m — graines 315 à 319
+
+À bruit faible, le retrait donne 97,81 % avec H2+H3 seules, 97,34 %
+si elles sont désaccordées, 72,50 % en ajoutant H4. Sur sons purs,
+il chute à 67,19 ± 5,52 % contre 99,45 % pour E3j. Sans retrait, la
+destination atteint 81,56 % mais both vaut zéro. À bruit fort, H2+H3
+seules donnent 89,84 %, sous le seuil de 90 %. Seule la baisse prévue
+avec H4 et le critère H2+H3 au bruit faible sont confirmés.
+
+### E3n — graines 320 à 324
+
+Le seuil initial de 12 fois l'énergie moyenne par échantillon ne vaut
+que 0,1875 fois l'énergie totale. Avec la FFT non normalisée, il accepte
+trop de fluctuations. Remplacer ce seuil par six fois l'énergie totale
+du résidu, puis ajouter un quatrième candidat et un quatrième multiple.
+Ce facteur est une hypothèse de travail, sans calibration probabiliste.
+
+| Signal et bruit | E3j | Retrait initial | Corrigé, 3 | Corrigé, 4 |
+|---|---:|---:|---:|---:|
+| Pur, 0,1 | 98,98 | 67,97 | 98,59 ± 1,50 | 96,72 |
+| Pur, 0,4 | 95,78 | 64,84 | 98,75 ± 1,62 | 98,59 |
+| H2+H3, 0,1 | 72,58 | 97,97 | 93,91 ± 0,86 | 93,91 |
+| H2+H3, 0,4 | 72,89 | 88,91 | 76,41 ± 2,43 | 76,25 |
+| H2+H3+H4, 0,1 | 65,47 | 73,28 | 69,06 | 87,19 ± 1,80 |
+| H2+H3+H4, 0,4 | 67,19 | 71,88 | 65,31 | 77,03 ± 4,61 |
+
+Les trois critères à faible bruit sont atteints. Sous bruit fort sans
+fondamentale avec H2+H3, both tombe de 80,16 à 50,62 % après correction.
+Un seuil fixe ne résout pas le compromis sur tous les sons.
+
+### Ressources et suite
+
+Secondes CPU moyennes par graine, entraînement puis évaluation incluant
+les chronométrages répétés : E3k 0,924 et 0,906, E3l 0,911 et 0,860,
+E3m 0,863 et 0,414, E3n 0,891 et 0,702. Méthode de mesure E3h par lots
+de 256 notes. E3n coûte 3,22 µs par note avec trois candidats et 3,34
+avec quatre, contre 1,95 pour E3j. Ces temps varient selon la machine.
+
+108 tests locaux réussis. E3j à E3n reproduits hors chronométrage. E3o : comparer une estimation du bruit hors
+des pics et une deuxième fenêtre temporelle uniquement en cas
+d'ambiguïté. Mesurer coût, couverture et erreurs sur sons purs, mélanges
+et changements de timbre, avec un budget fixe d'échantillons comme
+contrôle. Tester ensuite une distance de déplacement variable. Garder
+un monde indépendant et des enregistrements naturels pour validation.

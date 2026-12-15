@@ -1,0 +1,1821 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "results": [
+    {
+      "seed": 305,
+      "steps": 500,
+      "cpu": 0.9324924969999997,
+      "train_pairs": 178,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0630322694778442
+      },
+      "conditions": [
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.99609375,
+            "both": 0.9921875,
+            "mae_hz": 4.840266227722168,
+            "cpu_ns_note": 2092.21640625
+          },
+          "independent": {
+            "accuracy": 0.99609375,
+            "both": 0.9921875,
+            "mae_hz": 4.840266227722168,
+            "cpu_ns_note": 2199.7515625
+          },
+          "close": {
+            "accuracy": 0.99609375,
+            "both": 0.9921875,
+            "mae_hz": 4.840266227722168,
+            "cpu_ns_note": 2232.79296875
+          },
+          "timbre": {
+            "accuracy": 0.99609375,
+            "both": 0.9921875,
+            "mae_hz": 4.840266227722168,
+            "cpu_ns_note": 2249.69296875
+          }
+        },
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 1.0,
+            "both": 0.9765625,
+            "mae_hz": 14.024190902709961,
+            "cpu_ns_note": 1873.56328125
+          },
+          "independent": {
+            "accuracy": 1.0,
+            "both": 0.9765625,
+            "mae_hz": 14.024190902709961,
+            "cpu_ns_note": 2247.8
+          },
+          "close": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 6.04011344909668,
+            "cpu_ns_note": 2295.4171875
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.9765625,
+            "mae_hz": 14.024190902709961,
+            "cpu_ns_note": 2445.5390625
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.703125,
+            "both": 0.375,
+            "mae_hz": 438.646240234375,
+            "cpu_ns_note": 1811.85390625
+          },
+          "independent": {
+            "accuracy": 0.703125,
+            "both": 0.375,
+            "mae_hz": 438.646240234375,
+            "cpu_ns_note": 2314.25078125
+          },
+          "close": {
+            "accuracy": 0.84375,
+            "both": 0.7578125,
+            "mae_hz": 173.08079528808594,
+            "cpu_ns_note": 2290.55859375
+          },
+          "timbre": {
+            "accuracy": 0.7578125,
+            "both": 0.375,
+            "mae_hz": 277.26556396484375,
+            "cpu_ns_note": 2500.871875
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.6796875,
+            "both": 0.359375,
+            "mae_hz": 422.6803283691406,
+            "cpu_ns_note": 1874.06328125
+          },
+          "independent": {
+            "accuracy": 0.671875,
+            "both": 0.3515625,
+            "mae_hz": 427.4817810058594,
+            "cpu_ns_note": 2244.45859375
+          },
+          "close": {
+            "accuracy": 0.8203125,
+            "both": 0.765625,
+            "mae_hz": 136.951416015625,
+            "cpu_ns_note": 2433.55234375
+          },
+          "timbre": {
+            "accuracy": 0.7578125,
+            "both": 0.359375,
+            "mae_hz": 291.59417724609375,
+            "cpu_ns_note": 2251.9390625
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.796875,
+            "both": 0.6484375,
+            "mae_hz": 189.51943969726562,
+            "cpu_ns_note": 5689.446875
+          },
+          "independent": {
+            "accuracy": 0.796875,
+            "both": 0.6484375,
+            "mae_hz": 189.51943969726562,
+            "cpu_ns_note": 2212.309375
+          },
+          "close": {
+            "accuracy": 0.921875,
+            "both": 0.9140625,
+            "mae_hz": 12.376715660095215,
+            "cpu_ns_note": 3351.15390625
+          },
+          "timbre": {
+            "accuracy": 0.78125,
+            "both": 0.609375,
+            "mae_hz": 200.34109497070312,
+            "cpu_ns_note": 2286.29453125
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.8203125,
+            "both": 0.6484375,
+            "mae_hz": 182.34619140625,
+            "cpu_ns_note": 1962.625
+          },
+          "independent": {
+            "accuracy": 0.8125,
+            "both": 0.640625,
+            "mae_hz": 187.14764404296875,
+            "cpu_ns_note": 2237.721875
+          },
+          "close": {
+            "accuracy": 0.9375,
+            "both": 0.9296875,
+            "mae_hz": 10.947056770324707,
+            "cpu_ns_note": 2394.49453125
+          },
+          "timbre": {
+            "accuracy": 0.7890625,
+            "both": 0.5859375,
+            "mae_hz": 195.4473876953125,
+            "cpu_ns_note": 2594.3
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 1.0,
+            "both": 0.9765625,
+            "mae_hz": 6.2294111251831055,
+            "cpu_ns_note": 1908.24765625
+          },
+          "independent": {
+            "accuracy": 1.0,
+            "both": 0.9765625,
+            "mae_hz": 6.2294111251831055,
+            "cpu_ns_note": 2326.4796875
+          },
+          "close": {
+            "accuracy": 0.96875,
+            "both": 0.8828125,
+            "mae_hz": 31.61362648010254,
+            "cpu_ns_note": 2232.30859375
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.9765625,
+            "mae_hz": 6.2294111251831055,
+            "cpu_ns_note": 2555.6875
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.9921875,
+            "both": 0.921875,
+            "mae_hz": 18.668622970581055,
+            "cpu_ns_note": 2207.46640625
+          },
+          "independent": {
+            "accuracy": 0.9921875,
+            "both": 0.921875,
+            "mae_hz": 18.668622970581055,
+            "cpu_ns_note": 2425.80703125
+          },
+          "close": {
+            "accuracy": 0.9375,
+            "both": 0.7890625,
+            "mae_hz": 53.753543853759766,
+            "cpu_ns_note": 2195.1984375
+          },
+          "timbre": {
+            "accuracy": 0.9921875,
+            "both": 0.921875,
+            "mae_hz": 17.7899227142334,
+            "cpu_ns_note": 2452.346875
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.84765625,
+            "both": 0.3671875,
+            "mae_hz": 369.880615234375,
+            "cpu_ns_note": 1922.27578125
+          },
+          "independent": {
+            "accuracy": 0.84765625,
+            "both": 0.3671875,
+            "mae_hz": 369.880615234375,
+            "cpu_ns_note": 2243.684375
+          },
+          "close": {
+            "accuracy": 0.77734375,
+            "both": 0.359375,
+            "mae_hz": 194.2639923095703,
+            "cpu_ns_note": 2583.22890625
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.3671875,
+            "mae_hz": 260.6849670410156,
+            "cpu_ns_note": 2511.278125
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.83984375,
+            "both": 0.3203125,
+            "mae_hz": 396.709716796875,
+            "cpu_ns_note": 1793.6703125
+          },
+          "independent": {
+            "accuracy": 0.83984375,
+            "both": 0.3203125,
+            "mae_hz": 396.709716796875,
+            "cpu_ns_note": 2476.96875
+          },
+          "close": {
+            "accuracy": 0.78515625,
+            "both": 0.3125,
+            "mae_hz": 207.01260375976562,
+            "cpu_ns_note": 2464.2078125
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.3203125,
+            "mae_hz": 274.0025634765625,
+            "cpu_ns_note": 2693.0015625
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.8828125,
+            "both": 0.65625,
+            "mae_hz": 159.9451904296875,
+            "cpu_ns_note": 1845.740625
+          },
+          "independent": {
+            "accuracy": 0.8828125,
+            "both": 0.65625,
+            "mae_hz": 159.9451904296875,
+            "cpu_ns_note": 2179.6984375
+          },
+          "close": {
+            "accuracy": 0.8515625,
+            "both": 0.6640625,
+            "mae_hz": 92.06218719482422,
+            "cpu_ns_note": 2185.16015625
+          },
+          "timbre": {
+            "accuracy": 0.8828125,
+            "both": 0.609375,
+            "mae_hz": 174.44175720214844,
+            "cpu_ns_note": 2413.11640625
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.875,
+            "both": 0.609375,
+            "mae_hz": 177.5482940673828,
+            "cpu_ns_note": 1990.89375
+          },
+          "independent": {
+            "accuracy": 0.875,
+            "both": 0.609375,
+            "mae_hz": 177.5482940673828,
+            "cpu_ns_note": 2240.24140625
+          },
+          "close": {
+            "accuracy": 0.828125,
+            "both": 0.6015625,
+            "mae_hz": 110.4884262084961,
+            "cpu_ns_note": 2252.51015625
+          },
+          "timbre": {
+            "accuracy": 0.890625,
+            "both": 0.5546875,
+            "mae_hz": 194.84275817871094,
+            "cpu_ns_note": 2374.128125
+          }
+        }
+      ],
+      "evaluation_cpu": 0.8710017170000004
+    },
+    {
+      "seed": 306,
+      "steps": 500,
+      "cpu": 0.8606769160000001,
+      "train_pairs": 178,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0543304681777954
+      },
+      "conditions": [
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.99609375,
+            "both": 0.984375,
+            "mae_hz": 4.8208184242248535,
+            "cpu_ns_note": 1808.3328125
+          },
+          "independent": {
+            "accuracy": 0.99609375,
+            "both": 0.984375,
+            "mae_hz": 4.8208184242248535,
+            "cpu_ns_note": 2252.134375
+          },
+          "close": {
+            "accuracy": 0.99609375,
+            "both": 0.984375,
+            "mae_hz": 4.8208184242248535,
+            "cpu_ns_note": 2193.546875
+          },
+          "timbre": {
+            "accuracy": 0.99609375,
+            "both": 0.984375,
+            "mae_hz": 4.8208184242248535,
+            "cpu_ns_note": 2333.27109375
+          }
+        },
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.984375,
+            "both": 0.96875,
+            "mae_hz": 10.550376892089844,
+            "cpu_ns_note": 1789.10859375
+          },
+          "independent": {
+            "accuracy": 0.984375,
+            "both": 0.96875,
+            "mae_hz": 10.550376892089844,
+            "cpu_ns_note": 2220.28203125
+          },
+          "close": {
+            "accuracy": 0.9921875,
+            "both": 0.984375,
+            "mae_hz": 5.709456443786621,
+            "cpu_ns_note": 2283.13359375
+          },
+          "timbre": {
+            "accuracy": 0.9765625,
+            "both": 0.9609375,
+            "mae_hz": 12.150964736938477,
+            "cpu_ns_note": 2349.83515625
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.703125,
+            "both": 0.4140625,
+            "mae_hz": 365.735107421875,
+            "cpu_ns_note": 2015.03125
+          },
+          "independent": {
+            "accuracy": 0.703125,
+            "both": 0.4140625,
+            "mae_hz": 365.735107421875,
+            "cpu_ns_note": 2747.18359375
+          },
+          "close": {
+            "accuracy": 0.91796875,
+            "both": 0.8515625,
+            "mae_hz": 75.03055572509766,
+            "cpu_ns_note": 3016.20859375
+          },
+          "timbre": {
+            "accuracy": 0.8359375,
+            "both": 0.4140625,
+            "mae_hz": 203.5480499267578,
+            "cpu_ns_note": 3205.35078125
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.6796875,
+            "both": 0.375,
+            "mae_hz": 377.36895751953125,
+            "cpu_ns_note": 2510.18203125
+          },
+          "independent": {
+            "accuracy": 0.6796875,
+            "both": 0.375,
+            "mae_hz": 377.36895751953125,
+            "cpu_ns_note": 2951.64453125
+          },
+          "close": {
+            "accuracy": 0.890625,
+            "both": 0.84375,
+            "mae_hz": 78.99858093261719,
+            "cpu_ns_note": 2267.51640625
+          },
+          "timbre": {
+            "accuracy": 0.8046875,
+            "both": 0.375,
+            "mae_hz": 215.44692993164062,
+            "cpu_ns_note": 3012.28203125
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.84765625,
+            "both": 0.6796875,
+            "mae_hz": 165.68255615234375,
+            "cpu_ns_note": 2008.9984375
+          },
+          "independent": {
+            "accuracy": 0.84765625,
+            "both": 0.6796875,
+            "mae_hz": 165.68255615234375,
+            "cpu_ns_note": 2137.0953125
+          },
+          "close": {
+            "accuracy": 0.9453125,
+            "both": 0.9375,
+            "mae_hz": 12.328435897827148,
+            "cpu_ns_note": 2231.28359375
+          },
+          "timbre": {
+            "accuracy": 0.82421875,
+            "both": 0.6484375,
+            "mae_hz": 173.29202270507812,
+            "cpu_ns_note": 2255.490625
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.83984375,
+            "both": 0.671875,
+            "mae_hz": 166.3251190185547,
+            "cpu_ns_note": 2102.84140625
+          },
+          "independent": {
+            "accuracy": 0.83984375,
+            "both": 0.671875,
+            "mae_hz": 166.3251190185547,
+            "cpu_ns_note": 2180.0578125
+          },
+          "close": {
+            "accuracy": 0.921875,
+            "both": 0.90625,
+            "mae_hz": 18.759769439697266,
+            "cpu_ns_note": 2339.365625
+          },
+          "timbre": {
+            "accuracy": 0.7734375,
+            "both": 0.6015625,
+            "mae_hz": 185.23184204101562,
+            "cpu_ns_note": 2329.8671875
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.564083099365234,
+            "cpu_ns_note": 1831.5703125
+          },
+          "independent": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.564083099365234,
+            "cpu_ns_note": 2101.1515625
+          },
+          "close": {
+            "accuracy": 0.984375,
+            "both": 0.9140625,
+            "mae_hz": 23.391695022583008,
+            "cpu_ns_note": 2196.89609375
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.564083099365234,
+            "cpu_ns_note": 2307.1609375
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.9921875,
+            "both": 0.953125,
+            "mae_hz": 10.692718505859375,
+            "cpu_ns_note": 1889.0625
+          },
+          "independent": {
+            "accuracy": 0.9921875,
+            "both": 0.953125,
+            "mae_hz": 10.692718505859375,
+            "cpu_ns_note": 2123.95859375
+          },
+          "close": {
+            "accuracy": 0.9765625,
+            "both": 0.8203125,
+            "mae_hz": 38.40265655517578,
+            "cpu_ns_note": 2209.73515625
+          },
+          "timbre": {
+            "accuracy": 0.9921875,
+            "both": 0.953125,
+            "mae_hz": 10.692718505859375,
+            "cpu_ns_note": 2244.32578125
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.8984375,
+            "both": 0.40625,
+            "mae_hz": 324.35125732421875,
+            "cpu_ns_note": 1855.2625
+          },
+          "independent": {
+            "accuracy": 0.8984375,
+            "both": 0.40625,
+            "mae_hz": 324.35125732421875,
+            "cpu_ns_note": 2455.40546875
+          },
+          "close": {
+            "accuracy": 0.828125,
+            "both": 0.4140625,
+            "mae_hz": 160.7390594482422,
+            "cpu_ns_note": 2602.08515625
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.40625,
+            "mae_hz": 213.9571990966797,
+            "cpu_ns_note": 2375.575
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.87890625,
+            "both": 0.3828125,
+            "mae_hz": 342.9563903808594,
+            "cpu_ns_note": 1891.3859375
+          },
+          "independent": {
+            "accuracy": 0.87890625,
+            "both": 0.3828125,
+            "mae_hz": 342.9563903808594,
+            "cpu_ns_note": 5594.13359375
+          },
+          "close": {
+            "accuracy": 0.82421875,
+            "both": 0.375,
+            "mae_hz": 171.7425079345703,
+            "cpu_ns_note": 2353.35546875
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.3828125,
+            "mae_hz": 231.5343017578125,
+            "cpu_ns_note": 2275.01953125
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.953125,
+            "both": 0.6640625,
+            "mae_hz": 151.36476135253906,
+            "cpu_ns_note": 1819.37265625
+          },
+          "independent": {
+            "accuracy": 0.953125,
+            "both": 0.6640625,
+            "mae_hz": 151.36476135253906,
+            "cpu_ns_note": 2152.759375
+          },
+          "close": {
+            "accuracy": 0.921875,
+            "both": 0.6640625,
+            "mae_hz": 81.38381958007812,
+            "cpu_ns_note": 2662.784375
+          },
+          "timbre": {
+            "accuracy": 0.93359375,
+            "both": 0.6171875,
+            "mae_hz": 166.2113494873047,
+            "cpu_ns_note": 3020.88828125
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.9296875,
+            "both": 0.640625,
+            "mae_hz": 163.80386352539062,
+            "cpu_ns_note": 1890.83828125
+          },
+          "independent": {
+            "accuracy": 0.9296875,
+            "both": 0.640625,
+            "mae_hz": 163.80386352539062,
+            "cpu_ns_note": 2419.40703125
+          },
+          "close": {
+            "accuracy": 0.89453125,
+            "both": 0.6171875,
+            "mae_hz": 91.50926208496094,
+            "cpu_ns_note": 2389.27578125
+          },
+          "timbre": {
+            "accuracy": 0.91796875,
+            "both": 0.6015625,
+            "mae_hz": 176.12301635742188,
+            "cpu_ns_note": 2270.56796875
+          }
+        }
+      ],
+      "evaluation_cpu": 0.8759132200000002
+    },
+    {
+      "seed": 307,
+      "steps": 500,
+      "cpu": 0.9190866489999996,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0566368103027344
+      },
+      "conditions": [
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.99609375,
+            "both": 0.9921875,
+            "mae_hz": 4.721610069274902,
+            "cpu_ns_note": 1795.571875
+          },
+          "independent": {
+            "accuracy": 0.99609375,
+            "both": 0.9921875,
+            "mae_hz": 4.721610069274902,
+            "cpu_ns_note": 2161.9921875
+          },
+          "close": {
+            "accuracy": 0.99609375,
+            "both": 0.9921875,
+            "mae_hz": 4.721610069274902,
+            "cpu_ns_note": 2192.80390625
+          },
+          "timbre": {
+            "accuracy": 0.99609375,
+            "both": 0.9921875,
+            "mae_hz": 4.721610069274902,
+            "cpu_ns_note": 2207.98203125
+          }
+        },
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.96484375,
+            "both": 0.9453125,
+            "mae_hz": 14.368335723876953,
+            "cpu_ns_note": 1852.5234375
+          },
+          "independent": {
+            "accuracy": 0.96484375,
+            "both": 0.9453125,
+            "mae_hz": 14.368335723876953,
+            "cpu_ns_note": 2247.009375
+          },
+          "close": {
+            "accuracy": 0.99609375,
+            "both": 0.9765625,
+            "mae_hz": 8.886124610900879,
+            "cpu_ns_note": 2290.871875
+          },
+          "timbre": {
+            "accuracy": 0.96484375,
+            "both": 0.9375,
+            "mae_hz": 17.780771255493164,
+            "cpu_ns_note": 2225.759375
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.6875,
+            "both": 0.375,
+            "mae_hz": 434.1526794433594,
+            "cpu_ns_note": 1869.36875
+          },
+          "independent": {
+            "accuracy": 0.6875,
+            "both": 0.375,
+            "mae_hz": 434.1526794433594,
+            "cpu_ns_note": 2245.51484375
+          },
+          "close": {
+            "accuracy": 0.8671875,
+            "both": 0.7734375,
+            "mae_hz": 157.55078125,
+            "cpu_ns_note": 2357.9796875
+          },
+          "timbre": {
+            "accuracy": 0.78515625,
+            "both": 0.375,
+            "mae_hz": 295.4912109375,
+            "cpu_ns_note": 2347.20546875
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.671875,
+            "both": 0.3515625,
+            "mae_hz": 439.736572265625,
+            "cpu_ns_note": 1893.19296875
+          },
+          "independent": {
+            "accuracy": 0.671875,
+            "both": 0.3515625,
+            "mae_hz": 439.736572265625,
+            "cpu_ns_note": 2185.840625
+          },
+          "close": {
+            "accuracy": 0.8515625,
+            "both": 0.765625,
+            "mae_hz": 143.96836853027344,
+            "cpu_ns_note": 2318.0140625
+          },
+          "timbre": {
+            "accuracy": 0.796875,
+            "both": 0.3515625,
+            "mae_hz": 288.8161315917969,
+            "cpu_ns_note": 2302.646875
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.765625,
+            "both": 0.609375,
+            "mae_hz": 204.7201690673828,
+            "cpu_ns_note": 1875.69921875
+          },
+          "independent": {
+            "accuracy": 0.765625,
+            "both": 0.609375,
+            "mae_hz": 204.7201690673828,
+            "cpu_ns_note": 2161.90625
+          },
+          "close": {
+            "accuracy": 0.94921875,
+            "both": 0.9453125,
+            "mae_hz": 10.653462409973145,
+            "cpu_ns_note": 2292.67890625
+          },
+          "timbre": {
+            "accuracy": 0.75,
+            "both": 0.59375,
+            "mae_hz": 208.42295837402344,
+            "cpu_ns_note": 2231.68984375
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.765625,
+            "both": 0.6015625,
+            "mae_hz": 211.5860137939453,
+            "cpu_ns_note": 1848.165625
+          },
+          "independent": {
+            "accuracy": 0.765625,
+            "both": 0.6015625,
+            "mae_hz": 211.5860137939453,
+            "cpu_ns_note": 2113.3265625
+          },
+          "close": {
+            "accuracy": 0.94921875,
+            "both": 0.9375,
+            "mae_hz": 14.983948707580566,
+            "cpu_ns_note": 2195.659375
+          },
+          "timbre": {
+            "accuracy": 0.7578125,
+            "both": 0.5703125,
+            "mae_hz": 230.0227813720703,
+            "cpu_ns_note": 2252.54140625
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.638904571533203,
+            "cpu_ns_note": 1886.79296875
+          },
+          "independent": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.638904571533203,
+            "cpu_ns_note": 2142.40078125
+          },
+          "close": {
+            "accuracy": 0.9921875,
+            "both": 0.8828125,
+            "mae_hz": 28.994556427001953,
+            "cpu_ns_note": 2343.10546875
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.638904571533203,
+            "cpu_ns_note": 2706.2171875
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.9921875,
+            "both": 0.90625,
+            "mae_hz": 15.413615226745605,
+            "cpu_ns_note": 2190.2921875
+          },
+          "independent": {
+            "accuracy": 0.9921875,
+            "both": 0.9140625,
+            "mae_hz": 14.803263664245605,
+            "cpu_ns_note": 2235.93828125
+          },
+          "close": {
+            "accuracy": 0.953125,
+            "both": 0.796875,
+            "mae_hz": 46.69297790527344,
+            "cpu_ns_note": 2201.26953125
+          },
+          "timbre": {
+            "accuracy": 0.9921875,
+            "both": 0.921875,
+            "mae_hz": 13.387024879455566,
+            "cpu_ns_note": 2286.7015625
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.875,
+            "both": 0.3359375,
+            "mae_hz": 365.12310791015625,
+            "cpu_ns_note": 2032.909375
+          },
+          "independent": {
+            "accuracy": 0.875,
+            "both": 0.3359375,
+            "mae_hz": 365.12310791015625,
+            "cpu_ns_note": 2108.93671875
+          },
+          "close": {
+            "accuracy": 0.80078125,
+            "both": 0.3203125,
+            "mae_hz": 186.49696350097656,
+            "cpu_ns_note": 2396.66953125
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.3359375,
+            "mae_hz": 256.3748474121094,
+            "cpu_ns_note": 2459.23984375
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.8515625,
+            "both": 0.328125,
+            "mae_hz": 378.1922912597656,
+            "cpu_ns_note": 1793.5921875
+          },
+          "independent": {
+            "accuracy": 0.8515625,
+            "both": 0.328125,
+            "mae_hz": 378.1922912597656,
+            "cpu_ns_note": 2153.88671875
+          },
+          "close": {
+            "accuracy": 0.79296875,
+            "both": 0.328125,
+            "mae_hz": 182.84939575195312,
+            "cpu_ns_note": 2245.03046875
+          },
+          "timbre": {
+            "accuracy": 0.9921875,
+            "both": 0.328125,
+            "mae_hz": 240.88973999023438,
+            "cpu_ns_note": 2228.9203125
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.8984375,
+            "both": 0.6015625,
+            "mae_hz": 159.43240356445312,
+            "cpu_ns_note": 1795.73671875
+          },
+          "independent": {
+            "accuracy": 0.8984375,
+            "both": 0.6015625,
+            "mae_hz": 159.43240356445312,
+            "cpu_ns_note": 2136.353125
+          },
+          "close": {
+            "accuracy": 0.8828125,
+            "both": 0.59375,
+            "mae_hz": 102.13373565673828,
+            "cpu_ns_note": 2283.6265625
+          },
+          "timbre": {
+            "accuracy": 0.8984375,
+            "both": 0.5703125,
+            "mae_hz": 170.83518981933594,
+            "cpu_ns_note": 2480.8265625
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.8828125,
+            "both": 0.6015625,
+            "mae_hz": 161.9251708984375,
+            "cpu_ns_note": 2224.52265625
+          },
+          "independent": {
+            "accuracy": 0.8828125,
+            "both": 0.6015625,
+            "mae_hz": 161.9251708984375,
+            "cpu_ns_note": 2488.67421875
+          },
+          "close": {
+            "accuracy": 0.890625,
+            "both": 0.59375,
+            "mae_hz": 99.48574829101562,
+            "cpu_ns_note": 2180.2296875
+          },
+          "timbre": {
+            "accuracy": 0.875,
+            "both": 0.5390625,
+            "mae_hz": 182.089599609375,
+            "cpu_ns_note": 2436.70625
+          }
+        }
+      ],
+      "evaluation_cpu": 0.7946650850000001
+    },
+    {
+      "seed": 308,
+      "steps": 500,
+      "cpu": 0.9235612840000007,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.058814525604248
+      },
+      "conditions": [
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.476557731628418,
+            "cpu_ns_note": 2058.43984375
+          },
+          "independent": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.476557731628418,
+            "cpu_ns_note": 2208.69453125
+          },
+          "close": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.476557731628418,
+            "cpu_ns_note": 2477.5796875
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.476557731628418,
+            "cpu_ns_note": 2711.31796875
+          }
+        },
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.96875,
+            "both": 0.9375,
+            "mae_hz": 23.43621826171875,
+            "cpu_ns_note": 1904.49921875
+          },
+          "independent": {
+            "accuracy": 0.96875,
+            "both": 0.9375,
+            "mae_hz": 23.43621826171875,
+            "cpu_ns_note": 2148.253125
+          },
+          "close": {
+            "accuracy": 0.984375,
+            "both": 0.9609375,
+            "mae_hz": 9.039617538452148,
+            "cpu_ns_note": 2479.6453125
+          },
+          "timbre": {
+            "accuracy": 0.953125,
+            "both": 0.921875,
+            "mae_hz": 35.60966873168945,
+            "cpu_ns_note": 2504.70625
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.734375,
+            "both": 0.3671875,
+            "mae_hz": 440.99200439453125,
+            "cpu_ns_note": 1944.825
+          },
+          "independent": {
+            "accuracy": 0.734375,
+            "both": 0.3671875,
+            "mae_hz": 440.99200439453125,
+            "cpu_ns_note": 2121.9328125
+          },
+          "close": {
+            "accuracy": 0.9140625,
+            "both": 0.7890625,
+            "mae_hz": 166.56698608398438,
+            "cpu_ns_note": 2346.8609375
+          },
+          "timbre": {
+            "accuracy": 0.82421875,
+            "both": 0.3671875,
+            "mae_hz": 331.1517028808594,
+            "cpu_ns_note": 2345.96875
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.7109375,
+            "both": 0.3359375,
+            "mae_hz": 445.096435546875,
+            "cpu_ns_note": 1924.75625
+          },
+          "independent": {
+            "accuracy": 0.7109375,
+            "both": 0.3359375,
+            "mae_hz": 445.096435546875,
+            "cpu_ns_note": 2115.4546875
+          },
+          "close": {
+            "accuracy": 0.921875,
+            "both": 0.7578125,
+            "mae_hz": 178.65432739257812,
+            "cpu_ns_note": 2428.7953125
+          },
+          "timbre": {
+            "accuracy": 0.81640625,
+            "both": 0.3359375,
+            "mae_hz": 288.0286865234375,
+            "cpu_ns_note": 2538.709375
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.8203125,
+            "both": 0.5859375,
+            "mae_hz": 245.69595336914062,
+            "cpu_ns_note": 1893.68671875
+          },
+          "independent": {
+            "accuracy": 0.8203125,
+            "both": 0.5859375,
+            "mae_hz": 245.69595336914062,
+            "cpu_ns_note": 2092.43515625
+          },
+          "close": {
+            "accuracy": 0.9609375,
+            "both": 0.9609375,
+            "mae_hz": 7.770648002624512,
+            "cpu_ns_note": 2747.559375
+          },
+          "timbre": {
+            "accuracy": 0.7890625,
+            "both": 0.5390625,
+            "mae_hz": 261.95489501953125,
+            "cpu_ns_note": 2427.5671875
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.7890625,
+            "both": 0.5390625,
+            "mae_hz": 260.3382263183594,
+            "cpu_ns_note": 2276.42109375
+          },
+          "independent": {
+            "accuracy": 0.7890625,
+            "both": 0.5390625,
+            "mae_hz": 260.3382263183594,
+            "cpu_ns_note": 2398.80625
+          },
+          "close": {
+            "accuracy": 0.921875,
+            "both": 0.90625,
+            "mae_hz": 23.74043846130371,
+            "cpu_ns_note": 2378.95625
+          },
+          "timbre": {
+            "accuracy": 0.78515625,
+            "both": 0.5234375,
+            "mae_hz": 267.85028076171875,
+            "cpu_ns_note": 2435.525
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.965764999389648,
+            "cpu_ns_note": 2015.915625
+          },
+          "independent": {
+            "accuracy": 1.0,
+            "both": 0.9921875,
+            "mae_hz": 4.965764999389648,
+            "cpu_ns_note": 2169.05
+          },
+          "close": {
+            "accuracy": 0.9765625,
+            "both": 0.8984375,
+            "mae_hz": 27.103973388671875,
+            "cpu_ns_note": 3014.68359375
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.984375,
+            "mae_hz": 12.045843124389648,
+            "cpu_ns_note": 3996.3171875
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.9921875,
+            "both": 0.953125,
+            "mae_hz": 11.497773170471191,
+            "cpu_ns_note": 3290.75078125
+          },
+          "independent": {
+            "accuracy": 0.9921875,
+            "both": 0.953125,
+            "mae_hz": 11.497773170471191,
+            "cpu_ns_note": 3750.63125
+          },
+          "close": {
+            "accuracy": 0.9765625,
+            "both": 0.8515625,
+            "mae_hz": 34.217742919921875,
+            "cpu_ns_note": 3963.67421875
+          },
+          "timbre": {
+            "accuracy": 0.984375,
+            "both": 0.9453125,
+            "mae_hz": 13.13349437713623,
+            "cpu_ns_note": 2396.7796875
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.875,
+            "both": 0.328125,
+            "mae_hz": 400.2235412597656,
+            "cpu_ns_note": 1891.065625
+          },
+          "independent": {
+            "accuracy": 0.875,
+            "both": 0.328125,
+            "mae_hz": 400.2235412597656,
+            "cpu_ns_note": 2259.08203125
+          },
+          "close": {
+            "accuracy": 0.8359375,
+            "both": 0.375,
+            "mae_hz": 173.13189697265625,
+            "cpu_ns_note": 2519.62578125
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.328125,
+            "mae_hz": 300.4881896972656,
+            "cpu_ns_note": 4036.47890625
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.90625,
+            "both": 0.34375,
+            "mae_hz": 396.2250061035156,
+            "cpu_ns_note": 3270.63515625
+          },
+          "independent": {
+            "accuracy": 0.90625,
+            "both": 0.34375,
+            "mae_hz": 396.2250061035156,
+            "cpu_ns_note": 3788.15703125
+          },
+          "close": {
+            "accuracy": 0.8515625,
+            "both": 0.3515625,
+            "mae_hz": 187.71934509277344,
+            "cpu_ns_note": 3913.4125
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.34375,
+            "mae_hz": 300.32647705078125,
+            "cpu_ns_note": 3972.5859375
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.8984375,
+            "both": 0.5703125,
+            "mae_hz": 214.66014099121094,
+            "cpu_ns_note": 3119.45703125
+          },
+          "independent": {
+            "accuracy": 0.8984375,
+            "both": 0.5703125,
+            "mae_hz": 214.66014099121094,
+            "cpu_ns_note": 2524.55546875
+          },
+          "close": {
+            "accuracy": 0.8828125,
+            "both": 0.640625,
+            "mae_hz": 93.61346435546875,
+            "cpu_ns_note": 2529.85234375
+          },
+          "timbre": {
+            "accuracy": 0.890625,
+            "both": 0.5078125,
+            "mae_hz": 256.85137939453125,
+            "cpu_ns_note": 2382.10078125
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.9140625,
+            "both": 0.5625,
+            "mae_hz": 223.40924072265625,
+            "cpu_ns_note": 1862.36640625
+          },
+          "independent": {
+            "accuracy": 0.9140625,
+            "both": 0.5625,
+            "mae_hz": 223.40924072265625,
+            "cpu_ns_note": 2158.1421875
+          },
+          "close": {
+            "accuracy": 0.8828125,
+            "both": 0.609375,
+            "mae_hz": 97.6551513671875,
+            "cpu_ns_note": 3916.02578125
+          },
+          "timbre": {
+            "accuracy": 0.90625,
+            "both": 0.53125,
+            "mae_hz": 243.7359161376953,
+            "cpu_ns_note": 4030.59453125
+          }
+        }
+      ],
+      "evaluation_cpu": 0.9654247359999992
+    },
+    {
+      "seed": 309,
+      "steps": 500,
+      "cpu": 0.9839744110000002,
+      "train_pairs": 184,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0718848705291748
+      },
+      "conditions": [
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 1.0,
+            "both": 1.0,
+            "mae_hz": 4.653064727783203,
+            "cpu_ns_note": 2934.83828125
+          },
+          "independent": {
+            "accuracy": 1.0,
+            "both": 1.0,
+            "mae_hz": 4.653064727783203,
+            "cpu_ns_note": 3416.20390625
+          },
+          "close": {
+            "accuracy": 0.9921875,
+            "both": 0.9921875,
+            "mae_hz": 5.568592071533203,
+            "cpu_ns_note": 3909.1640625
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 1.0,
+            "mae_hz": 4.653064727783203,
+            "cpu_ns_note": 3970.3328125
+          }
+        },
+        {
+          "jump": false,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.96875,
+            "both": 0.9140625,
+            "mae_hz": 23.11702537536621,
+            "cpu_ns_note": 3168.84296875
+          },
+          "independent": {
+            "accuracy": 0.96875,
+            "both": 0.9140625,
+            "mae_hz": 23.21875,
+            "cpu_ns_note": 3350.3390625
+          },
+          "close": {
+            "accuracy": 0.96875,
+            "both": 0.9296875,
+            "mae_hz": 11.757378578186035,
+            "cpu_ns_note": 3587.70078125
+          },
+          "timbre": {
+            "accuracy": 0.9765625,
+            "both": 0.921875,
+            "mae_hz": 22.40950584411621,
+            "cpu_ns_note": 3925.34453125
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.6953125,
+            "both": 0.3359375,
+            "mae_hz": 432.6341552734375,
+            "cpu_ns_note": 3200.1234375
+          },
+          "independent": {
+            "accuracy": 0.6953125,
+            "both": 0.3359375,
+            "mae_hz": 432.6341552734375,
+            "cpu_ns_note": 3750.19296875
+          },
+          "close": {
+            "accuracy": 0.875,
+            "both": 0.7890625,
+            "mae_hz": 126.84719848632812,
+            "cpu_ns_note": 2187.890625
+          },
+          "timbre": {
+            "accuracy": 0.7734375,
+            "both": 0.3359375,
+            "mae_hz": 278.3297119140625,
+            "cpu_ns_note": 2391.23203125
+          }
+        },
+        {
+          "jump": false,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.6796875,
+            "both": 0.3203125,
+            "mae_hz": 440.3150329589844,
+            "cpu_ns_note": 3218.9328125
+          },
+          "independent": {
+            "accuracy": 0.6796875,
+            "both": 0.3203125,
+            "mae_hz": 440.3150329589844,
+            "cpu_ns_note": 3887.94453125
+          },
+          "close": {
+            "accuracy": 0.8828125,
+            "both": 0.7734375,
+            "mae_hz": 137.70339965820312,
+            "cpu_ns_note": 3918.25546875
+          },
+          "timbre": {
+            "accuracy": 0.7578125,
+            "both": 0.3203125,
+            "mae_hz": 268.1775207519531,
+            "cpu_ns_note": 2865.37578125
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.7578125,
+            "both": 0.5859375,
+            "mae_hz": 213.98355102539062,
+            "cpu_ns_note": 1971.79453125
+          },
+          "independent": {
+            "accuracy": 0.7578125,
+            "both": 0.5859375,
+            "mae_hz": 213.98355102539062,
+            "cpu_ns_note": 2245.36640625
+          },
+          "close": {
+            "accuracy": 0.953125,
+            "both": 0.953125,
+            "mae_hz": 10.525912284851074,
+            "cpu_ns_note": 2594.175
+          },
+          "timbre": {
+            "accuracy": 0.7421875,
+            "both": 0.5546875,
+            "mae_hz": 222.890869140625,
+            "cpu_ns_note": 2632.60703125
+          }
+        },
+        {
+          "jump": false,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.7265625,
+            "both": 0.5390625,
+            "mae_hz": 224.91053771972656,
+            "cpu_ns_note": 1877.6625
+          },
+          "independent": {
+            "accuracy": 0.7265625,
+            "both": 0.5390625,
+            "mae_hz": 224.91053771972656,
+            "cpu_ns_note": 2543.63125
+          },
+          "close": {
+            "accuracy": 0.9375,
+            "both": 0.9296875,
+            "mae_hz": 17.016725540161133,
+            "cpu_ns_note": 3777.71015625
+          },
+          "timbre": {
+            "accuracy": 0.7265625,
+            "both": 0.5,
+            "mae_hz": 230.0840606689453,
+            "cpu_ns_note": 3605.015625
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 1.0,
+            "both": 0.96875,
+            "mae_hz": 5.059247970581055,
+            "cpu_ns_note": 2926.84921875
+          },
+          "independent": {
+            "accuracy": 1.0,
+            "both": 0.96875,
+            "mae_hz": 5.059247970581055,
+            "cpu_ns_note": 2311.965625
+          },
+          "close": {
+            "accuracy": 0.984375,
+            "both": 0.8984375,
+            "mae_hz": 22.591049194335938,
+            "cpu_ns_note": 3045.5890625
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.96875,
+            "mae_hz": 5.059247970581055,
+            "cpu_ns_note": 2260.26328125
+          }
+        },
+        {
+          "jump": true,
+          "kind": "present",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.984375,
+            "both": 0.9140625,
+            "mae_hz": 20.944183349609375,
+            "cpu_ns_note": 1920.5546875
+          },
+          "independent": {
+            "accuracy": 0.984375,
+            "both": 0.9140625,
+            "mae_hz": 20.944183349609375,
+            "cpu_ns_note": 2276.81171875
+          },
+          "close": {
+            "accuracy": 0.96875,
+            "both": 0.8359375,
+            "mae_hz": 36.604827880859375,
+            "cpu_ns_note": 2259.21484375
+          },
+          "timbre": {
+            "accuracy": 0.984375,
+            "both": 0.90625,
+            "mae_hz": 22.409027099609375,
+            "cpu_ns_note": 3556.271875
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.8828125,
+            "both": 0.34375,
+            "mae_hz": 391.1731872558594,
+            "cpu_ns_note": 2929.925
+          },
+          "independent": {
+            "accuracy": 0.8828125,
+            "both": 0.34375,
+            "mae_hz": 391.1731872558594,
+            "cpu_ns_note": 3344.47109375
+          },
+          "close": {
+            "accuracy": 0.8203125,
+            "both": 0.359375,
+            "mae_hz": 169.00363159179688,
+            "cpu_ns_note": 3504.2015625
+          },
+          "timbre": {
+            "accuracy": 1.0,
+            "both": 0.34375,
+            "mae_hz": 237.73117065429688,
+            "cpu_ns_note": 3508.575
+          }
+        },
+        {
+          "jump": true,
+          "kind": "missing",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.86328125,
+            "both": 0.3125,
+            "mae_hz": 403.16815185546875,
+            "cpu_ns_note": 1821.478125
+          },
+          "independent": {
+            "accuracy": 0.86328125,
+            "both": 0.3125,
+            "mae_hz": 403.16815185546875,
+            "cpu_ns_note": 2180.43359375
+          },
+          "close": {
+            "accuracy": 0.79296875,
+            "both": 0.3359375,
+            "mae_hz": 175.05670166015625,
+            "cpu_ns_note": 2205.89296875
+          },
+          "timbre": {
+            "accuracy": 0.9921875,
+            "both": 0.3125,
+            "mae_hz": 247.81802368164062,
+            "cpu_ns_note": 2235.0859375
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.1,
+          "inferred": {
+            "accuracy": 0.9140625,
+            "both": 0.59375,
+            "mae_hz": 181.85926818847656,
+            "cpu_ns_note": 1801.259375
+          },
+          "independent": {
+            "accuracy": 0.9140625,
+            "both": 0.59375,
+            "mae_hz": 181.85926818847656,
+            "cpu_ns_note": 2077.70234375
+          },
+          "close": {
+            "accuracy": 0.8828125,
+            "both": 0.59375,
+            "mae_hz": 99.31183624267578,
+            "cpu_ns_note": 2193.4375
+          },
+          "timbre": {
+            "accuracy": 0.90625,
+            "both": 0.546875,
+            "mae_hz": 197.70790100097656,
+            "cpu_ns_note": 2264.05078125
+          }
+        },
+        {
+          "jump": true,
+          "kind": "switch",
+          "sigma": 0.4,
+          "inferred": {
+            "accuracy": 0.8984375,
+            "both": 0.5390625,
+            "mae_hz": 210.1832275390625,
+            "cpu_ns_note": 1805.55546875
+          },
+          "independent": {
+            "accuracy": 0.8984375,
+            "both": 0.5390625,
+            "mae_hz": 210.1832275390625,
+            "cpu_ns_note": 2095.01015625
+          },
+          "close": {
+            "accuracy": 0.890625,
+            "both": 0.59375,
+            "mae_hz": 98.34622192382812,
+            "cpu_ns_note": 2177.01484375
+          },
+          "timbre": {
+            "accuracy": 0.9140625,
+            "both": 0.5078125,
+            "mae_hz": 207.00694274902344,
+            "cpu_ns_note": 2262.00078125
+          }
+        }
+      ],
+      "evaluation_cpu": 1.024314760000001
+    }
+  ]
+}

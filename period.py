@@ -13,14 +13,19 @@ from intervals import NOISE
 from motion import credit
 
 
-def notes(seed, harmonics, noise, n=128):
+def notes(seed, harmonics, noise, n=128, *, jump=False, switch=False):
     rng = torch.Generator().manual_seed(seed + 32000)
-    low = 300 + 800 * torch.rand(n, generator=rng)
-    freq = torch.stack((low, low + 20 + 160 * torch.rand(n, generator=rng)), 1)
+    low = 300 + (200 if jump else 800) * torch.rand(n, generator=rng)
+    draw = torch.rand(n, generator=rng)
+    high = low * (2.05 + 0.5 * draw) if jump else low + 20 + 160 * draw
+    freq = torch.stack((low, high), 1)
     amp = 0.5 + torch.rand(n, 2, generator=rng)
     phase = 2 * math.pi * torch.rand(n, 2, 3, 1, generator=rng)
     coeff = 2 * torch.rand(n, 2, 3, generator=rng)
     coeff[..., 0] = 0 if 0 in harmonics else 1
+    if switch:
+        side = torch.Generator().manual_seed(seed + 33000)
+        coeff[..., 0] = torch.nn.functional.one_hot(torch.randint(2, (n,), generator=side), 2)
     for h in (2, 3):
         if h not in harmonics:
             coeff[..., h - 1] = 0

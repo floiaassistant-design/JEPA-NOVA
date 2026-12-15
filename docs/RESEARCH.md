@@ -780,3 +780,72 @@ distincts soutenus (au moins 40 % de l'amplitude dominante). Comparer
 d'au moins 25 % l'erreur absolue moyenne. Avec fondamentale et H2+H3
 à faible bruit, réduire l'erreur de fréquence et perdre au plus 2 points
 de destination en moyenne. Ne pas modifier le résultat E3i.
+
+### E3k — décision commune aux deux notes
+
+Graines 305–309, entraînement E3d fin et routage E3e fixe. Comparer
+E3j à deux décisions sur les neuf combinaisons de ses trois candidats
+par note. Normaliser les scores par la puissance dominante et retirer
+0,04 par division non triviale pour préférer une explication directe
+à soutien égal. Contrôle indépendant avec la même pénalité. Première
+variante : pénaliser de 0,25 par octave l'écart entre candidats.
+Deuxième variante : pénaliser de 0,15 chaque désaccord sur la présence
+d'une composante parmi H1, H2 et H3, sans utiliser la distance en Hz.
+En cas de maxima ex æquo, moyenner les fréquences des couples gagnants
+pour respecter l'inversion. Vérifier les deux ordres par calcul direct.
+
+Hypothèse : sans fondamentale, la comparaison de timbres gagne sur E3j
+au moins 5 points de destination en moyenne au bruit 0,1 sur les petits
+écarts, sans perte moyenne supérieure à 2 points par régime sur les
+grands sauts ou lors d'un changement de timbre (bruits équilibrés).
+Même générateur E3h pour petits écarts. Grands sauts : basse 300–500 Hz
+et rapport 2,05–2,55. Fondamentale présente sur les deux notes, absente
+sur les deux, ou absente sur une seule note tirée au hasard avec
+probabilité égale. H2 et H3 toujours proposées. Mesurer aussi la part
+de paires où les deux hauteurs sont à 5 % près et le coût par note.
+Conserver des graines et des timbres indépendants pour la suite.
+
+### E3l — écouter les composantes faibles après retrait du pic
+
+Graines 310–314, mêmes douze conditions. Estimer la fréquence du pic
+dominant par interpolation parabolique sur la FFT de 256 points.
+Soustraire la projection sur son sinus et son cosinus, puis mesurer
+la puissance résiduelle aux multiples des trois candidats. Accepter
+une composante résiduelle si elle dépasse 12 fois la puissance moyenne
+par échantillon du résidu (FFT non normalisée). Choisir le candidat
+expliquant le plus d'énergie soutenue, priorité au diviseur 1 à égalité.
+Ablation : même estimation du pic et mêmes bandes sur le signal initial,
+avec le seuil calculé sur l'énergie totale. Comparer à E3j et à la
+proximité E3k. Hypothèses : en l'absence de fondamentale avec peu de
+bruit et petit écart, améliorer le taux des deux hauteurs correctes de
+20 points et la destination de 10 points face à E3j en moyenne.
+Sur les grands sauts et changements de timbre, perdre au plus 2 points
+de destination par régime en moyenne sur les deux bruits. Comparer aussi
+le coût et la dégradation au bruit fort. Rejouer E3k après exclusion
+explicite des divisions invalides avant la comparaison des couples.
+
+### E3m — contrôle de transfert sans ajustement
+
+Après E3l, geler les lecteurs E3j, E3l sans et avec retrait du pic.
+Graines 315–319. Basse 300–750 Hz, écart 20–180 Hz. Comparer les sons
+purs, H2+H3 seules, H2+H3 seules avec désaccord indépendant de ±2 %
+par composante et H2+H3+H4 seules. Même tirage de phases et de bruit
+entre conditions. Conserver la fréquence nominale comme cible même
+avec désaccord. Hypothèses : en moyenne par niveau de bruit, le retrait
+dépasse 90 % sur H2+H3 exactes et perd moins de deux points sur sons
+purs face à E3j. Anticiper une baisse d'au moins dix points à faible
+bruit en ajoutant H4 par rapport à H2+H3 exactes. Mesurer aussi la
+variante légère et la fraction de paires correctement estimées.
+
+### E3n — cohérence du seuil et quatrième composante
+
+Après E3m, sur les graines 320–324, reprendre les huit conditions E3m.
+Le seuil E3l correspond à 12/64 fois l'énergie totale. Pour un bruit
+blanc centré de variance v, l'espérance du module au carré d'un
+coefficient de FFT non normalisée sur 64 échantillons vaut 64v.
+Tester un seuil heuristique de six fois l'énergie totale résiduelle
+et, séparément, étendre les diviseurs et multiples de 1–3 à 1–4.
+Comparer à E3j et E3l. Hypothèses : à faible bruit, dépasser 95 %
+sur sons purs et 90 % sur H2+H3 sans fondamentale avec le seuil
+corrigé. Gagner au moins 10 points sur H2+H3+H4 avec quatre candidats
+par rapport à trois, à faible bruit. Vérifier la perte au bruit fort.
