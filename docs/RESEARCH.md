@@ -214,3 +214,44 @@ Critère par graine : dépasser les bigrammes avec deux mots intercalés
 sans perdre plus de 5 points sans insertion, sur la prédiction de l'état.
 Trois mots dépassent la fenêtre. Aucune insertion vue à l'entraînement.
 Test de sensibilité syntaxique artificiel, mêmes graines exploratoires.
+
+## E2c — mémoire face aux incises, protocole avant essais, 15 décembre 2026
+
+Graines 70 à 74, modèle mixte E1d figé (500 mises à jour), séparation par
+écarts, lecteurs entraînés sur les mêmes lots de 256 transitions durant
+300 pas Adam 0,05. Même perte latente qu'E2a. Mélanger en proportions
+égales les formulations TRAIN simples et deux variantes avec une direction
+parasite après « panneau », avant ou après la direction utile de chaque
+proposition. Les deux directions restantes sont réparties entre les deux
+incises sans répétition, dans les deux ordres. Au test, formulations TEST
+et scènes réservées, incises allongées. Tester aussi des mots neutres
+seuls, un indice nouveau (« signal »), les verbes inconnus et le texte absent.
+
+Comparer mots seuls, fenêtre E2b, fenêtre après suppression des mots
+absents du vocabulaire E2a, dernier verbe associé à la dernière direction,
+dernier verbe associé à toutes les directions, puis cette dernière mémoire
+avec pondération sigmoïde apprise du mot précédant chaque direction.
+Les rôles verbe et direction et la remise à zéro sur un connecteur sont
+fournis par la grammaire. Le signe du verbe et le poids des indices sont
+appris. Aucun verbe inconnu ajouté au lexique. Les témoins E2 gardent
+leur dictionnaire initial. Les trois mémoires ont les mêmes 16 paires.
+
+Hypothèse principale : pour chaque graine, sur la moyenne des deux
+positions du distracteur connu, la mémoire pondérée dépasse la fenêtre
+et la mémoire sans pondération, à moins de 5 points du score catégoriel
+sur l'état futur. Mesurer séparément le transfert à un nouvel indice
+et l'effet du filtrage sur les mots neutres. Les phrases restent
+synthétiques et ne valent pas validation linguistique indépendante.
+
+## E2d — après E2c, tester un contexte plus long
+
+E2c perd en précision quand « signal » remplace « panneau ». Sur les
+graines 80 à 84, comparer sa pondération au mot précédent à une somme
+de coefficients depuis le dernier verbe ou la dernière direction, avec
+remise à zéro après chaque direction. Le verbe reste actif dans sa
+proposition. Lexique et coefficients tirés uniquement de TRAIN avec les
+incises courtes E2c. Somme vide de coefficients connus = logit nul.
+Critère : sur chaque graine, dépasser E2c pour « signal » sur la moyenne
+avant/après sans perdre plus de deux points sur « panneau ». Contrôle
+négatif : remplacer toute l'incise par « nonobstant ce signal D visible
+ici » sans mot indicateur appris. Sinon protocole identique à E2c.
