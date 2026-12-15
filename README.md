@@ -20,4 +20,11 @@ Voir [protocole](docs/RESEARCH.md) et [instructions permanentes](AGENTS.md). Auc
 
 [Journal scientifique](docs/EXPERIMENTS.md) · [Mesures par graine](reports/e0b.json)
 
-Sur cette grille, la meilleure moyenne dépend fortement des trajets inverses déjà observés. La prochaine expérience réservera les deux sens ensemble.
+Sur cette grille, la meilleure moyenne dépend fortement des trajets inverses déjà observés. E0c réserve désormais les deux sens ensemble.
+
+## E0c — image et action
+
+Exécuter `python grouped.py > results-e0c.json` pour comparer six variantes
+sur cinq graines avec des allers-retours entièrement réservés.
+[Résultats détaillés](reports/e0c.json). L'encodage périodique fournit au
+modèle la géométrie de la grille. Les commandes restent catégorielles.
