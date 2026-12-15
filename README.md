@@ -308,3 +308,20 @@ python blend_video.py "$d"
 Comparer les SHA-256 du rapport avant de comparer les scores. La méthode
 ajuste deux coefficients à partir des seules prévisions passées dont
 le résultat est visible. Voir le [journal](docs/EXPERIMENTS.md).
+
+### Mémoire après un changement de plan
+
+Pour [E1v-d](reports/e1vd.json), reprendre les quatre vidéos E1v-c
+et compléter le même dossier temporaire.
+
+```bash
+curl -fL https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/tree.avi -o "$d/tree.avi"
+curl -fL https://raw.githubusercontent.com/opencv/opencv_extra/4.x/testdata/cv/tracking/david/data/david.webm -o "$d/david.webm"
+python video_memory.py "$d"
+```
+
+Le script compare les films intacts et des raccords construits en mémoire.
+Les positions des raccords servent uniquement au calcul des scores.
+
+Pour isoler l'effet de la copie ponctuelle à la coupe, exécuter
+`python video_memory.py "$d" --controls`. [Résultats E1v-e](reports/e1ve.json).

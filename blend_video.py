@@ -25,6 +25,10 @@ def coefficients(a, b, target, lag):
 
     aa, bb, ab = history(a, a), history(b, b), history(a, b)
     u, v = history(a, target), history(b, target)
+    return solve(aa, bb, ab, u, v).to(a)
+
+
+def solve(aa, bb, ab, u, v):
     ridge = (0.01 * (aa + bb)).clamp_min(1e-12)
     aa, bb = aa + ridge, bb + ridge
     det = aa * bb - ab.square()
@@ -33,7 +37,7 @@ def coefficients(a, b, target, lag):
     y = torch.stack(((aa*v - ab*u)/det, v/bb, (v-ab)/bb, zero, one)).clamp(0, 1)
     loss = aa*x*x + bb*y*y + 2*(ab*x*y - u*x - v*y)
     idx = loss.argmin(0, keepdim=True)
-    return torch.stack([c.gather(0, idx).squeeze(0) for c in (x, y)], 1).to(a)
+    return torch.stack([c.gather(0, idx).squeeze(0) for c in (x, y)], 1)
 
 
 @torch.no_grad()
