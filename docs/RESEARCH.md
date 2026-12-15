@@ -436,3 +436,50 @@ sur les mêmes graines, sans changement de réglage, pour le lecteur à
 deux repères. Comparer les quatre combinaisons par graine. Hypothèse
 exploratoire : les deux changements ensemble battent chacun isolément
 sur le contrôle « maintenant ». Conserver aussi le score ordinaire.
+
+## E2k — protocole avant essais, 15 décembre 2026
+
+Quatre pseudo-verbes distincts désignent chacun une translation différente.
+On fournit cette contrainte de bijection et les quatre actions apprises,
+sans fournir le dictionnaire. Tester les 24 permutations, les quatre choix
+du verbe demandé et 64 départs aléatoires par combinaison, graines 190 à
+194. Chaque exemple montre un seul verbe et les états avant/après dans
+l'ensemble d'apprentissage E1d. La requête porte toujours sur un verbe
+jamais démontré dans l'épisode, sur les 512 scènes réservées. Dictionnaire
+réinitialisé entre épisodes. Comparer zéro, un, deux et trois autres verbes
+observés. Contradiction : pour le premier verbe, présenter depuis la même
+scène le mouvement correct et celui du verbe demandé, plus deux exemples
+corrects pour les deux autres verbes. Erreur silencieuse : conserver le
+mouvement erroné seul pour le premier, les deux autres étant corrects.
+
+Comparer la translation de distance quadratique latente minimale au calcul
+géométrique direct sur les deux coordonnées. Inférence commune : prior
+uniforme, vraisemblance fixée de 0,97 par correspondance, 0,01 par autre
+direction. Marginaliser sur les 24 hypothèses. Mesurer précision avec
+égalités partagées, confiance maximale, entropie en bits, Brier multiclasse
+(somme des quatre carrés) et précision d'état via le même prédicteur E1d.
+Mesurer aussi l'abstention sous 80 % de confiance. Hypothèse par graine :
+trois exemples cohérents donnent plus de 90 % de directions correctes à
+moins de cinq points de la géométrie, et la confiance moyenne descend
+sous 60 % en contradiction. La confiance dépend du modèle de bruit choisi.
+
+Repères E2j : sur les mêmes graines, comparer incise masquée seule,
+incise masquée avec marqueur, et mélange moitié-moitié dans les exemples
+augmentés. Même budget de 300 lots, deux repères maximum. Hypothèse :
+sur chaque graine le mélange améliore le pire des deux scores de direction
+(ordinaire et difficile) par rapport à chacune des deux recettes seules.
+
+### E2k bis — vérification sélective après observation de l'erreur silencieuse
+
+Graines 200 à 204. Sur les mêmes 6144 épisodes par graine, générer trois
+démonstrations par verbe, avec une probabilité indépendante de 10 % de
+substituer une des trois directions incorrectes équiprobables. Comparer
+1, 2 et 3 exemples par verbe à 2 puis un troisième uniquement pour les
+verbes dont les deux votes divergent. Même suite simulée pour tous.
+Utiliser les vraisemblances 0,9 et 0,1/3 dans tous ces essais.
+Critère : moins de sept démonstrations en moyenne par épisode, précision
+à moins de deux points de neuf démonstrations et moins d'erreurs à haute
+confiance (≥ 80 %, rapportées à tous les épisodes) qu'avec trois, pour
+chaque graine. Contrôle : répéter systématiquement la même substitution
+du premier verbe par la direction demandée. Ce sont des requêtes simulées,
+pas une évaluation d'interaction avec des personnes.
