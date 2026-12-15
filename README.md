@@ -76,3 +76,9 @@ Lorsque tous les indices de l'incise changent, il perd son avantage.
 
 Les rapports distinguent le choix de la direction et la prédiction du
 mouvement. Les deux positions de l'incise sont évaluées séparément.
+
+## E2g — longueur des consignes et stabilité du mouvement
+
+- `python stability.py > results-e2g.json` compare deux répartitions des longueurs avec le même vocabulaire. [Langage](reports/e2g.json).
+- `python stability.py --dynamics > results-world.json` introduit progressivement la prédiction à quatre pas. [Dynamique](reports/e2g-world.json).
+- `python stability.py --refocus > results-refocus.json` renforce ensuite la prédiction immédiate sur dix autres graines. [Seconde série](reports/e2g-refocus.json).
