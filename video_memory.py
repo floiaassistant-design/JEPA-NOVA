@@ -48,7 +48,7 @@ def histories(stats, cuts, controls=False):
 
 
 @torch.no_grad()
-def score(model, frames, split=None, controls=False):
+def components(model, frames):
     x, y = frames[:-2], frames[1:-1]
     z = model.encode(y)
     a = forecasts(x, y, model.encode, bank, local=True)["mask"] - z
@@ -58,6 +58,12 @@ def score(model, frames, split=None, controls=False):
     begin = time.process_time()
     stats = torch.stack([(p*q).flatten(1).sum(1, dtype=torch.float64)
                          for p, q in ((a,a), (b,b), (a,b), (a,truth), (b,truth))], 1)
+    return z, a, b, truth, cuts, stats, begin
+
+
+@torch.no_grad()
+def score(model, frames, split=None, controls=False):
+    z, a, b, truth, cuts, stats, begin = components(model, frames)
     losses = dict(copy=truth.square().flatten(1).mean(1))
     for name, h in histories(stats, cuts, controls).items():
         w = solve(*h.unbind(1)).to(z)

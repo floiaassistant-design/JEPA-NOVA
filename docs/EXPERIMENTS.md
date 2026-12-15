@@ -2396,3 +2396,59 @@ E1v-f à tester, garder une mémoire de secours et la comparer en ligne
 à la mémoire réinitialisée, avec copie ponctuelle comme témoin. Prévoir
 des coupes naturelles annotées et des mouvements rapides sans coupe
 pour mesurer les fausses alertes. E1n et E4o restent ouverts.
+
+### E1v-f — mémoire longue de secours
+
+[Protocole](RESEARCH.md), [scores](../reports/e1vf.json).
+Le même encodeur E1e à 240 paramètres fournit deux changements de code.
+La mémoire courte ajuste leurs coefficients depuis la dernière alerte,
+la longue sur tout le film hors triplets traversant une alerte. On
+ajuste ensuite le poids long entre 0 et 1 par moindres carrés sur les
+prévisions échues depuis l'alerte, avec 0,5 par défaut. Les deux
+mémoires copient lors de l'alerte. Le prédicteur ignore les annotations.
+
+Variation en % de l'erreur quadratique du code suivant face à la remise
+à zéro seule. Moyenne des erreurs des raccords avant le rapport, puis
+moyenne et écart type sur cinq graines. Négatif si amélioration.
+
+| Raccords | Prévisions | Copie ponctuelle | Mélange fixe | Double mémoire |
+|---|---|---:|---:|---:|
+| 14 anciens | 1–12 | −3,82 | −7,26 | −10,78 ± 3,51 |
+| 14 anciens | 13–47 | +4,24 | +0,32 | +0,44 ± 0,34 |
+| 10 nouveaux | 1–12 | +22,43 | +6,66 | +1,61 ± 1,05 |
+| 10 nouveaux | 13–47 | +6,05 | +0,27 | −0,55 ± 0,16 |
+
+Hypothèse principale rejetée. Les 24 raccords construits ont été
+détectés. Sur Bikes, quatre des cinq coupes annotées ont été détectées,
+sans alerte supplémentaire. La coupe à l'image 76 est manquée.
+Sur les 55 prévisions disponibles après ces coupes, double mémoire
+−2,00 %, copie ponctuelle −2,50 %. Sur dudek et faceocc2 sans montage
+ajouté, zéro alerte aux deux cadences et scores identiques au témoin.
+L'échantillonnage par quatre augmente le déplacement apparent. Il
+ne suffit pas à caractériser tous les mouvements rapides.
+
+### E1v-g — effet du poids initial et de la pénalisation
+
+[Contrôles](../reports/e1vg.json), cinq nouvelles graines sur les
+mêmes vidéos. Démarrage court seul, erreur initiale sur 12 prévisions
+de −6,37 ± 3,99 % sur les anciens raccords et +1,72 ± 1,18 % sur les
+nouveaux. Hypothèse rejetée. Sur la deuxième prévision, le mélange
+initial à parts égales aidait déjà (−2,65 % sur les nouveaux).
+Avec pénalisation, −3,62 ± 2,27 % sur les anciens et −0,008 ± 0,318 %
+sur les nouveaux, soit essentiellement une égalité avec la remise
+à zéro. Sur les 35 prévisions suivantes, +0,06 % et −0,29 %.
+Conserver la remise à zéro comme référence. Le diagnostic utilise
+les mêmes deux nouveaux films, les dix raccords ne sont pas dix films.
+
+19,17 et 18,75 s CPU sur un fil hors décodage et initialisation.
+Le champ cpu des scènes chronomètre le mélange adaptatif de base seul.
+Les rapports contiennent les erreurs par graine et les indices des
+alertes. 168 tests locaux réussis. E1v-h à tester, examiner les erreurs
+du détecteur lors d'une coupe précédée d'un mouvement fort, puis
+évaluer une référence robuste sur d'autres montages annotés.
+E1n et E4o restent ouverts.
+
+E1v-f et E1v-g reproduits à l'identique hors temps. Diagnostic de
+l'image 76 de Bikes à 32×24, différence moyenne absolue 0,1926 après
+0,0696. Le critère absolu 0,15 passe, mais le rapport 2,77 est
+inférieur au seuil de 6. Ne pas calibrer sur cette seule coupe.
