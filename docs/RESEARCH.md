@@ -289,3 +289,36 @@ masquage. Critère : gain strict sur chaque graine sur les trois mots inconnus
 et perte moyenne sous 5 points sur les mots connus. Contrôles de longueur
 sans indice connu à 2, 4 et 5 mots. Un gain limité à la longueur apprise
 indiquerait un raccourci de position. Étude exploratoire distincte.
+
+## E2g — protocole avant essais, 15 décembre 2026
+
+Deux comparaisons appariées, indépendantes dans leur interprétation.
+
+1. Langage, graines 110 à 114. Figer le monde mixte E1d standard.
+   Lecteur local E2f masqué, 300 lots de 256. Comparer les incises fixes
+   de trois mots et variables de deux ou quatre mots. Déplacer « grand »
+   et « petit » entre familles pour conserver le lexique, les fréquences
+   globales, le nombre de phrases et la longueur moyenne. Équilibrer
+   positions avant/après et directions parasites. Patrons TEST et écarts
+   réservés. Indices inconnus de 1, 3, 5 ou 7 mots, représentés par des
+   zéros. Critère : gain strict de direction à chaque graine sur la
+   moyenne des longueurs 1, 5 et 7 inédites pour les deux lecteurs.
+   Rapporter aussi l'état futur et l'écart avant/après. La longueur 3
+   est déjà vue par le témoin. Les phrases restent synthétiques.
+2. Dynamique, graines 110 à 119. Comparer la perte mixte E1d immédiate
+   à une montée linéaire du poids de la perte à quatre pas de 0 à 0,5
+   sur les 150 premières mises à jour, puis poids identique. Même suite
+   de commandes, mêmes 500 lots et initialisations. Critère de stabilité :
+   écart-type à un pas réduit, minimum amélioré et perte moyenne à quatre
+   pas inférieure à deux points. Mesurer aussi la graine 100 déjà observée
+   hors agrégats. Pas de sélection sur le test. Réserver une géométrie
+   indépendante pour la validation finale.
+
+### E2g bis — après le diagnostic de stabilité
+
+Sur les graines 120 à 129, comparer au témoin E1d un poids à quatre
+pas qui monte comme précédemment puis redescend de 0,5 à 0,1 sur les
+100 derniers lots. Hypothèse : aider la précision immédiate en fin de
+parcours. Même critère de stabilité que pour E2g. Ne pas agréger les
+deux séries. La comparaison porte sur le programme complet et ne permet
+pas d'attribuer un effet à la seule descente.
