@@ -610,3 +610,50 @@ le témoin stable. Critère : au moins 80 % des blocs affectés signalés et
 au plus 10 % de fausses alertes stables sur les cinq graines cumulées.
 Diagnostic uniquement, aucune correction de réponse. Les cibles supposées
 fiables ont un coût distinct. Pas de généralisation hors simulateur.
+
+## E2o — clôture de la surveillance, avant mesures, 15 décembre 2026
+
+Graines 250 à 254, monde mixte E1d, rotation réduite E2n. Même témoin
+stable et choc partagé, huit blocs dont les six derniers sont affectés.
+Comparer 12 et 24 références par bloc avant les 384 réponses. Références
+exactes ou 10 % de substitutions indépendantes uniformes parmi les trois
+autres directions. Contrôle de dépendance : recopier la réponse contrôlée
+une fois sur deux, sinon utiliser la référence bruitée. Alerte dès 25 %
+de désaccords pour les références exactes et 35 % sinon (arrondi supérieur).
+Comparer réponse systématique et abstention sur tout bloc signalé.
+Critère descriptif pour 24 références à bruit indépendant : détecter au
+moins 70 % des 30 blocs touchés avec au plus 10 % d'alertes sur les
+40 blocs stables. Rapporter couverture et risque conditionnel.
+
+## E3a — premier son temporel, avant mesures, 15 décembre 2026
+
+Graines 260 à 264. Grille rectangulaire 10×6 à bords bloquants, image
+d'un point. Réserver huit positions intérieures, retirer de l'entraînement
+tout trajet qui les touche et tester les quatre départs par position.
+L'axe est le mot catégoriel « horizontal » ou « vertical ». Le sens est
+indiqué par deux tons successifs (500 et 1250 Hz, 8 kHz, deux fenêtres
+de 64 échantillons, amplitude et phase aléatoires, bruit gaussien 0,1).
+Les deux sens échangent exactement les mêmes fenêtres. Les sons sont
+générés avant déplacement et indépendamment des cibles visuelles.
+
+Encodeur appris des marges de l'image vers 16 dimensions. Un lecteur
+linéaire par modalité (mot, spectres) sélectionne conjointement quatre
+matrices latentes. Cible future sans gradient, perte E0 avec régularisation.
+AdamW 0,003, 500 lots de 128. Comparer spectres ordonnés et moyenne
+répétée des spectres à paramètres et lots identiques, commande complète
+fournie comme témoin. Aucune étiquette de direction dans la perte.
+Évaluer 16 paires sonores inédites par position et axe. Contrôles sur
+le modèle ordonné : inverser les tons, changer l'axe ou enlever l'image.
+Critère : sur chaque graine dépasser le témoin sans ordre de 20 points
+et perdre au moins 20 points en inversant les tons. Mesurer aussi la
+précision sur les cibles inversées. Réserver un autre monde pour validation.
+
+### E3a bis — transposition après le premier essai
+
+Sur les mêmes poids, réévaluer avec 750 et 1500 Hz. Rythme, amplitude,
+phase, tirages de bruit et scènes inchangés. Tester si le lecteur ordonné
+reste au-dessus de 90 % sur chaque graine. Comparer à un second lecteur
+entraîné sur les sons initiaux avec le centre de gravité du spectre de
+puissance par fenêtre comme seul descripteur sonore. Cette caractéristique
+fournit une notion de hauteur. Hypothèse : il dépasse le premier lecteur
+sur les sons transposés sur chaque graine. Garder les scores initiaux.
