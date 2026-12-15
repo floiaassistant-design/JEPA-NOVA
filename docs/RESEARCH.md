@@ -396,3 +396,43 @@ Même protocole E2h, masquage avant compression, 300 lots. Ajouter le cas
 où les deux suites ont une longueur de deux ou plus (« dès maintenant »
 devant la direction utile). Diagnostic de collision uniquement pour ce
 dernier cas. Aucune hypothèse de compréhension des mots inconnus.
+
+## E2j — protocole avant essais, 15 décembre 2026
+
+**Verbes.** Graines 180 à 184, monde mixte E1d figé (500 pas), lecteur
+de bigrammes E2a entraîné 300 pas sur TRAIN puis figé. Pour deux nouveaux
+verbes, tester les deux correspondances possibles avec « choisis » et
+« évite ». Choisir celle dont les prédictions d'état latent sont les plus
+proches des mouvements observés en erreur quadratique, sans action cible
+dans le calcul du choix. Chaque démonstration montre les deux verbes.
+Équilibrer les deux dictionnaires, y compris le sens inversé, et les ordres
+de propositions. Démontrer horizontalement puis tester verticalement et
+réciproquement, « et » en démonstration et « puis » au test. Les scènes
+du test sont réservées par écart. Comparer 0, 1 et 3 exemples, identifiants
+fusionnés, démonstration de mouvement opposé et dictionnaire oracle.
+Pour chaque axe et dictionnaire, chacun des 1504 départs d'apprentissage
+sert une fois de premier exemple, les deux autres proviennent de deux
+départs distincts dans une permutation circulaire. Les essais se recouvrent.
+Critère : sur chaque graine, un exemple dépasse 90 % de directions
+correctes et reste à moins de 5 points de l'oracle sur l'état futur.
+La syntaxe et les deux rôles candidats sont fournis, sans apprentissage
+libre du vocabulaire. Conserver un monde indépendant pour validation.
+
+**Repères.** Sur les mêmes mondes, comparer les deux lecteurs E2i, avec
+et sans exemples comportant un marqueur inconnu avant la direction utile.
+Même nombre de lots et même lexique. Pour chaque incise d'entraînement,
+une copie sur deux reçoit ce marqueur et des mots masqués à la place des
+indices. Longueurs d'apprentissage 2 et 4, test 7 et mot « maintenant »
+réservé. Critère : gain strict de direction à chaque graine pour le lecteur
+à deux repères sur le contrôle E2i, perte moyenne sous cinq points sur
+les cas ordinaires 1, 5 et 7. Le plafond de direction est 50 % pour un
+repère et 100 % pour deux sur le contrôle.
+
+### E2j bis — après le gain sur les repères
+
+L'augmentation modifie simultanément la visibilité de l'incise et la
+présence d'un mot masqué devant la cible. Compléter le plan factoriel
+sur les mêmes graines, sans changement de réglage, pour le lecteur à
+deux repères. Comparer les quatre combinaisons par graine. Hypothèse
+exploratoire : les deux changements ensemble battent chacun isolément
+sur le contrôle « maintenant ». Conserver aussi le score ordinaire.

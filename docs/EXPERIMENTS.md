@@ -605,3 +605,81 @@ sur des repères placés aussi devant la cible. Comparer les deux plafonds
 et les deux lecteurs sur des mots et longueurs réservés. Pour les verbes,
 tester des identifiants séparés avec quelques démonstrations de mouvement
 et une autre paire de directions au test. Garder un monde indépendant.
+
+## 15 décembre 2026 — E2j, rôle des verbes et exemples avec repères
+
+Code 4a3bcacef95d322c346009b296353b20923191e0. [Rapport](../reports/e2j.json).
+Python 3.12.16, PyTorch 2.15.0+cpu, AMD EPYC 9V74 virtualisé, un fil.
+Graines 180 à 184, moyennes et écarts-types échantillonnaux entre graines.
+Monde mixte E1d figé après 500 pas, 896 paramètres, 1,140 s CPU en moyenne.
+Les 2016 codes restent distincts. Voir RESEARCH.md pour les critères.
+
+### Deux dictionnaires candidats
+
+Le lecteur E2a de 112 poids (300 lots, 0,114 s CPU) traduit les commandes
+avec les deux correspondances possibles entre « sélectionne / écarte »
+et « choisis / évite ». Les deux conventions, même la convention inversée,
+sont testées à parts égales. L'information apprise pendant un épisode
+se limite au choix d'une permutation, soit un bit. Les poids restent fixes.
+
+Chaque graine comprend 1504 départs × deux axes × deux conventions, soit
+6016 épisodes qui se recouvrent. Chaque démonstration mentionne les deux
+verbes. Le sélecteur minimise l'erreur sur le déplacement latent observé.
+Le test croise quatre phrases de l'autre axe avec les 512 scènes réservées.
+Les scores sont calculés par la matrice des réussites des quatre opérateurs.
+Environ 4,7 ms CPU par graine pour les épisodes vectorisés, hors préparation
+de la galerie et de la matrice. Le témoin fusionné efface les deux verbes
+et ne peut choisir leur convention (crédit de 0,5).
+
+| Condition | Bonne direction % | État futur % |
+|---|---:|---:|
+| Aucune observation | 50,00 ± 0,00 | 49,17 ± 0,90 |
+| Verbes fusionnés | 50,00 ± 0,00 | 49,17 ± 0,90 |
+| Une observation | 99,96 ± 0,10 | 97,77 ± 2,41 |
+| Trois observations | 100,00 ± 0,00 | 97,81 ± 2,40 |
+| Mouvement inversé, cible maintenue | 0,04 ± 0,10 | 0,58 ± 0,70 |
+| Dictionnaire fourni | 100,00 ± 0,00 | 97,81 ± 2,40 |
+
+Critère atteint sur les cinq graines. La direction et le dictionnaire ont
+ici les mêmes scores. L'inversion confirme la dépendance à l'observation.
+Les rôles, la syntaxe, les directions et les déplacements élémentaires sont
+déjà disponibles. Les deux hypothèses prédisent des mouvements opposés.
+Le test ne mesure ni découverte libre d'un sens ni rétention entre épisodes.
+
+### Repères — comparaison à budget de 300 lots
+
+Lecteurs distincts de 312 coefficients chacun. Même ordre de lots, même
+lexique et même masquage aléatoire de base. Sur la moitié des phrases
+avec incise, tester le remplacement de toute l'incise introductive par
+des zéros et/ou l'insertion d'un zéro devant la direction utile de chaque
+proposition. Les deux variantes isolées ont été ajoutées après les essais
+principaux. Tous les scores de direction ci-dessous sont en pourcentage.
+Le contrôle difficile comporte sept mots inconnus et « maintenant ».
+La colonne ordinaire regroupe les longueurs 1, 5 et 7 sans ce mot.
+
+| Repères max. | Exemples ajoutés | Difficile | Ordinaire | s CPU lecteur |
+|---|---|---:|---:|---:|
+| 1 | Aucun | 33,13 ± 3,89 | 64,53 ± 6,52 | 0,604 |
+| 1 | Les deux | 47,81 ± 1,00 | 65,89 ± 7,46 | 0,570 |
+| 2 | Aucun | 32,50 ± 5,62 | 66,51 ± 3,50 | 0,573 |
+| 2 | Incise masquée | 38,59 ± 7,22 | 84,70 ± 3,36 | 0,560 |
+| 2 | Repère devant la cible | 69,06 ± 11,46 | 63,13 ± 3,18 | 0,623 |
+| 2 | Les deux | 87,71 ± 7,63 | 67,59 ± 10,35 | 0,595 |
+
+Les deux critères sont atteints. Sur le contrôle difficile, les deux
+changements combinés à deux repères dépassent chacun isolément sur les
+cinq graines. La précision d'état passe de 31,87 à 85,68 %. À un repère,
+le plafond de direction reste 50 %. L'incise masquée seule fait mieux sur
+les cas ordinaires. Les suites sont réduites à un ou deux zéros, donc les
+longueurs 4 et 7 deviennent identiques après compression. Le transfert
+porte sur cette structure, pas sur le sens des mots remplacés.
+
+### Reprise
+
+61 tests locaux réussis. Résultats principaux reproduits hors temps
+après ajout des contrôles. E2k : élargir le nombre de correspondances
+possibles, présenter séparément les verbes et tester quand les exemples
+sont ambigus ou contradictoires. Inclure une référence géométrique simple
+et mesurer l'incertitude. Pour les repères, comparer un mélange équilibré
+des deux types d'exemples sur de nouvelles graines. Conserver un monde
+indépendant pour la validation finale.

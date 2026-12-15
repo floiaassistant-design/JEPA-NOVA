@@ -99,3 +99,11 @@ lettre concerne la direction à suivre et la seconde la direction à ignorer.
 - `python batch_effects.py > results-batches.json` sépare les tirages de lots des changements de direction. [Dynamique](reports/e2i-world.json).
 
 Un plafond de 100 % signifie seulement que les codes permettent de distinguer les cibles sur le jeu énuméré.
+
+## E2j — rôle de deux verbes par démonstration
+
+`python grounding.py > results-e2j.json` compare deux dictionnaires
+possibles pour deux verbes inconnus. Le modèle observe un déplacement
+sur un axe, puis interprète des consignes sur l'autre. Un deuxième essai
+sépare les effets des exemples avec repères et du masquage des incises.
+[Résultats E2j](reports/e2j.json) et [journal scientifique](docs/EXPERIMENTS.md).
