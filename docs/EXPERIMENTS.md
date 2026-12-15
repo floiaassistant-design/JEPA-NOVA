@@ -527,3 +527,81 @@ après encodage et calculer la borne de précision avant tout entraînement.
 Comparer des indices connus et des mots inconnus distincts. Sur le monde,
 répéter les cellules difficiles avec plusieurs ordres de lots en séparant
 leur graine de celle des virages. Conserver un monde de validation indépendant.
+
+## 15 décembre 2026 — E2i, information et apprentissage
+
+Code f671fcf9796c8f28747e05784b4097bcd65a66c3. AMD EPYC 9V74 virtualisé, Python 3.12.16,
+PyTorch 2.15.0+cpu, un fil pour les entraînements. Protocole dans RESEARCH.md.
+
+### Audit exact avant apprentissage
+
+[Énumération](../reports/e2i.json), 0,170 s CPU hors importations, aucun
+poids appris. Pour un code c et une direction a, compter n(c,a). La
+meilleure table déterministe choisit une direction majoritaire pour chaque
+code. Son score vaut Σ_c max_a n(c,a) / N. Aucune décision aléatoire
+fondée sur le même code ne peut améliorer cette espérance. L'entropie
+conditionnelle mesure l'incertitude résiduelle en bits. Les quatre cibles
+sont équilibrées au départ (2 bits). Les résultats ci-dessous sont exacts
+sur chaque collection finie, sans intervalle d'échantillonnage.
+
+« sélectionne droite et écarte gauche » et « écarte droite et sélectionne
+gauche » demandent des mouvements opposés. Les deux verbes inconnus
+reçoivent le même zéro. Les huit phrases forment quatre paires ambiguës.
+Il reste un bit d'incertitude et le plafond est de 50 %. Avec des identifiants
+distincts ou les verbes connus, le plafond est de 100 %. Rien ne garantit
+que la signification des nouveaux verbes soit apprise.
+
+| Jeu à 384 phrases | Zéros conservés | Un repère | Deux au maximum | Suppression |
+|---|---:|---:|---:|---:|
+| Incise inconnue seule, chaque longueur | 100 % | 100 % | 100 % | 50 % |
+| Sept mots et « maintenant » | 100 % | 50 % | 100 % | 50 % |
+| Sept mots et « dès maintenant » | 100 % | 50 % | 50 % | 50 % |
+
+Dans les cas à 50 % de ce tableau, 96 signatures regroupent chacune
+quatre phrases et deux directions équiprobables. Les fenêtres locales
+et leur version symétrique sans compression gardent un plafond de 100 %
+sur ces trois jeux. Cela ne démontre pas que le réseau puisse réaliser
+la table optimale, ni que le sens de lecture soit sans importance.
+
+### E2i bis — apprendre après compression
+
+[Essais appariés](../reports/e2i-paired.json), graines 170 à 174, lecteur
+de 312 coefficients sur monde figé de 896 paramètres. Moyennes et écarts-types
+échantillonnaux de direction. Chaque configuration croise 384 phrases et
+512 scènes. Temps CPU moyen d'entraînement du monde 1,100 s, 300 lots
+pour chaque lecteur. Les 2016 codes spatiaux restent distincts.
+
+| Repères maximum | Avec « maintenant » | Ordinaire, 1/5/7 mots | CPU lecteur |
+|---|---:|---:|---:|
+| Un | 26,98 ± 7,13 % | 73,02 ± 5,40 % | 0,534 s |
+| Deux | 30,57 ± 6,71 % | 72,29 ± 7,77 % | 0,542 s |
+
+Le critère échoue, gain sur deux graines seulement. Avec « maintenant »,
+la précision d'état passe de 26,61 à 29,69 %. Rétablir la distinction
+de longueur ne suffit pas. Le marqueur supplémentaire devant la cible
+n'apparaît pas explicitement dans le corpus d'entraînement.
+
+### Dynamique — lots et changements de direction
+
+[18 essais](../reports/e2i-world.json), partition 100, 500 mises à jour.
+Les deux cellules E2h avec lots et virages 100 sont reproduites hors temps.
+Elles donnent respectivement 59,28 et 96,97 % à un pas. Les moyennes
+ci-dessous incluent ces cellules. Les 2016 codes restent distincts.
+
+| Initialisation | Un pas | Étendue à un pas | Quatre pas | CPU moyen |
+|---|---:|---:|---:|---:|
+| 100 | 71,27 % | 57,28 à 89,55 % | 50,92 % | 1,074 s |
+| 140 | 98,10 % | 96,68 à 99,22 % | 86,63 % | 1,064 s |
+
+Les neuf combinaisons de lots et de virages restent sous 90 % avec
+l'initialisation 100 et au-dessus avec 140. Les tirages modulent fortement
+le premier cas sans expliquer seuls la différence. Partition choisie pour
+sa difficulté, deux initialisations seulement, aucune généralisation.
+
+### Reprise
+
+55 tests locaux réussis. E2j : isoler le manque d'exemples en entraînant
+sur des repères placés aussi devant la cible. Comparer les deux plafonds
+et les deux lecteurs sur des mots et longueurs réservés. Pour les verbes,
+tester des identifiants séparés avec quelques démonstrations de mouvement
+et une autre paire de directions au test. Garder un monde indépendant.

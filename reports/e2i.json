@@ -1,0 +1,451 @@
+{
+  "python": "3.12.16",
+  "parameters": 0,
+  "vocabulary": [
+    "apr\u00e8s",
+    "bas",
+    "choisis",
+    "droite",
+    "et",
+    "gauche",
+    "grand",
+    "haut",
+    "ignore",
+    "le",
+    "malgr\u00e9",
+    "panneau",
+    "petit",
+    "prends",
+    "puis",
+    "rep\u00e8re",
+    "sans",
+    "un",
+    "\u00e9vite"
+  ],
+  "datasets": {
+    "known_verbs": {
+      "n": 16,
+      "results": {
+        "distinct": {
+          "signatures": 16,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "single": {
+          "signatures": 16,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "compact": {
+          "signatures": 16,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "two": {
+          "signatures": 16,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "remove": {
+          "signatures": 16,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "local": {
+          "signatures": 16,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "shared": {
+          "signatures": 16,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        }
+      }
+    },
+    "new_verbs": {
+      "n": 8,
+      "results": {
+        "distinct": {
+          "signatures": 8,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "single": {
+          "signatures": 4,
+          "ambiguous": 4,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "compact": {
+          "signatures": 4,
+          "ambiguous": 4,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "two": {
+          "signatures": 4,
+          "ambiguous": 4,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "remove": {
+          "signatures": 4,
+          "ambiguous": 4,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "local": {
+          "signatures": 4,
+          "ambiguous": 4,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "shared": {
+          "signatures": 4,
+          "ambiguous": 4,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        }
+      }
+    },
+    "known_cue": {
+      "n": 384,
+      "results": {
+        "distinct": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "single": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "compact": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "two": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "remove": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "local": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "shared": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        }
+      }
+    },
+    "gap_1": {
+      "n": 384,
+      "results": {
+        "distinct": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "single": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "compact": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "two": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "remove": {
+          "signatures": 96,
+          "ambiguous": 96,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "local": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "shared": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        }
+      }
+    },
+    "gap_3": {
+      "n": 384,
+      "results": {
+        "distinct": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "single": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "compact": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "two": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "remove": {
+          "signatures": 96,
+          "ambiguous": 96,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "local": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "shared": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        }
+      }
+    },
+    "gap_5": {
+      "n": 384,
+      "results": {
+        "distinct": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "single": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "compact": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "two": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "remove": {
+          "signatures": 96,
+          "ambiguous": 96,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "local": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "shared": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        }
+      }
+    },
+    "gap_7": {
+      "n": 384,
+      "results": {
+        "distinct": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "single": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "compact": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "two": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "remove": {
+          "signatures": 96,
+          "ambiguous": 96,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "local": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "shared": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        }
+      }
+    },
+    "extra": {
+      "n": 384,
+      "results": {
+        "distinct": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "single": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "compact": {
+          "signatures": 96,
+          "ambiguous": 96,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "two": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "remove": {
+          "signatures": 96,
+          "ambiguous": 96,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "local": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "shared": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        }
+      }
+    },
+    "double": {
+      "n": 384,
+      "results": {
+        "distinct": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "single": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "compact": {
+          "signatures": 96,
+          "ambiguous": 96,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "two": {
+          "signatures": 96,
+          "ambiguous": 96,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "remove": {
+          "signatures": 96,
+          "ambiguous": 96,
+          "ceiling": 0.5,
+          "lost_bits": 1.0
+        },
+        "local": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        },
+        "shared": {
+          "signatures": 384,
+          "ambiguous": 0,
+          "ceiling": 1.0,
+          "lost_bits": 0.0
+        }
+      }
+    }
+  },
+  "cpu": 0.17029390099999997
+}

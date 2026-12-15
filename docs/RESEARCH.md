@@ -358,3 +358,41 @@ et au test, 300 pas. Le marqueur peut révéler l'emplacement de l'incise.
 Contrôle : insérer également un mot inconnu devant la direction principale
 de chaque proposition, de sorte que les deux directions soient précédées
 d'inconnus. Pas de modification des cibles.
+
+## E2i — protocole avant essais, 15 décembre 2026
+
+Énumérer les quatre placements E2h pour chaque longueur, y compris le
+contrôle à sept mots avec « maintenant ». Ajouter des consignes jumelles
+qui permutent seulement deux verbes de sens inverse, sur les quatre
+directions et leur opposée. Comparer verbes connus et réservés.
+Hypothèse : fusionner tous les mots inconnus détruit au moins un bit de
+direction sur les jumelles inédites. Un identifiant distinct par type
+conserve les contrastes. Examiner séparément suppression, compression,
+multiensemble des fenêtres causales de six mots et lecture symétrique.
+Les signatures locales supposent une somme exacte, hors arrondi flottant.
+
+Pour chaque jeu uniforme, compter les étiquettes par signature. La somme
+des effectifs majoritaires divisée par N est la meilleure précision d'une
+table de décision sur ce jeu. Quantifier aussi H(direction | signature)
+en bits. La borne concerne la direction, les mêmes scènes étant croisées
+avec toutes les consignes. Aucune mise à jour des poids. Pas de conclusion
+sur la capacité à apprendre le sens des identifiants.
+
+Dynamique : partition 100, initialisations 100 et 140, croiser les graines
+100, 160, 161 des tirages de lots et des virages. Même modèle mixte et
+500 pas. Hypothèse : la cellule initialisée à 100 reste sous 90 % à un
+pas dans la majorité des neuf essais. Comparer aussi les scores à quatre
+pas. Rapporter séparément les deux cellules déjà connues. Diagnostic
+ciblé, sans extrapolation aux autres partitions.
+
+### E2i bis — après l'audit des collisions
+
+Sur le contrôle E2h avec « maintenant », comparer la compression à un
+zéro à une limite de deux zéros consécutifs. Vérifier la borne avant
+apprentissage puis, sur les graines 170 à 174, tester si le gain de
+direction est strict sur chaque graine sur ce contrôle et si la perte
+moyenne sur les cas ordinaires à 1, 5 et 7 mots reste sous cinq points.
+Même protocole E2h, masquage avant compression, 300 lots. Ajouter le cas
+où les deux suites ont une longueur de deux ou plus (« dès maintenant »
+devant la direction utile). Diagnostic de collision uniquement pour ce
+dernier cas. Aucune hypothèse de compréhension des mots inconnus.

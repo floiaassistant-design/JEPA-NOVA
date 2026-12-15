@@ -91,3 +91,11 @@ mouvement. Les deux positions de l'incise sont évaluées séparément.
 
 Dans les rapports linguistiques, B signifie avant et A après. La première
 lettre concerne la direction à suivre et la seconde la direction à ignorer.
+
+## E2i — consignes impossibles à distinguer
+
+- `python collisions.py > results-collisions.json` énumère les collisions et les plafonds de précision. [Audit](reports/e2i.json).
+- `python crossed.py --paired > results-paired.json` compare un et deux repères pour les mots inconnus. [Mesures](reports/e2i-paired.json).
+- `python batch_effects.py > results-batches.json` sépare les tirages de lots des changements de direction. [Dynamique](reports/e2i-world.json).
+
+Un plafond de 100 % signifie seulement que les codes permettent de distinguer les cibles sur le jeu énuméré.
