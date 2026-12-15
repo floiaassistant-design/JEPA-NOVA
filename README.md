@@ -6,14 +6,18 @@ Laboratoire expérimental de recherche sur les architectures prédictives à emb
 
 ## Démarrage CPU
 
-Python 3.11 recommandé.
+Mesures locales sur Python 3.12.16. La CI teste aussi Python 3.11 avec PyTorch 2.7.1.
 
 ```bash
-python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 python -m unittest discover -s tests -v
 python experiment.py --steps 300 --seeds 0 1 2 --output results.json
 ```
 
-Le rapport JSON compare trois conditions : modèle image+action, modèle sans action, modèle sans régularisation anti-effondrement. La prédiction se fait dans l'espace latent ; la précision est évaluée par recherche du plus proche voisin parmi les états possibles, sans entraîner de décodeur.
+Le rapport JSON compare cinq conditions : modèle image+action, modèle sans action, modèle sans régularisation anti-effondrement, matrices libres et matrices partagées par paire inverse. La prédiction se fait dans l'espace latent ; la précision est évaluée par recherche du plus proche voisin parmi les états possibles, sans entraîner de décodeur.
 
 Voir [protocole](docs/RESEARCH.md) et [instructions permanentes](AGENTS.md). Aucun service payant ni GPU local requis. Licence à décider avant distribution sous licence libre ; dépôt public ne signifie pas automatiquement open source.
+
+[Journal scientifique](docs/EXPERIMENTS.md) · [Mesures par graine](reports/e0b.json)
+
+Sur cette grille, la meilleure moyenne dépend fortement des trajets inverses déjà observés. La prochaine expérience réservera les deux sens ensemble.
