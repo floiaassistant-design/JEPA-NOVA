@@ -1051,3 +1051,73 @@ après ajout de la transposition. E3b : utiliser des paires disjointes
 entièrement plus graves ou plus aiguës, faire varier l'intervalle et le
 bruit et comparer à une différence explicite entre hauteurs. Garder un
 monde indépendant pour validation finale.
+
+## E3b à E3d — comparer les notes hors registre
+
+Base 32240e6, Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Commandes dans
+le README, hypothèses dans RESEARCH.md, mesures par graine dans
+reports/e3{b,c,d}.json. Entraînement E3a repris de zéro pour chaque
+variante et graine, 500 pas de 128 exemples sur 500/1250 Hz. Évaluation
+sans mise à jour. Pour chaque condition, 8 départs réservés × 16 paires
+sonores × 2 axes × 2 ordres = 512 prédictions appariées, avec les mêmes
+tirages de phase, amplitude et bruit entre conditions. Ces observations
+ne sont pas indépendantes. Les moyennes donnent le même poids aux
+conditions puis aux graines. Les 60 codes visuels restent distincts et
+le contrôle aux fréquences apprises atteint 100 % partout. Le champ
+order mesure l'ordre strict du descripteur avant inversion, avec le
+centre spectral comme diagnostic auxiliaire pour le spectre brut.
+
+### E3b — graines 265 à 269
+
+Huit conditions par graine. Exactitude de destination en %, moyenne ±
+écart type entre graines, secondes CPU moyennes de la boucle d'entraînement.
+
+| Entrée | Paramètres actifs | Exactitude | CPU |
+|---|---:|---:|---:|
+| Spectres ordonnés | 1 416 | 50,90 ± 6,96 | 0,604 |
+| Centres spectraux | 1 288 | 71,80 ± 6,33 | 0,626 |
+| Centres recentrés | 1 288 | 89,47 ± 2,40 | 0,618 |
+
+Le recentrage gagne sur chaque graine. Pour 1750/1875 Hz à faible bruit,
+le score passe de 53,01 à 99,34 %. Le seuil de robustesse échoue.
+À 125/250 Hz sous bruit fort, l'ordre spectral est correct dans 65,16 %
+des paires et la destination dans 64,96 % des cas après recentrage.
+Le calcul fournit explicitement l'écart, ce qui retire la composante
+commune aux notes. Le modèle apprend à exploiter cette information.
+
+### E3c — graines 270 à 274
+
+À bruit fort sur les quatre paires espacées, le pic centré atteint
+100 % contre 77,81 % pour les centres recentrés. Gain supérieur à
+10 points sur chaque graine. Temps CPU respectifs 0,616 et 0,627 s,
+1 288 paramètres chacun. Les notes espacées tombent exactement sur
+les fréquences de la grille. Sur 225/275 et 1725/1775 Hz, les deux
+indices de pic sont toujours égaux. Résultat de 50 % aux deux niveaux
+de bruit contre 63,44 et 51,23 % pour les centres. Les deux hypothèses
+sont satisfaites dans ce cadre.
+
+### E3d — graines 275 à 279
+
+| Pic centré | Proches, bruit faible | Proches, bruit fort | Espacées, bruit fort | CPU |
+|---|---:|---:|---:|---:|
+| 64 points | 50 % | 50 % | 98,44 % | 0,625 s |
+| 512 points | 90,51 % | 88,61 % | 98,43 % | 0,900 s |
+
+Le complément par zéros affine la grille de calcul sans ajouter
+d'observations. Les deux variantes utilisent 1 288 paramètres. Le
+temps de boucle augmente de 44 % et l'évaluation passe de 12,8 à
+23,7 ms. Les égalités du pic fin sur les paires proches passent à
+0 % à faible bruit et 0,078 % à fort bruit. Les deux critères par
+graine échouent à la graine 276 (71,97 % sur les proches à faible
+bruit et 92,68 % sur les espacées à fort bruit). Sur ses paires proches, l'ordre extrait est correct à 100 %. Distinguer les pics
+ne garantit donc pas la bonne destination.
+
+### Reprise
+
+92 tests locaux réussis. E3b et E3c reproduits hors chronométrage. E3e : isoler le rôle de l'amplitude de
+l'écart dans le routage. Comparer à un écart de magnitude fixe avec
+signe extrait du pic, conserver zéro en cas d'égalité, et mesurer les
+erreurs malgré un ordre correct. Vérifier ensuite des intervalles
+aléatoires hors grille et des timbres complexes sur données réservées.
+Ces essais réutilisent des fréquences synthétiques et un monde simple.
+Aucune validation sur parole ou sons naturels.
