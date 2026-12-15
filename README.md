@@ -125,3 +125,10 @@ deux mots pour une direction. [Mesures E2l](reports/e2l.json).
 Une démonstration directe du mot cible suffit à reproduire les décisions
 du système de vérification sur cette grille. Voir le journal pour les
 taux d'abstention et les limites.
+
+## E2m — fiabilité des sources et démonstrations bruitées
+
+- `python reliability.py > results-e2m.json` compare trois répartitions des vérifications et des exemples de mouvement erronés. [Mesures E2m](reports/e2m.json).
+- `python reliability.py --drift > results-drift.json` teste une inversion des contextes et le changement isolé d'une source. [Mesures complémentaires](reports/e2m-drift.json).
+
+Les sources et leurs changements sont simulés. Le détecteur ne surveille que les désaccords de A et B.

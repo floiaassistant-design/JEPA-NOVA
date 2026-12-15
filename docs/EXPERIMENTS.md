@@ -836,3 +836,85 @@ politique qui choisit entre sources selon leur fiabilité estimée sur un
 ensemble séparé. Pour le langage, introduire des démonstrations directes
 bruitées et comparer à une observation directe unique. Réserver une autre
 géométrie avant validation indépendante.
+
+## 15 décembre 2026 — E2m, fiabilité et bruit
+
+Code 1e6f73a15a69fdcda5c1b8ca0091e0930e420cf1. Python 3.12.16, PyTorch 2.15.0+cpu, AMD EPYC
+9V74 virtualisé, un fil. Monde E1d mixte figé, 500 pas, 896 paramètres.
+Les 2016 codes restent distincts. Précisions de direction en %, moyennes
+et écarts-types échantillonnaux sur cinq graines. Voir RESEARCH.md.
+
+### Répartir un budget fixe — graines 220 à 224
+
+[Rapport](../reports/e2m.json). 1536 épisodes de calibrage étiquetés sur
+les scènes d'apprentissage et 6144 épisodes sur scènes réservées par graine
+et régime. Douze taux de succès lissés par ajout d'un succès et d'un échec
+par cellule. La règle compare ces taux selon le contexte et l'accord A/B.
+Toutes les stratégies rendent une réponse. Chaque consultation d'une source
+contient trois démonstrations. Les trois allocations demandent A et B puis
+C dans 1536 cas, soit 2,25 consultations par épisode hors calibrage.
+Le budget est simulé, toutes les réponses étant précalculées. C peut être
+consultée sans être retenue si sa fiabilité estimée est inférieure.
+
+| Politique | Stable | Inversion complète |
+|---|---:|---:|
+| A/B seuls | 79,76 ± 0,66 | 80,03 ± 0,58 |
+| C au hasard | 82,59 ± 0,70 | 77,95 ± 0,78 |
+| C en priorité sur désaccord | 84,11 ± 0,57 | 81,55 ± 0,49 |
+| C selon le gain estimé | 85,07 ± 0,54 | 78,64 ± 1,45 |
+
+Critère atteint sur les cinq graines en régime stable. Le gain estimé
+alloue environ 1007 vérifications sur 1536 à des accords A/B. La politique
+se dégrade quand le calibrage devient caduc. CPU moyen du monde 1,134 s,
+comparaisons de sources 0,056 s et essais de vocabulaire 0,098 s hors
+préparation commune.
+
+### Démonstrations bruitées — mêmes graines
+
+768 épisodes bijectifs et 4608 avec synonymes par graine. Les données
+directes sont partagées entre conditions, avec 20 % de substitutions
+indépendantes. Le contrôle propre ne corrompt que le mot demandé.
+
+| Exemples | Bijections | Synonymes |
+|---|---:|---:|
+| Un direct | 78,96 ± 1,16 | 79,91 ± 0,40 |
+| Trois indirects bruités et un direct | 78,96 ± 1,16 | 79,91 ± 0,40 |
+| Trois indirects propres et un direct | 78,96 ± 1,16 | 83,30 ± 0,28 |
+| Quatre directs | 94,81 ± 0,45 | 94,69 ± 0,24 |
+
+Le critère du mélange bruité échoue. Il conserve les scores du témoin
+unique. Sur les synonymes, son Brier se dégrade de 0,348 à 0,358.
+À quatre exemples, observer directement la cible quatre fois donne le
+meilleur score ici. Les erreurs indépendantes favorisent la répétition.
+Les mots restent des identifiants artificiels.
+
+### E2m bis — graines 230 à 234
+
+[Rapport complémentaire](../reports/e2m-drift.json). Après le calibrage
+initial, observer 256 épisodes sans étiquette (512 consultations A/B).
+Comparer les fréquences de désaccord aux deux permutations possibles des
+contextes. Décision figée sur les 5888 épisodes suivants. CPU moyen du
+monde 1,121 s et de la comparaison des stratégies 0,092 s. La sélection
+directe consulte une seule source par épisode après surveillance, contre
+2,25 pour la politique de gain estimé. A et C sont les choix directs
+appris dans les deux contextes sur les cinq graines.
+
+| Changement | Gain estimé figé | Gain corrigé | Direct figé | Direct corrigé |
+|---|---:|---:|---:|---:|
+| Aucun | 85,28 | 85,28 | 89,89 | 89,89 |
+| Inversion complète | 77,98 | 85,15 | 70,03 | 89,98 |
+| C seule | 81,68 | 81,68 | 79,82 | 79,82 |
+
+Critère atteint. Détection des cinq inversions complètes, aucune fausse
+alerte en régime stable. Aucune détection du changement de C seule,
+invisible dans les données surveillées. L'inversion possible est fournie
+à l'algorithme. Les résultats ne valident pas une détection générale.
+
+### Reprise
+
+78 tests locaux réussis après correction d'un jeu de test qui ne fournissait
+que deux sources au calibrage. Scores initiaux reproduits hors temps.
+E2n : comparer à budget égal une surveillance tournante des trois paires
+et une surveillance A/B seule. Tester les changements isolés de chaque
+source et les dégradations graduelles. Séparer coût de calibrage et coût
+de surveillance. Préserver une géométrie indépendante avant validation.
