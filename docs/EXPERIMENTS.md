@@ -2262,3 +2262,50 @@ alertes et mesurer le coût face à E1m. Réserver des films indépendants.
 Les fonds sont encore immobiles et le bruit blanc. E4o reste ouvert.
 
 155 tests locaux réussis. E1k, E1l et E1m reproduits hors chronométrage.
+
+### E1v — deux vidéos filmées, transfert sans entraînement vidéo
+
+[Protocole et provenance](RESEARCH.md), [résultats](../reports/e1v.json),
+[contrôles](../reports/e1vb.json), reproduction dans le README.
+Bikes (250 images, 56×24 après réduction) et Carphone pristine (120,
+30×24). Poids spatiaux E1e à 240 paramètres gelés après 250 pas sur
+chiffres, cinq graines. La banque essaie douze translations programmées.
+Pour son changement proposé d, le gain au temps t est le rapport borné
+entre 0 et 1 de la somme des produits scalaires de d avec les changements
+réels et de la somme des normes carrées de d. Seules comptent les
+prévisions dont la cible est déjà visible à t. Gain initial nul.
+
+Variation en % de l'erreur quadratique latente face à la copie,
+moyenne des ratios par graine ± écart type. Négatif si amélioration.
+Chaque triplet compte autant que les autres, coupes incluses.
+
+| Film et pas | Triplets | Opérateurs appris | Banque | Banque avec gain causal |
+|---|---:|---:|---:|---:|
+| Bikes 1 | 248 | +27,83 | +9,29 | −12,93 ± 0,87 |
+| Carphone 1 | 118 | +69,09 | +50,71 | −2,60 ± 1,49 |
+| Bikes 3 | 244 | +36,08 | +31,59 | −1,69 ± 0,33 |
+| Carphone 3 | 114 | +72,45 | +34,68 | −6,15 ± 0,89 |
+
+Hypothèse principale rejetée. La banque brute dégrade les deux scores.
+Le réglage causal bat la copie en moyenne sur les deux films, avec
+78,39 % et 53,90 % de victoires strictes par triplet au pas 1.
+Dispersion moyenne des codes observés au pas 1 de 0,551 et 0,083.
+Les poids restent fixes mais le gain s'adapte en cours de lecture.
+
+**E1v-b.** Cinq autres graines, mêmes films. Au pas 1, la demi-amplitude
+fixe fait légèrement mieux sur Bikes (−16,29 % contre −16,04 % pour
+la banque adaptative) mais dégrade Carphone (+2,49 % contre −3,64 %).
+À 0,1 fixe, variations respectives de −6,04 % et −2,75 %.
+La différence temporelle ajustée sans translation gagne sur Carphone
+(−10,18 %) et stagne sur Bikes (+0,03 %). Hypothèse de supériorité
+sur tous les témoins rejetée. Les facteurs fixes ont été choisis après
+E1v. Les triplets se chevauchent et cinq graines ne font pas cinq films.
+Ces mesures portent sur les codes internes, sans décodage ni preuve de
+compréhension sémantique ou de généralisation.
+
+12,37 et 12,57 secondes CPU sur un fil pour les deux séries, hors
+chargement, décodage et initialisation. Reproduction exacte hors temps.
+157 tests réussis localement. Prochaine expérience E1v-c, combiner
+causalement les deux propositions par moindres carrés régularisés,
+puis tester sur d'autres films réservés, sans ajuster sur ces films.
+E1n et E4o restent ouverts.
