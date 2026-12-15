@@ -16,10 +16,12 @@ from sequences import audio_batch, vote
 
 
 class Clock:
-    def __init__(self, real, adjacent, start, budget, drift, seed):
+    def __init__(self, real, adjacent, start, budget, drift, seed, motion=0.):
         self.real, self.adjacent = real, adjacent
         self.position, self.left, self.drift = start, budget, drift
         self.rng = random.Random(seed)
+        self.motion = motion
+        self.motion_rng = random.Random(seed + 50000000) if motion else None
         self.moves = self.wait = self.checks = self.shifts = 0
 
     def neighbor(self, side):
@@ -33,6 +35,11 @@ class Clock:
         self.moves += 1
         self.elapsed = 0
         self.position = self.real[self.position][button]
+        if self.motion_rng is not None:
+            move, dest = self.motion_rng.random(), self.motion_rng.random()
+            if move < self.motion:
+                self.position = self.neighbor(dest)
+                self.shifts += 1
         # Draw a fixed block per command irrespective of policy and drift.
         self.draws = iter([self.rng.random() for _ in range(32)])
         error, side = next(self.draws), next(self.draws)
@@ -67,9 +74,9 @@ def navigate(initial, candidates, start, goal, clock, policy):
         button = path[0]
         reached = clock.step(button)
         surprise = reached != graph[node][button]
-        if policy in ("fresh", "late"):
-            delay = 1 if policy == "fresh" else 3
-            if reached == goal and surprise and clock.left >= delay:
+        if policy in ("fresh", "late", "once"):
+            delay = 3 if policy == "late" else 1
+            if reached == goal and (surprise or policy == "once") and clock.left >= delay:
                 latest = clock.check(delay)
                 if latest != reached:
                     node = latest
@@ -84,11 +91,11 @@ def navigate(initial, candidates, start, goal, clock, policy):
     return node
 
 
-def assess(initial, candidates, real, adjacent, pairs, policy, budget, drift, seed):
+def assess(initial, candidates, real, adjacent, pairs, policy, budget, drift, seed, motion=0.):
     begin = time.process_time()
     counts = dict(success=0, false_stop=0, exhausted_fail=0, moves=0, wait=0, checks=0, shifts=0)
     for i, (start, goal) in enumerate(pairs):
-        clock = Clock(real, adjacent, start, budget, drift, seed * 100 + i)
+        clock = Clock(real, adjacent, start, budget, drift, seed * 100 + i, motion)
         node = navigate(initial, candidates, start, goal, clock, policy)
         counts["success"] += clock.position == goal
         counts["false_stop"] += node == goal and clock.position != goal
@@ -99,7 +106,7 @@ def assess(initial, candidates, real, adjacent, pairs, policy, budget, drift, se
 
 
 @torch.no_grad()
-def probe(model, held, targets, seed, mode, compare=False):
+def probe(model, held, targets, seed, mode, compare=False, moving=False):
     begin = time.process_time()
     gallery = model.encode(torch.eye(N))
     control = evaluate(model, held, targets, seed, mode)
@@ -111,6 +118,10 @@ def probe(model, held, targets, seed, mode, compare=False):
     columns = list(zip(*library))
     groups = {}
     policies = ("immediate", "arrival", "fresh", "late") if compare else ("immediate", "arrival", "surprise")
+    regimes = ((0., 0.), (0.1, 0.))
+    if moving:
+        policies = ("immediate", "once", "fresh")
+        regimes = ((0.1, 0.), (0.1, 0.1))
     for deck in range(8):
         order = torch.randperm(8, generator=rng)
         axes, steps = order // 4, moves[order % 4]
@@ -119,12 +130,14 @@ def probe(model, held, targets, seed, mode, compare=False):
         raw = audio_batch(7000 + seed * 8 + deck, steps, False, True, 0.4)
         initial = predicted_graph(model, gallery, axes, vote(raw, True))
         for budget in (12, 24):
-            for drift in (0., 0.1):
+            for drift, motion in regimes:
                 for policy in policies:
                     result = assess(initial, candidates, real, adjacent, pairs, policy,
-                                    budget, drift, seed * 8 + deck)
-                    row = groups.setdefault((budget, drift, policy),
+                                    budget, drift, seed * 8 + deck, motion)
+                    row = groups.setdefault((budget, drift, motion, policy),
                                             dict(budget=budget, drift=drift, policy=policy))
+                    if moving:
+                        row["motion"] = motion
                     for key, value in result.items():
                         row[key] = row.get(key, 0) + value
     return dict(control=control, trials_per_condition=len(pairs) * 8,
@@ -133,10 +146,15 @@ def probe(model, held, targets, seed, mode, compare=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--compare", action="store_true")
-    compare = parser.parse_args().compare
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--compare", action="store_true")
+    group.add_argument("--moving", action="store_true")
+    args = parser.parse_args()
+    compare = args.compare
     seeds = range(385, 390) if compare else range(380, 385)
-    evaluator = partial(probe, compare=compare)
+    if args.moving:
+        seeds = range(390, 395)
+    evaluator = partial(probe, compare=compare, moving=args.moving)
     report = dict(python=platform.python_version(), torch=str(torch.__version__),
                   results=[trial(s, "fine", evaluator=evaluator) for s in seeds])
     print(json.dumps(report, indent=2, allow_nan=False))

@@ -1,0 +1,2127 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "limit": 12,
+  "results": [
+    {
+      "seed": 395,
+      "steps": 500,
+      "cpu": 0.9034160880000002,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0610843896865845
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            2,
+            5,
+            6,
+            30,
+            36,
+            40,
+            43,
+            46,
+            55,
+            56
+          ],
+          "shortest": 134,
+          "replan": {
+            "success": 42,
+            "optimal": 42,
+            "collisions": 155,
+            "inferred": 0,
+            "false": 0,
+            "commands": 256,
+            "cpu": 0.002636075000000737
+          },
+          "local": {
+            "success": 50,
+            "optimal": 42,
+            "collisions": 57,
+            "inferred": 0,
+            "false": 0,
+            "commands": 203,
+            "cpu": 0.0021353290000005742
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 42,
+            "collisions": 28,
+            "inferred": 28,
+            "false": 0,
+            "commands": 182,
+            "cpu": 0.002771337000000429
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 134,
+            "cpu": 0.0010741190000000955
+          }
+        },
+        {
+          "walls": [
+            8,
+            9,
+            11,
+            12,
+            26,
+            27,
+            29,
+            39,
+            47,
+            53
+          ],
+          "shortest": 140,
+          "replan": {
+            "success": 30,
+            "optimal": 30,
+            "collisions": 298,
+            "inferred": 0,
+            "false": 0,
+            "commands": 358,
+            "cpu": 0.003406682000000494
+          },
+          "local": {
+            "success": 53,
+            "optimal": 30,
+            "collisions": 73,
+            "inferred": 0,
+            "false": 0,
+            "commands": 228,
+            "cpu": 0.002254676999999816
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 30,
+            "collisions": 31,
+            "inferred": 31,
+            "false": 0,
+            "commands": 185,
+            "cpu": 0.0029448040000001896
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 140,
+            "cpu": 0.0011178439999994794
+          }
+        },
+        {
+          "walls": [
+            2,
+            6,
+            7,
+            10,
+            21,
+            27,
+            29,
+            43,
+            45,
+            53
+          ],
+          "shortest": 136,
+          "replan": {
+            "success": 35,
+            "optimal": 35,
+            "collisions": 229,
+            "inferred": 0,
+            "false": 0,
+            "commands": 315,
+            "cpu": 0.0026943319999999105
+          },
+          "local": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 44,
+            "inferred": 0,
+            "false": 0,
+            "commands": 195,
+            "cpu": 0.0018359039999999993
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 21,
+            "inferred": 21,
+            "false": 0,
+            "commands": 167,
+            "cpu": 0.002319764000000113
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 136,
+            "cpu": 0.0013955369999996137
+          }
+        },
+        {
+          "walls": [
+            2,
+            20,
+            26,
+            27,
+            29,
+            34,
+            51,
+            52,
+            56,
+            58
+          ],
+          "shortest": 136,
+          "replan": {
+            "success": 32,
+            "optimal": 32,
+            "collisions": 270,
+            "inferred": 0,
+            "false": 0,
+            "commands": 343,
+            "cpu": 0.003519611000000644
+          },
+          "local": {
+            "success": 56,
+            "optimal": 32,
+            "collisions": 52,
+            "inferred": 0,
+            "false": 0,
+            "commands": 201,
+            "cpu": 0.001992465999999915
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 32,
+            "collisions": 24,
+            "inferred": 24,
+            "false": 0,
+            "commands": 170,
+            "cpu": 0.002471109000000027
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 136,
+            "cpu": 0.0010804690000005834
+          }
+        },
+        {
+          "walls": [
+            1,
+            3,
+            4,
+            8,
+            18,
+            24,
+            30,
+            44,
+            50,
+            55
+          ],
+          "shortest": 138,
+          "replan": {
+            "success": 44,
+            "optimal": 44,
+            "collisions": 133,
+            "inferred": 0,
+            "false": 0,
+            "commands": 238,
+            "cpu": 0.0021600760000000108
+          },
+          "local": {
+            "success": 55,
+            "optimal": 44,
+            "collisions": 39,
+            "inferred": 0,
+            "false": 0,
+            "commands": 194,
+            "cpu": 0.0019299639999994511
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 44,
+            "collisions": 15,
+            "inferred": 15,
+            "false": 0,
+            "commands": 166,
+            "cpu": 0.0021369319999999803
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 138,
+            "cpu": 0.0013719730000003594
+          }
+        },
+        {
+          "walls": [
+            7,
+            19,
+            29,
+            34,
+            36,
+            44,
+            47,
+            49,
+            50,
+            52
+          ],
+          "shortest": 134,
+          "replan": {
+            "success": 39,
+            "optimal": 39,
+            "collisions": 199,
+            "inferred": 0,
+            "false": 0,
+            "commands": 286,
+            "cpu": 0.0026642869999999874
+          },
+          "local": {
+            "success": 53,
+            "optimal": 39,
+            "collisions": 57,
+            "inferred": 0,
+            "false": 0,
+            "commands": 209,
+            "cpu": 0.002058845000000531
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 39,
+            "collisions": 28,
+            "inferred": 28,
+            "false": 0,
+            "commands": 180,
+            "cpu": 0.002672367999999814
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 134,
+            "cpu": 0.001028582
+          }
+        },
+        {
+          "walls": [
+            2,
+            39,
+            40,
+            41,
+            44,
+            50,
+            51,
+            53,
+            54,
+            55
+          ],
+          "shortest": 128,
+          "replan": {
+            "success": 55,
+            "optimal": 55,
+            "collisions": 10,
+            "inferred": 0,
+            "false": 0,
+            "commands": 136,
+            "cpu": 0.0013843509999995618
+          },
+          "local": {
+            "success": 56,
+            "optimal": 55,
+            "collisions": 1,
+            "inferred": 0,
+            "false": 0,
+            "commands": 129,
+            "cpu": 0.0013382630000000617
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 55,
+            "collisions": 1,
+            "inferred": 1,
+            "false": 0,
+            "commands": 129,
+            "cpu": 0.00125885499999967
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 128,
+            "cpu": 0.0010890210000003009
+          }
+        },
+        {
+          "walls": [
+            6,
+            18,
+            22,
+            27,
+            30,
+            31,
+            34,
+            40,
+            43,
+            49
+          ],
+          "shortest": 140,
+          "replan": {
+            "success": 31,
+            "optimal": 31,
+            "collisions": 271,
+            "inferred": 0,
+            "false": 0,
+            "commands": 351,
+            "cpu": 0.0030016490000006613
+          },
+          "local": {
+            "success": 54,
+            "optimal": 31,
+            "collisions": 63,
+            "inferred": 0,
+            "false": 0,
+            "commands": 228,
+            "cpu": 0.0023172099999992923
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 31,
+            "collisions": 33,
+            "inferred": 33,
+            "false": 0,
+            "commands": 186,
+            "cpu": 0.0029253459999996068
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 140,
+            "cpu": 0.001115891000000424
+          }
+        }
+      ],
+      "evaluation_cpu": 0.07420250599999978
+    },
+    {
+      "seed": 396,
+      "steps": 500,
+      "cpu": 0.8806374540000004,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0672645568847656
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            5,
+            13,
+            14,
+            23,
+            26,
+            40,
+            50,
+            51,
+            54,
+            56
+          ],
+          "shortest": 144,
+          "replan": {
+            "success": 33,
+            "optimal": 33,
+            "collisions": 270,
+            "inferred": 0,
+            "false": 0,
+            "commands": 343,
+            "cpu": 0.0035570360000001244
+          },
+          "local": {
+            "success": 51,
+            "optimal": 33,
+            "collisions": 72,
+            "inferred": 0,
+            "false": 0,
+            "commands": 233,
+            "cpu": 0.002329367999999832
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 33,
+            "collisions": 29,
+            "inferred": 29,
+            "false": 0,
+            "commands": 189,
+            "cpu": 0.00300927999999967
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 144,
+            "cpu": 0.001125155000000433
+          }
+        },
+        {
+          "walls": [
+            1,
+            5,
+            8,
+            13,
+            23,
+            29,
+            30,
+            34,
+            35,
+            49
+          ],
+          "shortest": 160,
+          "replan": {
+            "success": 25,
+            "optimal": 25,
+            "collisions": 357,
+            "inferred": 0,
+            "false": 0,
+            "commands": 421,
+            "cpu": 0.0036558329999998307
+          },
+          "local": {
+            "success": 45,
+            "optimal": 25,
+            "collisions": 127,
+            "inferred": 0,
+            "false": 0,
+            "commands": 307,
+            "cpu": 0.0035732100000007705
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 25,
+            "collisions": 62,
+            "inferred": 62,
+            "false": 0,
+            "commands": 253,
+            "cpu": 0.005314732999999627
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 160,
+            "cpu": 0.001333285000000295
+          }
+        },
+        {
+          "walls": [
+            7,
+            8,
+            20,
+            26,
+            34,
+            35,
+            39,
+            47,
+            49,
+            57
+          ],
+          "shortest": 152,
+          "replan": {
+            "success": 30,
+            "optimal": 30,
+            "collisions": 290,
+            "inferred": 0,
+            "false": 0,
+            "commands": 370,
+            "cpu": 0.003043150999999966
+          },
+          "local": {
+            "success": 51,
+            "optimal": 30,
+            "collisions": 109,
+            "inferred": 0,
+            "false": 0,
+            "commands": 283,
+            "cpu": 0.0029835220000000717
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 31,
+            "collisions": 56,
+            "inferred": 56,
+            "false": 0,
+            "commands": 235,
+            "cpu": 0.004796770999999644
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 152,
+            "cpu": 0.0012352589999995445
+          }
+        },
+        {
+          "walls": [
+            1,
+            14,
+            15,
+            18,
+            29,
+            38,
+            40,
+            42,
+            48,
+            55
+          ],
+          "shortest": 124,
+          "replan": {
+            "success": 50,
+            "optimal": 50,
+            "collisions": 67,
+            "inferred": 0,
+            "false": 0,
+            "commands": 179,
+            "cpu": 0.0018142309999999995
+          },
+          "local": {
+            "success": 56,
+            "optimal": 50,
+            "collisions": 10,
+            "inferred": 0,
+            "false": 0,
+            "commands": 136,
+            "cpu": 0.0011937980000000792
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 50,
+            "collisions": 6,
+            "inferred": 6,
+            "false": 0,
+            "commands": 132,
+            "cpu": 0.0014968179999996778
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 124,
+            "cpu": 0.0010683500000006063
+          }
+        },
+        {
+          "walls": [
+            0,
+            7,
+            13,
+            14,
+            15,
+            26,
+            34,
+            35,
+            42,
+            52
+          ],
+          "shortest": 150,
+          "replan": {
+            "success": 26,
+            "optimal": 26,
+            "collisions": 334,
+            "inferred": 0,
+            "false": 0,
+            "commands": 406,
+            "cpu": 0.0031771200000001443
+          },
+          "local": {
+            "success": 46,
+            "optimal": 26,
+            "collisions": 133,
+            "inferred": 0,
+            "false": 0,
+            "commands": 300,
+            "cpu": 0.0032567290000002913
+          },
+          "infer": {
+            "success": 50,
+            "optimal": 27,
+            "collisions": 77,
+            "inferred": 77,
+            "false": 0,
+            "commands": 269,
+            "cpu": 0.005943579000000199
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 150,
+            "cpu": 0.001308358000000176
+          }
+        },
+        {
+          "walls": [
+            1,
+            5,
+            7,
+            9,
+            12,
+            15,
+            20,
+            29,
+            35,
+            37
+          ],
+          "shortest": 126,
+          "replan": {
+            "success": 46,
+            "optimal": 46,
+            "collisions": 111,
+            "inferred": 0,
+            "false": 0,
+            "commands": 217,
+            "cpu": 0.0018396290000000093
+          },
+          "local": {
+            "success": 56,
+            "optimal": 46,
+            "collisions": 18,
+            "inferred": 0,
+            "false": 0,
+            "commands": 154,
+            "cpu": 0.001547504000000366
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 46,
+            "collisions": 12,
+            "inferred": 12,
+            "false": 0,
+            "commands": 148,
+            "cpu": 0.0017278329999994568
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 126,
+            "cpu": 0.0009646160000000847
+          }
+        },
+        {
+          "walls": [
+            4,
+            13,
+            16,
+            17,
+            28,
+            34,
+            40,
+            42,
+            43,
+            49
+          ],
+          "shortest": 144,
+          "replan": {
+            "success": 35,
+            "optimal": 35,
+            "collisions": 237,
+            "inferred": 0,
+            "false": 0,
+            "commands": 324,
+            "cpu": 0.0026194000000003825
+          },
+          "local": {
+            "success": 50,
+            "optimal": 35,
+            "collisions": 90,
+            "inferred": 0,
+            "false": 0,
+            "commands": 260,
+            "cpu": 0.002689634999999413
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 37,
+            "inferred": 37,
+            "false": 0,
+            "commands": 205,
+            "cpu": 0.0037708240000000615
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 144,
+            "cpu": 0.0010736480000002047
+          }
+        },
+        {
+          "walls": [
+            2,
+            3,
+            14,
+            16,
+            25,
+            26,
+            34,
+            42,
+            53,
+            55
+          ],
+          "shortest": 150,
+          "replan": {
+            "success": 26,
+            "optimal": 26,
+            "collisions": 338,
+            "inferred": 0,
+            "false": 0,
+            "commands": 406,
+            "cpu": 0.003108447999999875
+          },
+          "local": {
+            "success": 45,
+            "optimal": 26,
+            "collisions": 136,
+            "inferred": 0,
+            "false": 0,
+            "commands": 293,
+            "cpu": 0.0032581509999998204
+          },
+          "infer": {
+            "success": 54,
+            "optimal": 27,
+            "collisions": 63,
+            "inferred": 63,
+            "false": 0,
+            "commands": 245,
+            "cpu": 0.004787707999999391
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 150,
+            "cpu": 0.00107547100000005
+          }
+        }
+      ],
+      "evaluation_cpu": 0.0904241180000005
+    },
+    {
+      "seed": 397,
+      "steps": 500,
+      "cpu": 0.8885789069999994,
+      "train_pairs": 178,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.071532130241394
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            0,
+            2,
+            8,
+            20,
+            26,
+            29,
+            35,
+            48,
+            49,
+            59
+          ],
+          "shortest": 166,
+          "replan": {
+            "success": 31,
+            "optimal": 31,
+            "collisions": 278,
+            "inferred": 0,
+            "false": 0,
+            "commands": 368,
+            "cpu": 0.0034167470000001643
+          },
+          "local": {
+            "success": 56,
+            "optimal": 31,
+            "collisions": 75,
+            "inferred": 0,
+            "false": 0,
+            "commands": 255,
+            "cpu": 0.0027913459999995283
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 33,
+            "collisions": 33,
+            "inferred": 33,
+            "false": 0,
+            "commands": 207,
+            "cpu": 0.003426181000000028
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 166,
+            "cpu": 0.001507093999999931
+          }
+        },
+        {
+          "walls": [
+            7,
+            9,
+            19,
+            21,
+            22,
+            33,
+            44,
+            45,
+            51,
+            55
+          ],
+          "shortest": 196,
+          "replan": {
+            "success": 29,
+            "optimal": 29,
+            "collisions": 296,
+            "inferred": 0,
+            "false": 0,
+            "commands": 379,
+            "cpu": 0.00373072500000049
+          },
+          "local": {
+            "success": 34,
+            "optimal": 29,
+            "collisions": 179,
+            "inferred": 0,
+            "false": 0,
+            "commands": 349,
+            "cpu": 0.0041127930000000035
+          },
+          "infer": {
+            "success": 41,
+            "optimal": 29,
+            "collisions": 108,
+            "inferred": 108,
+            "false": 0,
+            "commands": 333,
+            "cpu": 0.008938847999999666
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 196,
+            "cpu": 0.0017800399999998717
+          }
+        },
+        {
+          "walls": [
+            0,
+            4,
+            9,
+            18,
+            20,
+            30,
+            44,
+            51,
+            55,
+            56
+          ],
+          "shortest": 140,
+          "replan": {
+            "success": 50,
+            "optimal": 50,
+            "collisions": 71,
+            "inferred": 0,
+            "false": 0,
+            "commands": 194,
+            "cpu": 0.002043883999999885
+          },
+          "local": {
+            "success": 56,
+            "optimal": 50,
+            "collisions": 13,
+            "inferred": 0,
+            "false": 0,
+            "commands": 155,
+            "cpu": 0.0015429369999999665
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 50,
+            "collisions": 7,
+            "inferred": 7,
+            "false": 0,
+            "commands": 149,
+            "cpu": 0.0019660169999999866
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 140,
+            "cpu": 0.0012581029999996218
+          }
+        },
+        {
+          "walls": [
+            6,
+            7,
+            32,
+            34,
+            37,
+            38,
+            41,
+            43,
+            54,
+            57
+          ],
+          "shortest": 192,
+          "replan": {
+            "success": 29,
+            "optimal": 29,
+            "collisions": 308,
+            "inferred": 0,
+            "false": 0,
+            "commands": 384,
+            "cpu": 0.0039052439999993638
+          },
+          "local": {
+            "success": 41,
+            "optimal": 29,
+            "collisions": 158,
+            "inferred": 0,
+            "false": 0,
+            "commands": 310,
+            "cpu": 0.0035643470000001898
+          },
+          "infer": {
+            "success": 48,
+            "optimal": 29,
+            "collisions": 77,
+            "inferred": 77,
+            "false": 0,
+            "commands": 287,
+            "cpu": 0.006354230999999544
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 192,
+            "cpu": 0.0016879330000003634
+          }
+        },
+        {
+          "walls": [
+            0,
+            2,
+            6,
+            18,
+            23,
+            25,
+            34,
+            43,
+            53,
+            58
+          ],
+          "shortest": 166,
+          "replan": {
+            "success": 25,
+            "optimal": 25,
+            "collisions": 347,
+            "inferred": 0,
+            "false": 0,
+            "commands": 418,
+            "cpu": 0.004922940000000153
+          },
+          "local": {
+            "success": 40,
+            "optimal": 25,
+            "collisions": 177,
+            "inferred": 0,
+            "false": 0,
+            "commands": 346,
+            "cpu": 0.004148336000000086
+          },
+          "infer": {
+            "success": 48,
+            "optimal": 25,
+            "collisions": 82,
+            "inferred": 82,
+            "false": 0,
+            "commands": 304,
+            "cpu": 0.0067753579999996205
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 166,
+            "cpu": 0.0012930449999997151
+          }
+        },
+        {
+          "walls": [
+            11,
+            22,
+            27,
+            32,
+            34,
+            37,
+            49,
+            52,
+            55,
+            57
+          ],
+          "shortest": 176,
+          "replan": {
+            "success": 22,
+            "optimal": 22,
+            "collisions": 392,
+            "inferred": 0,
+            "false": 0,
+            "commands": 451,
+            "cpu": 0.004435563000000364
+          },
+          "local": {
+            "success": 46,
+            "optimal": 22,
+            "collisions": 148,
+            "inferred": 0,
+            "false": 0,
+            "commands": 344,
+            "cpu": 0.003916320999999279
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 24,
+            "collisions": 67,
+            "inferred": 67,
+            "false": 0,
+            "commands": 269,
+            "cpu": 0.005361341999999603
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 176,
+            "cpu": 0.0016767470000003115
+          }
+        },
+        {
+          "walls": [
+            13,
+            18,
+            20,
+            22,
+            25,
+            33,
+            38,
+            45,
+            49,
+            52
+          ],
+          "shortest": 184,
+          "replan": {
+            "success": 16,
+            "optimal": 16,
+            "collisions": 452,
+            "inferred": 0,
+            "false": 0,
+            "commands": 506,
+            "cpu": 0.005430674999999496
+          },
+          "local": {
+            "success": 43,
+            "optimal": 16,
+            "collisions": 188,
+            "inferred": 0,
+            "false": 0,
+            "commands": 404,
+            "cpu": 0.0049748159999998265
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 16,
+            "collisions": 78,
+            "inferred": 78,
+            "false": 0,
+            "commands": 311,
+            "cpu": 0.006598173000000429
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 184,
+            "cpu": 0.0016729709999996345
+          }
+        },
+        {
+          "walls": [
+            5,
+            18,
+            20,
+            21,
+            26,
+            45,
+            50,
+            52,
+            55,
+            56
+          ],
+          "shortest": 156,
+          "replan": {
+            "success": 31,
+            "optimal": 31,
+            "collisions": 277,
+            "inferred": 0,
+            "false": 0,
+            "commands": 368,
+            "cpu": 0.0031888670000004282
+          },
+          "local": {
+            "success": 55,
+            "optimal": 31,
+            "collisions": 70,
+            "inferred": 0,
+            "false": 0,
+            "commands": 244,
+            "cpu": 0.0031086390000005792
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 31,
+            "collisions": 33,
+            "inferred": 33,
+            "false": 0,
+            "commands": 207,
+            "cpu": 0.0034955449999998223
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 156,
+            "cpu": 0.0014683070000005571
+          }
+        }
+      ],
+      "evaluation_cpu": 0.1221207289999997
+    },
+    {
+      "seed": 398,
+      "steps": 500,
+      "cpu": 0.9002254570000003,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0587694644927979
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            3,
+            6,
+            12,
+            29,
+            37,
+            44,
+            46,
+            49,
+            55,
+            56
+          ],
+          "shortest": 172,
+          "replan": {
+            "success": 30,
+            "optimal": 30,
+            "collisions": 286,
+            "inferred": 0,
+            "false": 0,
+            "commands": 372,
+            "cpu": 0.003940566999999895
+          },
+          "local": {
+            "success": 48,
+            "optimal": 30,
+            "collisions": 100,
+            "inferred": 0,
+            "false": 0,
+            "commands": 281,
+            "cpu": 0.0032678150000000628
+          },
+          "infer": {
+            "success": 54,
+            "optimal": 30,
+            "collisions": 43,
+            "inferred": 43,
+            "false": 0,
+            "commands": 242,
+            "cpu": 0.004374763999999587
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 172,
+            "cpu": 0.001797176000000178
+          }
+        },
+        {
+          "walls": [
+            2,
+            7,
+            12,
+            13,
+            19,
+            21,
+            23,
+            41,
+            48,
+            54
+          ],
+          "shortest": 174,
+          "replan": {
+            "success": 39,
+            "optimal": 39,
+            "collisions": 183,
+            "inferred": 0,
+            "false": 0,
+            "commands": 292,
+            "cpu": 0.0030900310000001596
+          },
+          "local": {
+            "success": 47,
+            "optimal": 39,
+            "collisions": 96,
+            "inferred": 0,
+            "false": 0,
+            "commands": 266,
+            "cpu": 0.00325370399999958
+          },
+          "infer": {
+            "success": 53,
+            "optimal": 39,
+            "collisions": 43,
+            "inferred": 43,
+            "false": 0,
+            "commands": 237,
+            "cpu": 0.004765534999999765
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 174,
+            "cpu": 0.0018905450000001878
+          }
+        },
+        {
+          "walls": [
+            1,
+            2,
+            6,
+            13,
+            14,
+            17,
+            27,
+            30,
+            42,
+            53
+          ],
+          "shortest": 156,
+          "replan": {
+            "success": 38,
+            "optimal": 38,
+            "collisions": 198,
+            "inferred": 0,
+            "false": 0,
+            "commands": 297,
+            "cpu": 0.003392991000000123
+          },
+          "local": {
+            "success": 53,
+            "optimal": 38,
+            "collisions": 46,
+            "inferred": 0,
+            "false": 0,
+            "commands": 216,
+            "cpu": 0.002606681000000499
+          },
+          "infer": {
+            "success": 54,
+            "optimal": 38,
+            "collisions": 24,
+            "inferred": 24,
+            "false": 0,
+            "commands": 195,
+            "cpu": 0.003345580999999598
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 156,
+            "cpu": 0.0014500489999997868
+          }
+        },
+        {
+          "walls": [
+            1,
+            4,
+            16,
+            26,
+            29,
+            32,
+            35,
+            48,
+            49,
+            55
+          ],
+          "shortest": 216,
+          "replan": {
+            "success": 16,
+            "optimal": 16,
+            "collisions": 448,
+            "inferred": 0,
+            "false": 0,
+            "commands": 501,
+            "cpu": 0.005096637999999487
+          },
+          "local": {
+            "success": 36,
+            "optimal": 16,
+            "collisions": 200,
+            "inferred": 0,
+            "false": 0,
+            "commands": 413,
+            "cpu": 0.005093934000000466
+          },
+          "infer": {
+            "success": 54,
+            "optimal": 16,
+            "collisions": 81,
+            "inferred": 81,
+            "false": 0,
+            "commands": 328,
+            "cpu": 0.007204425999999486
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 216,
+            "cpu": 0.0022080769999996974
+          }
+        },
+        {
+          "walls": [
+            2,
+            10,
+            16,
+            30,
+            39,
+            42,
+            50,
+            54,
+            55,
+            57
+          ],
+          "shortest": 154,
+          "replan": {
+            "success": 47,
+            "optimal": 47,
+            "collisions": 97,
+            "inferred": 0,
+            "false": 0,
+            "commands": 222,
+            "cpu": 0.00261121700000011
+          },
+          "local": {
+            "success": 56,
+            "optimal": 47,
+            "collisions": 22,
+            "inferred": 0,
+            "false": 0,
+            "commands": 180,
+            "cpu": 0.0021317039999999565
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 47,
+            "collisions": 9,
+            "inferred": 9,
+            "false": 0,
+            "commands": 165,
+            "cpu": 0.002161538000000185
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 154,
+            "cpu": 0.0017760740000003494
+          }
+        },
+        {
+          "walls": [
+            5,
+            7,
+            13,
+            30,
+            37,
+            42,
+            44,
+            49,
+            50,
+            56
+          ],
+          "shortest": 172,
+          "replan": {
+            "success": 30,
+            "optimal": 30,
+            "collisions": 283,
+            "inferred": 0,
+            "false": 0,
+            "commands": 373,
+            "cpu": 0.003731755999999642
+          },
+          "local": {
+            "success": 55,
+            "optimal": 30,
+            "collisions": 68,
+            "inferred": 0,
+            "false": 0,
+            "commands": 259,
+            "cpu": 0.0028030230000002376
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 30,
+            "collisions": 28,
+            "inferred": 28,
+            "false": 0,
+            "commands": 208,
+            "cpu": 0.0033692560000000427
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 172,
+            "cpu": 0.001812367999999509
+          }
+        },
+        {
+          "walls": [
+            3,
+            7,
+            14,
+            17,
+            22,
+            24,
+            35,
+            37,
+            54,
+            57
+          ],
+          "shortest": 218,
+          "replan": {
+            "success": 18,
+            "optimal": 18,
+            "collisions": 435,
+            "inferred": 0,
+            "false": 0,
+            "commands": 481,
+            "cpu": 0.005748367999999893
+          },
+          "local": {
+            "success": 35,
+            "optimal": 18,
+            "collisions": 201,
+            "inferred": 0,
+            "false": 0,
+            "commands": 416,
+            "cpu": 0.006091439999999615
+          },
+          "infer": {
+            "success": 46,
+            "optimal": 18,
+            "collisions": 99,
+            "inferred": 99,
+            "false": 0,
+            "commands": 346,
+            "cpu": 0.008321078999999898
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 218,
+            "cpu": 0.0020400870000001348
+          }
+        },
+        {
+          "walls": [
+            0,
+            3,
+            13,
+            16,
+            20,
+            26,
+            27,
+            35,
+            44,
+            45
+          ],
+          "shortest": 224,
+          "replan": {
+            "success": 20,
+            "optimal": 20,
+            "collisions": 401,
+            "inferred": 0,
+            "false": 0,
+            "commands": 459,
+            "cpu": 0.00524027199999999
+          },
+          "local": {
+            "success": 24,
+            "optimal": 20,
+            "collisions": 233,
+            "inferred": 0,
+            "false": 0,
+            "commands": 428,
+            "cpu": 0.0055688110000007285
+          },
+          "infer": {
+            "success": 44,
+            "optimal": 20,
+            "collisions": 118,
+            "inferred": 118,
+            "false": 0,
+            "commands": 386,
+            "cpu": 0.009551279999999274
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 224,
+            "cpu": 0.002151644000000452
+          }
+        }
+      ],
+      "evaluation_cpu": 0.12950676600000044
+    },
+    {
+      "seed": 399,
+      "steps": 500,
+      "cpu": 0.9012003990000004,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0561978816986084
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            0,
+            5,
+            23,
+            33,
+            36,
+            41,
+            44,
+            45,
+            48,
+            49
+          ],
+          "shortest": 194,
+          "replan": {
+            "success": 24,
+            "optimal": 24,
+            "collisions": 360,
+            "inferred": 0,
+            "false": 0,
+            "commands": 440,
+            "cpu": 0.005343496000000059
+          },
+          "local": {
+            "success": 42,
+            "optimal": 24,
+            "collisions": 146,
+            "inferred": 0,
+            "false": 0,
+            "commands": 336,
+            "cpu": 0.004186382000000322
+          },
+          "infer": {
+            "success": 49,
+            "optimal": 25,
+            "collisions": 79,
+            "inferred": 79,
+            "false": 0,
+            "commands": 303,
+            "cpu": 0.00644119999999937
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 194,
+            "cpu": 0.0018434550000012706
+          }
+        },
+        {
+          "walls": [
+            2,
+            8,
+            13,
+            16,
+            32,
+            35,
+            42,
+            43,
+            50,
+            55
+          ],
+          "shortest": 172,
+          "replan": {
+            "success": 36,
+            "optimal": 36,
+            "collisions": 220,
+            "inferred": 0,
+            "false": 0,
+            "commands": 333,
+            "cpu": 0.003726567999999375
+          },
+          "local": {
+            "success": 52,
+            "optimal": 36,
+            "collisions": 78,
+            "inferred": 0,
+            "false": 0,
+            "commands": 264,
+            "cpu": 0.0030867759999999578
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 35,
+            "inferred": 35,
+            "false": 0,
+            "commands": 225,
+            "cpu": 0.004173223000000448
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 172,
+            "cpu": 0.0015300580000001673
+          }
+        },
+        {
+          "walls": [
+            2,
+            8,
+            10,
+            12,
+            15,
+            27,
+            29,
+            40,
+            43,
+            55
+          ],
+          "shortest": 180,
+          "replan": {
+            "success": 30,
+            "optimal": 30,
+            "collisions": 293,
+            "inferred": 0,
+            "false": 0,
+            "commands": 388,
+            "cpu": 0.004322064999998432
+          },
+          "local": {
+            "success": 55,
+            "optimal": 30,
+            "collisions": 69,
+            "inferred": 0,
+            "false": 0,
+            "commands": 261,
+            "cpu": 0.0028698529999999778
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 30,
+            "collisions": 31,
+            "inferred": 31,
+            "false": 0,
+            "commands": 219,
+            "cpu": 0.0034977380000000835
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 180,
+            "cpu": 0.0017053990000004404
+          }
+        },
+        {
+          "walls": [
+            2,
+            24,
+            31,
+            37,
+            39,
+            42,
+            44,
+            48,
+            54,
+            56
+          ],
+          "shortest": 186,
+          "replan": {
+            "success": 22,
+            "optimal": 22,
+            "collisions": 372,
+            "inferred": 0,
+            "false": 0,
+            "commands": 457,
+            "cpu": 0.004691153999999642
+          },
+          "local": {
+            "success": 44,
+            "optimal": 22,
+            "collisions": 145,
+            "inferred": 0,
+            "false": 0,
+            "commands": 358,
+            "cpu": 0.0061890439999992
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 22,
+            "collisions": 61,
+            "inferred": 61,
+            "false": 0,
+            "commands": 290,
+            "cpu": 0.010044925999999066
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 186,
+            "cpu": 0.001710476000001293
+          }
+        },
+        {
+          "walls": [
+            1,
+            2,
+            5,
+            26,
+            27,
+            43,
+            44,
+            45,
+            49,
+            53
+          ],
+          "shortest": 180,
+          "replan": {
+            "success": 31,
+            "optimal": 31,
+            "collisions": 279,
+            "inferred": 0,
+            "false": 0,
+            "commands": 378,
+            "cpu": 0.004168856999999804
+          },
+          "local": {
+            "success": 56,
+            "optimal": 31,
+            "collisions": 66,
+            "inferred": 0,
+            "false": 0,
+            "commands": 245,
+            "cpu": 0.0028397069999996916
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 31,
+            "collisions": 37,
+            "inferred": 37,
+            "false": 0,
+            "commands": 213,
+            "cpu": 0.003720989999999702
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 180,
+            "cpu": 0.0017435359999993238
+          }
+        },
+        {
+          "walls": [
+            12,
+            17,
+            23,
+            29,
+            41,
+            43,
+            45,
+            49,
+            52,
+            56
+          ],
+          "shortest": 186,
+          "replan": {
+            "success": 31,
+            "optimal": 31,
+            "collisions": 283,
+            "inferred": 0,
+            "false": 0,
+            "commands": 375,
+            "cpu": 0.004254665000001268
+          },
+          "local": {
+            "success": 50,
+            "optimal": 31,
+            "collisions": 104,
+            "inferred": 0,
+            "false": 0,
+            "commands": 305,
+            "cpu": 0.003545908999999625
+          },
+          "infer": {
+            "success": 54,
+            "optimal": 31,
+            "collisions": 49,
+            "inferred": 49,
+            "false": 0,
+            "commands": 253,
+            "cpu": 0.004622661999999167
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 186,
+            "cpu": 0.0017119090000008441
+          }
+        },
+        {
+          "walls": [
+            0,
+            1,
+            4,
+            20,
+            27,
+            32,
+            37,
+            40,
+            54,
+            58
+          ],
+          "shortest": 176,
+          "replan": {
+            "success": 33,
+            "optimal": 33,
+            "collisions": 252,
+            "inferred": 0,
+            "false": 0,
+            "commands": 358,
+            "cpu": 0.003716543000001238
+          },
+          "local": {
+            "success": 50,
+            "optimal": 33,
+            "collisions": 72,
+            "inferred": 0,
+            "false": 0,
+            "commands": 268,
+            "cpu": 0.003037882000000991
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 33,
+            "collisions": 33,
+            "inferred": 33,
+            "false": 0,
+            "commands": 225,
+            "cpu": 0.003849621000000525
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 176,
+            "cpu": 0.0016672619999997806
+          }
+        },
+        {
+          "walls": [
+            8,
+            29,
+            32,
+            33,
+            49,
+            53,
+            56,
+            57,
+            58,
+            59
+          ],
+          "shortest": 164,
+          "replan": {
+            "success": 52,
+            "optimal": 52,
+            "collisions": 41,
+            "inferred": 0,
+            "false": 0,
+            "commands": 192,
+            "cpu": 0.0022833789999996412
+          },
+          "local": {
+            "success": 56,
+            "optimal": 52,
+            "collisions": 10,
+            "inferred": 0,
+            "false": 0,
+            "commands": 174,
+            "cpu": 0.002187947999999551
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 52,
+            "collisions": 4,
+            "inferred": 4,
+            "false": 0,
+            "commands": 168,
+            "cpu": 0.001979627000000761
+          },
+          "known": {
+            "success": 56,
+            "optimal": 56,
+            "collisions": 0,
+            "inferred": 0,
+            "false": 0,
+            "commands": 164,
+            "cpu": 0.001641013000000413
+          }
+        }
+      ],
+      "evaluation_cpu": 0.11985943200000015
+    }
+  ]
+}

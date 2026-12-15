@@ -1063,3 +1063,44 @@ Hypothèses : à budget 12 sans dérive, diminuer les faux arrêts
 d'au moins 20 % relativement à l'immédiat en perdant moins d'un point
 de succès. Avec dérive, rester à moins de deux points de l'immédiat
 et dépasser le contrôle des arrivées de cinq points aux deux budgets.
+
+### E4j — dérive à chaque commande
+
+Graines 390–394. Reprendre E4i à bruit fort, budgets 12 et 24, avec
+dérive de 10 % par intervalle attendu. Ajouter ou non une dérive de
+10 % après chaque commande avant l'observation. Tirages de dérive en
+mouvement indépendants et appariés par numéro de commande. Comparer
+immédiat, relecture unique à toute arrivée ou seulement si imprévue,
+délai identique d'une unité, dernier rapport retenu. Hypothèses aux
+deux budgets : la dérive en mouvement fait perdre au moins trois points
+à l'immédiat. Sous double dérive, la relecture ciblée gagne au moins
+trois points face à toutes les arrivées et perd au plus deux points
+face à l'immédiat. Compter aussi faux arrêts et unités consommées.
+
+### E4k — obstacles invisibles sur une grille connue
+
+Graines 395–399. Huit cartes par graine, dix cases bloquées tirées
+hors des huit positions réservées, rejet des cartes non connexes.
+56 couples réservés par carte. Aucun obstacle à l'entraînement.
+Commandes exactes de un ou deux pas, position exacte, sans dérive,
+12 commandes. Arrêt devant un obstacle même au premier des deux pas.
+Comparer recalcul sans mémoire, correction locale, inférence de
+la première case bloquée sur le trajet prédit et contrôle avec masque
+fourni. Ne fournir le masque qu'au contrôle. Effacer la mémoire après
+chaque trajet. Mesurer arrivée, optimalité, blocages et fausses cases
+inférées. Hypothèses : gagner au moins 20 points sur le recalcul,
+réduire de moitié les commandes bloquées face à la correction locale
+et atteindre 95 % avec masque. Réserver des cartes structurées et
+des observations imparfaites pour d'autres essais.
+
+### E4l — distinguer une case et un passage bloqués
+
+Graines 400–404. Huit cartes de chaque type par graine. Contrôle
+E4k à dix cases et nouvelle famille à 16 passages orthogonaux fermés
+dans les deux sens, tirés uniformément sous contrainte de connexité.
+Tester la correction locale, l'inférence de case et la mémorisation
+du seul passage bloqué dans les deux sens. Aucun type fourni à ces
+trois méthodes. Limite de 12 commandes. Hypothèses : sur passages,
+gagner au moins cinq points de réussite face à l'inférence de case
+et réduire les blocages face au local. Sur cases, perdre au plus cinq
+points face à l'inférence de case. Rapporter les faux blocages inférés.

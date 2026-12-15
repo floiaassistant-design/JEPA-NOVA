@@ -1885,3 +1885,95 @@ reproduits hors chronométrage. E4j : isoler le rôle du déclencheur et
 celui de la règle de décision en comparant une même relecture unique
 à toutes les arrivées ou seulement aux imprévues. Tester une dérive
 aussi pendant les mouvements. Réserver les obstacles pour validation.
+
+## E4j à E4l — dérive et découverte d'obstacles
+
+Base 4631cc2, Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Commandes dans
+le README, hypothèses dans RESEARCH.md, mesures par graine dans
+reports/e4j.json, e4k.json et e4l.json. Quinze entraînements E3d fin de
+500 pas puis poids gelés, 1 288 paramètres actifs. Les 60 codes visuels
+restent distincts. Chaque condition comprend 56 couples de positions
+réservées × huit tirages × cinq graines. Les 2 240 trajets partagent
+cinq modèles. Moyennes équilibrées et écarts types entre graines.
+
+### E4j — graines 390 à 394
+
+Sons H2+H3 sans fondamentale au bruit 0,4. Dérive de 10 % par intervalle
+attendu, avec ou sans déplacement aléatoire supplémentaire vers une
+voisine après chaque commande (probabilité 0,1). Une relecture éventuelle
+coûte une unité, le dernier rapport est retenu et un désaccord suspend
+la correction de la mémoire. Seul le déclencheur change entre les deux
+contrôles. Le succès mesure la position physique à l'arrêt.
+
+| Budget | Dérive après commande | Immédiat | Chaque arrivée | Arrivée imprévue |
+|---|---|---:|---:|---:|
+| 12 | non | 80,18 % | 73,21 % | 80,13 % |
+| 12 | oui | 76,65 % | 70,58 % | 76,56 ± 6,18 % |
+| 24 | non | 85,18 % | 78,39 % | 85,27 % |
+| 24 | oui | 83,39 % | 77,46 % | 83,71 ± 6,76 % |
+
+La perte attendue de trois points pour l'immédiat apparaît à 12 unités
+mais atteint seulement 1,79 point à 24. Les deux critères comparatifs
+du contrôle ciblé passent aux deux budgets. Sous double dérive à 12,
+les faux arrêts passent de 7,99 % avec vérification de chaque arrivée
+à 2,77 % en ciblant les imprévues. Le coût moyen passe de 6,24 à 5,33
+unités. L'écart de succès face à l'immédiat est inférieur à 0,4 point.
+
+### E4k — graines 395 à 399
+
+Grille 10 × 6, dix cases bloquées par carte. Les 40 cartes tirées
+restent connexes. Départs et cibles sont libres. Le réseau prédit
+les transitions à un pas sur la grille vide. Une recherche en largeur
+programmée compose des commandes exactes de un ou deux pas, chacune
+coûtant une unité. La position est observée exactement après chaque
+commande, sans dérive. La mémoire repart de zéro à chaque trajet.
+Un blocage désigne une commande dont la destination réelle diffère
+de celle sur grille vide, même en cas d'avancée partielle. L'optimalité
+est mesurée sur tous les essais par comparaison avec la carte réelle.
+
+| Politique | Arrivée en 12 commandes au plus | Optimal | Blocages totaux |
+|---|---:|---:|---:|
+| Recalcul sans mémoire | 58,44 ± 6,72 % | 58,44 % | 10 421 |
+| Correction locale | 87,63 ± 6,88 % | 58,44 % | 3 745 |
+| Case déduite | 96,43 ± 3,25 % | 58,79 % | 1 782 |
+| Masque fourni | 100 % | 100 % | 0 |
+
+Les trois critères passent. La règle déduit la première case que le
+point aurait dû traverser après son arrêt, puis reconstruit le graphe.
+Aucune des 1 782 déductions n'est fausse sur ces cartes. Le contrôle
+avec masque bénéficie de la connaissance intégrale des obstacles.
+
+### E4l — graines 400 à 404
+
+40 nouvelles cartes à dix cases bloquées et 40 à seize passages fermés
+dans les deux sens. Aucun indice sur le type de carte. L'autre règle
+mémorise seulement le passage entre la position observée et la case
+déduite. Elle autorise l'accès à cette case depuis un autre côté.
+
+| Carte | Mémoire | Succès | Optimal | Blocages |
+|---|---|---:|---:|---:|
+| Cases | Locale | 87,77 % | 56,38 % | 3 865 |
+| Cases | Case entière | 96,61 % | 56,88 % | 1 856 |
+| Cases | Passage | 94,24 ± 3,12 % | 56,88 % | 2 224 |
+| Passages | Locale | 88,57 % | 52,72 % | 4 053 |
+| Passages | Case entière | 81,83 % | 52,95 % | 1 911 |
+| Passages | Passage | 97,14 ± 2,35 % | 53,21 % | 2 035 |
+
+Les critères passent. Sur passages, les 1 911 exclusions de case
+entière sont injustifiées. Leur faible nombre de blocages reflète aussi
+des abandons précoces. La mémoire des passages gagne 15,31 points
+sur ces cartes et perd 2,37 points sur les cartes à cases bloquées.
+Sur les cartes à passages, elle coûte environ 123 µs CPU par trajet
+contre 80 pour les cases entières et 56 pour la correction locale.
+Les scores ne démontrent ni détection visuelle des obstacles ni
+robustesse simultanée à la dérive et aux erreurs de commande.
+
+### Ressources et suite
+
+Secondes CPU moyennes par graine, entraînement puis évaluation :
+E4j 0,904 et 0,505, E4k 0,895 et 0,107, E4l 0,908 et 0,252.
+138 tests locaux réussis. E4i à E4l reproduits hors chronométrage.
+E4m : combiner passages et cases sur une même carte, introduire des
+blocages temporaires et comparer mémoire permanente, expiration et
+réouverture sur observation. Mesurer les faux détours, le temps de
+recalcul et la réussite avant de réintroduire les commandes sonores.
