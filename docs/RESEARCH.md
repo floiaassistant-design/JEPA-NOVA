@@ -44,3 +44,31 @@ trajet inverse figure dans l'apprentissage. Ventiler les mêmes 64 tests par
 présence du retour (q, action opposée, p) dans les 192 exemples appris.
 Comparaison descriptive aux matrices libres, sans réentraînement supplémentaire
 dans une exécution. Cette partition a posteriori ne démontre pas de causalité.
+
+## E0c — 15 décembre 2026, critères fixés avant exécution
+
+Réserver 16 arêtes par axe avec leur retour (64 tests, 192 exemples appris).
+Graines nouvelles 10 à 14, AdamW 0,003, 300 pas comme E0b. Comparaisons
+appariées par graine, critère descriptif de gain strict sur chaque graine.
+
+1. Les matrices liées battent-elles les libres et un appariement incorrect
+   (droite avec bas au lieu de gauche) avec l'encodeur MLP ?
+2. Un encodeur spatial périodique suivi d'une projection apprise bat-il le
+   MLP lié et le même encodeur avec ses pixels mélangés une fois pour toutes ?
+   Huit fréquences fixées sur la grille torique, aucune cible utilisée.
+3. Pour chaque modèle, remplacer séparément toutes les commandes par les
+   commandes opposées ou déplacer le point d'une demi-largeur, en gardant
+   les cibles initiales. Une baisse de précision indique une dépendance à
+   l'entrée perturbée. Ce diagnostic ne mesure pas la robustesse au bruit.
+
+Évaluation exploratoire, positions potentiellement connues. Réserver un
+autre environnement pour la validation finale. Pas de réglage sur ces tests.
+
+### E0c, contrôle supplémentaire après observation des cinq variantes
+
+Tester si la projection apprise est nécessaire. Remplacer la projection
+par l'identité fixe, conserver la base périodique, les matrices liées et le
+budget. Comparer aux scores initiaux avant apprentissage des matrices.
+Hypothèse de suffisance pratique sur ce banc si la base fixe atteint au
+moins 95 % sur chaque graine. Ce contrôle modifie aussi l'initialisation
+de la projection. La pénalité de variance est constante pour la base fixe.

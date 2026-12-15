@@ -101,6 +101,10 @@ def run(seed, steps, use_action=True, use_reg=True, predictor="mlp"):
         raise ValueError("Matrix predictors require an action")
     model = Model() if predictor == "mlp" else MatrixModel(predictor == "tied")
     train, test = dataset(seed)
+    return fit(model, train, test, seed, steps, use_action, use_reg, predictor)
+
+
+def fit(model, train, test, seed, steps, use_action, use_reg, predictor):
     x, a, y = inputs(train)
     if not use_action:
         a = torch.zeros_like(a)
