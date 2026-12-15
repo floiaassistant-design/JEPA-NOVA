@@ -1258,3 +1258,32 @@ réunis, la recherche sur douze translations diminue d'au moins 5 %
 l'erreur équilibrée face aux quatre translations fixes et bat la copie.
 Mesurer le coût, le rappel et le transfert au pas 3. Le pas réel
 n'est communiqué qu'au simulateur.
+
+### E1v — premier transfert à deux vidéos filmées
+
+Priorité au test réel demandé, E1n reste ouvert. Source scikit-video
+1.1.11, [documentation des vidéos de test](https://www.scikit-video.org/stable/datasets.html),
+[distribution](https://pypi.org/project/scikit-video/1.1.11/).
+Projet logiciel BSD-3-Clause, licence individuelle des séquences
+non établie. Usage local de benchmark prévu par la documentation,
+aucune redistribution des images ni des vidéos. Bikes et Carphone
+pristine, toutes les images grises réduites à hauteur 24, largeur paire
+proportionnelle, ordre natif. Aucun bruit ajouté, aucune coupe retirée.
+Entraîner E1e uniquement sur chiffres, graines 455–459. Deux observations
+pour prédire le code de l'image suivante à pas 1 (principal) ou 3.
+Comparer copie, extrapolation linéaire, masque E1m à opérateurs appris
+et banque E1m. Hypothèse de transfert si la banque réduit l'erreur
+quadratique latente moyenne d'au moins 5 % face à la copie sur chacun
+des films au pas 1. Tester aussi un gain scalaire causal par moindres
+carrés borné à [0,1] appliqué au changement proposé par la banque.
+Réinitialiser par film et pas, n'utiliser que les cibles déjà observées.
+Hypothèse secondaire, battre la banque et la copie sur les deux films.
+Mesurer aussi la dispersion, les gains par triplet et le temps CPU.
+
+### E1v-b — contrôles exploratoires après lecture de E1v
+
+Sur les mêmes films, graines 460–464, ajouter deux facteurs fixes
+0,1 et 0,5 inspirés des gains moyens observés. Tester aussi le réglage
+causal de la différence sans translation. Le réglage causal de la
+banque bat-il chaque facteur fixe et le réglage sans translation au
+pas 1 sur les deux vidéos ? Données déjà vues, diagnostic uniquement.

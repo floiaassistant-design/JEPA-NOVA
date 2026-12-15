@@ -275,3 +275,21 @@ Source : E. Alpaydin et C. Kaynak (1998), [Optical Recognition of
 Handwritten Digits](https://doi.org/10.24432/C50P49), UCI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Les dessins sont normalisés, déplacés et bruités. Aucun fichier de
 données ni poids ajouté. Le mouvement est simulé. Voir le [journal](docs/EXPERIMENTS.md).
+
+### Deux vidéos filmées
+
+[E1v](reports/e1v.json) et [contrôles E1v-b](reports/e1vb.json).
+Prévoir FFmpeg avec ffprobe et les dépendances E1e. Depuis la racine
+du dépôt, avec un dossier temporaire vide, sous Linux ou macOS :
+
+```bash
+d=$(mktemp -d)
+python -m pip download --only-binary=:all: --no-deps scikit-video==1.1.11 -d "$d"
+unzip -j "$d"/scikit_video-1.1.11-*.whl '*/data/bikes.mp4' '*/data/carphone_pristine.mp4' -d "$d"
+python filmed.py "$d"
+python filmed.py "$d" --controls
+```
+
+Le script compare les codes visuels prédits aux codes réels. Aucun
+son traité. Les deux séquences de test restent hors du dépôt.
+Les rapports contiennent les empreintes des fichiers et images décodées.
