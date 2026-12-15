@@ -50,3 +50,12 @@ pas sans nouvelle observation. [Mesures E1c](reports/e1c.json).
 Le modèle mixte atteint 93,93 % à quatre pas sur les graines 40 à 44.
 Le témoin à coût voisin reste meilleur sur trois des cinq graines.
 Voir le journal pour les virages, les limites et la seconde série.
+
+## E2 — consignes en français
+
+`python language.py > results-e2.json` entraîne le modèle de mouvement puis
+trois lecteurs de consignes synthétiques. Exemple réservé au test :
+« choisis droite puis ignore gauche ». Deux points se déplacent ensemble.
+La scène est fournie sous forme de positions exactes. Le lecteur sélectionne
+une des quatre commandes apprises. Les verbes inconnus restent une limite.
+[Résultats E2](reports/e2.json) et [journal](docs/EXPERIMENTS.md).

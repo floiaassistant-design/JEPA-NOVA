@@ -219,3 +219,53 @@ référence catégorielle mixte, séparer formulations et scènes réservées,
 inclure des contrôles de mots mélangés et de commande absente. Prévoir
 une validation indépendante sur une autre géométrie. Les essais actuels
 restent limités à deux points qui se déplacent ensemble sur une grille.
+
+## 15 décembre 2026 — E2a et E2b, du texte au mouvement
+
+Code 135ec5e08fcb4f1c3e9142149586f189819f4e2e, [mesures par graine](../reports/e2.json).
+AMD EPYC 9V74 virtualisé, PyTorch 2.15.0+cpu, Python 3.12.16, un fil.
+Graines 60 à 64. Mondes E1d mixtes figés, 896 paramètres. Le générateur
+apparie les phrases aux transitions à partir des directions réelles.
+Le lecteur optimise la prédiction de l'état latent futur. Les quatre
+opérateurs sont déjà appris avec des actions explicites.
+
+48 formulations apprises, 48 autres recombinées avec les mêmes mots.
+Par graine, 512 scènes de test et 24 576 couples phrase-scène pour le test
+principal. Le lecteur ne voit que la phrase. La moyenne exacte sur ce
+produit est calculée via la matrice des scores des quatre opérateurs.
+Les essais sont corrélés. Pourcentages moyens, écarts-types entre graines.
+
+| Lecteur | Paramètres ajoutés | Direction % | État futur % | CPU apprentissage texte (s) |
+|---|---:|---:|---:|---:|
+| Commande catégorielle | 0 | fournie | 98,86 ± 0,85 | sans objet |
+| Mots isolés | 40 | 50 | 49,47 ± 0,39 | 0,111 |
+| Mots adjacents | 112 | 100 | 98,86 ± 0,85 | 0,114 |
+| Paires à distance 1 à 3 | 112 | 100 | 98,86 ± 0,85 | 0,115 |
+
+Entraînement du monde 1,110 s CPU en moyenne, hors préparation et évaluation.
+Les bigrammes satisfont le critère sur chaque graine. Sur les scènes
+apprises et les formulations inédites, le score atteint 99,15 %.
+Les formulations recombinées conservent toutefois les couples locaux
+verbe-direction. Une lecture locale suffit. Avec la fenêtre élargie,
+mélanger les mots donne 47,22 % sur l'état et retirer le texte 24,72 %.
+Permuter les deux directions sans changer la cible initiale donne 0 %
+sur la direction initiale, comme attendu.
+
+### E2b — frontière de la fenêtre
+
+Sur chaque graine, avec un ou deux mots insérés après chaque verbe, le
+lecteur élargi atteint 98,86 % en moyenne contre 49,43 % pour les bigrammes
+adjacents. Avec trois mots, les deux tombent à 49,43 %, tout comme avec
+les verbes inconnus « sélectionne » et « écarte ». Deux directions visibles
+réduisent le choix à deux possibilités. La fenêtre fournit explicitement
+la portée maximale. Ces phrases artificielles ne démontrent ni compréhension
+générale du français ni perception visuelle naturelle.
+
+### Reprise
+
+30 tests locaux réussis. Les scores E2a hors temps sont reproduits dans
+le rapport étendu. E2c : mesurer si une petite mémoire du dernier verbe
+traverse des incises de longueur variable sans confondre les propositions.
+Comparer à la fenêtre et à un témoin lexical, isoler les verbes inconnus
+et tester des distracteurs. Garder une géométrie indépendante pour la
+validation finale et distinguer perception, choix de commande et dynamique.
