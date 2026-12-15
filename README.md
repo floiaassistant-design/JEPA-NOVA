@@ -82,3 +82,12 @@ mouvement. Les deux positions de l'incise sont évaluées séparément.
 - `python stability.py > results-e2g.json` compare deux répartitions des longueurs avec le même vocabulaire. [Langage](reports/e2g.json).
 - `python stability.py --dynamics > results-world.json` introduit progressivement la prédiction à quatre pas. [Dynamique](reports/e2g-world.json).
 - `python stability.py --refocus > results-refocus.json` renforce ensuite la prédiction immédiate sur dix autres graines. [Seconde série](reports/e2g-refocus.json).
+
+## E2h — ordre des mots et stabilité
+
+- `python crossed.py > results-e2h.json` compare une lecture avant et une moyenne des deux sens à poids partagés. [Langage](reports/e2h.json).
+- `python crossed.py --compact > results-compact.json` remplace les suites de mots inconnus par un seul repère ou les retire. [Contrôles](reports/e2h-compact.json).
+- `python crossed.py --world > results-crossed.json` croise quatre initialisations et quatre partitions. [Mouvement](reports/e2h-world.json).
+
+Dans les rapports linguistiques, B signifie avant et A après. La première
+lettre concerne la direction à suivre et la seconde la direction à ignorer.
