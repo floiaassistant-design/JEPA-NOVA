@@ -1036,3 +1036,30 @@ Compter séparément lectures et intervalles d'attente. Hypothèses sur
 H2+H3 : gagner deux points en espaçant à persistance 0,65, gain
 moindre à 0,9. L'arrêt anticipé doit conserver les mêmes décisions
 et économiser au moins 15 % des lectures totales à 0,65.
+
+### E4h — mouvements et attente sous plafond commun
+
+Graines 380–384. Huit jeux complets, 56 couples réservés, H2+H3 au
+bruit 0,4. Une commande et un intervalle attendu coûtent chacun une
+unité. Plafonds 12 et 24. Comparer décision immédiate, contrôle des
+arrivées seules, et contrôle des arrivées et surprises. Majorité aux
+instants 0,3,6 avec arrêt anticipé, seulement si six unités restent.
+Première erreur à 15 %, persistance 0,65. À chaque intervalle attendu,
+probabilité 0 ou 0,1 de dérive vers une voisine. L'ancien rapport peut
+persister après dérive. Hypothèses : à budget 12 sans dérive, contrôler
+seulement les arrivées gagne deux points face aux surprises incluses.
+À budget 24 sans dérive, les surprises incluses dépassent l'immédiat.
+Avec dérive à budget 24, perte d'au moins cinq points pour cette
+dernière politique. Mesurer aussi faux arrêts, lectures et coût total.
+
+### E4i — arrivée inattendue et fraîcheur du rapport
+
+Après E4h, graines 385–389, mêmes budgets et régimes. Comparer à
+l'immédiat et au contrôle de toutes les arrivées une seule relecture
+après un intervalle, seulement si le but est rapporté sans être prévu.
+Retenir la dernière observation et ignorer la mise à jour du bouton
+si les deux rapports divergent. Ablation avec trois intervalles.
+Hypothèses : à budget 12 sans dérive, diminuer les faux arrêts
+d'au moins 20 % relativement à l'immédiat en perdant moins d'un point
+de succès. Avec dérive, rester à moins de deux points de l'immédiat
+et dépasser le contrôle des arrivées de cinq points aux deux budgets.
