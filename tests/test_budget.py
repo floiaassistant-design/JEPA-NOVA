@@ -44,7 +44,7 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(node, 0)
 
     def test_all_policies_respect_limit(self):
-        for policy in ("immediate", "arrival", "surprise", "fresh", "late"):
+        for policy in ("immediate", "arrival", "surprise", "fresh", "late", "once"):
             for budget in range(1, 14):
                 clock = self.clock(budget, 0.1)
                 navigate(self.graph, self.options, 0, 1, clock, policy)

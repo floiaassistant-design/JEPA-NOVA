@@ -236,3 +236,13 @@ le coût des mouvements, des observations et de l'attente simulée.
 
 Le budget simulé inclut chaque commande et chaque intervalle attendu.
 Les coûts CPU sont mesurés séparément dans le [journal](docs/EXPERIMENTS.md).
+
+## E4j à E4l — dérive en mouvement et obstacles inconnus
+
+- `python budget.py --moving` compare les déclencheurs d'une relecture unique avec dérive après chaque commande. [E4j](reports/e4j.json).
+- `python obstacles.py` teste des cases bloquées sur des cartes inédites. [E4k](reports/e4k.json).
+- `python obstacles.py --compare` distingue les cases inaccessibles des passages fermés. [E4l](reports/e4l.json).
+
+Les tests d'obstacles utilisent des commandes et des positions exactes.
+Les cartes sont absentes de l'entraînement. Le [journal](docs/EXPERIMENTS.md)
+précise le coût et la part de trajets optimaux.

@@ -1,0 +1,5687 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "limit": 12,
+  "results": [
+    {
+      "seed": 400,
+      "steps": 500,
+      "cpu": 0.921482686,
+      "train_pairs": 178,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0722236633300781
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            0,
+            7,
+            10,
+            25,
+            37,
+            39,
+            46,
+            54,
+            55,
+            56
+          ],
+          "shortest": 168,
+          "links": [],
+          "local": {
+            "success": 54,
+            "optimal": 33,
+            "collisions": 72,
+            "inferred": 0,
+            "false": 0,
+            "commands": 249,
+            "cpu": 0.0028719859999997155
+          },
+          "infer": {
+            "success": 54,
+            "optimal": 33,
+            "collisions": 41,
+            "inferred": 41,
+            "false": 0,
+            "commands": 219,
+            "cpu": 0.00417519600000027
+          },
+          "link": {
+            "success": 54,
+            "optimal": 33,
+            "collisions": 48,
+            "inferred": 48,
+            "false": 0,
+            "commands": 222,
+            "cpu": 0.006470222999999997
+          }
+        },
+        {
+          "walls": [
+            0,
+            3,
+            15,
+            23,
+            24,
+            32,
+            34,
+            39,
+            50,
+            59
+          ],
+          "shortest": 190,
+          "links": [],
+          "local": {
+            "success": 39,
+            "optimal": 26,
+            "collisions": 167,
+            "inferred": 0,
+            "false": 0,
+            "commands": 353,
+            "cpu": 0.00429841000000053
+          },
+          "infer": {
+            "success": 51,
+            "optimal": 26,
+            "collisions": 81,
+            "inferred": 81,
+            "false": 0,
+            "commands": 311,
+            "cpu": 0.00674666500000054
+          },
+          "link": {
+            "success": 43,
+            "optimal": 26,
+            "collisions": 110,
+            "inferred": 110,
+            "false": 0,
+            "commands": 334,
+            "cpu": 0.01346467699999998
+          }
+        },
+        {
+          "walls": [
+            5,
+            9,
+            10,
+            11,
+            13,
+            20,
+            24,
+            29,
+            33,
+            53
+          ],
+          "shortest": 178,
+          "links": [],
+          "local": {
+            "success": 46,
+            "optimal": 32,
+            "collisions": 115,
+            "inferred": 0,
+            "false": 0,
+            "commands": 300,
+            "cpu": 0.003957302000000773
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 32,
+            "collisions": 49,
+            "inferred": 49,
+            "false": 0,
+            "commands": 258,
+            "cpu": 0.0047707329999999715
+          },
+          "link": {
+            "success": 50,
+            "optimal": 32,
+            "collisions": 67,
+            "inferred": 67,
+            "false": 0,
+            "commands": 274,
+            "cpu": 0.008653733999999247
+          }
+        },
+        {
+          "walls": [
+            5,
+            6,
+            8,
+            10,
+            32,
+            35,
+            39,
+            44,
+            53,
+            57
+          ],
+          "shortest": 170,
+          "links": [],
+          "local": {
+            "success": 52,
+            "optimal": 38,
+            "collisions": 69,
+            "inferred": 0,
+            "false": 0,
+            "commands": 244,
+            "cpu": 0.0031582619999994677
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 38,
+            "collisions": 33,
+            "inferred": 33,
+            "false": 0,
+            "commands": 219,
+            "cpu": 0.0037125179999994984
+          },
+          "link": {
+            "success": 54,
+            "optimal": 38,
+            "collisions": 43,
+            "inferred": 43,
+            "false": 0,
+            "commands": 227,
+            "cpu": 0.006259278999999118
+          }
+        },
+        {
+          "walls": [
+            0,
+            1,
+            2,
+            4,
+            19,
+            30,
+            33,
+            37,
+            46,
+            56
+          ],
+          "shortest": 160,
+          "links": [],
+          "local": {
+            "success": 53,
+            "optimal": 40,
+            "collisions": 43,
+            "inferred": 0,
+            "false": 0,
+            "commands": 207,
+            "cpu": 0.0022704200000003283
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 40,
+            "collisions": 25,
+            "inferred": 25,
+            "false": 0,
+            "commands": 199,
+            "cpu": 0.003027137000000124
+          },
+          "link": {
+            "success": 55,
+            "optimal": 40,
+            "collisions": 28,
+            "inferred": 28,
+            "false": 0,
+            "commands": 200,
+            "cpu": 0.004396446000000331
+          }
+        },
+        {
+          "walls": [
+            6,
+            20,
+            22,
+            23,
+            31,
+            37,
+            42,
+            47,
+            48,
+            58
+          ],
+          "shortest": 184,
+          "links": [],
+          "local": {
+            "success": 41,
+            "optimal": 32,
+            "collisions": 129,
+            "inferred": 0,
+            "false": 0,
+            "commands": 298,
+            "cpu": 0.0038293720000002196
+          },
+          "infer": {
+            "success": 51,
+            "optimal": 32,
+            "collisions": 59,
+            "inferred": 59,
+            "false": 0,
+            "commands": 270,
+            "cpu": 0.005190207000000058
+          },
+          "link": {
+            "success": 49,
+            "optimal": 32,
+            "collisions": 74,
+            "inferred": 74,
+            "false": 0,
+            "commands": 281,
+            "cpu": 0.009345414000000218
+          }
+        },
+        {
+          "walls": [
+            7,
+            22,
+            23,
+            35,
+            36,
+            37,
+            39,
+            42,
+            47,
+            58
+          ],
+          "shortest": 176,
+          "links": [],
+          "local": {
+            "success": 41,
+            "optimal": 27,
+            "collisions": 125,
+            "inferred": 0,
+            "false": 0,
+            "commands": 321,
+            "cpu": 0.0038155510000006387
+          },
+          "infer": {
+            "success": 47,
+            "optimal": 27,
+            "collisions": 80,
+            "inferred": 80,
+            "false": 0,
+            "commands": 296,
+            "cpu": 0.006924349000000163
+          },
+          "link": {
+            "success": 46,
+            "optimal": 27,
+            "collisions": 89,
+            "inferred": 89,
+            "false": 0,
+            "commands": 298,
+            "cpu": 0.01046872600000004
+          }
+        },
+        {
+          "walls": [
+            3,
+            8,
+            23,
+            28,
+            31,
+            35,
+            42,
+            43,
+            47,
+            49
+          ],
+          "shortest": 178,
+          "links": [],
+          "local": {
+            "success": 48,
+            "optimal": 25,
+            "collisions": 114,
+            "inferred": 0,
+            "false": 0,
+            "commands": 310,
+            "cpu": 0.0036584370000003474
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 25,
+            "collisions": 51,
+            "inferred": 51,
+            "false": 0,
+            "commands": 261,
+            "cpu": 0.004731884999999991
+          },
+          "link": {
+            "success": 53,
+            "optimal": 25,
+            "collisions": 65,
+            "inferred": 65,
+            "false": 0,
+            "commands": 274,
+            "cpu": 0.008907832000000226
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 156,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              49,
+              59
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 55,
+            "optimal": 37,
+            "collisions": 50,
+            "inferred": 0,
+            "false": 0,
+            "commands": 223,
+            "cpu": 0.0028597770000002853
+          },
+          "infer": {
+            "success": 52,
+            "optimal": 37,
+            "collisions": 30,
+            "inferred": 30,
+            "false": 30,
+            "commands": 195,
+            "cpu": 0.0033141939999996595
+          },
+          "link": {
+            "success": 56,
+            "optimal": 37,
+            "collisions": 28,
+            "inferred": 28,
+            "false": 0,
+            "commands": 201,
+            "cpu": 0.004531876999999795
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 166,
+          "links": [
+            [
+              3,
+              13
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              49,
+              59
+            ]
+          ],
+          "local": {
+            "success": 52,
+            "optimal": 33,
+            "collisions": 85,
+            "inferred": 0,
+            "false": 0,
+            "commands": 276,
+            "cpu": 0.003029480000000362
+          },
+          "infer": {
+            "success": 50,
+            "optimal": 33,
+            "collisions": 38,
+            "inferred": 38,
+            "false": 38,
+            "commands": 210,
+            "cpu": 0.0038389759999999384
+          },
+          "link": {
+            "success": 55,
+            "optimal": 33,
+            "collisions": 45,
+            "inferred": 45,
+            "false": 0,
+            "commands": 234,
+            "cpu": 0.006008225999999617
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 156,
+          "links": [
+            [
+              7,
+              8
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              52,
+              53
+            ],
+            [
+              56,
+              57
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 56,
+            "optimal": 37,
+            "collisions": 42,
+            "inferred": 0,
+            "false": 0,
+            "commands": 221,
+            "cpu": 0.0024868319999997723
+          },
+          "infer": {
+            "success": 50,
+            "optimal": 37,
+            "collisions": 32,
+            "inferred": 32,
+            "false": 32,
+            "commands": 219,
+            "cpu": 0.0036814920000001194
+          },
+          "link": {
+            "success": 56,
+            "optimal": 37,
+            "collisions": 27,
+            "inferred": 27,
+            "false": 0,
+            "commands": 205,
+            "cpu": 0.004412378999999689
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 178,
+          "links": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              47,
+              57
+            ]
+          ],
+          "local": {
+            "success": 51,
+            "optimal": 30,
+            "collisions": 81,
+            "inferred": 0,
+            "false": 0,
+            "commands": 276,
+            "cpu": 0.0029692400000005392
+          },
+          "infer": {
+            "success": 52,
+            "optimal": 30,
+            "collisions": 35,
+            "inferred": 35,
+            "false": 35,
+            "commands": 217,
+            "cpu": 0.003759988000000547
+          },
+          "link": {
+            "success": 56,
+            "optimal": 30,
+            "collisions": 37,
+            "inferred": 37,
+            "false": 0,
+            "commands": 233,
+            "cpu": 0.005537535000000204
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 188,
+          "links": [
+            [
+              4,
+              14
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 48,
+            "optimal": 20,
+            "collisions": 145,
+            "inferred": 0,
+            "false": 0,
+            "commands": 364,
+            "cpu": 0.0038770929999998316
+          },
+          "infer": {
+            "success": 47,
+            "optimal": 22,
+            "collisions": 54,
+            "inferred": 54,
+            "false": 54,
+            "commands": 244,
+            "cpu": 0.004855509000000424
+          },
+          "link": {
+            "success": 55,
+            "optimal": 22,
+            "collisions": 70,
+            "inferred": 70,
+            "false": 0,
+            "commands": 304,
+            "cpu": 0.009513344000000146
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 166,
+          "links": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 53,
+            "optimal": 33,
+            "collisions": 78,
+            "inferred": 0,
+            "false": 0,
+            "commands": 279,
+            "cpu": 0.0029446340000003346
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 33,
+            "collisions": 48,
+            "inferred": 48,
+            "false": 48,
+            "commands": 247,
+            "cpu": 0.004351198000000167
+          },
+          "link": {
+            "success": 56,
+            "optimal": 33,
+            "collisions": 43,
+            "inferred": 43,
+            "false": 0,
+            "commands": 238,
+            "cpu": 0.006317274999999789
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 166,
+          "links": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              51,
+              52
+            ]
+          ],
+          "local": {
+            "success": 53,
+            "optimal": 31,
+            "collisions": 71,
+            "inferred": 0,
+            "false": 0,
+            "commands": 259,
+            "cpu": 0.0027101949999996933
+          },
+          "infer": {
+            "success": 51,
+            "optimal": 31,
+            "collisions": 35,
+            "inferred": 35,
+            "false": 35,
+            "commands": 208,
+            "cpu": 0.003703233999999611
+          },
+          "link": {
+            "success": 56,
+            "optimal": 31,
+            "collisions": 39,
+            "inferred": 39,
+            "false": 0,
+            "commands": 226,
+            "cpu": 0.005531054000000424
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 160,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              53,
+              54
+            ],
+            [
+              55,
+              56
+            ]
+          ],
+          "local": {
+            "success": 55,
+            "optimal": 46,
+            "collisions": 29,
+            "inferred": 0,
+            "false": 0,
+            "commands": 203,
+            "cpu": 0.002781211000000283
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 46,
+            "collisions": 14,
+            "inferred": 14,
+            "false": 14,
+            "commands": 189,
+            "cpu": 0.0029066179999999164
+          },
+          "link": {
+            "success": 56,
+            "optimal": 46,
+            "collisions": 15,
+            "inferred": 15,
+            "false": 0,
+            "commands": 190,
+            "cpu": 0.003316798000000176
+          }
+        }
+      ],
+      "evaluation_cpu": 0.2505967499999997
+    },
+    {
+      "seed": 401,
+      "steps": 500,
+      "cpu": 0.8840156530000005,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.059415578842163
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            2,
+            8,
+            10,
+            13,
+            17,
+            18,
+            35,
+            45,
+            56,
+            58
+          ],
+          "shortest": 172,
+          "links": [],
+          "local": {
+            "success": 38,
+            "optimal": 32,
+            "collisions": 155,
+            "inferred": 0,
+            "false": 0,
+            "commands": 329,
+            "cpu": 0.004284729000000098
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 32,
+            "collisions": 63,
+            "inferred": 63,
+            "false": 0,
+            "commands": 285,
+            "cpu": 0.006045400000000534
+          },
+          "link": {
+            "success": 53,
+            "optimal": 32,
+            "collisions": 75,
+            "inferred": 75,
+            "false": 0,
+            "commands": 294,
+            "cpu": 0.009774012000000276
+          }
+        },
+        {
+          "walls": [
+            10,
+            19,
+            29,
+            36,
+            37,
+            42,
+            50,
+            54,
+            55,
+            59
+          ],
+          "shortest": 150,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 37,
+            "inferred": 0,
+            "false": 0,
+            "commands": 208,
+            "cpu": 0.002222649000000132
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 25,
+            "inferred": 25,
+            "false": 0,
+            "commands": 193,
+            "cpu": 0.0030521339999998176
+          },
+          "link": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 25,
+            "inferred": 25,
+            "false": 0,
+            "commands": 193,
+            "cpu": 0.0039307219999997756
+          }
+        },
+        {
+          "walls": [
+            1,
+            2,
+            7,
+            8,
+            23,
+            25,
+            35,
+            37,
+            41,
+            57
+          ],
+          "shortest": 158,
+          "links": [],
+          "local": {
+            "success": 48,
+            "optimal": 35,
+            "collisions": 79,
+            "inferred": 0,
+            "false": 0,
+            "commands": 248,
+            "cpu": 0.0034962250000001305
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 36,
+            "collisions": 36,
+            "inferred": 36,
+            "false": 0,
+            "commands": 223,
+            "cpu": 0.0040377810000000736
+          },
+          "link": {
+            "success": 54,
+            "optimal": 36,
+            "collisions": 41,
+            "inferred": 41,
+            "false": 0,
+            "commands": 227,
+            "cpu": 0.006162104999999585
+          }
+        },
+        {
+          "walls": [
+            10,
+            12,
+            15,
+            23,
+            24,
+            26,
+            33,
+            38,
+            40,
+            58
+          ],
+          "shortest": 166,
+          "links": [],
+          "local": {
+            "success": 51,
+            "optimal": 28,
+            "collisions": 83,
+            "inferred": 0,
+            "false": 0,
+            "commands": 274,
+            "cpu": 0.0029270080000003418
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 30,
+            "collisions": 39,
+            "inferred": 39,
+            "false": 0,
+            "commands": 231,
+            "cpu": 0.0037011409999996303
+          },
+          "link": {
+            "success": 55,
+            "optimal": 30,
+            "collisions": 43,
+            "inferred": 43,
+            "false": 0,
+            "commands": 235,
+            "cpu": 0.005797060999999992
+          }
+        },
+        {
+          "walls": [
+            2,
+            5,
+            6,
+            11,
+            12,
+            13,
+            26,
+            34,
+            37,
+            42
+          ],
+          "shortest": 176,
+          "links": [],
+          "local": {
+            "success": 48,
+            "optimal": 25,
+            "collisions": 126,
+            "inferred": 0,
+            "false": 0,
+            "commands": 319,
+            "cpu": 0.0036103650000001153
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 25,
+            "collisions": 63,
+            "inferred": 63,
+            "false": 0,
+            "commands": 260,
+            "cpu": 0.005029268000000364
+          },
+          "link": {
+            "success": 53,
+            "optimal": 25,
+            "collisions": 73,
+            "inferred": 73,
+            "false": 0,
+            "commands": 272,
+            "cpu": 0.009478171999999674
+          }
+        },
+        {
+          "walls": [
+            0,
+            8,
+            10,
+            18,
+            33,
+            36,
+            37,
+            45,
+            53,
+            58
+          ],
+          "shortest": 180,
+          "links": [],
+          "local": {
+            "success": 51,
+            "optimal": 21,
+            "collisions": 119,
+            "inferred": 0,
+            "false": 0,
+            "commands": 331,
+            "cpu": 0.003722031999999764
+          },
+          "infer": {
+            "success": 53,
+            "optimal": 22,
+            "collisions": 60,
+            "inferred": 60,
+            "false": 0,
+            "commands": 268,
+            "cpu": 0.004871112000000011
+          },
+          "link": {
+            "success": 52,
+            "optimal": 22,
+            "collisions": 67,
+            "inferred": 67,
+            "false": 0,
+            "commands": 273,
+            "cpu": 0.00832713800000029
+          }
+        },
+        {
+          "walls": [
+            5,
+            13,
+            16,
+            21,
+            26,
+            35,
+            38,
+            40,
+            45,
+            50
+          ],
+          "shortest": 214,
+          "links": [],
+          "local": {
+            "success": 41,
+            "optimal": 18,
+            "collisions": 181,
+            "inferred": 0,
+            "false": 0,
+            "commands": 400,
+            "cpu": 0.004667428999999501
+          },
+          "infer": {
+            "success": 48,
+            "optimal": 19,
+            "collisions": 87,
+            "inferred": 87,
+            "false": 0,
+            "commands": 324,
+            "cpu": 0.007118419000000209
+          },
+          "link": {
+            "success": 48,
+            "optimal": 19,
+            "collisions": 96,
+            "inferred": 96,
+            "false": 0,
+            "commands": 328,
+            "cpu": 0.012083700999999891
+          }
+        },
+        {
+          "walls": [
+            0,
+            2,
+            12,
+            19,
+            34,
+            38,
+            42,
+            47,
+            51,
+            56
+          ],
+          "shortest": 190,
+          "links": [],
+          "local": {
+            "success": 45,
+            "optimal": 21,
+            "collisions": 147,
+            "inferred": 0,
+            "false": 0,
+            "commands": 336,
+            "cpu": 0.0036067399999994976
+          },
+          "infer": {
+            "success": 51,
+            "optimal": 21,
+            "collisions": 73,
+            "inferred": 73,
+            "false": 0,
+            "commands": 288,
+            "cpu": 0.0059862620000004085
+          },
+          "link": {
+            "success": 48,
+            "optimal": 21,
+            "collisions": 91,
+            "inferred": 91,
+            "false": 0,
+            "commands": 301,
+            "cpu": 0.010556537000000255
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 174,
+          "links": [
+            [
+              2,
+              12
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              45,
+              55
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              47,
+              48
+            ],
+            [
+              47,
+              57
+            ]
+          ],
+          "local": {
+            "success": 47,
+            "optimal": 30,
+            "collisions": 119,
+            "inferred": 0,
+            "false": 0,
+            "commands": 310,
+            "cpu": 0.0030992040000006327
+          },
+          "infer": {
+            "success": 47,
+            "optimal": 30,
+            "collisions": 44,
+            "inferred": 44,
+            "false": 44,
+            "commands": 216,
+            "cpu": 0.0038838019999998252
+          },
+          "link": {
+            "success": 51,
+            "optimal": 30,
+            "collisions": 72,
+            "inferred": 72,
+            "false": 0,
+            "commands": 282,
+            "cpu": 0.008766832000000058
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 188,
+          "links": [
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              49,
+              59
+            ]
+          ],
+          "local": {
+            "success": 54,
+            "optimal": 16,
+            "collisions": 131,
+            "inferred": 0,
+            "false": 0,
+            "commands": 360,
+            "cpu": 0.0033965360000003386
+          },
+          "infer": {
+            "success": 40,
+            "optimal": 16,
+            "collisions": 58,
+            "inferred": 58,
+            "false": 58,
+            "commands": 222,
+            "cpu": 0.004604865999999319
+          },
+          "link": {
+            "success": 55,
+            "optimal": 16,
+            "collisions": 62,
+            "inferred": 62,
+            "false": 0,
+            "commands": 278,
+            "cpu": 0.007662467999999478
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 164,
+          "links": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              46,
+              47
+            ]
+          ],
+          "local": {
+            "success": 56,
+            "optimal": 27,
+            "collisions": 66,
+            "inferred": 0,
+            "false": 0,
+            "commands": 259,
+            "cpu": 0.002408046000000219
+          },
+          "infer": {
+            "success": 48,
+            "optimal": 27,
+            "collisions": 30,
+            "inferred": 30,
+            "false": 30,
+            "commands": 190,
+            "cpu": 0.0031386730000004803
+          },
+          "link": {
+            "success": 56,
+            "optimal": 27,
+            "collisions": 32,
+            "inferred": 32,
+            "false": 0,
+            "commands": 217,
+            "cpu": 0.004616011999999614
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 158,
+          "links": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              54,
+              55
+            ]
+          ],
+          "local": {
+            "success": 56,
+            "optimal": 34,
+            "collisions": 63,
+            "inferred": 0,
+            "false": 0,
+            "commands": 250,
+            "cpu": 0.002507123
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 32,
+            "inferred": 32,
+            "false": 32,
+            "commands": 212,
+            "cpu": 0.0033678339999996254
+          },
+          "link": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 30,
+            "inferred": 30,
+            "false": 0,
+            "commands": 210,
+            "cpu": 0.00448806200000007
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 202,
+          "links": [
+            [
+              4,
+              14
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              58,
+              59
+            ]
+          ],
+          "local": {
+            "success": 34,
+            "optimal": 21,
+            "collisions": 203,
+            "inferred": 0,
+            "false": 0,
+            "commands": 402,
+            "cpu": 0.005140584000000281
+          },
+          "infer": {
+            "success": 31,
+            "optimal": 21,
+            "collisions": 118,
+            "inferred": 118,
+            "false": 118,
+            "commands": 345,
+            "cpu": 0.009485782999999692
+          },
+          "link": {
+            "success": 40,
+            "optimal": 21,
+            "collisions": 114,
+            "inferred": 114,
+            "false": 0,
+            "commands": 378,
+            "cpu": 0.01439883799999997
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 172,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              54,
+              55
+            ]
+          ],
+          "local": {
+            "success": 56,
+            "optimal": 30,
+            "collisions": 75,
+            "inferred": 0,
+            "false": 0,
+            "commands": 263,
+            "cpu": 0.0028562719999998265
+          },
+          "infer": {
+            "success": 45,
+            "optimal": 30,
+            "collisions": 40,
+            "inferred": 40,
+            "false": 40,
+            "commands": 219,
+            "cpu": 0.004199102000000288
+          },
+          "link": {
+            "success": 56,
+            "optimal": 31,
+            "collisions": 31,
+            "inferred": 31,
+            "false": 0,
+            "commands": 215,
+            "cpu": 0.004644575000000373
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 160,
+          "links": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 52,
+            "optimal": 29,
+            "collisions": 94,
+            "inferred": 0,
+            "false": 0,
+            "commands": 283,
+            "cpu": 0.0031989429999992325
+          },
+          "infer": {
+            "success": 48,
+            "optimal": 29,
+            "collisions": 42,
+            "inferred": 42,
+            "false": 42,
+            "commands": 214,
+            "cpu": 0.004059143999999293
+          },
+          "link": {
+            "success": 56,
+            "optimal": 29,
+            "collisions": 45,
+            "inferred": 45,
+            "false": 0,
+            "commands": 236,
+            "cpu": 0.006128173999999653
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 202,
+          "links": [
+            [
+              6,
+              16
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              29,
+              39
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              47,
+              57
+            ]
+          ],
+          "local": {
+            "success": 41,
+            "optimal": 13,
+            "collisions": 206,
+            "inferred": 0,
+            "false": 0,
+            "commands": 448,
+            "cpu": 0.004575102000000442
+          },
+          "infer": {
+            "success": 39,
+            "optimal": 13,
+            "collisions": 94,
+            "inferred": 94,
+            "false": 94,
+            "commands": 297,
+            "cpu": 0.00710798300000004
+          },
+          "link": {
+            "success": 55,
+            "optimal": 13,
+            "collisions": 104,
+            "inferred": 104,
+            "false": 0,
+            "commands": 356,
+            "cpu": 0.011873076999999732
+          }
+        }
+      ],
+      "evaluation_cpu": 0.279097503
+    },
+    {
+      "seed": 402,
+      "steps": 500,
+      "cpu": 0.9667836530000002,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0606799125671387
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            1,
+            3,
+            25,
+            29,
+            35,
+            47,
+            52,
+            53,
+            56,
+            57
+          ],
+          "shortest": 176,
+          "links": [],
+          "local": {
+            "success": 44,
+            "optimal": 24,
+            "collisions": 139,
+            "inferred": 0,
+            "false": 0,
+            "commands": 330,
+            "cpu": 0.004473480999999779
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 26,
+            "collisions": 59,
+            "inferred": 59,
+            "false": 0,
+            "commands": 257,
+            "cpu": 0.005980153999999516
+          },
+          "link": {
+            "success": 56,
+            "optimal": 26,
+            "collisions": 65,
+            "inferred": 65,
+            "false": 0,
+            "commands": 263,
+            "cpu": 0.010959245999999645
+          }
+        },
+        {
+          "walls": [
+            3,
+            4,
+            8,
+            20,
+            26,
+            38,
+            42,
+            51,
+            54,
+            59
+          ],
+          "shortest": 160,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 62,
+            "inferred": 0,
+            "false": 0,
+            "commands": 242,
+            "cpu": 0.002701952999999868
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 24,
+            "inferred": 24,
+            "false": 0,
+            "commands": 196,
+            "cpu": 0.0031850719999999555
+          },
+          "link": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 30,
+            "inferred": 30,
+            "false": 0,
+            "commands": 202,
+            "cpu": 0.004635571999999755
+          }
+        },
+        {
+          "walls": [
+            4,
+            15,
+            24,
+            26,
+            29,
+            31,
+            36,
+            42,
+            43,
+            49
+          ],
+          "shortest": 200,
+          "links": [],
+          "local": {
+            "success": 38,
+            "optimal": 22,
+            "collisions": 171,
+            "inferred": 0,
+            "false": 0,
+            "commands": 362,
+            "cpu": 0.00451498199999989
+          },
+          "infer": {
+            "success": 51,
+            "optimal": 22,
+            "collisions": 90,
+            "inferred": 90,
+            "false": 0,
+            "commands": 317,
+            "cpu": 0.007454839000000213
+          },
+          "link": {
+            "success": 50,
+            "optimal": 22,
+            "collisions": 100,
+            "inferred": 100,
+            "false": 0,
+            "commands": 318,
+            "cpu": 0.012627930999999926
+          }
+        },
+        {
+          "walls": [
+            8,
+            11,
+            24,
+            26,
+            35,
+            48,
+            50,
+            53,
+            55,
+            58
+          ],
+          "shortest": 172,
+          "links": [],
+          "local": {
+            "success": 46,
+            "optimal": 25,
+            "collisions": 125,
+            "inferred": 0,
+            "false": 0,
+            "commands": 304,
+            "cpu": 0.003776822999999929
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 25,
+            "collisions": 49,
+            "inferred": 49,
+            "false": 0,
+            "commands": 241,
+            "cpu": 0.005095015999999397
+          },
+          "link": {
+            "success": 56,
+            "optimal": 25,
+            "collisions": 66,
+            "inferred": 66,
+            "false": 0,
+            "commands": 258,
+            "cpu": 0.008829696000000276
+          }
+        },
+        {
+          "walls": [
+            0,
+            10,
+            19,
+            24,
+            32,
+            35,
+            42,
+            43,
+            49,
+            51
+          ],
+          "shortest": 184,
+          "links": [],
+          "local": {
+            "success": 49,
+            "optimal": 22,
+            "collisions": 153,
+            "inferred": 0,
+            "false": 0,
+            "commands": 344,
+            "cpu": 0.004189117000000131
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 23,
+            "collisions": 67,
+            "inferred": 67,
+            "false": 0,
+            "commands": 263,
+            "cpu": 0.005686545999999737
+          },
+          "link": {
+            "success": 55,
+            "optimal": 23,
+            "collisions": 82,
+            "inferred": 82,
+            "false": 0,
+            "commands": 277,
+            "cpu": 0.01029275399999996
+          }
+        },
+        {
+          "walls": [
+            0,
+            4,
+            6,
+            7,
+            10,
+            26,
+            30,
+            47,
+            48,
+            59
+          ],
+          "shortest": 164,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 37,
+            "collisions": 59,
+            "inferred": 0,
+            "false": 0,
+            "commands": 237,
+            "cpu": 0.0027336300000007085
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 37,
+            "collisions": 23,
+            "inferred": 23,
+            "false": 0,
+            "commands": 193,
+            "cpu": 0.0032934840000002907
+          },
+          "link": {
+            "success": 56,
+            "optimal": 37,
+            "collisions": 29,
+            "inferred": 29,
+            "false": 0,
+            "commands": 199,
+            "cpu": 0.005040705000000756
+          }
+        },
+        {
+          "walls": [
+            1,
+            2,
+            6,
+            12,
+            17,
+            18,
+            41,
+            48,
+            56,
+            57
+          ],
+          "shortest": 144,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 49,
+            "collisions": 12,
+            "inferred": 0,
+            "false": 0,
+            "commands": 159,
+            "cpu": 0.0016306079999992562
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 49,
+            "collisions": 7,
+            "inferred": 7,
+            "false": 0,
+            "commands": 153,
+            "cpu": 0.0021924240000004147
+          },
+          "link": {
+            "success": 56,
+            "optimal": 49,
+            "collisions": 7,
+            "inferred": 7,
+            "false": 0,
+            "commands": 153,
+            "cpu": 0.002289428999999288
+          }
+        },
+        {
+          "walls": [
+            0,
+            3,
+            6,
+            11,
+            31,
+            34,
+            41,
+            50,
+            53,
+            59
+          ],
+          "shortest": 148,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 43,
+            "collisions": 29,
+            "inferred": 0,
+            "false": 0,
+            "commands": 194,
+            "cpu": 0.0023605290000006107
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 43,
+            "collisions": 14,
+            "inferred": 14,
+            "false": 0,
+            "commands": 172,
+            "cpu": 0.0023555269999997464
+          },
+          "link": {
+            "success": 56,
+            "optimal": 43,
+            "collisions": 14,
+            "inferred": 14,
+            "false": 0,
+            "commands": 172,
+            "cpu": 0.0032740949999991997
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 164,
+          "links": [
+            [
+              9,
+              19
+            ],
+            [
+              14,
+              24
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              47,
+              48
+            ],
+            [
+              48,
+              49
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              55,
+              56
+            ]
+          ],
+          "local": {
+            "success": 51,
+            "optimal": 31,
+            "collisions": 90,
+            "inferred": 0,
+            "false": 0,
+            "commands": 276,
+            "cpu": 0.0029901719999996246
+          },
+          "infer": {
+            "success": 47,
+            "optimal": 31,
+            "collisions": 62,
+            "inferred": 62,
+            "false": 62,
+            "commands": 253,
+            "cpu": 0.005257438000000114
+          },
+          "link": {
+            "success": 56,
+            "optimal": 31,
+            "collisions": 42,
+            "inferred": 42,
+            "false": 0,
+            "commands": 228,
+            "cpu": 0.005902999000000797
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 190,
+          "links": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              55,
+              56
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 33,
+            "optimal": 21,
+            "collisions": 206,
+            "inferred": 0,
+            "false": 0,
+            "commands": 412,
+            "cpu": 0.005034375000000146
+          },
+          "infer": {
+            "success": 30,
+            "optimal": 21,
+            "collisions": 115,
+            "inferred": 115,
+            "false": 115,
+            "commands": 363,
+            "cpu": 0.008892188999999995
+          },
+          "link": {
+            "success": 48,
+            "optimal": 21,
+            "collisions": 102,
+            "inferred": 102,
+            "false": 0,
+            "commands": 366,
+            "cpu": 0.012923271000000014
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 182,
+          "links": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              48,
+              58
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              53,
+              54
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 39,
+            "optimal": 22,
+            "collisions": 146,
+            "inferred": 0,
+            "false": 0,
+            "commands": 367,
+            "cpu": 0.004391968999999385
+          },
+          "infer": {
+            "success": 42,
+            "optimal": 22,
+            "collisions": 60,
+            "inferred": 60,
+            "false": 60,
+            "commands": 252,
+            "cpu": 0.005363626000000288
+          },
+          "link": {
+            "success": 55,
+            "optimal": 22,
+            "collisions": 67,
+            "inferred": 67,
+            "false": 0,
+            "commands": 308,
+            "cpu": 0.008849565000000226
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 162,
+          "links": [
+            [
+              2,
+              12
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              14,
+              24
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              47,
+              48
+            ],
+            [
+              48,
+              58
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 56,
+            "optimal": 28,
+            "collisions": 76,
+            "inferred": 0,
+            "false": 0,
+            "commands": 268,
+            "cpu": 0.002472151000000089
+          },
+          "infer": {
+            "success": 46,
+            "optimal": 28,
+            "collisions": 38,
+            "inferred": 38,
+            "false": 38,
+            "commands": 204,
+            "cpu": 0.0037205300000007213
+          },
+          "link": {
+            "success": 56,
+            "optimal": 28,
+            "collisions": 35,
+            "inferred": 35,
+            "false": 0,
+            "commands": 219,
+            "cpu": 0.004963850000000214
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 198,
+          "links": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              45,
+              55
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "local": {
+            "success": 45,
+            "optimal": 22,
+            "collisions": 145,
+            "inferred": 0,
+            "false": 0,
+            "commands": 352,
+            "cpu": 0.0036519669999997006
+          },
+          "infer": {
+            "success": 37,
+            "optimal": 23,
+            "collisions": 63,
+            "inferred": 63,
+            "false": 63,
+            "commands": 225,
+            "cpu": 0.006025961999999829
+          },
+          "link": {
+            "success": 55,
+            "optimal": 23,
+            "collisions": 68,
+            "inferred": 68,
+            "false": 0,
+            "commands": 287,
+            "cpu": 0.00864209700000007
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 186,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              49,
+              59
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              53,
+              54
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 43,
+            "optimal": 25,
+            "collisions": 150,
+            "inferred": 0,
+            "false": 0,
+            "commands": 376,
+            "cpu": 0.0042605029999993604
+          },
+          "infer": {
+            "success": 41,
+            "optimal": 25,
+            "collisions": 60,
+            "inferred": 60,
+            "false": 60,
+            "commands": 233,
+            "cpu": 0.0055390370000001354
+          },
+          "link": {
+            "success": 54,
+            "optimal": 25,
+            "collisions": 69,
+            "inferred": 69,
+            "false": 0,
+            "commands": 294,
+            "cpu": 0.009452643999999566
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 174,
+          "links": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              29,
+              39
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              52,
+              53
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 50,
+            "optimal": 25,
+            "collisions": 106,
+            "inferred": 0,
+            "false": 0,
+            "commands": 310,
+            "cpu": 0.0032909400000002975
+          },
+          "infer": {
+            "success": 44,
+            "optimal": 25,
+            "collisions": 44,
+            "inferred": 44,
+            "false": 44,
+            "commands": 211,
+            "cpu": 0.004127956000000488
+          },
+          "link": {
+            "success": 55,
+            "optimal": 25,
+            "collisions": 46,
+            "inferred": 46,
+            "false": 0,
+            "commands": 250,
+            "cpu": 0.006509151000000379
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 154,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              49,
+              59
+            ],
+            [
+              55,
+              56
+            ],
+            [
+              57,
+              58
+            ]
+          ],
+          "local": {
+            "success": 48,
+            "optimal": 36,
+            "collisions": 81,
+            "inferred": 0,
+            "false": 0,
+            "commands": 261,
+            "cpu": 0.0027383669999991866
+          },
+          "infer": {
+            "success": 47,
+            "optimal": 36,
+            "collisions": 37,
+            "inferred": 37,
+            "false": 37,
+            "commands": 194,
+            "cpu": 0.003882590999999991
+          },
+          "link": {
+            "success": 52,
+            "optimal": 36,
+            "collisions": 45,
+            "inferred": 45,
+            "false": 0,
+            "commands": 237,
+            "cpu": 0.006671622999999904
+          }
+        }
+      ],
+      "evaluation_cpu": 0.27169632900000007
+    },
+    {
+      "seed": 403,
+      "steps": 500,
+      "cpu": 0.8836855319999994,
+      "train_pairs": 184,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0703121423721313
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            5,
+            15,
+            17,
+            19,
+            26,
+            45,
+            49,
+            51,
+            53,
+            57
+          ],
+          "shortest": 158,
+          "links": [],
+          "local": {
+            "success": 55,
+            "optimal": 37,
+            "collisions": 77,
+            "inferred": 0,
+            "false": 0,
+            "commands": 240,
+            "cpu": 0.0053776360000004075
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 37,
+            "collisions": 30,
+            "inferred": 30,
+            "false": 0,
+            "commands": 193,
+            "cpu": 0.003100195000000028
+          },
+          "link": {
+            "success": 56,
+            "optimal": 37,
+            "collisions": 41,
+            "inferred": 41,
+            "false": 0,
+            "commands": 204,
+            "cpu": 0.0055311449999999596
+          }
+        },
+        {
+          "walls": [
+            9,
+            11,
+            17,
+            35,
+            41,
+            52,
+            53,
+            55,
+            56,
+            58
+          ],
+          "shortest": 138,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 48,
+            "collisions": 23,
+            "inferred": 0,
+            "false": 0,
+            "commands": 172,
+            "cpu": 0.0017945120000000259
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 48,
+            "collisions": 8,
+            "inferred": 8,
+            "false": 0,
+            "commands": 156,
+            "cpu": 0.001857124999999904
+          },
+          "link": {
+            "success": 56,
+            "optimal": 48,
+            "collisions": 12,
+            "inferred": 12,
+            "false": 0,
+            "commands": 160,
+            "cpu": 0.002583977000000459
+          }
+        },
+        {
+          "walls": [
+            2,
+            13,
+            15,
+            20,
+            21,
+            36,
+            41,
+            42,
+            52,
+            56
+          ],
+          "shortest": 138,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 41,
+            "collisions": 29,
+            "inferred": 0,
+            "false": 0,
+            "commands": 185,
+            "cpu": 0.0019228330000000682
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 41,
+            "collisions": 15,
+            "inferred": 15,
+            "false": 0,
+            "commands": 165,
+            "cpu": 0.002176300000000353
+          },
+          "link": {
+            "success": 56,
+            "optimal": 41,
+            "collisions": 15,
+            "inferred": 15,
+            "false": 0,
+            "commands": 165,
+            "cpu": 0.0028472990000008025
+          }
+        },
+        {
+          "walls": [
+            0,
+            10,
+            11,
+            12,
+            25,
+            29,
+            43,
+            44,
+            52,
+            56
+          ],
+          "shortest": 156,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 58,
+            "inferred": 0,
+            "false": 0,
+            "commands": 224,
+            "cpu": 0.0024979189999996265
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 27,
+            "inferred": 27,
+            "false": 0,
+            "commands": 185,
+            "cpu": 0.0029102229999997675
+          },
+          "link": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 29,
+            "inferred": 29,
+            "false": 0,
+            "commands": 187,
+            "cpu": 0.004312860999999835
+          }
+        },
+        {
+          "walls": [
+            9,
+            15,
+            17,
+            25,
+            26,
+            34,
+            39,
+            45,
+            48,
+            51
+          ],
+          "shortest": 182,
+          "links": [],
+          "local": {
+            "success": 35,
+            "optimal": 28,
+            "collisions": 181,
+            "inferred": 0,
+            "false": 0,
+            "commands": 344,
+            "cpu": 0.004353060999999769
+          },
+          "infer": {
+            "success": 50,
+            "optimal": 28,
+            "collisions": 88,
+            "inferred": 88,
+            "false": 0,
+            "commands": 308,
+            "cpu": 0.006731903000000372
+          },
+          "link": {
+            "success": 45,
+            "optimal": 28,
+            "collisions": 112,
+            "inferred": 112,
+            "false": 0,
+            "commands": 319,
+            "cpu": 0.012892244999999747
+          }
+        },
+        {
+          "walls": [
+            1,
+            5,
+            8,
+            13,
+            18,
+            20,
+            21,
+            27,
+            36,
+            56
+          ],
+          "shortest": 158,
+          "links": [],
+          "local": {
+            "success": 46,
+            "optimal": 30,
+            "collisions": 108,
+            "inferred": 0,
+            "false": 0,
+            "commands": 283,
+            "cpu": 0.00467925700000027
+          },
+          "infer": {
+            "success": 50,
+            "optimal": 30,
+            "collisions": 61,
+            "inferred": 61,
+            "false": 0,
+            "commands": 247,
+            "cpu": 0.006033623000000432
+          },
+          "link": {
+            "success": 50,
+            "optimal": 30,
+            "collisions": 67,
+            "inferred": 67,
+            "false": 0,
+            "commands": 252,
+            "cpu": 0.00835516900000055
+          }
+        },
+        {
+          "walls": [
+            1,
+            6,
+            11,
+            27,
+            32,
+            35,
+            48,
+            49,
+            52,
+            59
+          ],
+          "shortest": 164,
+          "links": [],
+          "local": {
+            "success": 54,
+            "optimal": 26,
+            "collisions": 88,
+            "inferred": 0,
+            "false": 0,
+            "commands": 274,
+            "cpu": 0.0027498640000001018
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 26,
+            "collisions": 40,
+            "inferred": 40,
+            "false": 0,
+            "commands": 218,
+            "cpu": 0.0035553439999995717
+          },
+          "link": {
+            "success": 55,
+            "optimal": 26,
+            "collisions": 45,
+            "inferred": 45,
+            "false": 0,
+            "commands": 222,
+            "cpu": 0.006080032999999929
+          }
+        },
+        {
+          "walls": [
+            19,
+            20,
+            25,
+            26,
+            35,
+            43,
+            45,
+            46,
+            49,
+            52
+          ],
+          "shortest": 174,
+          "links": [],
+          "local": {
+            "success": 37,
+            "optimal": 33,
+            "collisions": 173,
+            "inferred": 0,
+            "false": 0,
+            "commands": 327,
+            "cpu": 0.004491817999999981
+          },
+          "infer": {
+            "success": 51,
+            "optimal": 33,
+            "collisions": 79,
+            "inferred": 79,
+            "false": 0,
+            "commands": 300,
+            "cpu": 0.006467459999999647
+          },
+          "link": {
+            "success": 43,
+            "optimal": 33,
+            "collisions": 104,
+            "inferred": 104,
+            "false": 0,
+            "commands": 310,
+            "cpu": 0.012955418999999857
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 146,
+          "links": [
+            [
+              1,
+              2
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              47,
+              48
+            ],
+            [
+              51,
+              52
+            ]
+          ],
+          "local": {
+            "success": 50,
+            "optimal": 32,
+            "collisions": 79,
+            "inferred": 0,
+            "false": 0,
+            "commands": 257,
+            "cpu": 0.002372502000000054
+          },
+          "infer": {
+            "success": 47,
+            "optimal": 32,
+            "collisions": 38,
+            "inferred": 38,
+            "false": 38,
+            "commands": 189,
+            "cpu": 0.00351754699999951
+          },
+          "link": {
+            "success": 56,
+            "optimal": 32,
+            "collisions": 40,
+            "inferred": 40,
+            "false": 0,
+            "commands": 222,
+            "cpu": 0.005322443999999926
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 164,
+          "links": [
+            [
+              2,
+              3
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              37,
+              47
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "local": {
+            "success": 42,
+            "optimal": 32,
+            "collisions": 124,
+            "inferred": 0,
+            "false": 0,
+            "commands": 307,
+            "cpu": 0.0033689460000001503
+          },
+          "infer": {
+            "success": 41,
+            "optimal": 32,
+            "collisions": 57,
+            "inferred": 57,
+            "false": 57,
+            "commands": 210,
+            "cpu": 0.004669361999999566
+          },
+          "link": {
+            "success": 55,
+            "optimal": 32,
+            "collisions": 57,
+            "inferred": 57,
+            "false": 0,
+            "commands": 254,
+            "cpu": 0.007361859999999609
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 158,
+          "links": [
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              29,
+              39
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              46,
+              56
+            ]
+          ],
+          "local": {
+            "success": 53,
+            "optimal": 32,
+            "collisions": 94,
+            "inferred": 0,
+            "false": 0,
+            "commands": 289,
+            "cpu": 0.003094877000000551
+          },
+          "infer": {
+            "success": 46,
+            "optimal": 32,
+            "collisions": 40,
+            "inferred": 40,
+            "false": 40,
+            "commands": 207,
+            "cpu": 0.003915488999999717
+          },
+          "link": {
+            "success": 56,
+            "optimal": 32,
+            "collisions": 51,
+            "inferred": 51,
+            "false": 0,
+            "commands": 243,
+            "cpu": 0.006699765000000468
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 166,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              48,
+              58
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "local": {
+            "success": 53,
+            "optimal": 29,
+            "collisions": 92,
+            "inferred": 0,
+            "false": 0,
+            "commands": 282,
+            "cpu": 0.002638819000000403
+          },
+          "infer": {
+            "success": 39,
+            "optimal": 29,
+            "collisions": 48,
+            "inferred": 48,
+            "false": 48,
+            "commands": 201,
+            "cpu": 0.004386271000000441
+          },
+          "link": {
+            "success": 56,
+            "optimal": 32,
+            "collisions": 40,
+            "inferred": 40,
+            "false": 0,
+            "commands": 223,
+            "cpu": 0.005840225000000032
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 142,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              14,
+              24
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              45,
+              55
+            ],
+            [
+              49,
+              59
+            ]
+          ],
+          "local": {
+            "success": 56,
+            "optimal": 38,
+            "collisions": 46,
+            "inferred": 0,
+            "false": 0,
+            "commands": 209,
+            "cpu": 0.0020140290000005834
+          },
+          "infer": {
+            "success": 50,
+            "optimal": 38,
+            "collisions": 18,
+            "inferred": 18,
+            "false": 18,
+            "commands": 154,
+            "cpu": 0.002257630999999982
+          },
+          "link": {
+            "success": 56,
+            "optimal": 38,
+            "collisions": 25,
+            "inferred": 25,
+            "false": 0,
+            "commands": 185,
+            "cpu": 0.004060636000000173
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 150,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              45,
+              55
+            ],
+            [
+              46,
+              56
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              54,
+              55
+            ]
+          ],
+          "local": {
+            "success": 54,
+            "optimal": 38,
+            "collisions": 60,
+            "inferred": 0,
+            "false": 0,
+            "commands": 236,
+            "cpu": 0.002437909999999377
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 38,
+            "collisions": 21,
+            "inferred": 21,
+            "false": 21,
+            "commands": 182,
+            "cpu": 0.0026311370000007273
+          },
+          "link": {
+            "success": 56,
+            "optimal": 38,
+            "collisions": 29,
+            "inferred": 29,
+            "false": 0,
+            "commands": 206,
+            "cpu": 0.0052092159999999055
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 148,
+          "links": [
+            [
+              4,
+              5
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              49,
+              59
+            ]
+          ],
+          "local": {
+            "success": 55,
+            "optimal": 32,
+            "collisions": 72,
+            "inferred": 0,
+            "false": 0,
+            "commands": 249,
+            "cpu": 0.002546130999999896
+          },
+          "infer": {
+            "success": 53,
+            "optimal": 32,
+            "collisions": 39,
+            "inferred": 39,
+            "false": 39,
+            "commands": 205,
+            "cpu": 0.0034667310000005003
+          },
+          "link": {
+            "success": 56,
+            "optimal": 32,
+            "collisions": 42,
+            "inferred": 42,
+            "false": 0,
+            "commands": 213,
+            "cpu": 0.005465306999999697
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 138,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              25,
+              35
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "local": {
+            "success": 56,
+            "optimal": 49,
+            "collisions": 16,
+            "inferred": 0,
+            "false": 0,
+            "commands": 165,
+            "cpu": 0.0016546939999999566
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 49,
+            "collisions": 8,
+            "inferred": 8,
+            "false": 8,
+            "commands": 151,
+            "cpu": 0.0017815329999999463
+          },
+          "link": {
+            "success": 56,
+            "optimal": 49,
+            "collisions": 8,
+            "inferred": 8,
+            "false": 0,
+            "commands": 154,
+            "cpu": 0.002193725999999785
+          }
+        }
+      ],
+      "evaluation_cpu": 0.21878509800000057
+    },
+    {
+      "seed": 404,
+      "steps": 500,
+      "cpu": 0.8847285140000007,
+      "train_pairs": 180,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0564086437225342
+      },
+      "pairs": 56,
+      "maps": [
+        {
+          "walls": [
+            7,
+            12,
+            14,
+            23,
+            27,
+            32,
+            39,
+            45,
+            47,
+            58
+          ],
+          "shortest": 152,
+          "links": [],
+          "local": {
+            "success": 49,
+            "optimal": 28,
+            "collisions": 97,
+            "inferred": 0,
+            "false": 0,
+            "commands": 258,
+            "cpu": 0.002830523999998391
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 30,
+            "collisions": 47,
+            "inferred": 47,
+            "false": 0,
+            "commands": 221,
+            "cpu": 0.004340371999999704
+          },
+          "link": {
+            "success": 54,
+            "optimal": 30,
+            "collisions": 58,
+            "inferred": 58,
+            "false": 0,
+            "commands": 233,
+            "cpu": 0.007152688999999768
+          }
+        },
+        {
+          "walls": [
+            3,
+            10,
+            14,
+            31,
+            32,
+            39,
+            44,
+            49,
+            55,
+            57
+          ],
+          "shortest": 146,
+          "links": [],
+          "local": {
+            "success": 55,
+            "optimal": 33,
+            "collisions": 60,
+            "inferred": 0,
+            "false": 0,
+            "commands": 221,
+            "cpu": 0.002214586999999213
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 33,
+            "collisions": 35,
+            "inferred": 35,
+            "false": 0,
+            "commands": 195,
+            "cpu": 0.0032377000000014533
+          },
+          "link": {
+            "success": 56,
+            "optimal": 33,
+            "collisions": 38,
+            "inferred": 38,
+            "false": 0,
+            "commands": 198,
+            "cpu": 0.00513603699999976
+          }
+        },
+        {
+          "walls": [
+            6,
+            9,
+            13,
+            17,
+            23,
+            26,
+            28,
+            30,
+            31,
+            48
+          ],
+          "shortest": 154,
+          "links": [],
+          "local": {
+            "success": 49,
+            "optimal": 31,
+            "collisions": 104,
+            "inferred": 0,
+            "false": 0,
+            "commands": 271,
+            "cpu": 0.0026905859999999393
+          },
+          "infer": {
+            "success": 55,
+            "optimal": 32,
+            "collisions": 49,
+            "inferred": 49,
+            "false": 0,
+            "commands": 231,
+            "cpu": 0.004058933000001375
+          },
+          "link": {
+            "success": 50,
+            "optimal": 32,
+            "collisions": 65,
+            "inferred": 65,
+            "false": 0,
+            "commands": 248,
+            "cpu": 0.007805010000000223
+          }
+        },
+        {
+          "walls": [
+            0,
+            3,
+            4,
+            5,
+            9,
+            10,
+            35,
+            50,
+            51,
+            57
+          ],
+          "shortest": 146,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 46,
+            "inferred": 0,
+            "false": 0,
+            "commands": 215,
+            "cpu": 0.0020280490000015305
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 20,
+            "inferred": 20,
+            "false": 0,
+            "commands": 182,
+            "cpu": 0.0027443549999990324
+          },
+          "link": {
+            "success": 56,
+            "optimal": 36,
+            "collisions": 24,
+            "inferred": 24,
+            "false": 0,
+            "commands": 186,
+            "cpu": 0.00400540300000074
+          }
+        },
+        {
+          "walls": [
+            0,
+            1,
+            6,
+            24,
+            29,
+            39,
+            44,
+            45,
+            51,
+            57
+          ],
+          "shortest": 146,
+          "links": [],
+          "local": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 58,
+            "inferred": 0,
+            "false": 0,
+            "commands": 227,
+            "cpu": 0.0026883919999995953
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 31,
+            "inferred": 31,
+            "false": 0,
+            "commands": 191,
+            "cpu": 0.0034133319999991585
+          },
+          "link": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 32,
+            "inferred": 32,
+            "false": 0,
+            "commands": 192,
+            "cpu": 0.004537054999998347
+          }
+        },
+        {
+          "walls": [
+            6,
+            19,
+            31,
+            32,
+            35,
+            38,
+            47,
+            50,
+            53,
+            57
+          ],
+          "shortest": 150,
+          "links": [],
+          "local": {
+            "success": 55,
+            "optimal": 28,
+            "collisions": 75,
+            "inferred": 0,
+            "false": 0,
+            "commands": 255,
+            "cpu": 0.00238974800000058
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 28,
+            "collisions": 39,
+            "inferred": 39,
+            "false": 0,
+            "commands": 213,
+            "cpu": 0.0036249970000010734
+          },
+          "link": {
+            "success": 56,
+            "optimal": 28,
+            "collisions": 43,
+            "inferred": 43,
+            "false": 0,
+            "commands": 217,
+            "cpu": 0.006092461000001492
+          }
+        },
+        {
+          "walls": [
+            3,
+            4,
+            6,
+            9,
+            12,
+            23,
+            26,
+            50,
+            54,
+            58
+          ],
+          "shortest": 148,
+          "links": [],
+          "local": {
+            "success": 55,
+            "optimal": 35,
+            "collisions": 54,
+            "inferred": 0,
+            "false": 0,
+            "commands": 220,
+            "cpu": 0.002251402000000624
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 25,
+            "inferred": 25,
+            "false": 0,
+            "commands": 192,
+            "cpu": 0.0028478710000001684
+          },
+          "link": {
+            "success": 56,
+            "optimal": 35,
+            "collisions": 30,
+            "inferred": 30,
+            "false": 0,
+            "commands": 197,
+            "cpu": 0.0047214300000000264
+          }
+        },
+        {
+          "walls": [
+            12,
+            18,
+            22,
+            23,
+            30,
+            31,
+            33,
+            53,
+            54,
+            58
+          ],
+          "shortest": 172,
+          "links": [],
+          "local": {
+            "success": 43,
+            "optimal": 32,
+            "collisions": 123,
+            "inferred": 0,
+            "false": 0,
+            "commands": 290,
+            "cpu": 0.0034571369999998325
+          },
+          "infer": {
+            "success": 48,
+            "optimal": 32,
+            "collisions": 64,
+            "inferred": 64,
+            "false": 0,
+            "commands": 264,
+            "cpu": 0.005407750999999905
+          },
+          "link": {
+            "success": 46,
+            "optimal": 32,
+            "collisions": 81,
+            "inferred": 81,
+            "false": 0,
+            "commands": 273,
+            "cpu": 0.009704477999999739
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 154,
+          "links": [
+            [
+              1,
+              11
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              33,
+              43
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              58,
+              59
+            ]
+          ],
+          "local": {
+            "success": 47,
+            "optimal": 29,
+            "collisions": 124,
+            "inferred": 0,
+            "false": 0,
+            "commands": 308,
+            "cpu": 0.0032280759999991915
+          },
+          "infer": {
+            "success": 45,
+            "optimal": 29,
+            "collisions": 44,
+            "inferred": 44,
+            "false": 44,
+            "commands": 196,
+            "cpu": 0.003832265999999862
+          },
+          "link": {
+            "success": 52,
+            "optimal": 29,
+            "collisions": 70,
+            "inferred": 70,
+            "false": 0,
+            "commands": 269,
+            "cpu": 0.008730788999999461
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 164,
+          "links": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              42,
+              52
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              48,
+              49
+            ]
+          ],
+          "local": {
+            "success": 53,
+            "optimal": 20,
+            "collisions": 122,
+            "inferred": 0,
+            "false": 0,
+            "commands": 335,
+            "cpu": 0.0032450309999987326
+          },
+          "infer": {
+            "success": 44,
+            "optimal": 21,
+            "collisions": 54,
+            "inferred": 54,
+            "false": 54,
+            "commands": 227,
+            "cpu": 0.004360863000000492
+          },
+          "link": {
+            "success": 56,
+            "optimal": 21,
+            "collisions": 57,
+            "inferred": 57,
+            "false": 0,
+            "commands": 263,
+            "cpu": 0.00736290200000056
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 138,
+          "links": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              23,
+              33
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              48,
+              58
+            ],
+            [
+              52,
+              53
+            ],
+            [
+              58,
+              59
+            ]
+          ],
+          "local": {
+            "success": 56,
+            "optimal": 51,
+            "collisions": 8,
+            "inferred": 0,
+            "false": 0,
+            "commands": 152,
+            "cpu": 0.0014723019999998144
+          },
+          "infer": {
+            "success": 56,
+            "optimal": 51,
+            "collisions": 5,
+            "inferred": 5,
+            "false": 5,
+            "commands": 149,
+            "cpu": 0.001612320999999639
+          },
+          "link": {
+            "success": 56,
+            "optimal": 51,
+            "collisions": 5,
+            "inferred": 5,
+            "false": 0,
+            "commands": 149,
+            "cpu": 0.0021486390000013955
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 148,
+          "links": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              43,
+              53
+            ],
+            [
+              45,
+              55
+            ]
+          ],
+          "local": {
+            "success": 48,
+            "optimal": 32,
+            "collisions": 85,
+            "inferred": 0,
+            "false": 0,
+            "commands": 273,
+            "cpu": 0.0027723479999988143
+          },
+          "infer": {
+            "success": 47,
+            "optimal": 32,
+            "collisions": 34,
+            "inferred": 34,
+            "false": 34,
+            "commands": 189,
+            "cpu": 0.0036174160000008726
+          },
+          "link": {
+            "success": 52,
+            "optimal": 32,
+            "collisions": 47,
+            "inferred": 47,
+            "false": 0,
+            "commands": 241,
+            "cpu": 0.006646214999999955
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 176,
+          "links": [
+            [
+              2,
+              3
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              42,
+              43
+            ],
+            [
+              44,
+              54
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              52,
+              53
+            ]
+          ],
+          "local": {
+            "success": 41,
+            "optimal": 23,
+            "collisions": 157,
+            "inferred": 0,
+            "false": 0,
+            "commands": 360,
+            "cpu": 0.0036786470000009786
+          },
+          "infer": {
+            "success": 34,
+            "optimal": 23,
+            "collisions": 59,
+            "inferred": 59,
+            "false": 59,
+            "commands": 212,
+            "cpu": 0.005079512000000008
+          },
+          "link": {
+            "success": 51,
+            "optimal": 23,
+            "collisions": 75,
+            "inferred": 75,
+            "false": 0,
+            "commands": 305,
+            "cpu": 0.009860721000000794
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 198,
+          "links": [
+            [
+              5,
+              6
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              53,
+              54
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "local": {
+            "success": 45,
+            "optimal": 13,
+            "collisions": 178,
+            "inferred": 0,
+            "false": 0,
+            "commands": 393,
+            "cpu": 0.0036981249999996635
+          },
+          "infer": {
+            "success": 34,
+            "optimal": 13,
+            "collisions": 84,
+            "inferred": 84,
+            "false": 84,
+            "commands": 264,
+            "cpu": 0.006283675999998906
+          },
+          "link": {
+            "success": 52,
+            "optimal": 15,
+            "collisions": 88,
+            "inferred": 88,
+            "false": 0,
+            "commands": 317,
+            "cpu": 0.011436608000000348
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 206,
+          "links": [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              32,
+              42
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              41,
+              42
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              44,
+              54
+            ]
+          ],
+          "local": {
+            "success": 35,
+            "optimal": 14,
+            "collisions": 218,
+            "inferred": 0,
+            "false": 0,
+            "commands": 439,
+            "cpu": 0.004658264999999773
+          },
+          "infer": {
+            "success": 34,
+            "optimal": 14,
+            "collisions": 119,
+            "inferred": 119,
+            "false": 119,
+            "commands": 326,
+            "cpu": 0.00853210300000029
+          },
+          "link": {
+            "success": 52,
+            "optimal": 14,
+            "collisions": 114,
+            "inferred": 114,
+            "false": 0,
+            "commands": 360,
+            "cpu": 0.012957541999998767
+          }
+        },
+        {
+          "walls": [],
+          "shortest": 138,
+          "links": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              27,
+              37
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              39,
+              49
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              47,
+              48
+            ],
+            [
+              50,
+              51
+            ],
+            [
+              51,
+              52
+            ],
+            [
+              56,
+              57
+            ]
+          ],
+          "local": {
+            "success": 56,
+            "optimal": 40,
+            "collisions": 40,
+            "inferred": 0,
+            "false": 0,
+            "commands": 201,
+            "cpu": 0.001997193999999425
+          },
+          "infer": {
+            "success": 51,
+            "optimal": 40,
+            "collisions": 20,
+            "inferred": 20,
+            "false": 20,
+            "commands": 166,
+            "cpu": 0.00684983800000083
+          },
+          "link": {
+            "success": 56,
+            "optimal": 40,
+            "collisions": 19,
+            "inferred": 19,
+            "false": 0,
+            "commands": 177,
+            "cpu": 0.0035140519999998787
+          }
+        }
+      ],
+      "evaluation_cpu": 0.24105403299999928
+    }
+  ]
+}
