@@ -189,3 +189,12 @@ pour les mesures de temps et les limites.
 Les rapports distinguent le déplacement correct (`accuracy`) de la
 restitution des deux hauteurs à 5 % près (`both`). Voir le [journal](docs/EXPERIMENTS.md)
 pour les compromis sous bruit et les coûts CPU.
+
+## E3o à E3q — durée d'écoute et distance variable
+
+- `python listening.py` compare l'écoute sélective à des durées fixes et à une sélection aléatoire. [E3o](reports/e3o.json).
+- `python distance.py` applique une ou deux fois le prédicteur entraîné sur un pas. [E3p](reports/e3p.json).
+- `python distance.py --compare` évalue deux seuils de détection sur les mêmes sons. [E3q](reports/e3q.json).
+
+La distance est codée par une règle explicite. Le [journal](docs/EXPERIMENTS.md)
+détaille la consommation CPU et les échecs sous bruit.

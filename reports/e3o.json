@@ -1,0 +1,1681 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "results": [
+    {
+      "seed": 325,
+      "steps": 500,
+      "cpu": 0.905807061,
+      "train_pairs": 180,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.063210368156433
+      },
+      "conditions": [
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.9921875,
+            "both": 0.90625,
+            "cpu_ns_note": 3342.1380208333335
+          },
+          "64": {
+            "accuracy": 0.9765625,
+            "both": 0.8828125,
+            "cpu_ns_note": 5261.322916666667
+          },
+          "80": {
+            "accuracy": 0.9609375,
+            "both": 0.9296875,
+            "cpu_ns_note": 5501.0546875
+          },
+          "128": {
+            "accuracy": 0.9375,
+            "both": 0.890625,
+            "cpu_ns_note": 5628.287760416667
+          },
+          "random": {
+            "accuracy": 0.9609375,
+            "both": 0.8671875,
+            "cpu_ns_note": 7365.118489583333,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.9765625,
+            "both": 0.9140625,
+            "cpu_ns_note": 7432.615885416667,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.0625
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 1.0,
+            "both": 0.96875,
+            "cpu_ns_note": 3193.765625
+          },
+          "64": {
+            "accuracy": 0.984375,
+            "both": 0.9453125,
+            "cpu_ns_note": 5000.048177083333
+          },
+          "80": {
+            "accuracy": 0.953125,
+            "both": 0.9375,
+            "cpu_ns_note": 5145.04296875
+          },
+          "128": {
+            "accuracy": 0.9453125,
+            "both": 0.921875,
+            "cpu_ns_note": 5758.013020833333
+          },
+          "random": {
+            "accuracy": 0.96875,
+            "both": 0.9296875,
+            "cpu_ns_note": 7928.61328125,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.9921875,
+            "both": 0.9609375,
+            "cpu_ns_note": 7346.588541666667,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.03125
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.890625,
+            "both": 0.859375,
+            "cpu_ns_note": 3236.6028645833335
+          },
+          "64": {
+            "accuracy": 0.8984375,
+            "both": 0.8671875,
+            "cpu_ns_note": 4992.251302083333
+          },
+          "80": {
+            "accuracy": 0.90625,
+            "both": 0.875,
+            "cpu_ns_note": 5194.360677083333
+          },
+          "128": {
+            "accuracy": 0.9375,
+            "both": 0.90625,
+            "cpu_ns_note": 5486.29296875
+          },
+          "random": {
+            "accuracy": 0.90625,
+            "both": 0.875,
+            "cpu_ns_note": 7220.6328125,
+            "selected": 32,
+            "initial_error": 0.09375,
+            "final_error": 0.0625
+          },
+          "select": {
+            "accuracy": 0.9140625,
+            "both": 0.8828125,
+            "cpu_ns_note": 7564.752604166667,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.0
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.765625,
+            "both": 0.5546875,
+            "cpu_ns_note": 3211.4609375
+          },
+          "64": {
+            "accuracy": 0.78125,
+            "both": 0.5703125,
+            "cpu_ns_note": 4747.6796875
+          },
+          "80": {
+            "accuracy": 0.7890625,
+            "both": 0.625,
+            "cpu_ns_note": 5404.009114583333
+          },
+          "128": {
+            "accuracy": 0.8203125,
+            "both": 0.65625,
+            "cpu_ns_note": 5720.73046875
+          },
+          "random": {
+            "accuracy": 0.78125,
+            "both": 0.59375,
+            "cpu_ns_note": 7367.075520833333,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.1875
+          },
+          "select": {
+            "accuracy": 0.78125,
+            "both": 0.59375,
+            "cpu_ns_note": 7529.6484375,
+            "selected": 32,
+            "initial_error": 0.09375,
+            "final_error": 0.09375
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.8359375,
+            "both": 0.71875,
+            "cpu_ns_note": 3266.2825520833335
+          },
+          "64": {
+            "accuracy": 0.9296875,
+            "both": 0.921875,
+            "cpu_ns_note": 5136.33203125
+          },
+          "80": {
+            "accuracy": 0.9296875,
+            "both": 0.9140625,
+            "cpu_ns_note": 5357.403645833333
+          },
+          "128": {
+            "accuracy": 0.9453125,
+            "both": 0.9375,
+            "cpu_ns_note": 5396.145833333333
+          },
+          "random": {
+            "accuracy": 0.9375,
+            "both": 0.9296875,
+            "cpu_ns_note": 7649.162760416667,
+            "selected": 32,
+            "initial_error": 0.09375,
+            "final_error": 0.0625
+          },
+          "select": {
+            "accuracy": 0.9453125,
+            "both": 0.9375,
+            "cpu_ns_note": 7725.147135416667,
+            "selected": 32,
+            "initial_error": 0.28125,
+            "final_error": 0.21875
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.71875,
+            "both": 0.484375,
+            "cpu_ns_note": 3170.90625
+          },
+          "64": {
+            "accuracy": 0.765625,
+            "both": 0.5859375,
+            "cpu_ns_note": 4753.053385416667
+          },
+          "80": {
+            "accuracy": 0.8125,
+            "both": 0.6640625,
+            "cpu_ns_note": 4972.73046875
+          },
+          "128": {
+            "accuracy": 0.828125,
+            "both": 0.6953125,
+            "cpu_ns_note": 5249.130208333333
+          },
+          "random": {
+            "accuracy": 0.7734375,
+            "both": 0.59375,
+            "cpu_ns_note": 9110.62109375,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.15625
+          },
+          "select": {
+            "accuracy": 0.78125,
+            "both": 0.640625,
+            "cpu_ns_note": 7321.786458333333,
+            "selected": 32,
+            "initial_error": 0.4375,
+            "final_error": 0.375
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.96875,
+            "both": 0.9453125,
+            "cpu_ns_note": 3220.4466145833335
+          },
+          "64": {
+            "accuracy": 0.9609375,
+            "both": 0.90625,
+            "cpu_ns_note": 4770.735677083333
+          },
+          "80": {
+            "accuracy": 0.96875,
+            "both": 0.9296875,
+            "cpu_ns_note": 5026.9765625
+          },
+          "128": {
+            "accuracy": 0.9765625,
+            "both": 0.9375,
+            "cpu_ns_note": 5319.481770833333
+          },
+          "random": {
+            "accuracy": 0.9609375,
+            "both": 0.921875,
+            "cpu_ns_note": 7435.993489583333,
+            "selected": 32,
+            "initial_error": 0.0,
+            "final_error": 0.0
+          },
+          "select": {
+            "accuracy": 0.9609375,
+            "both": 0.921875,
+            "cpu_ns_note": 7274.177083333333,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.03125
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.875,
+            "both": 0.7421875,
+            "cpu_ns_note": 3209.2174479166665
+          },
+          "64": {
+            "accuracy": 0.8828125,
+            "both": 0.7421875,
+            "cpu_ns_note": 4776.70703125
+          },
+          "80": {
+            "accuracy": 0.890625,
+            "both": 0.8046875,
+            "cpu_ns_note": 5295.841145833333
+          },
+          "128": {
+            "accuracy": 0.90625,
+            "both": 0.8125,
+            "cpu_ns_note": 5675.5078125
+          },
+          "random": {
+            "accuracy": 0.890625,
+            "both": 0.7734375,
+            "cpu_ns_note": 7113.455729166667,
+            "selected": 32,
+            "initial_error": 0.125,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.8828125,
+            "both": 0.75,
+            "cpu_ns_note": 7516.38671875,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.03125
+          }
+        }
+      ],
+      "evaluation_cpu": 1.2610533539999995
+    },
+    {
+      "seed": 326,
+      "steps": 500,
+      "cpu": 0.8509695109999997,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0646358728408813
+      },
+      "conditions": [
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.984375,
+            "both": 0.890625,
+            "cpu_ns_note": 3216.78125
+          },
+          "64": {
+            "accuracy": 0.9765625,
+            "both": 0.8515625,
+            "cpu_ns_note": 4881.6953125
+          },
+          "80": {
+            "accuracy": 0.984375,
+            "both": 0.8984375,
+            "cpu_ns_note": 4937.833333333333
+          },
+          "128": {
+            "accuracy": 0.9453125,
+            "both": 0.8359375,
+            "cpu_ns_note": 5524.1484375
+          },
+          "random": {
+            "accuracy": 0.9765625,
+            "both": 0.859375,
+            "cpu_ns_note": 7359.643229166667,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.03125
+          },
+          "select": {
+            "accuracy": 0.96875,
+            "both": 0.859375,
+            "cpu_ns_note": 7630.083333333333,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.09375
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.9921875,
+            "both": 0.96875,
+            "cpu_ns_note": 3270.0377604166665
+          },
+          "64": {
+            "accuracy": 0.9765625,
+            "both": 0.9296875,
+            "cpu_ns_note": 4814.811197916667
+          },
+          "80": {
+            "accuracy": 0.984375,
+            "both": 0.9375,
+            "cpu_ns_note": 5038.321614583333
+          },
+          "128": {
+            "accuracy": 0.9609375,
+            "both": 0.90625,
+            "cpu_ns_note": 5435.397135416667
+          },
+          "random": {
+            "accuracy": 0.9765625,
+            "both": 0.9375,
+            "cpu_ns_note": 7740.84765625,
+            "selected": 32,
+            "initial_error": 0.0,
+            "final_error": 0.0
+          },
+          "select": {
+            "accuracy": 0.984375,
+            "both": 0.921875,
+            "cpu_ns_note": 7483.485677083333,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.03125
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.921875,
+            "both": 0.890625,
+            "cpu_ns_note": 3303.0807291666665
+          },
+          "64": {
+            "accuracy": 0.9453125,
+            "both": 0.9140625,
+            "cpu_ns_note": 5246.73046875
+          },
+          "80": {
+            "accuracy": 0.9453125,
+            "both": 0.9296875,
+            "cpu_ns_note": 5235.907552083333
+          },
+          "128": {
+            "accuracy": 0.9453125,
+            "both": 0.921875,
+            "cpu_ns_note": 5334.23046875
+          },
+          "random": {
+            "accuracy": 0.953125,
+            "both": 0.9140625,
+            "cpu_ns_note": 7312.645833333333,
+            "selected": 32,
+            "initial_error": 0.125,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.9375,
+            "both": 0.9140625,
+            "cpu_ns_note": 7934.404947916667,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.0625
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.765625,
+            "both": 0.5078125,
+            "cpu_ns_note": 3608.0403645833335
+          },
+          "64": {
+            "accuracy": 0.8046875,
+            "both": 0.546875,
+            "cpu_ns_note": 4738.147135416667
+          },
+          "80": {
+            "accuracy": 0.8203125,
+            "both": 0.5625,
+            "cpu_ns_note": 4914.609375
+          },
+          "128": {
+            "accuracy": 0.828125,
+            "both": 0.6640625,
+            "cpu_ns_note": 5728.4375
+          },
+          "random": {
+            "accuracy": 0.828125,
+            "both": 0.59375,
+            "cpu_ns_note": 7138.805989583333,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.796875,
+            "both": 0.5703125,
+            "cpu_ns_note": 7558.6484375,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.21875
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.8125,
+            "both": 0.6953125,
+            "cpu_ns_note": 3349.7278645833335
+          },
+          "64": {
+            "accuracy": 0.9375,
+            "both": 0.8984375,
+            "cpu_ns_note": 5267.700520833333
+          },
+          "80": {
+            "accuracy": 0.9765625,
+            "both": 0.9375,
+            "cpu_ns_note": 5161.317708333333
+          },
+          "128": {
+            "accuracy": 0.984375,
+            "both": 0.9609375,
+            "cpu_ns_note": 5226.845052083333
+          },
+          "random": {
+            "accuracy": 0.9609375,
+            "both": 0.9296875,
+            "cpu_ns_note": 7172.358072916667,
+            "selected": 32,
+            "initial_error": 0.125,
+            "final_error": 0.03125
+          },
+          "select": {
+            "accuracy": 0.984375,
+            "both": 0.9609375,
+            "cpu_ns_note": 7309.450520833333,
+            "selected": 32,
+            "initial_error": 0.25,
+            "final_error": 0.0625
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.671875,
+            "both": 0.390625,
+            "cpu_ns_note": 3278.2669270833335
+          },
+          "64": {
+            "accuracy": 0.7578125,
+            "both": 0.5625,
+            "cpu_ns_note": 4751.59375
+          },
+          "80": {
+            "accuracy": 0.7890625,
+            "both": 0.6015625,
+            "cpu_ns_note": 5117.188802083333
+          },
+          "128": {
+            "accuracy": 0.828125,
+            "both": 0.7265625,
+            "cpu_ns_note": 5831.924479166667
+          },
+          "random": {
+            "accuracy": 0.78125,
+            "both": 0.625,
+            "cpu_ns_note": 7074.022135416667,
+            "selected": 32,
+            "initial_error": 0.28125,
+            "final_error": 0.1875
+          },
+          "select": {
+            "accuracy": 0.8046875,
+            "both": 0.65625,
+            "cpu_ns_note": 7430.868489583333,
+            "selected": 32,
+            "initial_error": 0.59375,
+            "final_error": 0.40625
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.9609375,
+            "both": 0.9453125,
+            "cpu_ns_note": 3451.36328125
+          },
+          "64": {
+            "accuracy": 0.96875,
+            "both": 0.9140625,
+            "cpu_ns_note": 4750.954427083333
+          },
+          "80": {
+            "accuracy": 0.9765625,
+            "both": 0.9375,
+            "cpu_ns_note": 4958.110677083333
+          },
+          "128": {
+            "accuracy": 0.9765625,
+            "both": 0.953125,
+            "cpu_ns_note": 5311.44921875
+          },
+          "random": {
+            "accuracy": 0.9765625,
+            "both": 0.921875,
+            "cpu_ns_note": 7570.111979166667,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.03125
+          },
+          "select": {
+            "accuracy": 0.96875,
+            "both": 0.9375,
+            "cpu_ns_note": 7996.462239583333,
+            "selected": 32,
+            "initial_error": 0.0,
+            "final_error": 0.0
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.8515625,
+            "both": 0.7265625,
+            "cpu_ns_note": 3302.84765625
+          },
+          "64": {
+            "accuracy": 0.875,
+            "both": 0.75,
+            "cpu_ns_note": 4801.563802083333
+          },
+          "80": {
+            "accuracy": 0.875,
+            "both": 0.765625,
+            "cpu_ns_note": 5163.442708333333
+          },
+          "128": {
+            "accuracy": 0.9140625,
+            "both": 0.8359375,
+            "cpu_ns_note": 5562.95703125
+          },
+          "random": {
+            "accuracy": 0.890625,
+            "both": 0.765625,
+            "cpu_ns_note": 7196.377604166667,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.125
+          },
+          "select": {
+            "accuracy": 0.875,
+            "both": 0.765625,
+            "cpu_ns_note": 7626.94140625,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.0625
+          }
+        }
+      ],
+      "evaluation_cpu": 1.2435994289999996
+    },
+    {
+      "seed": 327,
+      "steps": 500,
+      "cpu": 0.8636819300000003,
+      "train_pairs": 178,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0537807941436768
+      },
+      "conditions": [
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.953125,
+            "both": 0.890625,
+            "cpu_ns_note": 3321.4947916666665
+          },
+          "64": {
+            "accuracy": 0.9375,
+            "both": 0.859375,
+            "cpu_ns_note": 4958.305989583333
+          },
+          "80": {
+            "accuracy": 0.9453125,
+            "both": 0.8515625,
+            "cpu_ns_note": 4959.48046875
+          },
+          "128": {
+            "accuracy": 0.9609375,
+            "both": 0.921875,
+            "cpu_ns_note": 5341.506510416667
+          },
+          "random": {
+            "accuracy": 0.921875,
+            "both": 0.84375,
+            "cpu_ns_note": 7217.125,
+            "selected": 32,
+            "initial_error": 0.0,
+            "final_error": 0.0625
+          },
+          "select": {
+            "accuracy": 0.96875,
+            "both": 0.921875,
+            "cpu_ns_note": 7294.415364583333,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.0625
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.9609375,
+            "both": 0.9296875,
+            "cpu_ns_note": 3249.00390625
+          },
+          "64": {
+            "accuracy": 0.9453125,
+            "both": 0.9140625,
+            "cpu_ns_note": 4740.88671875
+          },
+          "80": {
+            "accuracy": 0.9453125,
+            "both": 0.90625,
+            "cpu_ns_note": 4922.889322916667
+          },
+          "128": {
+            "accuracy": 0.9375,
+            "both": 0.90625,
+            "cpu_ns_note": 5407.803385416667
+          },
+          "random": {
+            "accuracy": 0.9375,
+            "both": 0.90625,
+            "cpu_ns_note": 7066.640625,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.0625
+          },
+          "select": {
+            "accuracy": 0.9765625,
+            "both": 0.9609375,
+            "cpu_ns_note": 7306.0859375,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.0625
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.9609375,
+            "both": 0.8984375,
+            "cpu_ns_note": 3407.7174479166665
+          },
+          "64": {
+            "accuracy": 0.9765625,
+            "both": 0.921875,
+            "cpu_ns_note": 5074.61328125
+          },
+          "80": {
+            "accuracy": 0.984375,
+            "both": 0.9375,
+            "cpu_ns_note": 4962.03515625
+          },
+          "128": {
+            "accuracy": 0.984375,
+            "both": 0.9609375,
+            "cpu_ns_note": 5445.411458333333
+          },
+          "random": {
+            "accuracy": 0.9765625,
+            "both": 0.9296875,
+            "cpu_ns_note": 7195.34765625,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.03125
+          },
+          "select": {
+            "accuracy": 0.984375,
+            "both": 0.9375,
+            "cpu_ns_note": 8020.977864583333,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.0
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.7734375,
+            "both": 0.5625,
+            "cpu_ns_note": 3492.1653645833335
+          },
+          "64": {
+            "accuracy": 0.796875,
+            "both": 0.578125,
+            "cpu_ns_note": 5235.424479166667
+          },
+          "80": {
+            "accuracy": 0.8125,
+            "both": 0.6171875,
+            "cpu_ns_note": 5007.24609375
+          },
+          "128": {
+            "accuracy": 0.8359375,
+            "both": 0.671875,
+            "cpu_ns_note": 5582.30859375
+          },
+          "random": {
+            "accuracy": 0.8203125,
+            "both": 0.6015625,
+            "cpu_ns_note": 7137.618489583333,
+            "selected": 32,
+            "initial_error": 0.25,
+            "final_error": 0.15625
+          },
+          "select": {
+            "accuracy": 0.8046875,
+            "both": 0.6171875,
+            "cpu_ns_note": 7516.125,
+            "selected": 32,
+            "initial_error": 0.125,
+            "final_error": 0.09375
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.859375,
+            "both": 0.7109375,
+            "cpu_ns_note": 3332.9440104166665
+          },
+          "64": {
+            "accuracy": 0.9296875,
+            "both": 0.875,
+            "cpu_ns_note": 5539.7578125
+          },
+          "80": {
+            "accuracy": 0.9375,
+            "both": 0.890625,
+            "cpu_ns_note": 5098.946614583333
+          },
+          "128": {
+            "accuracy": 0.9296875,
+            "both": 0.890625,
+            "cpu_ns_note": 5312.205729166667
+          },
+          "random": {
+            "accuracy": 0.9296875,
+            "both": 0.875,
+            "cpu_ns_note": 7187.393229166667,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.0625
+          },
+          "select": {
+            "accuracy": 0.9296875,
+            "both": 0.8828125,
+            "cpu_ns_note": 7383.401041666667,
+            "selected": 32,
+            "initial_error": 0.28125,
+            "final_error": 0.28125
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.7734375,
+            "both": 0.4921875,
+            "cpu_ns_note": 3275.9192708333335
+          },
+          "64": {
+            "accuracy": 0.84375,
+            "both": 0.6171875,
+            "cpu_ns_note": 4871.354166666667
+          },
+          "80": {
+            "accuracy": 0.828125,
+            "both": 0.6171875,
+            "cpu_ns_note": 4996.397135416667
+          },
+          "128": {
+            "accuracy": 0.8515625,
+            "both": 0.7109375,
+            "cpu_ns_note": 5308.606770833333
+          },
+          "random": {
+            "accuracy": 0.84375,
+            "both": 0.640625,
+            "cpu_ns_note": 7253.598958333333,
+            "selected": 32,
+            "initial_error": 0.125,
+            "final_error": 0.125
+          },
+          "select": {
+            "accuracy": 0.8515625,
+            "both": 0.6796875,
+            "cpu_ns_note": 7391.342447916667,
+            "selected": 32,
+            "initial_error": 0.375,
+            "final_error": 0.34375
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.96875,
+            "both": 0.921875,
+            "cpu_ns_note": 3326.0455729166665
+          },
+          "64": {
+            "accuracy": 0.9609375,
+            "both": 0.8984375,
+            "cpu_ns_note": 4855.6796875
+          },
+          "80": {
+            "accuracy": 0.984375,
+            "both": 0.9296875,
+            "cpu_ns_note": 4963.888020833333
+          },
+          "128": {
+            "accuracy": 0.984375,
+            "both": 0.96875,
+            "cpu_ns_note": 5316.912760416667
+          },
+          "random": {
+            "accuracy": 0.984375,
+            "both": 0.9375,
+            "cpu_ns_note": 7237.532552083333,
+            "selected": 32,
+            "initial_error": 0.125,
+            "final_error": 0.03125
+          },
+          "select": {
+            "accuracy": 0.9765625,
+            "both": 0.9375,
+            "cpu_ns_note": 7418.962239583333,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.0
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.796875,
+            "both": 0.6484375,
+            "cpu_ns_note": 3270.1549479166665
+          },
+          "64": {
+            "accuracy": 0.828125,
+            "both": 0.671875,
+            "cpu_ns_note": 4763.40625
+          },
+          "80": {
+            "accuracy": 0.8671875,
+            "both": 0.75,
+            "cpu_ns_note": 4953.78125
+          },
+          "128": {
+            "accuracy": 0.875,
+            "both": 0.78125,
+            "cpu_ns_note": 5371.1484375
+          },
+          "random": {
+            "accuracy": 0.84375,
+            "both": 0.703125,
+            "cpu_ns_note": 7126.966145833333,
+            "selected": 32,
+            "initial_error": 0.25,
+            "final_error": 0.1875
+          },
+          "select": {
+            "accuracy": 0.8515625,
+            "both": 0.7265625,
+            "cpu_ns_note": 7497.555989583333,
+            "selected": 32,
+            "initial_error": 0.28125,
+            "final_error": 0.1875
+          }
+        }
+      ],
+      "evaluation_cpu": 1.2259639409999998
+    },
+    {
+      "seed": 328,
+      "steps": 500,
+      "cpu": 0.8459886670000003,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0576666593551636
+      },
+      "conditions": [
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.984375,
+            "both": 0.890625,
+            "cpu_ns_note": 3422.4140625
+          },
+          "64": {
+            "accuracy": 0.96875,
+            "both": 0.8671875,
+            "cpu_ns_note": 4701.322916666667
+          },
+          "80": {
+            "accuracy": 0.9453125,
+            "both": 0.875,
+            "cpu_ns_note": 4954.928385416667
+          },
+          "128": {
+            "accuracy": 0.9296875,
+            "both": 0.8671875,
+            "cpu_ns_note": 5322.690104166667
+          },
+          "random": {
+            "accuracy": 0.953125,
+            "both": 0.8515625,
+            "cpu_ns_note": 7090.674479166667,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.953125,
+            "both": 0.890625,
+            "cpu_ns_note": 7402.11328125,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.125
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 1.0,
+            "both": 0.984375,
+            "cpu_ns_note": 3220.90234375
+          },
+          "64": {
+            "accuracy": 0.9921875,
+            "both": 0.9453125,
+            "cpu_ns_note": 4718.41796875
+          },
+          "80": {
+            "accuracy": 0.9609375,
+            "both": 0.9453125,
+            "cpu_ns_note": 4945.319010416667
+          },
+          "128": {
+            "accuracy": 0.9453125,
+            "both": 0.9140625,
+            "cpu_ns_note": 5315.791666666667
+          },
+          "random": {
+            "accuracy": 0.96875,
+            "both": 0.921875,
+            "cpu_ns_note": 7190.067708333333,
+            "selected": 32,
+            "initial_error": 0.0,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.984375,
+            "both": 0.9609375,
+            "cpu_ns_note": 7505.953125,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.0625
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.96875,
+            "both": 0.8984375,
+            "cpu_ns_note": 3312.9791666666665
+          },
+          "64": {
+            "accuracy": 0.96875,
+            "both": 0.8984375,
+            "cpu_ns_note": 4878.122395833333
+          },
+          "80": {
+            "accuracy": 0.96875,
+            "both": 0.8984375,
+            "cpu_ns_note": 5024.720052083333
+          },
+          "128": {
+            "accuracy": 0.9765625,
+            "both": 0.9375,
+            "cpu_ns_note": 5482.537760416667
+          },
+          "random": {
+            "accuracy": 0.96875,
+            "both": 0.90625,
+            "cpu_ns_note": 7474.6171875,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.03125
+          },
+          "select": {
+            "accuracy": 0.96875,
+            "both": 0.8984375,
+            "cpu_ns_note": 7538.059895833333,
+            "selected": 32,
+            "initial_error": 0.0,
+            "final_error": 0.0
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.8203125,
+            "both": 0.546875,
+            "cpu_ns_note": 3248.0390625
+          },
+          "64": {
+            "accuracy": 0.8359375,
+            "both": 0.5859375,
+            "cpu_ns_note": 5095.802083333333
+          },
+          "80": {
+            "accuracy": 0.859375,
+            "both": 0.640625,
+            "cpu_ns_note": 5124.061197916667
+          },
+          "128": {
+            "accuracy": 0.9140625,
+            "both": 0.7421875,
+            "cpu_ns_note": 5396.276041666667
+          },
+          "random": {
+            "accuracy": 0.8515625,
+            "both": 0.6171875,
+            "cpu_ns_note": 7125.139322916667,
+            "selected": 32,
+            "initial_error": 0.15625,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.84375,
+            "both": 0.6171875,
+            "cpu_ns_note": 7665.80078125,
+            "selected": 32,
+            "initial_error": 0.09375,
+            "final_error": 0.0625
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.921875,
+            "both": 0.7421875,
+            "cpu_ns_note": 3280.1315104166665
+          },
+          "64": {
+            "accuracy": 0.984375,
+            "both": 0.9140625,
+            "cpu_ns_note": 5219.3203125
+          },
+          "80": {
+            "accuracy": 0.9921875,
+            "both": 0.9375,
+            "cpu_ns_note": 4968.934895833333
+          },
+          "128": {
+            "accuracy": 0.9921875,
+            "both": 0.9296875,
+            "cpu_ns_note": 5743.08203125
+          },
+          "random": {
+            "accuracy": 0.984375,
+            "both": 0.9140625,
+            "cpu_ns_note": 7470.25,
+            "selected": 32,
+            "initial_error": 0.0,
+            "final_error": 0.0
+          },
+          "select": {
+            "accuracy": 0.9921875,
+            "both": 0.9296875,
+            "cpu_ns_note": 7413.016927083333,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.03125
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.796875,
+            "both": 0.53125,
+            "cpu_ns_note": 3304.5807291666665
+          },
+          "64": {
+            "accuracy": 0.8515625,
+            "both": 0.609375,
+            "cpu_ns_note": 4762.337239583333
+          },
+          "80": {
+            "accuracy": 0.8828125,
+            "both": 0.6796875,
+            "cpu_ns_note": 4940.21875
+          },
+          "128": {
+            "accuracy": 0.9296875,
+            "both": 0.78125,
+            "cpu_ns_note": 5254.634114583333
+          },
+          "random": {
+            "accuracy": 0.8671875,
+            "both": 0.640625,
+            "cpu_ns_note": 7185.671875,
+            "selected": 32,
+            "initial_error": 0.125,
+            "final_error": 0.0625
+          },
+          "select": {
+            "accuracy": 0.890625,
+            "both": 0.703125,
+            "cpu_ns_note": 7559.639322916667,
+            "selected": 32,
+            "initial_error": 0.3125,
+            "final_error": 0.15625
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.9765625,
+            "both": 0.9296875,
+            "cpu_ns_note": 3447.4244791666665
+          },
+          "64": {
+            "accuracy": 0.9375,
+            "both": 0.890625,
+            "cpu_ns_note": 5128.325520833333
+          },
+          "80": {
+            "accuracy": 0.9609375,
+            "both": 0.9140625,
+            "cpu_ns_note": 5044.177083333333
+          },
+          "128": {
+            "accuracy": 0.96875,
+            "both": 0.9453125,
+            "cpu_ns_note": 5740.055989583333
+          },
+          "random": {
+            "accuracy": 0.9453125,
+            "both": 0.90625,
+            "cpu_ns_note": 7782.6015625,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.03125
+          },
+          "select": {
+            "accuracy": 0.9609375,
+            "both": 0.921875,
+            "cpu_ns_note": 7522.919270833333,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.09375
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.9140625,
+            "both": 0.78125,
+            "cpu_ns_note": 3383.7877604166665
+          },
+          "64": {
+            "accuracy": 0.90625,
+            "both": 0.78125,
+            "cpu_ns_note": 5110.733072916667
+          },
+          "80": {
+            "accuracy": 0.9296875,
+            "both": 0.8203125,
+            "cpu_ns_note": 5393.576822916667
+          },
+          "128": {
+            "accuracy": 0.953125,
+            "both": 0.875,
+            "cpu_ns_note": 5387.553385416667
+          },
+          "random": {
+            "accuracy": 0.921875,
+            "both": 0.8046875,
+            "cpu_ns_note": 7283.630208333333,
+            "selected": 32,
+            "initial_error": 0.09375,
+            "final_error": 0.03125
+          },
+          "select": {
+            "accuracy": 0.9296875,
+            "both": 0.8046875,
+            "cpu_ns_note": 7961.17578125,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.09375
+          }
+        }
+      ],
+      "evaluation_cpu": 1.2518081290000005
+    },
+    {
+      "seed": 329,
+      "steps": 500,
+      "cpu": 0.9089595590000012,
+      "train_pairs": 182,
+      "parameters": 1288,
+      "control": {
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0537558794021606
+      },
+      "conditions": [
+        {
+          "kind": "pure",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.9609375,
+            "both": 0.8984375,
+            "cpu_ns_note": 3249.9166666666665
+          },
+          "64": {
+            "accuracy": 0.9375,
+            "both": 0.8515625,
+            "cpu_ns_note": 5217.5078125
+          },
+          "80": {
+            "accuracy": 0.9453125,
+            "both": 0.84375,
+            "cpu_ns_note": 5284.481770833333
+          },
+          "128": {
+            "accuracy": 0.9453125,
+            "both": 0.859375,
+            "cpu_ns_note": 6012.1015625
+          },
+          "random": {
+            "accuracy": 0.9375,
+            "both": 0.859375,
+            "cpu_ns_note": 7314.25,
+            "selected": 32,
+            "initial_error": 0.0,
+            "final_error": 0.0
+          },
+          "select": {
+            "accuracy": 0.953125,
+            "both": 0.921875,
+            "cpu_ns_note": 7382.528645833333,
+            "selected": 32,
+            "initial_error": 0.15625,
+            "final_error": 0.09375
+          }
+        },
+        {
+          "kind": "pure",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.9765625,
+            "both": 0.96875,
+            "cpu_ns_note": 3252.4986979166665
+          },
+          "64": {
+            "accuracy": 0.953125,
+            "both": 0.9140625,
+            "cpu_ns_note": 4637.020833333333
+          },
+          "80": {
+            "accuracy": 0.953125,
+            "both": 0.921875,
+            "cpu_ns_note": 5139.631510416667
+          },
+          "128": {
+            "accuracy": 0.9765625,
+            "both": 0.9375,
+            "cpu_ns_note": 5295.709635416667
+          },
+          "random": {
+            "accuracy": 0.953125,
+            "both": 0.9375,
+            "cpu_ns_note": 8066.44921875,
+            "selected": 32,
+            "initial_error": 0.0,
+            "final_error": 0.0
+          },
+          "select": {
+            "accuracy": 0.984375,
+            "both": 0.953125,
+            "cpu_ns_note": 8177.37109375,
+            "selected": 32,
+            "initial_error": 0.15625,
+            "final_error": 0.03125
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.9609375,
+            "both": 0.875,
+            "cpu_ns_note": 3367.1614583333335
+          },
+          "64": {
+            "accuracy": 0.9609375,
+            "both": 0.875,
+            "cpu_ns_note": 4998.653645833333
+          },
+          "80": {
+            "accuracy": 0.9765625,
+            "both": 0.8984375,
+            "cpu_ns_note": 5005.65625
+          },
+          "128": {
+            "accuracy": 0.984375,
+            "both": 0.9375,
+            "cpu_ns_note": 6053.869791666667
+          },
+          "random": {
+            "accuracy": 0.9765625,
+            "both": 0.8984375,
+            "cpu_ns_note": 7204.59375,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.0
+          },
+          "select": {
+            "accuracy": 0.9765625,
+            "both": 0.8984375,
+            "cpu_ns_note": 7480.3046875,
+            "selected": 32,
+            "initial_error": 0.09375,
+            "final_error": 0.03125
+          }
+        },
+        {
+          "kind": "missing",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.765625,
+            "both": 0.5390625,
+            "cpu_ns_note": 3365.453125
+          },
+          "64": {
+            "accuracy": 0.765625,
+            "both": 0.5546875,
+            "cpu_ns_note": 5393.526041666667
+          },
+          "80": {
+            "accuracy": 0.8203125,
+            "both": 0.6015625,
+            "cpu_ns_note": 5539.510416666667
+          },
+          "128": {
+            "accuracy": 0.859375,
+            "both": 0.7109375,
+            "cpu_ns_note": 5391.256510416667
+          },
+          "random": {
+            "accuracy": 0.7890625,
+            "both": 0.6015625,
+            "cpu_ns_note": 7974.829427083333,
+            "selected": 32,
+            "initial_error": 0.21875,
+            "final_error": 0.125
+          },
+          "select": {
+            "accuracy": 0.8046875,
+            "both": 0.625,
+            "cpu_ns_note": 7789.60546875,
+            "selected": 32,
+            "initial_error": 0.21875,
+            "final_error": 0.0625
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.8671875,
+            "both": 0.6640625,
+            "cpu_ns_note": 3450.1497395833335
+          },
+          "64": {
+            "accuracy": 0.96875,
+            "both": 0.9140625,
+            "cpu_ns_note": 4895.334635416667
+          },
+          "80": {
+            "accuracy": 0.96875,
+            "both": 0.9140625,
+            "cpu_ns_note": 5379.936197916667
+          },
+          "128": {
+            "accuracy": 0.9765625,
+            "both": 0.921875,
+            "cpu_ns_note": 5528.856770833333
+          },
+          "random": {
+            "accuracy": 0.984375,
+            "both": 0.9296875,
+            "cpu_ns_note": 7090.700520833333,
+            "selected": 32,
+            "initial_error": 0.09375,
+            "final_error": 0.03125
+          },
+          "select": {
+            "accuracy": 0.984375,
+            "both": 0.9296875,
+            "cpu_ns_note": 7738.813802083333,
+            "selected": 32,
+            "initial_error": 0.125,
+            "final_error": 0.0625
+          }
+        },
+        {
+          "kind": "fourth",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.7265625,
+            "both": 0.4453125,
+            "cpu_ns_note": 3443.7604166666665
+          },
+          "64": {
+            "accuracy": 0.7890625,
+            "both": 0.5546875,
+            "cpu_ns_note": 4883.3125
+          },
+          "80": {
+            "accuracy": 0.8203125,
+            "both": 0.6328125,
+            "cpu_ns_note": 4962.858072916667
+          },
+          "128": {
+            "accuracy": 0.859375,
+            "both": 0.7265625,
+            "cpu_ns_note": 5682.705729166667
+          },
+          "random": {
+            "accuracy": 0.8046875,
+            "both": 0.6015625,
+            "cpu_ns_note": 8709.307291666666,
+            "selected": 32,
+            "initial_error": 0.15625,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.78125,
+            "both": 0.6171875,
+            "cpu_ns_note": 7632.92578125,
+            "selected": 32,
+            "initial_error": 0.375,
+            "final_error": 0.40625
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.1,
+          "e3n": {
+            "accuracy": 0.984375,
+            "both": 0.921875,
+            "cpu_ns_note": 3462.7721354166665
+          },
+          "64": {
+            "accuracy": 0.9765625,
+            "both": 0.890625,
+            "cpu_ns_note": 5377.90234375
+          },
+          "80": {
+            "accuracy": 0.96875,
+            "both": 0.8984375,
+            "cpu_ns_note": 5236.677083333333
+          },
+          "128": {
+            "accuracy": 0.9921875,
+            "both": 0.9375,
+            "cpu_ns_note": 5298.473958333333
+          },
+          "random": {
+            "accuracy": 0.984375,
+            "both": 0.90625,
+            "cpu_ns_note": 7353.970052083333,
+            "selected": 32,
+            "initial_error": 0.03125,
+            "final_error": 0.0
+          },
+          "select": {
+            "accuracy": 0.984375,
+            "both": 0.90625,
+            "cpu_ns_note": 7907.60546875,
+            "selected": 32,
+            "initial_error": 0.0625,
+            "final_error": 0.03125
+          }
+        },
+        {
+          "kind": "switch",
+          "sigma": 0.4,
+          "e3n": {
+            "accuracy": 0.78125,
+            "both": 0.6171875,
+            "cpu_ns_note": 3237.29296875
+          },
+          "64": {
+            "accuracy": 0.78125,
+            "both": 0.640625,
+            "cpu_ns_note": 5017.861979166667
+          },
+          "80": {
+            "accuracy": 0.8359375,
+            "both": 0.6796875,
+            "cpu_ns_note": 5222.345052083333
+          },
+          "128": {
+            "accuracy": 0.890625,
+            "both": 0.7734375,
+            "cpu_ns_note": 6143.338541666667
+          },
+          "random": {
+            "accuracy": 0.796875,
+            "both": 0.65625,
+            "cpu_ns_note": 7311.432291666667,
+            "selected": 32,
+            "initial_error": 0.15625,
+            "final_error": 0.09375
+          },
+          "select": {
+            "accuracy": 0.78125,
+            "both": 0.65625,
+            "cpu_ns_note": 7503.541666666667,
+            "selected": 32,
+            "initial_error": 0.1875,
+            "final_error": 0.1875
+          }
+        }
+      ],
+      "evaluation_cpu": 1.2907813350000001
+    }
+  ]
+}
