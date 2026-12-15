@@ -1809,3 +1809,79 @@ E4h : imposer un budget total commun aux mouvements et aux attentes.
 Comparer un contrôle limité aux arrivées à la vérification de toutes
 les surprises et tester la perte si le point se déplace pendant
 l'attente. Réserver les obstacles pour une validation indépendante.
+
+## E4h et E4i — quand attendre coûte un déplacement
+
+Base 54cccb5, Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Commandes
+dans le README, hypothèses dans RESEARCH.md, mesures par graine dans
+reports/e4h.json et reports/e4i.json. Chaque graine reprend E3d fin
+(500 pas, 1 288 paramètres actifs), puis les poids restent gelés. Les
+60 codes visuels sont distincts. Vote borné E3r, correction immédiate
+E4c et recherche en largeur. La politique de vérification est programmée.
+
+Par condition, 56 couples de cases réservées × 8 jeux complets × 5
+graines donnent 2 240 trajets appariés partageant 40 jeux et cinq modèles.
+Sons synthétiques H2+H3 sans fondamentale, bruit 0,4. Une commande
+coûte une unité quelle que soit sa longueur et inclut une observation.
+Chaque intervalle attendu coûte aussi une unité. Première observation
+erronée avec probabilité 0,15, persistance du dernier rapport 0,65 par
+intervalle. La dérive, lorsqu'elle est activée, déplace le point vers
+une voisine avec probabilité 0,1 par intervalle attendu. Elle précède
+la lecture et peut rendre un ancien rapport obsolète. Tirages appariés
+par numéro de commande. Le succès mesure la position physique à l'arrêt,
+y compris au plafond. Un faux arrêt indique un but déclaré à tort.
+Moyennes et écarts types entre graines. Comparer les méthodes sur les
+mêmes graines dans chaque expérience.
+
+### E4h — graines 380 à 384
+
+Si six unités restent, contrôle par majorité à 0, 3 et 6 intervalles
+avec arrêt dès deux lectures concordantes. Le contrôle élargi inclut
+les arrivées et les écarts à la prévision.
+
+| Budget | Dérive | Immédiat | Arrivées | Élargi |
+|---|---|---:|---:|---:|
+| 12 | non | 84,46 % | 84,78 % | 76,43 % |
+| 12 | oui | 84,46 % | 71,96 % | 64,82 % |
+| 24 | non | 88,17 % | 90,45 % | 87,32 % |
+| 24 | oui | 88,17 % | 73,62 % | 70,00 % |
+
+Sans dérive à 12 unités, le contrôle des arrivées gagne 8,35 points
+sur le contrôle élargi. Celui-ci consomme 4,51 unités d'attente contre
+2,52 et échoue au plafond dans 16,52 % des trajets contre 7,81 %.
+Même à 24 unités sans dérive, il reste sous l'immédiat, contrairement
+à l'hypothèse. La dérive lui coûte 17,32 points à 24 unités. L'immédiat
+n'attend jamais, donc ses résultats sont identiques avec ou sans dérive.
+
+### E4i — graines 385 à 389
+
+Une arrivée imprévue est une observation du but alors que le modèle
+prévoyait une autre case. Si le budget le permet, relire une seule
+fois après un ou trois intervalles. Retenir la dernière observation et
+ne pas modifier la mémoire du bouton en cas de désaccord.
+
+| Budget | Dérive | Immédiat | Toutes les arrivées | Imprévue, délai 1 | Imprévue, délai 3 |
+|---|---|---:|---:|---:|---:|
+| 12 | non | 85,27 % | 85,58 % | 85,89 ± 5,21 % | 85,98 % |
+| 12 | oui | 85,27 % | 70,94 % | 85,36 ± 5,21 % | 85,04 % |
+| 24 | non | 88,53 % | 90,13 % | 89,29 ± 2,86 % | 89,87 % |
+| 24 | oui | 88,53 % | 72,54 % | 88,79 ± 2,86 % | 88,97 % |
+
+À 12 unités sans dérive, le délai 1 réduit les faux arrêts de 66 à
+48 sur 2 240 (−27,3 % relatifs). Il consomme 4,51 mouvements et 0,09
+intervalle en moyenne. Avec dérive à 12 unités, il coûte 4,61 unités
+au total contre 7,29 pour le contrôle de toutes les arrivées. Les
+critères passent en moyenne. L'avantage de 0,09 point sur l'immédiat
+dans ce cas représente deux trajets. Aucun gain général de réussite
+n'est établi. À 24 unités sans dérive, vérifier toutes les arrivées
+reste le meilleur des quatre sur cet échantillon.
+
+### Coûts et suite
+
+Secondes CPU moyennes par graine, entraînement puis évaluation complète :
+E4h 0,875 et 0,387, E4i 0,970 et 0,599. Les unités simulées ne mesurent
+ni une latence physique ni l'énergie. 133 tests locaux réussis et scores
+reproduits hors chronométrage. E4j : isoler le rôle du déclencheur et
+celui de la règle de décision en comparant une même relecture unique
+à toutes les arrivées ou seulement aux imprévues. Tester une dérive
+aussi pendant les mouvements. Réserver les obstacles pour validation.

@@ -228,3 +228,11 @@ les détours, le coût et les limites de ces essais.
 La position réelle reste côté simulateur. Les lectures supplémentaires
 ne déplacent pas le point. Le [journal](docs/EXPERIMENTS.md) distingue
 le coût des mouvements, des observations et de l'attente simulée.
+
+## E4h et E4i — coût de l'attente
+
+- `python budget.py` compare l'action immédiate aux contrôles des arrivées et des surprises. [E4h](reports/e4h.json).
+- `python budget.py --compare` teste une relecture limitée aux arrivées imprévues, avec ou sans déplacement pendant l'attente. [E4i](reports/e4i.json).
+
+Le budget simulé inclut chaque commande et chaque intervalle attendu.
+Les coûts CPU sont mesurés séparément dans le [journal](docs/EXPERIMENTS.md).
