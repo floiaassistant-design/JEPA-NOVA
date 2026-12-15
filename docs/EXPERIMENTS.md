@@ -457,3 +457,73 @@ le distracteur indépendamment dans chaque proposition. Comparer à une
 lecture bidirectionnelle à poids partagés. Sur la dynamique, dissocier
 initialisation et partition avec des graines croisées avant tout nouveau
 réglage. Conserver un monde indépendant pour validation finale.
+
+## 15 décembre 2026 — E2h, ordre et stabilité
+
+Code e9979eda6c7d1ffefe27fb2a891693c99b6fd776. AMD EPYC 9V74 virtualisé, PyTorch 2.15.0+cpu,
+Python 3.12.16, un fil. Protocole dans RESEARCH.md. Monde mixte E1d
+(896 paramètres, 500 pas) et lecteurs de 312 coefficients dont quatre
+zéros fixes. Les 2016 états restent distincts. Les mesures de langage
+croisent par graine 512 scènes réservées et 96 phrases par configuration.
+Moyennes sur 1, 5 et 7 mots inconnus et quatre placements indépendants.
+Les colonnes avant et après indiquent la précision de direction selon
+la position du parasite de la proposition utile. Écart-type échantillonnal
+entre graines. Temps CPU moyen de préparation et apprentissage du lecteur.
+
+### Lecture dans les deux sens — graines 130 à 134
+
+[Mesures](../reports/e2h.json). Monde 1,142 s en moyenne.
+
+| Lecteur | Avant % | Après % | Direction % | État futur % | s CPU |
+|---|---:|---:|---:|---:|---:|
+| Avant, 300 pas | 54,86 | 66,53 | 60,69 ± 11,23 | 59,40 | 0,517 |
+| Deux sens, 300 pas | 49,51 | 68,06 | 58,79 ± 8,69 | 57,59 | 0,852 |
+| Avant, 600 pas | 54,72 | 75,17 | 64,95 ± 7,06 | 63,79 | 1,026 |
+
+Critère non atteint. Seule la graine 134 progresse sur le cas avant.
+La moyenne des scores des deux sens est invariante au renversement de
+la phrase entière. Ce choix peut supprimer des indices d'ordre utiles.
+Les deux lectures partagent le même masque. Le témoin long voit plus de
+lots différents. Les chiffres E2g ne sont pas directement comparables.
+
+### Suites de mots inconnus — graines 150 à 154
+
+[Mesures](../reports/e2h-compact.json). Monde 1,155 s en moyenne.
+
+| Lecteur, 300 pas | Avant % | Après % | Direction % | État futur % | s CPU |
+|---|---:|---:|---:|---:|---:|
+| Avant | 55,76 | 81,77 | 68,77 ± 11,08 | 67,72 | 0,538 |
+| Un repère par suite | 58,65 | 84,79 | 71,72 ± 3,61 | 70,59 | 0,577 |
+| Suppression | 24,79 | 64,17 | 44,48 ± 2,77 | 43,85 | 0,577 |
+
+Le repère gagne sur trois graines sur cinq dans le cas avant, donc
+échoue au critère strict. Sur sept mots, sa précision de direction passe
+de 71,72 % à 34,17 % en ajoutant « maintenant » devant chaque direction
+principale. Ce mot est inconnu. Après compression, les deux directions
+sont précédées du même repère. Le modèle dépend de cet indice et ne
+dispose plus des mots permettant de distinguer les deux rôles.
+
+### Dynamique — quatre initialisations croisées avec quatre partitions
+
+[Mesures](../reports/e2h-world.json). 1,129 s CPU par boucle en moyenne.
+La cellule 100/100 reproduit exactement les mesures hors temps d'E2g
+(59,28 % à un pas). Sur la même partition, les trois autres initialisations
+atteignent 96,97 à 100 %. Avec la même initialisation, les trois autres
+partitions atteignent 91,26 à 99,85 %.
+
+Part de variance descriptive calculée par variance des moyennes de ligne
+ou de colonne divisée par la variance des 16 cellules, diviseurs population.
+À un pas, initialisation 28,19 %, partition 20,59 %, reste 51,22 %.
+À quatre pas, 24,20 %, 29,87 % et 45,94 %. Ce résidu mêle interaction
+et effets des lots. La graine 100 a été choisie pour son échec, une seule
+suite d'indices est utilisée et les scènes aux indices tirés varient par
+partition. Ne pas extrapoler les proportions.
+
+### Reprise
+
+51 tests locaux réussis. Garder le lecteur avant comme témoin. E2i :
+tester des couples de consignes à cibles opposées, compter les collisions
+après encodage et calculer la borne de précision avant tout entraînement.
+Comparer des indices connus et des mots inconnus distincts. Sur le monde,
+répéter les cellules difficiles avec plusieurs ordres de lots en séparant
+leur graine de celle des virages. Conserver un monde de validation indépendant.

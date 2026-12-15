@@ -322,3 +322,39 @@ pas qui monte comme précédemment puis redescend de 0,5 à 0,1 sur les
 parcours. Même critère de stabilité que pour E2g. Ne pas agréger les
 deux séries. La comparaison porte sur le programme complet et ne permet
 pas d'attribuer un effet à la seule descente.
+
+## E2h — protocole avant essais, 15 décembre 2026
+
+Langage, graines 130 à 134. Croiser indépendamment la position de la
+direction parasite dans la proposition à suivre et celle à ignorer.
+Quatre configurations équiprobables en entraînement et au test. Garder
+les incises variables E2g, le masquage, les scènes réservées et les lots
+appariés. Comparer le lecteur avant à 300 pas au même lecteur moyenné
+sur la phrase et son inverse après masquage partagé, 300 pas. Ajouter
+un témoin avant à 600 pas pour comparer le nombre de lectures de phrases.
+Critère : sur chaque graine améliorer la direction quand le parasite
+précède la cible et réduire l'écart absolu avant/après, sans perdre plus
+de deux points en moyenne globale face au témoin à 300 pas. Moyenne des
+longueurs 1, 5 et 7. Mesurer aussi la longueur 3, les phrases simples,
+la précision d'état et le coût CPU. La moyenne symétrique peut effacer
+des distinctions liées au sens de lecture.
+
+Dynamique : croiser les graines 100, 140, 141 et 142 pour la partition
+et l'initialisation. Conserver la graine 100 pour les indices de lots
+et les virages, afin de reproduire la cellule difficile. Même monde
+diagonal mixte à 500 mises à jour. Comparer la dispersion des moyennes
+par initialisation et par partition à un et quatre pas. Décomposer la
+variance descriptive en effets de lignes, colonnes et résidu d'interaction.
+Une seule réalisation des lots, aucune conclusion causale générale.
+
+### E2h bis — après échec de la moyenne symétrique
+
+Graines 150 à 154. Tester si ramener chaque suite de mots masqués ou
+inconnus à un seul zéro améliore la précision de direction sur les
+longueurs 1, 5, 7 quand la direction parasite précède la cible, sur
+chaque graine par rapport au lecteur avant court. Témoin supplémentaire
+qui retire tous les zéros. Même traitement à l'entraînement après masquage
+et au test, 300 pas. Le marqueur peut révéler l'emplacement de l'incise.
+Contrôle : insérer également un mot inconnu devant la direction principale
+de chaque proposition, de sorte que les deux directions soient précédées
+d'inconnus. Pas de modification des cibles.
