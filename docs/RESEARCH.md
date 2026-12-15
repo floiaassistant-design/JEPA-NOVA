@@ -175,3 +175,42 @@ Comparer à un pas et au mixte sur 500 mises à jour chacun. Critère :
 dépasser le témoin simple à quatre pas sur chaque graine et approcher
 le mixte à deux points près ou mieux en moyenne avec moins de CPU.
 Même protocole, pas d'ajustement après mesure.
+
+## E2a — protocole fixé avant résultats, 15 décembre 2026
+
+Geler le modèle diagonal mixte E1d après 500 mises à jour (graines 60–64).
+Apprendre ensuite à sélectionner ses quatre opérateurs à partir de phrases
+françaises synthétiques. Chaque phrase indique une direction à choisir et
+une autre à éviter. Les deux ordres des propositions et toutes les paires
+ordonnées de directions différentes sont équilibrés. Réserver les combinaisons
+de verbes et connecteurs définies dans language.py, avec vocabulaire connu.
+Conserver la séparation par écarts E1c. Modèle linéaire sans biais sur
+comptages de mots ou de couples de mots consécutifs (bigrammes), poids
+initiaux nuls. Adam 0,05, 300 lots de 256. Cible : état futur encodé,
+erreur quadratique du mélange des quatre prédictions. Aucun indice de
+direction cible dans la perte linguistique. Le modèle du monde a toutefois
+appris au préalable avec les commandes catégorielles.
+
+À l'évaluation, sélectionner l'opérateur au score maximal, crédit moyen
+en cas d'égalité. Croiser toutes les consignes et les 512 scènes réservées.
+Comparer la direction sélectionnée et l'état prédit à un pas à la référence
+catégorielle, avec phrases apprises, inédites, mots mélangés, commande
+absente et inversion des deux directions à cible initiale constante.
+Contrôle hors vocabulaire avec verbes inconnus. Hypothèse : sur chaque
+graine en double réserve, les bigrammes dépassent les mots isolés et
+restent à moins de 5 points du score catégoriel sur l'état futur. Mesurer
+aussi les phrases inédites sur les scènes apprises. Exploration limitée à
+une grammaire fermée et à des positions exactes, sans validation externe.
+
+### E2b — après observation d'E2a
+
+Les nouveaux patrons E2a conservent les couples verbe-direction.
+Intercaler après chacun des deux verbes zéro, un (« maintenant »),
+deux (« dès maintenant ») ou trois mots (« à cet instant »).
+Comparer les bigrammes à des couples ordonnés espacés de 1 à 3 positions,
+avec le même dictionnaire des bigrammes d'entraînement et les mêmes
+112 poids. Compter une paire quelle que soit sa distance dans la fenêtre.
+Critère par graine : dépasser les bigrammes avec deux mots intercalés
+sans perdre plus de 5 points sans insertion, sur la prédiction de l'état.
+Trois mots dépassent la fenêtre. Aucune insertion vue à l'entraînement.
+Test de sensibilité syntaxique artificiel, mêmes graines exploratoires.
