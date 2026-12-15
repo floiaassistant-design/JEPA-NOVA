@@ -1,0 +1,262 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "runs": [
+    {
+      "seed": 230,
+      "steps": 500,
+      "world_cpu": 1.1543200960000002,
+      "distinct": 2016,
+      "parameters": 896,
+      "best": [
+        0,
+        2
+      ],
+      "stable": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.8534307065217391,
+          "disagreement": 0.8401834239130435,
+          "direct": 0.90234375
+        },
+        "corrected": {
+          "estimated": 0.8534307065217391,
+          "disagreement": 0.8401834239130435,
+          "direct": 0.90234375
+        }
+      },
+      "shifted": {
+        "swap": 1,
+        "fixed": {
+          "estimated": 0.7921195652173914,
+          "disagreement": 0.8118206521739131,
+          "direct": 0.7055027173913043
+        },
+        "corrected": {
+          "estimated": 0.8478260869565217,
+          "disagreement": 0.8379755434782609,
+          "direct": 0.8935122282608695
+        }
+      },
+      "c_only": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.8393342391304348,
+          "disagreement": 0.8378057065217391,
+          "direct": 0.798233695652174
+        },
+        "corrected": {
+          "estimated": 0.8393342391304348,
+          "disagreement": 0.8378057065217391,
+          "direct": 0.798233695652174
+        }
+      },
+      "cpu": 0.15597345200000046
+    },
+    {
+      "seed": 231,
+      "steps": 500,
+      "world_cpu": 1.151264266,
+      "distinct": 2016,
+      "parameters": 896,
+      "best": [
+        0,
+        2
+      ],
+      "stable": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.8496942934782609,
+          "disagreement": 0.84375,
+          "direct": 0.893172554347826
+        },
+        "corrected": {
+          "estimated": 0.8496942934782609,
+          "disagreement": 0.84375,
+          "direct": 0.893172554347826
+        }
+      },
+      "shifted": {
+        "swap": 1,
+        "fixed": {
+          "estimated": 0.7703804347826086,
+          "disagreement": 0.8106317934782609,
+          "direct": 0.6971807065217391
+        },
+        "corrected": {
+          "estimated": 0.854110054347826,
+          "disagreement": 0.8383152173913043,
+          "direct": 0.8992866847826086
+        }
+      },
+      "c_only": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.8009510869565217,
+          "disagreement": 0.8427309782608695,
+          "direct": 0.7951766304347826
+        },
+        "corrected": {
+          "estimated": 0.8009510869565217,
+          "disagreement": 0.8427309782608695,
+          "direct": 0.7951766304347826
+        }
+      },
+      "cpu": 0.0703011490000005
+    },
+    {
+      "seed": 232,
+      "steps": 500,
+      "world_cpu": 1.0973377260000001,
+      "distinct": 2016,
+      "parameters": 896,
+      "best": [
+        0,
+        2
+      ],
+      "stable": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.859375,
+          "disagreement": 0.8401834239130435,
+          "direct": 0.90625
+        },
+        "corrected": {
+          "estimated": 0.859375,
+          "disagreement": 0.8401834239130435,
+          "direct": 0.90625
+        }
+      },
+      "shifted": {
+        "swap": 1,
+        "fixed": {
+          "estimated": 0.7805706521739131,
+          "disagreement": 0.8187839673913043,
+          "direct": 0.7077105978260869
+        },
+        "corrected": {
+          "estimated": 0.8478260869565217,
+          "disagreement": 0.8457880434782609,
+          "direct": 0.8960597826086957
+        }
+      },
+      "c_only": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.8074048913043478,
+          "disagreement": 0.8355978260869565,
+          "direct": 0.8063858695652174
+        },
+        "corrected": {
+          "estimated": 0.8074048913043478,
+          "disagreement": 0.8355978260869565,
+          "direct": 0.8063858695652174
+        }
+      },
+      "cpu": 0.07619065400000036
+    },
+    {
+      "seed": 233,
+      "steps": 500,
+      "world_cpu": 1.0832179169999998,
+      "distinct": 2016,
+      "parameters": 896,
+      "best": [
+        0,
+        2
+      ],
+      "stable": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.8564877717391305,
+          "disagreement": 0.8481657608695652,
+          "direct": 0.8984375
+        },
+        "corrected": {
+          "estimated": 0.8564877717391305,
+          "disagreement": 0.8481657608695652,
+          "direct": 0.8984375
+        }
+      },
+      "shifted": {
+        "swap": 1,
+        "fixed": {
+          "estimated": 0.790421195652174,
+          "disagreement": 0.8114809782608695,
+          "direct": 0.6959918478260869
+        },
+        "corrected": {
+          "estimated": 0.85546875,
+          "disagreement": 0.8418817934782609,
+          "direct": 0.9067595108695652
+        }
+      },
+      "c_only": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.8417119565217391,
+          "disagreement": 0.8445991847826086,
+          "direct": 0.7989130434782609
+        },
+        "corrected": {
+          "estimated": 0.8417119565217391,
+          "disagreement": 0.8445991847826086,
+          "direct": 0.7989130434782609
+        }
+      },
+      "cpu": 0.07715641299999909
+    },
+    {
+      "seed": 234,
+      "steps": 500,
+      "world_cpu": 1.117578481999999,
+      "distinct": 2016,
+      "parameters": 896,
+      "best": [
+        0,
+        2
+      ],
+      "stable": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.8449388586956522,
+          "disagreement": 0.8410326086956522,
+          "direct": 0.8943614130434783
+        },
+        "corrected": {
+          "estimated": 0.8449388586956522,
+          "disagreement": 0.8410326086956522,
+          "direct": 0.8943614130434783
+        }
+      },
+      "shifted": {
+        "swap": 1,
+        "fixed": {
+          "estimated": 0.7652853260869565,
+          "disagreement": 0.8048573369565217,
+          "direct": 0.6949728260869565
+        },
+        "corrected": {
+          "estimated": 0.8524116847826086,
+          "disagreement": 0.8381453804347826,
+          "direct": 0.9035326086956522
+        }
+      },
+      "c_only": {
+        "swap": 0,
+        "fixed": {
+          "estimated": 0.7944972826086957,
+          "disagreement": 0.8393342391304348,
+          "direct": 0.7924592391304348
+        },
+        "corrected": {
+          "estimated": 0.7944972826086957,
+          "disagreement": 0.8393342391304348,
+          "direct": 0.7924592391304348
+        }
+      },
+      "cpu": 0.07880460700000036
+    }
+  ]
+}
