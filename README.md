@@ -141,3 +141,12 @@ Les sources et leurs changements sont simulés. Le détecteur ne surveille que l
 Une erreur commune peut passer inaperçue quand les sources restent d'accord.
 Les références fiables sont fournies par le simulateur et servent à donner
 l'alerte uniquement.
+
+## E2o et E3a — références imparfaites et premier test audio
+
+- `python references.py > results-e2o.json` mesure les alertes et l'abstention avec des références bruitées ou dépendantes. [Mesures E2o](reports/e2o.json).
+- `python acoustic.py > results-e3a.json` entraîne quatre variantes sur une grille 10×6 à bords bloquants. [Mesures E3a](reports/e3a.json).
+
+L'image indique le point de départ, un mot catégoriel donne l'axe et
+deux notes successives indiquent le sens. Les notes sont synthétiques.
+Le lecteur de hauteur utilise un descripteur spectral fourni.

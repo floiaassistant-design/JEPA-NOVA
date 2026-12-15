@@ -1,0 +1,268 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "words": [
+    "horizontal",
+    "vertical"
+  ],
+  "results": {
+    "ordered": [
+      {
+        "seed": 260,
+        "steps": 500,
+        "cpu": 0.6216133359999998,
+        "train_pairs": 180,
+        "parameters": 1416,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0430599451065063,
+        "transposed": 0.5,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.0
+      },
+      {
+        "seed": 261,
+        "steps": 500,
+        "cpu": 0.6095430350000002,
+        "train_pairs": 180,
+        "parameters": 1416,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0575642585754395,
+        "transposed": 0.837890625,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.0
+      },
+      {
+        "seed": 262,
+        "steps": 500,
+        "cpu": 0.604068013,
+        "train_pairs": 186,
+        "parameters": 1416,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0507999658584595,
+        "transposed": 0.869140625,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.0
+      },
+      {
+        "seed": 263,
+        "steps": 500,
+        "cpu": 0.5982135880000001,
+        "train_pairs": 180,
+        "parameters": 1416,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0624961853027344,
+        "transposed": 0.857421875,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.0
+      },
+      {
+        "seed": 264,
+        "steps": 500,
+        "cpu": 0.5985944950000004,
+        "train_pairs": 182,
+        "parameters": 1416,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0632784366607666,
+        "transposed": 0.462890625,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.0
+      }
+    ],
+    "pooled": [
+      {
+        "seed": 260,
+        "steps": 500,
+        "cpu": 0.6085297370000005,
+        "train_pairs": 180,
+        "parameters": 1416,
+        "accuracy": 0.5,
+        "distinct": 60,
+        "std": 1.043724775314331
+      },
+      {
+        "seed": 261,
+        "steps": 500,
+        "cpu": 0.6144224199999995,
+        "train_pairs": 180,
+        "parameters": 1416,
+        "accuracy": 0.5,
+        "distinct": 60,
+        "std": 1.056355357170105
+      },
+      {
+        "seed": 262,
+        "steps": 500,
+        "cpu": 0.613989114999999,
+        "train_pairs": 186,
+        "parameters": 1416,
+        "accuracy": 0.5,
+        "distinct": 60,
+        "std": 1.0459835529327393
+      },
+      {
+        "seed": 263,
+        "steps": 500,
+        "cpu": 0.6092712510000009,
+        "train_pairs": 180,
+        "parameters": 1416,
+        "accuracy": 0.5,
+        "distinct": 60,
+        "std": 1.0575029850006104
+      },
+      {
+        "seed": 264,
+        "steps": 500,
+        "cpu": 0.6238798229999993,
+        "train_pairs": 182,
+        "parameters": 1416,
+        "accuracy": 0.5,
+        "distinct": 60,
+        "std": 1.061063289642334
+      }
+    ],
+    "oracle": [
+      {
+        "seed": 260,
+        "steps": 500,
+        "cpu": 0.5361804499999998,
+        "train_pairs": 180,
+        "parameters": 1280,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0377788543701172
+      },
+      {
+        "seed": 261,
+        "steps": 500,
+        "cpu": 0.5135507879999999,
+        "train_pairs": 180,
+        "parameters": 1280,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0509390830993652
+      },
+      {
+        "seed": 262,
+        "steps": 500,
+        "cpu": 0.5169267440000009,
+        "train_pairs": 186,
+        "parameters": 1280,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0362104177474976
+      },
+      {
+        "seed": 263,
+        "steps": 500,
+        "cpu": 0.5143273350000008,
+        "train_pairs": 180,
+        "parameters": 1280,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.044791579246521
+      },
+      {
+        "seed": 264,
+        "steps": 500,
+        "cpu": 0.5099961349999997,
+        "train_pairs": 182,
+        "parameters": 1280,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0469400882720947
+      }
+    ],
+    "centroid": [
+      {
+        "seed": 260,
+        "steps": 500,
+        "cpu": 0.6171897899999994,
+        "train_pairs": 180,
+        "parameters": 1288,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.043778657913208,
+        "transposed": 1.0,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.0
+      },
+      {
+        "seed": 261,
+        "steps": 500,
+        "cpu": 0.6296633710000012,
+        "train_pairs": 180,
+        "parameters": 1288,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0580544471740723,
+        "transposed": 1.0,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.03125
+      },
+      {
+        "seed": 262,
+        "steps": 500,
+        "cpu": 0.6569768429999989,
+        "train_pairs": 186,
+        "parameters": 1288,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0520777702331543,
+        "transposed": 1.0,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.03125
+      },
+      {
+        "seed": 263,
+        "steps": 500,
+        "cpu": 0.6915935070000003,
+        "train_pairs": 180,
+        "parameters": 1288,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0541801452636719,
+        "transposed": 1.0,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.0
+      },
+      {
+        "seed": 264,
+        "steps": 500,
+        "cpu": 0.6435717489999995,
+        "train_pairs": 182,
+        "parameters": 1288,
+        "accuracy": 1.0,
+        "distinct": 60,
+        "std": 1.0602996349334717,
+        "transposed": 1.0,
+        "reverse": 0.0,
+        "reverse_target": 1.0,
+        "swapped_axis": 0.0,
+        "blank": 0.0
+      }
+    ]
+  }
+}
