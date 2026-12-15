@@ -255,3 +255,37 @@ Critère : sur chaque graine, dépasser E2c pour « signal » sur la moyenne
 avant/après sans perdre plus de deux points sur « panneau ». Contrôle
 négatif : remplacer toute l'incise par « nonobstant ce signal D visible
 ici » sans mot indicateur appris. Sinon protocole identique à E2c.
+
+## E2e — protocole avant essais, 15 décembre 2026
+
+Graines 90 à 94, même monde figé et perte qu'E2c. Réserver les patrons
+TEST et les écarts de scènes. Entraîner sur les phrases simples et les
+incises « malgré le panneau » ou « après un repère », avant et après
+chaque direction utile. Conserver les proportions E2c. Comparer la mémoire
+par segment E2d et la fenêtre filtrée E2c à un lecteur neuronal sans liste
+de rôles. Celui-ci apprend sur six mots consécutifs (quatre dimensions
+par mot, huit unités tanh, somme des scores locaux). Le vocabulaire est
+extrait des seules phrases d'apprentissage. Les inconnus occupent une
+place mais ont un vecteur nul. Même Adam 0,05, 300 lots de 256 exemples.
+
+Croiser les huit combinaisons de malgré/nonobstant, le/ce, panneau/signal
+avec les deux positions de l'incise. Les trois seconds mots sont réservés.
+Hypothèse principale : avec les trois mots inconnus, le lecteur neuronal
+bat les deux témoins sur chaque graine en prédiction d'état (moyenne
+avant/après) et reste à moins de 5 points du score catégoriel avec les
+trois mots connus. Contrôler le raccourci de longueur en remplaçant trois
+mots inconnus par quatre (« nonobstant ce nouveau signal »). Mesurer en
+plus l'effet de chaque remplacement sur le lecteur E2d, les autres facteurs
+équilibrés. Les effets concernent ces mots et cette syntaxe uniquement.
+
+## E2f — après l'échec du lecteur local E2e
+
+Sur les graines 100 à 104, comparer à initialisation et lots identiques
+le lecteur local avec ou sans masquage de types lexicaux. Tirer à chaque
+mise à jour un masque partagé par tout le lot, probabilité 0,25 par mot,
+sans aucune liste de rôles. Remplacer les types masqués par le vecteur nul
+des mots inconnus. La perte et les cibles restent inchangées. Évaluer sans
+masquage. Critère : gain strict sur chaque graine sur les trois mots inconnus
+et perte moyenne sous 5 points sur les mots connus. Contrôles de longueur
+sans indice connu à 2, 4 et 5 mots. Un gain limité à la longueur apprise
+indiquerait un raccourci de position. Étude exploratoire distincte.
