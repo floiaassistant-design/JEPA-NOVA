@@ -56,10 +56,10 @@ def source_trials(seed, train, table, forecasts, z, repeats):
     return results
 
 
-def evidence(dictionaries, verbs, observed, query):
+def evidence(dictionaries, verbs, observed, query, odds=97.):
     """Unnormalized masses for each possible answer, uniform within family."""
     counts = (dictionaries[:, verbs] == observed).sum(-1).T
-    mass = 97. ** counts.double()
+    mass = odds ** counts.double()
     out = mass.new_zeros((len(query), 4))
     return out.scatter_add_(1, dictionaries[:, query].T, mass) / len(dictionaries)
 

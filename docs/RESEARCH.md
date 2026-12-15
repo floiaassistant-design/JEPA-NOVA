@@ -522,3 +522,48 @@ les directions et l'état futur, puis mettre en évidence les changements
 de décision. Hypothèse : moins de 0,5 point d'écart moyen de direction.
 Le témoin reçoit une seule observation au lieu de quatre. Même données,
 analyse descriptive ajoutée après lecture des résultats.
+
+## E2m — protocole avant essais, 15 décembre 2026
+
+Graines 220 à 224, monde mixte E1d standard figé après 500 pas.
+Deux contextes observables simulés en proportions égales. Dans le
+premier, A et B ont 10 % d'erreurs indépendantes et C 30 %. Dans le
+second, A et B ont 30 % d'erreurs et B copie l'indicateur d'erreur de A
+avec probabilité 0,85, C fait 10 % d'erreurs indépendantes. Substitution
+persistante E2l. Estimer sur les scènes d'apprentissage (1536 épisodes
+étiquetés) les taux de succès de A, B, C par contexte et accord A/B.
+Sans C, choisir A ou B selon ces taux. Avec C, choisir la meilleure des
+trois selon ces mêmes taux, sans consulter l'étiquette test. Évaluer
+6144 épisodes sur les scènes réservées avec tirages distincts.
+Budget identique de 25 % de consultations de C en plus de A et B.
+Comparer hasard, désaccord prioritaire et gain estimé de consulter C,
+avec départage aléatoire commun. Inclure les témoins A, B, C seuls
+et A/B sans C. Critère : le gain estimé bat les deux allocations concurrentes
+sur chaque graine en régime stable. Inverser les contextes au test pour
+mesurer la fragilité des taux figés. Aucun coût de calibrage compris
+dans le budget test. Les consultations sont simulées, pas des appels réels.
+
+Sur les 24 bijections et les 144 dictionnaires à une paire synonyme,
+bruit indépendant de substitution uniforme à 20 % sur chaque observation.
+Comparer une observation directe, quatre directes, et trois observations
+des autres mots plus une directe. Croyance initiale moitié par famille,
+vraisemblances de 0,8 et 0,2/3. Contrôle avec trois observations indirectes
+non corrompues (bruit supposé 3 % comme E2l). Critère : le mélange bruité
+bat l'observation unique sur chaque famille et chaque graine. Comparer
+aussi à budget égal avec quatre directes. Huit répétitions par dictionnaire
+et requête, mouvements observés en apprentissage, états prédits en test.
+Conserver un environnement indépendant pour une validation générale.
+
+### E2m bis — après la baisse observée en régime inversé
+
+Graines 230 à 234. Réutiliser la calibration séparée. Estimer l'identité
+ou la permutation des deux contextes par distance quadratique des taux
+de désaccord A/B sur les 256 premiers épisodes non étiquetés. Geler cette
+décision et mesurer sur les 5888 suivants. Même budget de C (1472).
+Ajouter le choix direct de la meilleure source selon le contexte seul
+(taux calculés à partir du calibrage initial, une consultation par essai
+après les 512 consultations de surveillance). Contrôles : stabilité,
+inversion, et inversion de la fiabilité de C seule, invisible dans A/B.
+Critère exploratoire : sur chaque graine la correction améliore le score
+estimé en inversion complète et ne perd pas plus d'un point en régime
+stable. Le mode de changement possible est explicitement fourni.
