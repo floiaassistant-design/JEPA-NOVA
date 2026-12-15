@@ -1209,3 +1209,101 @@ règle de signe convient ici car la distance à parcourir est constante.
 Tester séparément un monde où la taille de l'intervalle porte une
 information utile avant toute adoption générale. Aucune mesure sur
 enregistrement naturel.
+
+## E3h à E3j — plusieurs harmoniques et fondamentale absente
+
+Base bee9ec2, Python 3.12.16, PyTorch 2.15.0+cpu, un fil. Commandes
+dans le README, hypothèses dans RESEARCH.md, mesures par graine dans
+reports/e3h.json, e3i.json et e3j.json. Reprise de l'entraînement E3d
+fin pour chaque graine (500 pas, 1 288 paramètres actifs). Tous les
+lecteurs d'une graine utilisent les mêmes poids gelés et le signe E3e.
+Les 60 codes visuels restent distincts. La lecture sonore est programmée.
+
+### Protocole commun
+
+128 paires par graine et condition, jouées dans les deux sens sur
+deux axes, soit 512 prédictions appariées. Sons de 64 échantillons
+à 8 kHz, note basse uniforme entre 300 et 1100 Hz, écart uniforme
+entre 20 et 180 Hz. Phases, fréquences, amplitudes et bruit appariés
+entre timbres. H2 et H3 désignent les composantes à deux et trois
+fois la fréquence fondamentale. Leur amplitude relative est tirée
+indépendamment entre 0 et 2, puis le vecteur de coefficients est
+normalisé. Bruit gaussien d'écart type 0,1 ou 0,4. Moyennes équilibrées,
+écarts types entre cinq graines. Comparer les méthodes au sein d'une
+expérience, les graines changent entre expériences.
+
+### E3h — graines 290 à 294
+
+Avec fondamentale, H2 et H3 à faible bruit, l'autocorrélation obtient
+84,22 ± 2,02 % de destinations correctes contre 78,59 ± 2,73 % pour
+E3g et 68,59 ± 3,64 % pour le pic seul. Le gain de dix points par
+graine échoue. Sur sons purs bruités, 87,97 % contre 98,91 % pour E3g.
+Le sous-groupe avec au moins une amplitude inférieure à 0,75 tombe à
+81,20 % pour l'autocorrélation. Sur toutes les notes pures bruitées,
+9,53 % des estimations sont à une octave près du type double ou moitié
+(tolérance de 0,1 octave), contre 0,47 % pour E3g. La période estimée
+peut être un multiple de la période réelle.
+
+### E3i — graines 295 à 299
+
+Le lecteur compact évalue trois candidats sur une FFT de 256 points.
+Il choisit le pic proche du candidat dont les multiples cumulent la
+plus forte puissance au-dessus du seuil. Version complète à 512 points.
+
+| H2 et H3 avec fondamentale | Bruit 0,1 | Bruit 0,4 | CPU par note |
+|---|---:|---:|---:|
+| E3g | 76,88 ± 3,06 % | 75,08 ± 3,83 % | 2,09 µs |
+| Autocorrélation | 83,28 ± 3,97 % | 78,28 ± 3,10 % | 1,24 µs |
+| Compact | 98,59 ± 0,71 % | 93,52 ± 2,60 % | 1,59 µs |
+| Complet | 99,84 ± 0,35 % | 95,63 ± 2,43 % | 2,56 µs |
+
+Le gain minimal du compact à faible bruit est de 18,75 points face à
+E3g. Sur sons purs, pertes moyennes de 0,78 et 0,94 point. Les critères
+sont atteints sur ces essais. Sans fondamentale, le compact tombe à
+75,31 % à faible bruit, avec 49,30 % d'erreurs d'octave. Le test
+unitaire à 500 Hz avec H2 dominante donne 468,75 Hz en compact et
+484,375 Hz en complet. Le maximum proche de la fondamentale peut se
+décaler malgré une bonne lecture du sens.
+
+### E3j — graines 300 à 304
+
+Estimer la fréquence directement par division du pic dominant en
+vérifiant la présence de maxima locaux compatibles. Les deux harmoniques
+peuvent soutenir un candidat même si la fondamentale est absente.
+Le test à 500 Hz donne désormais 500 Hz.
+
+| Destination correcte | Compact E3i | Division E3j |
+|---|---:|---:|
+| Fondamentale + H2 + H3, bruit 0,1 | 98,63 ± 0,98 % | 100 ± 0 % |
+| Fondamentale + H2 + H3, bruit 0,4 | 93,98 ± 1,76 % | 98,01 ± 0,81 % |
+| H2 + H3 seules, bruit 0,1 | 74,26 ± 2,65 % | 71,72 ± 3,38 % |
+| H2 + H3 seules, bruit 0,4 | 74,88 ± 3,85 % | 71,56 ± 3,52 % |
+| Sons purs, bruit 0,4 | 98,24 ± 1,24 % | 96,37 ± 0,85 % |
+
+Avec fondamentale et deux harmoniques à faible bruit, l'erreur absolue
+moyenne passe de 12,91 à 4,42 Hz. Sans fondamentale, elle passe de
+1 165,15 à 456,43 Hz mais la prédiction du déplacement se dégrade.
+Le critère de fréquence est atteint, le gain de dix points échoue.
+Diagnostic exploratoire sur les 640 paires sans fondamentale à bruit
+faible : parmi les 181 paires dont la première estimation est supérieure
+ou égale à la seconde, 155 ont exactement une estimation à 5 % près de
+la fréquence attendue et 26 n'en ont aucune. Ce décompte se reproduit
+avec inferred sur notes(seed, (0, 2, 3), 0.1) en comptant les rapports
+estimation/fréquence dans [0,95, 1,05] pour chaque paire.
+
+### Ressources et suite
+
+Temps CPU moyens en secondes par graine (entraînement puis évaluation
+incluant les répétitions de chronométrage) : E3h 0,961 et 0,342,
+E3i 0,856 et 0,559, E3j 0,857 et 0,449. Temps des lecteurs seuls
+sur lots de 256 notes, après un appel initial, médiane de cinq séries
+de cinq appels divisée par le nombre de notes, puis moyenne sur toutes
+les conditions et graines. En E3j, 1,87 µs par note contre 1,64 pour
+le compact et 2,61 pour le complet. Les mesures dépendent du processeur
+et de la taille de lot. Aucune mesure de consommation électrique.
+
+102 tests locaux réussis. E3h, E3i et E3j reproduits hors chronométrage. E3k : tester une décision commune aux deux
+notes en conservant plusieurs hypothèses de hauteur. Contrôler le risque
+d'exploiter l'écart borné en évaluant aussi des sauts de plus d'une
+octave et des changements de timbre entre notes. Conserver un jeu final
+indépendant. Aucune validation sur parole ou musique enregistrée.
