@@ -764,3 +764,75 @@ seconde source indépendante contre les erreurs persistantes. Faire
 varier la corrélation des erreurs, et inclure des dictionnaires avec
 synonymes pour mesurer le coût d'une bijection supposée à tort. Conserver
 une géométrie indépendante avant validation générale.
+
+## 15 décembre 2026 — E2l, sources et synonymes
+
+Code 8c87ceb7a8feefb75b03945c35bf3ed9bf21891d. [Rapport par graine](../reports/e2l.json).
+Python 3.12.16, PyTorch 2.15.0+cpu, AMD EPYC 9V74 virtualisé, un fil.
+Graines 210 à 214, monde mixte E1d figé, 896 paramètres, 500 pas.
+Les 2016 codes restent distincts. Temps CPU moyen de 1,109 s pour
+l'apprentissage, 0,088 s pour les sources et 0,046 s pour les familles
+de dictionnaires hors préparation commune. Les modules d'inférence
+sont explicites et ne rajoutent pas de poids appris. Moyennes sur cinq
+graines, écarts-types échantillonnaux. Protocole dans RESEARCH.md.
+
+### Des sources qui se trompent ensemble
+
+6144 épisodes par graine. Chaque consultation montre les trois autres
+verbes. Chaque source propose la direction la moins observée, avec tirage
+partagé en cas d'égalité. A est réinterrogée sur de nouvelles scènes ou
+comparée à B. C arbitre si A et B divergent. Sans majorité, abstention.
+Le nombre de consultations est simulé, toutes les réponses étant précalculées.
+
+| Stratégie | Corrélation A/B | Réponses % | Erreurs sur tous les essais % | Erreurs parmi les réponses % |
+|---|---:|---:|---:|---:|
+| A seule | — | 100 | 20,28 ± 0,55 | 20,28 |
+| A répétée | — | 99,96 | 20,26 ± 0,51 | 20,27 |
+| Accord A et B | 0 | 68,01 | 4,27 ± 0,09 | 6,29 |
+| Arbitrage C | 0 | 99,98 | 10,59 ± 0,47 | 10,59 |
+| Accord A et B | 0,5 | 84,21 | 12,41 ± 0,23 | 14,73 |
+| Arbitrage C | 0,5 | 99,98 | 15,45 ± 0,11 | 15,46 |
+| Accord A et B | 1 | 99,97 | 20,26 ± 0,52 | 20,27 |
+| Arbitrage C | 1 | 99,98 | 20,26 ± 0,52 | 20,27 |
+
+Critères atteints à corrélation nulle sur chaque graine. Avec lecture
+parfaite des mouvements et sources indépendantes, P(deux erreurs) = 0,04,
+P(accord) = 0,68 et P(majorité erronée) = 0,104. Les mesures suivent
+ces prédictions. Le gain tient à l'indépendance imposée aux simulations.
+Si A et B reproduisent la même erreur, le système ne sollicite presque
+jamais C malgré son indépendance. Les erreurs sont des substitutions
+construites, pas des observations de sources humaines.
+
+### Si deux verbes désignent la même direction
+
+768 épisodes bijectifs et 4608 épisodes avec synonymes par graine.
+Le score de Brier diminue quand les probabilités attribuées aux bonnes
+directions s'améliorent. Les précisions avant vérification incluent toutes
+les décisions, avec partage des égalités.
+
+| Hypothèse | Bijections, direction % | Synonymes, direction % | Brier sur synonymes |
+|---|---:|---:|---:|
+| Bijection imposée | 99,97 | 25,01 ± 0,01 | 1,210 |
+| Une paire synonyme imposée | 0,01 | 41,66 ± 0,01 | 0,585 |
+| Mélange des familles | 99,97 | 25,01 ± 0,01 | 0,864 |
+| Mélange puis contrôle direct | 99,97 | 99,98 ± 0,05 | 0,005 |
+| Observation directe seule | 99,97 | 99,98 ± 0,05 | — |
+
+Les critères initiaux sont atteints mais le gain de précision après
+vérification s'explique entièrement par le contrôle direct. Le mélange
+réduit le Brier sans changer la précision moyenne sur les synonymes.
+Le seuil de 80 % déclenche une requête dans 100 % des épisodes des deux
+familles. La démonstration du mot cible seule reproduit chaque décision
+avec une observation au lieu de quatre, et 98,98 % d'états futurs corrects
+sur les synonymes. Les démonstrations directes sont ici sans corruption.
+Le système ne découvre pas de synonymes en langage naturel.
+
+### Reprise
+
+73 tests locaux réussis. Les résultats initiaux ont été reproduits à
+l'identique hors temps après ajout du témoin direct. E2m : comparer à
+budget égal des contrôles aléatoires de C même en cas d'accord, et une
+politique qui choisit entre sources selon leur fiabilité estimée sur un
+ensemble séparé. Pour le langage, introduire des démonstrations directes
+bruitées et comparer à une observation directe unique. Réserver une autre
+géométrie avant validation indépendante.

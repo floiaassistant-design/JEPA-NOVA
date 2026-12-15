@@ -483,3 +483,42 @@ confiance (≥ 80 %, rapportées à tous les épisodes) qu'avec trois, pour
 chaque graine. Contrôle : répéter systématiquement la même substitution
 du premier verbe par la direction demandée. Ce sont des requêtes simulées,
 pas une évaluation d'interaction avec des personnes.
+
+## E2l — protocole avant essais, 15 décembre 2026
+
+Monde E1d mixte figé, 500 pas, graines 210 à 214, séparation par écart.
+Chaque source simulée conserve son dictionnaire pendant un épisode.
+A et B substituent la direction du mot demandé à celle du premier mot
+démontré avec probabilité marginale 20 %. B copie l'indicateur d'erreur
+de A avec probabilité ρ, sinon le retire indépendamment (ρ = 0, 0,5, 1).
+C est indépendant à 20 %. Chaque source montre les trois autres verbes
+sur de nouvelles scènes tirées avec remise. Comparer A seul, seconde
+consultation de A, consultation de B et arbitrage de C seulement si les
+directions proposées par A et B divergent. Une absence de majorité entraîne
+l'abstention. Critère sur chaque graine : à ρ nul, B réduit de moitié
+les erreurs acceptées par épisode face à A répété. L'arbitrage doit
+alors augmenter la couverture tout en restant sous le taux d'erreurs
+par épisode de A répété. Rapporter aussi les erreurs parmi les réponses,
+les requêtes et le cas corrélé. Vérification analytique sur votes parfaits.
+
+Synonymes : énumérer les 24 bijections et les 144 dictionnaires ayant
+exactement une paire synonyme et trois directions distinctes. Sur chaque
+famille, tester les quatre mots à tour de rôle, 8 tirages par cas. Un
+exemple par autre mot. Comparer bijection imposée, famille connue et
+mélange des deux familles (masse a priori égale par famille, uniforme
+en son sein). Vraisemblances E2k. Si confiance sous 80 %, demander
+une démonstration du mot cible sur une scène d'apprentissage et mettre
+à jour le mélange avant test sur les scènes réservées. Critère par graine :
+sur les synonymes, le mélange réduit le Brier face à la bijection imposée
+et la vérification ciblée dépasse 90 % de directions correctes. Contrôler
+le coût sur les vraies bijections. Aucune validation sur langue naturelle.
+
+### E2l bis — coût du contrôle direct
+
+Le seuil initial déclenche une requête dans tous les cas simulés. Ajouter
+au même protocole un témoin qui voit seulement la même démonstration du
+mot demandé et choisit la direction de distance latente minimale. Comparer
+les directions et l'état futur, puis mettre en évidence les changements
+de décision. Hypothèse : moins de 0,5 point d'écart moyen de direction.
+Le témoin reçoit une seule observation au lieu de quatre. Même données,
+analyse descriptive ajoutée après lecture des résultats.

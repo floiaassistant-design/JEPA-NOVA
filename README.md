@@ -116,3 +116,12 @@ sépare les effets des exemples avec repères et du masquage des incises.
 Les quatre pseudo-verbes sont des identifiants. Le modèle reçoit la règle
 selon laquelle chacun correspond à une direction différente. Une erreur
 systématique compatible avec cette règle peut rester indétectable.
+
+## E2l — sources corrélées et synonymes
+
+`python sources.py > results-e2l.json` compare des sources simulées qui
+partagent plus ou moins leurs erreurs et teste les dictionnaires avec
+deux mots pour une direction. [Mesures E2l](reports/e2l.json).
+Une démonstration directe du mot cible suffit à reproduire les décisions
+du système de vérification sur cette grille. Voir le journal pour les
+taux d'abstention et les limites.

@@ -1,0 +1,867 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "runs": [
+    {
+      "seed": 210,
+      "steps": 500,
+      "world_cpu": 1.2141899019999998,
+      "source_cpu": 0.1666189100000004,
+      "synonym_cpu": 0.04548964700000013,
+      "source_episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "sources": {
+        "0.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.20182291666666666,
+            "risk": 0.20182291666666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.20182291666666666,
+            "risk": 0.20182291666666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.68310546875,
+            "errors": 0.042643229166666664,
+            "risk": 0.06242554205384799,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.10270182291666667,
+            "risk": 0.10270182291666667,
+            "sources": 2.31689453125
+          }
+        },
+        "0.5": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.20182291666666666,
+            "risk": 0.20182291666666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.20182291666666666,
+            "risk": 0.20182291666666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.845703125,
+            "errors": 0.12434895833333333,
+            "risk": 0.147036181678214,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.15413411458333334,
+            "risk": 0.15413411458333334,
+            "sources": 2.154296875
+          }
+        },
+        "1.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.20182291666666666,
+            "risk": 0.20182291666666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.20182291666666666,
+            "risk": 0.20182291666666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 1.0,
+            "errors": 0.20182291666666666,
+            "risk": 0.20182291666666666,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.20182291666666666,
+            "risk": 0.20182291666666666,
+            "sources": 2.0
+          }
+        }
+      },
+      "bijective": {
+        "episodes": 768,
+        "requested": 1.0,
+        "direct": {
+          "direction": 1.0,
+          "state": 0.96240234375,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 1.0,
+          "state": 0.96240234375,
+          "confidence": 0.9694006268953393,
+          "abstain": 0.0,
+          "bits": 0.2458876947593334,
+          "brier": 0.0012484288458643328
+        },
+        "alias_only": {
+          "direction": 0.0,
+          "state": 0.00016276041666666666,
+          "confidence": 0.3236026111791105,
+          "abstain": 1.0,
+          "bits": 1.7290183047807863,
+          "brier": 1.2566237995432632
+        },
+        "mixture": {
+          "direction": 1.0,
+          "state": 0.96240234375,
+          "confidence": 0.6475463412999025,
+          "abstain": 1.0,
+          "bits": 1.4948661440448021,
+          "brier": 0.16563144204144625
+        },
+        "checked": {
+          "direction": 1.0,
+          "state": 0.96240234375,
+          "confidence": 0.9944200627791028,
+          "abstain": 0.0,
+          "bits": 0.05864045502133338,
+          "brier": 4.151426585220297e-05
+        }
+      },
+      "synonyms": {
+        "episodes": 4608,
+        "requested": 1.0,
+        "direct": {
+          "direction": 1.0,
+          "state": 0.96240234375,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 0.25,
+          "state": 0.24072265625,
+          "confidence": 0.73089360120404,
+          "abstain": 0.5,
+          "bits": 0.6792112682416792,
+          "brier": 1.209947159024574
+        },
+        "alias_only": {
+          "direction": 0.4166666666666667,
+          "state": 0.4010959201388889,
+          "confidence": 0.3998137833079153,
+          "abstain": 1.0,
+          "bits": 1.5026642904168679,
+          "brier": 0.5850727607866504
+        },
+        "mixture": {
+          "direction": 0.25,
+          "state": 0.24072265625,
+          "confidence": 0.5626275905041151,
+          "abstain": 1.0,
+          "bits": 1.378252954807273,
+          "brier": 0.8638909683387899
+        },
+        "checked": {
+          "direction": 1.0,
+          "state": 0.96240234375,
+          "confidence": 0.9584897376048195,
+          "abstain": 0.0,
+          "bits": 0.2730090070153462,
+          "brier": 0.004179511272671663
+        }
+      }
+    },
+    {
+      "seed": 211,
+      "steps": 500,
+      "world_cpu": 1.0765026360000007,
+      "source_cpu": 0.0706679329999993,
+      "synonym_cpu": 0.045622053999999856,
+      "source_episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "sources": {
+        "0.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.21110026041666666,
+            "risk": 0.21110026041666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 0.9982096354166666,
+            "errors": 0.2099609375,
+            "risk": 0.21033751834338824,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.68359375,
+            "errors": 0.0439453125,
+            "risk": 0.06428571428571428,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 0.9990234375,
+            "errors": 0.09977213541666667,
+            "risk": 0.09986966438579342,
+            "sources": 2.31640625
+          }
+        },
+        "0.5": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.21110026041666666,
+            "risk": 0.21110026041666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 0.9982096354166666,
+            "errors": 0.2099609375,
+            "risk": 0.21033751834338824,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.8391927083333334,
+            "errors": 0.12727864583333334,
+            "risk": 0.15166795965865013,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 0.9990234375,
+            "errors": 0.15299479166666666,
+            "risk": 0.1531443466927338,
+            "sources": 2.1608072916666665
+          }
+        },
+        "1.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.21110026041666666,
+            "risk": 0.21110026041666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 0.9982096354166666,
+            "errors": 0.2099609375,
+            "risk": 0.21033751834338824,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.9983723958333334,
+            "errors": 0.21012369791666666,
+            "risk": 0.21046625366807956,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 0.9991861979166666,
+            "errors": 0.21028645833333334,
+            "risk": 0.21045772927186837,
+            "sources": 2.0016276041666665
+          }
+        }
+      },
+      "bijective": {
+        "episodes": 768,
+        "requested": 1.0,
+        "direct": {
+          "direction": 0.9986979166666666,
+          "state": 0.9913736979166666,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 0.9986979166666666,
+          "state": 0.9914042154947916,
+          "confidence": 0.9694006268953393,
+          "abstain": 0.0,
+          "bits": 0.2458876947593334,
+          "brier": 0.0037463476892509264
+        },
+        "alias_only": {
+          "direction": 0.00043402777777777775,
+          "state": 0.00042385525173611107,
+          "confidence": 0.3236026111791105,
+          "abstain": 1.0,
+          "bits": 1.7290183047807863,
+          "brier": 1.2558571056768144
+        },
+        "mixture": {
+          "direction": 0.9986979166666666,
+          "state": 0.9914042154947916,
+          "confidence": 0.6475463412999025,
+          "abstain": 1.0,
+          "bits": 1.4948661440448021,
+          "brier": 0.1670118112820709
+        },
+        "checked": {
+          "direction": 0.9986979166666666,
+          "state": 0.9913736979166666,
+          "confidence": 0.9942474200159168,
+          "abstain": 0.0,
+          "bits": 0.059665108469447614,
+          "brier": 0.0023422329397653602
+        }
+      },
+      "synonyms": {
+        "episodes": 4608,
+        "requested": 1.0,
+        "direct": {
+          "direction": 0.9989149305555556,
+          "state": 0.9915907118055556,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 0.25028935185185186,
+          "state": 0.24845978065773297,
+          "confidence": 0.7308588367086644,
+          "abstain": 0.5,
+          "bits": 0.6793197706974538,
+          "brier": 1.2093621228001419
+        },
+        "alias_only": {
+          "direction": 0.41637731481481477,
+          "state": 0.41332831206145104,
+          "confidence": 0.3997820938644612,
+          "abstain": 1.0,
+          "bits": 1.5027453658803134,
+          "brier": 0.585562239017016
+        },
+        "mixture": {
+          "direction": 0.25028935185185186,
+          "state": 0.24845978065773297,
+          "confidence": 0.5625955623849431,
+          "abstain": 1.0,
+          "bits": 1.3783368069649478,
+          "brier": 0.8636661899460402
+        },
+        "checked": {
+          "direction": 0.9989149305555556,
+          "state": 0.9915907118055556,
+          "confidence": 0.9582699263573387,
+          "abstain": 0.0008680555555555555,
+          "bits": 0.27381641649391864,
+          "brier": 0.005859248065657354
+        }
+      }
+    },
+    {
+      "seed": 212,
+      "steps": 500,
+      "world_cpu": 1.104153985,
+      "source_cpu": 0.06541589400000003,
+      "synonym_cpu": 0.044883925999999796,
+      "source_episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "sources": {
+        "0.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.20475260416666666,
+            "risk": 0.20475260416666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.20475260416666666,
+            "risk": 0.20475260416666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.6692708333333334,
+            "errors": 0.043131510416666664,
+            "risk": 0.06444552529182879,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.10725911458333333,
+            "risk": 0.10725911458333333,
+            "sources": 2.3307291666666665
+          }
+        },
+        "0.5": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.20475260416666666,
+            "risk": 0.20475260416666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.20475260416666666,
+            "risk": 0.20475260416666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.8333333333333334,
+            "errors": 0.1240234375,
+            "risk": 0.148828125,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.15576171875,
+            "risk": 0.15576171875,
+            "sources": 2.1666666666666665
+          }
+        },
+        "1.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.20475260416666666,
+            "risk": 0.20475260416666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.20475260416666666,
+            "risk": 0.20475260416666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 1.0,
+            "errors": 0.20475260416666666,
+            "risk": 0.20475260416666666,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.20475260416666666,
+            "risk": 0.20475260416666666,
+            "sources": 2.0
+          }
+        }
+      },
+      "bijective": {
+        "episodes": 768,
+        "requested": 1.0,
+        "direct": {
+          "direction": 1.0,
+          "state": 1.0,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 1.0,
+          "state": 1.0,
+          "confidence": 0.9694006268953393,
+          "abstain": 0.0,
+          "bits": 0.2458876947593334,
+          "brier": 0.0012484288458643328
+        },
+        "alias_only": {
+          "direction": 0.0,
+          "state": 0.0,
+          "confidence": 0.3236026111791105,
+          "abstain": 1.0,
+          "bits": 1.7290183047807863,
+          "brier": 1.2566237995432632
+        },
+        "mixture": {
+          "direction": 1.0,
+          "state": 1.0,
+          "confidence": 0.6475463412999025,
+          "abstain": 1.0,
+          "bits": 1.4948661440448021,
+          "brier": 0.16563144204144625
+        },
+        "checked": {
+          "direction": 1.0,
+          "state": 1.0,
+          "confidence": 0.9944200627791028,
+          "abstain": 0.0,
+          "bits": 0.05864045502133338,
+          "brier": 4.151426585220297e-05
+        }
+      },
+      "synonyms": {
+        "episodes": 4608,
+        "requested": 1.0,
+        "direct": {
+          "direction": 1.0,
+          "state": 1.0,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 0.25,
+          "state": 0.25,
+          "confidence": 0.73089360120404,
+          "abstain": 0.5,
+          "bits": 0.6792112682416792,
+          "brier": 1.209947159024574
+        },
+        "alias_only": {
+          "direction": 0.4166666666666667,
+          "state": 0.4166666666666667,
+          "confidence": 0.3998137833079153,
+          "abstain": 1.0,
+          "bits": 1.5026642904168679,
+          "brier": 0.5850727607866504
+        },
+        "mixture": {
+          "direction": 0.25,
+          "state": 0.25,
+          "confidence": 0.5626275905041151,
+          "abstain": 1.0,
+          "bits": 1.378252954807273,
+          "brier": 0.8638909683387899
+        },
+        "checked": {
+          "direction": 1.0,
+          "state": 1.0,
+          "confidence": 0.9584897376048195,
+          "abstain": 0.0,
+          "bits": 0.2730090070153462,
+          "brier": 0.004179511272671663
+        }
+      }
+    },
+    {
+      "seed": 213,
+      "steps": 500,
+      "world_cpu": 1.067026503000001,
+      "source_cpu": 0.06710720199999898,
+      "synonym_cpu": 0.04684584600000008,
+      "source_episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "sources": {
+        "0.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.19645182291666666,
+            "risk": 0.19645182291666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.19645182291666666,
+            "risk": 0.19645182291666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.6796875,
+            "errors": 0.04248046875,
+            "risk": 0.0625,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.11149088541666667,
+            "risk": 0.11149088541666667,
+            "sources": 2.3203125
+          }
+        },
+        "0.5": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.19645182291666666,
+            "risk": 0.19645182291666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.19645182291666666,
+            "risk": 0.19645182291666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.8434244791666666,
+            "errors": 0.12093098958333333,
+            "risk": 0.14338093400231572,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.154296875,
+            "risk": 0.154296875,
+            "sources": 2.1565755208333335
+          }
+        },
+        "1.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.19645182291666666,
+            "risk": 0.19645182291666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.19645182291666666,
+            "risk": 0.19645182291666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 1.0,
+            "errors": 0.19645182291666666,
+            "risk": 0.19645182291666666,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.19645182291666666,
+            "risk": 0.19645182291666666,
+            "sources": 2.0
+          }
+        }
+      },
+      "bijective": {
+        "episodes": 768,
+        "requested": 1.0,
+        "direct": {
+          "direction": 1.0,
+          "state": 0.9951171875,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 1.0,
+          "state": 0.9951171875,
+          "confidence": 0.9694006268953393,
+          "abstain": 0.0,
+          "bits": 0.2458876947593334,
+          "brier": 0.0012484288458643328
+        },
+        "alias_only": {
+          "direction": 0.0,
+          "state": 0.0,
+          "confidence": 0.3236026111791105,
+          "abstain": 1.0,
+          "bits": 1.7290183047807863,
+          "brier": 1.2566237995432632
+        },
+        "mixture": {
+          "direction": 1.0,
+          "state": 0.9951171875,
+          "confidence": 0.6475463412999025,
+          "abstain": 1.0,
+          "bits": 1.4948661440448021,
+          "brier": 0.16563144204144625
+        },
+        "checked": {
+          "direction": 1.0,
+          "state": 0.9951171875,
+          "confidence": 0.9944200627791028,
+          "abstain": 0.0,
+          "bits": 0.05864045502133338,
+          "brier": 4.151426585220297e-05
+        }
+      },
+      "synonyms": {
+        "episodes": 4608,
+        "requested": 1.0,
+        "direct": {
+          "direction": 1.0,
+          "state": 0.9951171875,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 0.25,
+          "state": 0.248779296875,
+          "confidence": 0.73089360120404,
+          "abstain": 0.5,
+          "bits": 0.6792112682416792,
+          "brier": 1.209947159024574
+        },
+        "alias_only": {
+          "direction": 0.4166666666666667,
+          "state": 0.4146321614583333,
+          "confidence": 0.3998137833079153,
+          "abstain": 1.0,
+          "bits": 1.5026642904168679,
+          "brier": 0.5850727607866504
+        },
+        "mixture": {
+          "direction": 0.25,
+          "state": 0.248779296875,
+          "confidence": 0.5626275905041151,
+          "abstain": 1.0,
+          "bits": 1.378252954807273,
+          "brier": 0.8638909683387899
+        },
+        "checked": {
+          "direction": 1.0,
+          "state": 0.9951171875,
+          "confidence": 0.9584897376048195,
+          "abstain": 0.0,
+          "bits": 0.2730090070153462,
+          "brier": 0.004179511272671663
+        }
+      }
+    },
+    {
+      "seed": 214,
+      "steps": 500,
+      "world_cpu": 1.0807675959999994,
+      "source_cpu": 0.06794758300000048,
+      "synonym_cpu": 0.04531581800000062,
+      "source_episodes": 6144,
+      "parameters": 896,
+      "distinct": 2016,
+      "sources": {
+        "0.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.19986979166666666,
+            "risk": 0.19986979166666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.19986979166666666,
+            "risk": 0.19986979166666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.6845703125,
+            "errors": 0.04150390625,
+            "risk": 0.06062767475035663,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.1083984375,
+            "risk": 0.1083984375,
+            "sources": 2.3154296875
+          }
+        },
+        "0.5": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.19986979166666666,
+            "risk": 0.19986979166666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.19986979166666666,
+            "risk": 0.19986979166666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 0.8489583333333334,
+            "errors": 0.12369791666666667,
+            "risk": 0.14570552147239263,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.15543619791666666,
+            "risk": 0.15543619791666666,
+            "sources": 2.1510416666666665
+          }
+        },
+        "1.0": {
+          "single": {
+            "coverage": 1.0,
+            "errors": 0.19986979166666666,
+            "risk": 0.19986979166666666,
+            "sources": 1.0
+          },
+          "repeat": {
+            "coverage": 1.0,
+            "errors": 0.19986979166666666,
+            "risk": 0.19986979166666666,
+            "sources": 2.0
+          },
+          "second": {
+            "coverage": 1.0,
+            "errors": 0.19986979166666666,
+            "risk": 0.19986979166666666,
+            "sources": 2.0
+          },
+          "third": {
+            "coverage": 1.0,
+            "errors": 0.19986979166666666,
+            "risk": 0.19986979166666666,
+            "sources": 2.0
+          }
+        }
+      },
+      "bijective": {
+        "episodes": 768,
+        "requested": 1.0,
+        "direct": {
+          "direction": 1.0,
+          "state": 1.0,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 1.0,
+          "state": 1.0,
+          "confidence": 0.9694006268953393,
+          "abstain": 0.0,
+          "bits": 0.2458876947593334,
+          "brier": 0.0012484288458643328
+        },
+        "alias_only": {
+          "direction": 0.0,
+          "state": 0.0,
+          "confidence": 0.3236026111791105,
+          "abstain": 1.0,
+          "bits": 1.7290183047807863,
+          "brier": 1.2566237995432632
+        },
+        "mixture": {
+          "direction": 1.0,
+          "state": 1.0,
+          "confidence": 0.6475463412999025,
+          "abstain": 1.0,
+          "bits": 1.4948661440448021,
+          "brier": 0.16563144204144625
+        },
+        "checked": {
+          "direction": 1.0,
+          "state": 1.0,
+          "confidence": 0.9944200627791028,
+          "abstain": 0.0,
+          "bits": 0.05864045502133338,
+          "brier": 4.151426585220297e-05
+        }
+      },
+      "synonyms": {
+        "episodes": 4608,
+        "requested": 1.0,
+        "direct": {
+          "direction": 1.0,
+          "state": 1.0,
+          "changed": 0.0
+        },
+        "strict": {
+          "direction": 0.25,
+          "state": 0.25,
+          "confidence": 0.73089360120404,
+          "abstain": 0.5,
+          "bits": 0.6792112682416792,
+          "brier": 1.209947159024574
+        },
+        "alias_only": {
+          "direction": 0.4166666666666667,
+          "state": 0.4166666666666667,
+          "confidence": 0.3998137833079153,
+          "abstain": 1.0,
+          "bits": 1.5026642904168679,
+          "brier": 0.5850727607866504
+        },
+        "mixture": {
+          "direction": 0.25,
+          "state": 0.25,
+          "confidence": 0.5626275905041151,
+          "abstain": 1.0,
+          "bits": 1.378252954807273,
+          "brier": 0.8638909683387899
+        },
+        "checked": {
+          "direction": 1.0,
+          "state": 1.0,
+          "confidence": 0.9584897376048195,
+          "abstain": 0.0,
+          "bits": 0.2730090070153462,
+          "brier": 0.004179511272671663
+        }
+      }
+    }
+  ]
+}
