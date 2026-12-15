@@ -83,3 +83,48 @@ identiques après extraction de la boucle commune. Prochaine étape E1 :
 réserver des positions, retirer les transitions qui les touchent de
 l'apprentissage, varier l'apparence et comparer avec un encodeur spatial
 appris sans grille périodique fournie. Garder une validation indépendante.
+
+## 15 décembre 2026 — E1a et E1b
+
+Code 23b4e8f452d0327a39c1f743113d05b785d26003. Même CPU AMD EPYC 9V74, Python 3.12.16,
+PyTorch 2.15.0+cpu, un fil pour E1a. Protocole dans RESEARCH.md.
+[Rapport E1a](../reports/e1a.json) avec moyennes et écarts-types échantillonnaux
+pour cinq graines. 212 trajets appris par graine, 44 réservés. Temps CPU moyen
+de la boucle seule. Les deux intensités deviennent identiques par normalisation,
+donc seule la croix teste ici un changement réel d'apparence.
+
+| Encodeur | Point % | Croix % | Paramètres | s CPU |
+|---|---:|---:|---:|---:|
+| MLP | 3,64 ± 3,45 | 8,18 ± 3,45 | 5712 | 0,377 |
+| Périodique | 72,27 ± 17,56 | 62,27 ± 18,37 | 768 | 0,228 |
+| Lignes et colonnes | 97,73 ± 5,08 | 96,82 ± 4,98 | 768 | 0,246 |
+| Cases mélangées | 3,18 ± 2,59 | 3,18 ± 3,05 | 768 | 0,315 |
+| Pixels directs | 8,18 ± 4,43 | 5,00 ± 3,73 | 8192 | 0,199 |
+
+Le modèle factorisé bat le MLP à chaque graine. Sur point, 60/60 entrées,
+100/100 mouvements internes et 55/60 sorties correctes. Les cinq erreurs
+sont sur la graine 23. Sur croix, 60/60, 99/100 et 54/60. Inverser les
+commandes donne 2,27 % dans les deux cas. Rang effectif moyen 13,12 sur 16.
+Les positions réservées sont présentes dans la galerie de comparaison
+à l'évaluation uniquement. Les lignes et colonnes sont connues et leur
+séparation est imposée. Résultats exploratoires sur une seule grille.
+
+### E1b — limite avec deux objets
+
+[Énumération](../reports/e1b.json) déterministe sans paramètre appris.
+Deux points sur les coins opposés d'un rectangle donnent les mêmes
+marges que les deux autres coins. Sur 2016 scènes équiprobables, 1232
+signatures distinctes limitent la reconnaissance à 61,11 % au mieux.
+Ajouter la somme des coordonnées modulo 8 comme troisième axe distingue
+les 2016 scènes avant compression (environ 3 ms CPU contre 2 ms).
+Ce résultat ne garantit ni conservation après projection ni prédiction.
+
+### Reprise
+
+Le premier lancement E1a a échoué sur la dimension fixe 16 du témoin
+pixels (64 dimensions). Correction par aplatissement des deux premiers axes,
+relance complète, 15 tests locaux réussis et métriques E0b/E0c reproduites
+hors temps. E1c : comparer deux et trois axes après projection à budget
+comparable, pour deux points se déplaçant ensemble, avec scènes et retours
+réservés. Séparer erreurs d'identification et de dynamique. Conserver un
+monde indépendant pour validation avant toute revendication générale.

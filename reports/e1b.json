@@ -1,0 +1,16 @@
+{
+  "axes": {
+    "scenes": 2016,
+    "signatures": 1232,
+    "max_group": 2,
+    "ceiling": 0.6111111111111112,
+    "cpu_seconds": 0.0020206380000000745
+  },
+  "plus_diagonal": {
+    "scenes": 2016,
+    "signatures": 2016,
+    "max_group": 1,
+    "ceiling": 1.0,
+    "cpu_seconds": 0.003197650000000163
+  }
+}
