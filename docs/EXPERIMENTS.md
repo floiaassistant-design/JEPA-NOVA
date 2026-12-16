@@ -4475,3 +4475,47 @@ et les fusions dans le total, comparer à vitesse constante et à
 l'ablation sans apparence. Garder l'attente expérimentale désactivée
 par défaut. Réserver des scènes inédites avant tout entraînement.
 Conserver la piste de localisation audio sur les films train.
+
+### E10a–b — mouvement appris et mémoire de couleur sur pixels
+
+Depuis la racine, `python pixel_memory.py > reports/e10a.json` puis
+`python -c "import json,pixel_memory as p; print(json.dumps(p.run(True), indent=2, allow_nan=False))" > reports/e10b.json`.
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Une exécution par protocole
+sur GitHub Actions. [E10a](../reports/e10a.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49896213748))
+1,49 s CPU et [E10b](../reports/e10b.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49896568078))
+1,51 s, entraînement inclus, installation exclue. Les rapports donnent
+les chemins, temps, résultats par graine et erreurs standards appariées
+conditionnelles au réseau. Ordre des lots dans chaque liste, exact
+puis proche. Les deux réseaux utilisent la même recette E8s à 82
+paramètres. Détection, coût couleur et association restent explicites.
+
+| Identité totale (%) | Réseau | Vitesse | Couleur | Réseau + couleur | Vitesse + couleur |
+|---|---:|---:|---:|---:|---:|
+| E10a stable | 88,83 | 89,60 | 94,21 | 95,56 | 95,70 |
+| E10a identique | 88,83 | 89,60 | 48,26 | 88,10 | 88,70 |
+| E10a échange | 88,83 | 89,60 | 1,64 | 29,28 | 30,96 |
+| E10b stable | 89,40 | 89,88 | 94,04 | 92,37 | 92,99 |
+| E10b identique | 89,40 | 89,88 | 47,77 | 88,49 | 89,68 |
+| E10b échange | 89,40 | 89,88 | 1,89 | 84,34 | 84,90 |
+
+6144 scènes par protocole, réutilisées entre les trois conditions
+de couleur. Fusions comptées comme échecs (252 puis 266), aucune
+autre erreur de détection. E10a passe 3/3 en couleur stable, mais
+l'échange coûte 59,55 points face au réseau seul. E10b passe 2/3.
+Gains stables de 3,13, 2,95 et 2,83 points. Sur 12002, pertes de
+1,25 point en identique et 5,54 en échange. Lots distincts entre
+protocoles, pas de comparaison appariée de la borne entre eux.
+
+La vitesse avec couleur reste légèrement devant le réseau avec
+couleur. Aucune supériorité neuronale démontrée ni apprentissage
+joint. Deux points sur fond simple, intensité de marquage fournie,
+couleurs synthétiques très informatives. Pas de vidéo réelle.
+
+### Reprise E10c
+
+Comparer sur les mêmes nouvelles scènes la version bornée, la
+version brute et la vitesse avec couleur. Introduire des trajectoires
+non rectilignes pour tester l'apport du mouvement appris avec un
+historique plus long. Garder des contrôles de couleur trompeuse,
+un témoin d'accélération et les fusions au dénominateur. Maintenir
+l'attente désactivée et la piste de localisation audio sur train.
