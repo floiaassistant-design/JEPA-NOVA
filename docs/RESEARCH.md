@@ -2797,3 +2797,20 @@ même pénalité de variation de vitesse passée pour tous (somme des
 carrés des différences de déplacements successifs), plus erreur
 quadratique finale des deux pistes et coût couleur E10a ou E10b.
 Fusions et erreurs de détection valent zéro. Crédit partagé à 1e−5.
+
+### E10d — apprendre le classement des chemins
+
+E10c échoue sur les trois graines. Sur tests réservés +20000,
+comparer deux réseaux identiques initialisés à l'identique sur
+les mêmes 4096 croisements train (graines 12201–12203), arrondis,
+hors fusions, sans couleur au train. Même Adam et mêmes tirages.
+L'un ajuste le déplacement de la cible vraie comme E10c. L'autre
+minimise l'entropie croisée sur les huit chemins (logits opposés
+aux coûts de mouvement avec pénalité passée). Entraînement supervisé
+avec ordre canonique des pistes, toutes les permutations sont
+énumérées et scorées par le même réseau sans indice de rang.
+Test sur pixels avec ordre des maxima. Seule la comparaison interne
+isole la perte. Critère par graine en couleur stable bornée sans
+choc, gagner au moins un point sur le réseau de régression et
+au moins égaler la vitesse constante. Contrôles de couleur et
+choc identiques à E10c. Ne pas modifier le poids couleur.

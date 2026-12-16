@@ -1,6 +1,6 @@
 import json
 import unittest
-from curved_memory import run
+from ranked_memory import run
 
 
 class Measure(unittest.TestCase):

@@ -25,3 +25,14 @@ class CurvedTests(unittest.TestCase):
         x, y, z = render(32, 99, True, 'swap')
         for left, right in ((a, x), (b, y), (c, z)):
             self.assertTrue(torch.equal(left[:, :3], right[:, :3]))
+
+    def test_four_frame_inference(self):
+        from curved_memory import infer
+        from torch import nn
+        frames, rgb, _ = render(16, 110, False, 'stable')
+        net = nn.Sequential(nn.Linear(4, 16), nn.Tanh(), nn.Linear(16, 2))
+        idx, _, costs, cue = infer((net, {}), frames, rgb)
+        self.assertEqual(list(costs['net'].shape), [16, 8])
+        self.assertEqual(cue.shape, costs['net'].shape)
+        self.assertTrue(torch.isfinite(costs['net']).all())
+        self.assertEqual(idx.shape[1], 4)
