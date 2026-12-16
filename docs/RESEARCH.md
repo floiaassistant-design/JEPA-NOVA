@@ -2413,3 +2413,45 @@ E8t passe en coordonnées sur la loi rectiligne, E8r échoue
 à améliorer l'audio. Aucune validation d'une JEPA conjointe
 ou d'un suivi sur vidéo réelle. Détails et suite E8u dans
 EXPERIMENTS.md.
+
+### E8u — accélération et incertitude, avant mesure
+
+Graines 10301–10303, trajectoires 2D p(t)=c+vt+at²/2,
+v uniforme [-2,2], a uniforme [-0,4 ; 0,4] par axe, bruit
+gaussien 0,03 indépendant. Trois observations t=-3,-2,-1,
+croisement masqué à 0, prévision à +1. 4096 scènes train à
+centres indépendants, 1024 tests à centre partagé (+10000).
+Ajuster sans biais un déplacement depuis la dernière différence
+seule (4 coefficients), puis les deux dernières (8 coefficients).
+Comparer à persistance, vitesse constante et accélération constante.
+Critère par graine en coordonnées, RMSE euclidienne du modèle à
+trois observations au moins 30 % sous vitesse et modèle à deux
+observations, au plus 105 % de la règle accélérée, identité
+finale >=90 %. Mesurer aussi des chocs indépendants uniformes
+[-1,1] par axe après le croisement sur les mêmes préfixes.
+
+Incertitude descriptive sur le modèle à trois observations.
+Calibrer un rayon de prévision de position à 90 % sur 2048 autres
+croisements (+20000), choc Bernoulli 1/2, rang ceil(0,9(n+1))
+des distances à la cible. Sur les mêmes données de calibration,
+choisir la température minimisant le Brier parmi 0,0625, 0,125,
+0,25, 0,5, 1, 2, 4 sur distances carrées négatives. Comparer à
+0,25 et à la prévision uniforme. Rapporter séparément couverture,
+confiance et Brier avec et sans choc et sur paires à étiquettes
+opposées. Une calibration marginale ne garantit pas la couverture
+par sous-groupe. En pixels (48×48, deux pixels/unité), quantifier
+séparément les fusions et erreurs d'association à historique
+fourni. Pas de détecteur appris.
+
+### E8v — amplitude du changement sonore, avant mesure
+
+Même protocole, six films train, décodage, cinq plis par date,
+modèles et critères qu'E8r. Seule la cible change. Prédire les
+valeurs absolues des variations des cinq log-énergies à +100 ms
+par rapport aux 100 ms courantes. Contrairement à la différence
+signée d'E8b, la phase de hausse ou de baisse est ignorée.
+MSE standardisée train, gain relatif moyen par film >=2 % et
+>=4 victoires sur 6 contre audio et chacun des retards 250, 500,
+1000 ms, gain moyen positif face au mouvement global.
+Déterministe, un fil CPU. Pas de nouveaux films. Exécuter E8v
+en premier. SHA-256 et limites de téléchargement E8r inchangés.
