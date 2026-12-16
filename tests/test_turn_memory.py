@@ -33,3 +33,11 @@ class TurnTests(unittest.TestCase):
         torch.testing.assert_close(angle[:, 0], -angle[:, 1])
         torch.testing.assert_close(angle.abs(), torch.full_like(angle, math.radians(25)))
         torch.testing.assert_close(a[:, :, 1]-a[:, :, 0], b[:, :, 1]-b[:, :, 0])
+
+    def test_soft_angle(self):
+        from soft_turn import soft_angle
+        x = torch.tensor([[2., 0., 1., .3], [2., 0., 1., -.3], [0., 0., 1., 0.]])
+        result = soft_angle(x, .125)
+        torch.testing.assert_close(result[0], -result[1])
+        self.assertEqual(result[2].item(), 0.)
+        self.assertLess(soft_angle(x, .5)[0].item(), result[0].item())

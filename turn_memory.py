@@ -36,17 +36,21 @@ def turning(n, seed, degrees=None):
     return xy+.03*torch.randn(xy.shape, generator=g), angle
 
 
-def angle_of(x, step, threshold):
+def angle_stats(x, step):
     d, e = x.split(2, dim=-1)
     a, b = [v.norm(dim=-1, keepdim=True) for v in (d, e)]
     det = d[..., :1]*e[..., 1:]-d[..., 1:]*e[..., :1]
     raw = torch.atan2(det, (d*e).sum(-1, keepdim=True))
-    valid = (a*b > 0)
+    u, v = 1/a.clamp_min(1e-6), 1/b.clamp_min(1e-6)
+    var = 2*(.03**2+step**2/12)*(u*u+v*v+u*v)
+    return torch.where(a*b > 0, raw, 0.), var
+
+
+def angle_of(x, step, threshold):
+    raw, var = angle_stats(x, step)
     if threshold:
-        u, v = 1/a.clamp_min(1e-6), 1/b.clamp_min(1e-6)
-        var = 2*(.03**2+step**2/12)*(u*u+v*v+u*v)
-        valid &= raw.abs() > (2*var.sqrt()).clamp_min(math.pi/24)
-    return torch.where(valid, raw.clamp(-math.pi/4, math.pi/4), 0.)
+        raw = torch.where(raw.abs() > (2*var.sqrt()).clamp_min(math.pi/24), raw, 0.)
+    return raw.clamp(-math.pi/4, math.pi/4)
 
 
 def forecast(x, k, angle):

@@ -1,6 +1,6 @@
 import json
 import unittest
-from turn_memory import run
+from soft_turn import run
 
 
 class Measure(unittest.TestCase):

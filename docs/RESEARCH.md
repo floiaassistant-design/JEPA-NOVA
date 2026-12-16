@@ -2999,3 +2999,21 @@ en ligne droite et une RMSE en virage au plus 110 % de E10n.
 Grille 48 secondaire. Rapporter taux de rotation activée sur vrais
 préfixes et coût E10h. Les associations utilisent les huit chemins
 E10c avec la même pénalité de changement de vitesse pour tous.
+
+### E10p — pondération continue de la rotation
+
+Après l'échec du seuil E10o en ligne droite, utiliser une loi
+approchée à deux composantes. Probabilité a priori 1/3 de ligne
+droite, sinon angle gaussien centré de variance T égale à la
+moyenne des carrés de 15 et 35 degrés en radians. Si V est la
+variance E10o et z l'angle brut, le log du rapport des probabilités
+virage/droite vaut log(2) + log(V/(V+T))/2 + z²T/(2V(V+T)).
+Multiplier z par la probabilité de virage et T/(V+T), puis borner
+à ±45°. Approximation de bruit gaussien, pas de prétention à une
+calibration sur des images réelles.
+
+Nouvelles graines 12901–12903, +20000 pour le test, mêmes effectifs,
+grilles et modèles E10n. À 192, exiger par graine une RMSE en
+ligne droite au moins 5 % sous E10o et à 25 degrés au plus 105 %
+de E10n. Stress de virages faibles à 10 degrés inédit sans réglage.
+Les temps CPU mesurent séparément les prédicteurs comme dans E10h.
