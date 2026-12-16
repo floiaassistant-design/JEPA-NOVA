@@ -2761,3 +2761,17 @@ couleur. Contrôles appariés sans réentraînement, couleurs latentes
 identiques ou échangées au dernier instant. Égalités partagées,
 fusions et erreurs de détection valent zéro. L'association utilise
 les trois images, pas de prévision de couleur future.
+
+### E10b — borner l'influence de la couleur
+
+Après E10a, tester sur les scènes réservées si la couleur peut
+départager les chemins géométriquement proches sans imposer un
+changement d'identité à grande marge. Même entraînement déterministe
+et mêmes graines, tests exacts +30000 et proches +40000. Pour
+chaque scène ramener le coût couleur minimum à zéro et diviser
+par le maximum de 1 et de son étendue. L'écart maximal ajouté
+est donc une unité quadratique de mouvement. Même borne pour
+vitesse et réseau. Par graine, gain d'identité totale du réseau
+borné sur réseau seul d'au moins deux points en couleur stable,
+perte au plus cinq points si échange et au plus un si identique.
+Aucun balayage de seuil. Le coût reste heuristique.

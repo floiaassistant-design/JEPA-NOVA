@@ -28,3 +28,12 @@ class PixelMemoryTests(unittest.TestCase):
         row = evaluate(Motion(), frames, rgb, idx)
         self.assertEqual(row['detection_errors']+row['fused_pixels'], 32)
         self.assertEqual(row['scores']['fused']['total'], 0.)
+
+    def test_bounded_cue(self):
+        from pixel_memory import bound
+        cost = torch.tensor([[2., 4., 6., 8.], [1., 1., 1., 1.]])
+        scaled = bound(cost)
+        self.assertTrue(torch.isfinite(scaled).all())
+        self.assertEqual(scaled.max().item(), 1.)
+        torch.testing.assert_close(scaled[1], torch.zeros(4))
+        torch.testing.assert_close(scaled, bound(cost+5))
