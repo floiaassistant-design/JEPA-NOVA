@@ -678,3 +678,12 @@ linéaire atteint le même taux moyen sur E10g. Voir le [journal](docs/EXPERIMEN
 Sur freinage synthétique, quatre coefficients avec normes des
 déplacements améliorent l'interpolation face au réseau corrigé.
 Le gain diminue en extrapolation. Coûts et limites dans le [journal](docs/EXPERIMENTS.md).
+
+### E10k à E10m — freinage individuel
+
+- `python individual_drag.py` reproduit [E10k–l](reports/e10kl.json).
+- `python cross_speed.py` reproduit [E10m](reports/e10m.json).
+
+L'estimation stabilisée améliore la mesure du freinage à 192 pixels.
+La correction physique et le modèle à six coefficients ne passent
+pas tous leurs seuils. Voir le [journal](docs/EXPERIMENTS.md).
