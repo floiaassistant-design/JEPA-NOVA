@@ -3575,3 +3575,139 @@ donc sensibles au ridge. Le test connu conserve toutes les trajectoires,
 seules les nuisances changent. La vitesse 2 active des décalages jamais
 associés au signal en apprentissage. Aucune généralisation réelle établie.
 Hypothèse suivante, tester l'amplitude et le centrage des corrélations.
+
+### E8g — centrage et amplitude, succès limité aux vitesses connues
+
+[Mesures](../reports/e8g.json) · [exécution E8g/h](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49811704276).
+276 tests, E8g et E8h réussis techniquement avant l'arrêt réseau E8c
+décrit ci-dessous. Python 3.11.18, PyTorch 2.7.1+cpu, un fil,
+17,171 s CPU cumulées E8g. Même protocole que E8f avec nouveaux
+tirages. Les moyennes comparent uniquement les modèles d'un même essai.
+
+| MSE | Connues | Vitesse 2 | Mélange | 1,1 |
+|---|---:|---:|---:|---:|
+| audio | 0.87858 | 0.51138 | 0.99663 | 1.27071 |
+| geometry | 0.15634 | 0.10298 | 0.12304 | 0.12811 |
+| mlp | 0.79401 | 0.43570 | 0.81831 | 0.93293 |
+| dual | 0.26973 | 0.76700 | 0.23764 | 0.25379 |
+| odd | 0.59970 | 0.66926 | 0.71398 | 0.99124 |
+| static_1 | 0.80757 | 0.44024 | 0.83504 | 0.95799 |
+| corr | 0.72763 | 0.51644 | 0.81685 | 1.03891 |
+| no_corr | 0.87722 | 0.51019 | 0.99574 | 1.27457 |
+| raw_sum | 0.67676 | 0.51504 | 0.75665 | 0.97149 |
+| centered_mean | 0.28191 | 1.02005 | 0.30867 | 0.44366 |
+| centered_sum | 0.19617 | 1.66105 | 0.15354 | 0.17197 |
+
+| Graine | Centré ×48 | Dual | Rang | Actives |
+|---|---:|---:|---:|---:|
+| 9401 | 0.15764 | 0.19781 | 3.316 | 16 |
+| 9402 | 0.26142 | 0.35070 | 2.955 | 16 |
+| 9403 | 0.16945 | 0.26068 | 3.108 | 16 |
+
+Critère passé 3/3. Le centrage seul produit le plus gros gain,
+le facteur 48 seul aide peu. Ensemble, baisse de 27,3 % face à dual
+(rapport des moyennes). MSE direction 0,1335 contre 0,2498,
+intensité 0,5026 contre 0,5038. Les 685 paramètres coûtent ici
+1,010 s CPU d'entraînement moyen contre 0,293 s pour dual (1523).
+La translation d'une case donne une erreur inférieure à 5e-15.
+À vitesse 2 l'erreur augmente fortement, surtout sur intensité et
+interaction. Ne pas adopter ce modèle pour une vitesse inconnue.
+Rang effectif proche de 3 malgré 16 coordonnées actives.
+
+### E8h — prévision causale sur quatre vidéos réelles
+
+[Résultats et empreintes](../reports/e8h.json), même exécution.
+1242 prédictions, FFmpeg 8.0.1, 0.077 s CPU Python
+incluant la préparation mais excluant les processus FFmpeg.
+Hashes des fichiers conformes à E1v-c, décodages différents de
+l'ancien environnement. Les témoins utilisent les mêmes pixels.
+
+| Film | Déplacements non nuls | MSE persistance | MSE mouvement | MSE inverse | Gain |
+|---|---:|---:|---:|---:|---:|
+| bikes.mp4 | 13/248 | 0.0044475 | 0.0049197 | 0.0052243 | -10.62 % |
+| carphone_pristine.mp4 | 0/118 | 0.0001798 | 0.0001798 | 0.0001798 | 0.00 % |
+| vtest.avi | 0/598 | 0.0003912 | 0.0003912 | 0.0003912 | 0.00 % |
+| cockatoo.mp4 | 27/278 | 0.0035563 | 0.0037336 | 0.0050573 | -4.99 % |
+
+Échec, gain moyen −3,90 %, zéro victoire. Seules 40 prévisions
+changent. Le déplacement global entier est souvent nul à cette
+résolution. Il bat l'inversion sur deux films mais y dégrade
+la persistance. Ne pas en déduire que le mouvement local est inutile.
+
+### E8c — reprise audiovisuelle réelle, critère rejeté
+
+[Rapport par film et manifeste](../reports/e8c-real.json) ·
+[exécution et 277 tests](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49812091453).
+La page répond à nouveau. Premier essai arrêté au neuvième média
+(2015-10-06-20-10-46-105.mp4, plus de 20 Mo) avant évaluation.
+Même enveloppe totale de 240 Mo répartie entre douze fichiers,
+maximum 60 Mo chacun. Aucun remplacement selon taille ou score.
+Six films train (6960 fenêtres), six films test (6928 fenêtres)
+de dates distinctes hors train, dont deux dates inédites et quatre
+déjà rencontrées dans les expériences historiques. Contrôles de
+doublons SHA-256 passés. Aucun média archivé. Même environnement
+Python et torch, 4.628 s CPU Python hors FFmpeg.
+MSE moyenne par film. Gains relatifs moyens par film de la correction
+visuelle face à chaque témoin, avec victoires sur six.
+
+| Graine | MSE visuelle | vs audio ridge | vs audio neuronal | vs retard 1 s | Dispersion |
+|---|---:|---:|---:|---:|---:|
+| 801 | 0.97537 | -25.74 % (1/6) | -21.84 % (1/6) | 0.52 % (5/6) | 0.01853 |
+| 802 | 1.00551 | -31.35 % (2/6) | -24.06 % (1/6) | 0.48 % (5/6) | 0.01985 |
+| 803 | 0.91037 | -17.82 % (3/6) | -11.15 % (3/6) | 0.06 % (4/6) | 0.01053 |
+
+MSE audio ridge 0,79463, ridge visuel résiduel 0,99536.
+Le faible avantage face au retard reste sous 1 % sur chaque graine.
+Le résidu appris dégrade en moyenne l'audio seul sur chaque graine.
+Trois initialisations sur les mêmes films, pas dix-huit films
+indépendants. Les dates ne garantissent pas des lieux différents.
+Conserver l'audio seul comme référence. Prévoir une validation
+par film sur entraînement pour tester une pondération du résidu
+avec possibilité de poids nul. Ces six films sont désormais utilisés,
+les exclure de toute nouvelle confirmation indépendante.
+
+### E8i — moments, interpolation réussie en synthétique
+
+[Rapport par graine](../reports/e8i.json) · [280 tests et calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49812403382).
+Même environnement E8g. 27,334 s CPU cumulées, 365 paramètres
+visuels plus 80 ridge, 1,812 s CPU d'entraînement moyen pour moment.
+Moins de paramètres ne garantit pas une réduction du temps de calcul.
+
+| MSE | Connues | Vitesse 2 | Mélange | 1,1 |
+|---|---:|---:|---:|---:|
+| audio | 0.85292 | 0.52662 | 0.91061 | 1.07881 |
+| geometry | 0.16936 | 0.14753 | 0.13032 | 0.13034 |
+| mlp | 0.77743 | 0.45826 | 0.78811 | 0.87898 |
+| dual | 0.27600 | 0.51057 | 0.22931 | 0.23328 |
+| odd | 0.58526 | 0.91180 | 0.64030 | 0.81315 |
+| static_1 | 0.78818 | 0.46410 | 0.79807 | 0.88739 |
+| corr | 0.72069 | 0.51271 | 0.75230 | 0.87027 |
+| no_corr | 0.85326 | 0.52480 | 0.90511 | 1.06313 |
+| centered_sum | 0.17716 | 1.45298 | 0.13163 | 0.13211 |
+| moment | 0.16798 | 0.16203 | 0.13177 | 0.13692 |
+| swap | 0.16401 | 0.16212 | 0.12540 | 0.12856 |
+
+| Graine | Connues moment | Vitesse 2 moment | Vitesse 2 centré ×48 | Rang connu |
+|---|---:|---:|---:|---:|
+| 9501 | 0.19516 | 0.14869 | 1.24534 | 2.637 |
+| 9502 | 0.20826 | 0.19210 | 1.46506 | 2.750 |
+| 9503 | 0.10051 | 0.14529 | 1.64856 | 2.364 |
+
+Succès 3/3, 16 actives par graine. Sur vitesse 2, baisse de 88,85 %
+face au modèle centré et de 69,23 % face à audio (rapports des
+moyennes). La géométrie explicite conserve la meilleure moyenne
+sur cette vitesse. Le témoin swap est presque équivalent, ce qui
+interdit d'attribuer le gain au seul ordre des distances. Le milieu
+est préservé. Normalisation, énergie et tête changent aussi par
+rapport à E8g. Le test porte sur un seul point périodique,
+avec géométrie fournie et faible diversité de nuisances.
+Aucune validation sur vidéo de ce modèle. Une exécution par protocole,
+étendue inter-graines descriptive, aucune réplication indépendante.
+
+Suite proposée E8j, dissocier énergie et moments, comparer à un
+encodeur ponctuel gelé, varier la taille de grille et réserver
+une vitesse hors milieu. Sur le réel, tester la pondération
+du résidu E8c par validation interne séparée par film avant
+une nouvelle confirmation. Maintenir le témoin audio et interdire
+la réutilisation des tests E8c comme nouvelle confirmation.
+Workflow standard restauré.

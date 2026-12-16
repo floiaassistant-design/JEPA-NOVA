@@ -598,3 +598,20 @@ directionnelle. Résultat synthétique, voir journal et limites.
 `python spatial_correlation.py` reproduit le [bilan CPU](reports/e8f.json).
 La translation est bien neutralisée mais le critère prédictif échoue
 sur les trois graines. Voir les limites dans docs/EXPERIMENTS.md.
+
+### E8g à E8i et reprise audiovisuelle
+
+Les [protocoles](docs/RESEARCH.md) et le [journal](docs/EXPERIMENTS.md)
+distinguent les expériences synthétiques des vidéos. Depuis la racine
+avec PyTorch CPU, lancer `python centered_correlation.py` pour
+[E8g](reports/e8g.json) et `python displacement_moments.py` pour
+[E8i](reports/e8i.json). Pour [E8h](reports/e8h.json), suivre les
+commandes E1v-c ci-dessus pour obtenir les quatre fichiers et lancer
+`python motion_probe.py "$d"` avec FFmpeg et ffprobe.
+
+[E8c réel](reports/e8c-real.json) a abouti après mutualisation du
+budget de téléchargement. Les commandes E8c ci-dessus refont la
+sélection sur la page en ligne. Pour rejouer exactement le même lot,
+utiliser le champ manifest du rapport et vérifier les empreintes des
+douze sources. La correction visuelle dégrade la prédiction audio en
+moyenne sur chaque graine. Aucune validation d'une JEPA jointe.

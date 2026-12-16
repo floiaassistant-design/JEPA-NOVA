@@ -19,9 +19,11 @@ def data(groups,seed,speeds,scale=1.):
     return out
 
 class Correlation(nn.Module):
-    def __init__(self,correlate=True):
+    def __init__(self,correlate=True, *, center=False, gain=1):
         super().__init__()
         self.correlate=correlate
+        self.center=center
+        self.gain=gain
         self.encoder=nn.Linear(1,4)
         self.hidden=nn.Linear(36,16)
         self.head=nn.Linear(16,5)
@@ -29,7 +31,9 @@ class Correlation(nn.Module):
         z=torch.tanh(self.encoder(x.reshape(-1,3,6,8,1)))
         pooled=z.mean((1,2,3))
         if self.correlate:
-            c=torch.stack([(z[:,:-1]*torch.roll(z[:,1:],-k,dims=3)).mean((1,2,3)) for k in range(8)],1)
+            if self.center:
+                z=z-z.mean((2,3),keepdim=True)
+            c=self.gain*torch.stack([(z[:,:-1]*torch.roll(z[:,1:],-k,dims=3)).mean((1,2,3)) for k in range(8)],1)
         else:
             c=z.new_zeros(len(z),8,4)
         h=torch.tanh(self.hidden(torch.cat((c.flatten(1),pooled),1)))
@@ -41,7 +45,7 @@ def geometry(v):
     i=v.amax(-1).mean(1)-.025
     return torch.stack((s.sign(),s,s.abs(),i,s.abs()*i),1)
 
-def trial(seed):
+def trial(seed, extra=()):
     tr=data(12,seed,(1,3))
     splits={"known":data(6,seed+10000,(1,3)),
             "interpolation":data(6,seed+20000,(2,)),
@@ -55,7 +59,7 @@ def trial(seed):
     base=fit(a,y)
     residual=y-predict(base,a)
     models={}; costs={}; params={}
-    for name,cls in [("mlp",MatchedMLP),("dual",DualParity),("odd",Relational),("static_1",MatchedMLP),("corr",Correlation),("no_corr",lambda:Correlation(False))]:
+    for name,cls in [("mlp",MatchedMLP),("dual",DualParity),("odd",Relational),("static_1",MatchedMLP),("corr",Correlation),("no_corr",lambda:Correlation(False)),*extra]:
         torch.manual_seed(seed)
         m=cls()
         t=time.process_time()
