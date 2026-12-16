@@ -26,4 +26,4 @@ jobs:
           path: results.json
           retention-days: 14
       - name: E8m
-        run: python local_motion.py
+        run: python distractor_probe.py

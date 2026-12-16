@@ -1,131 +1,172 @@
-"""E8m: finite horizontal motion with a weaker independent distractor."""
+"""E7l: diagnose local motion, camera translation and audiovisual synchrony."""
+import argparse
 import json
+from pathlib import Path
 import platform
+import statistics
 import time
 
 import torch
+from torch.nn import functional as F
 
-from crossmodal_forecast import fit, predict
-from dual_parity import metrics, train
-from moment_transfer import Transfer, project
-from temporal_order import latent_stats
+from contacts import classify, envelope
+from delayed_confirmation import evaluate, summarize
+from filmed import decode
+from impact_detection import pool
+from impacts import bands
+from sound_motion import audio_history
 
-
-def data(groups, seed, width, speeds):
-    g = torch.Generator().manual_seed(seed)
-    n = 32*groups
-    cfg = torch.cartesian_prod(torch.tensor(speeds), torch.tensor([-1, 1]),
-                               torch.tensor([7, 10]), torch.arange(4))
-    speed, direction, intensity, _ = cfg.repeat(groups, 1).T
-    intensity = intensity.float()/10
-    signal = speed*direction
-    bg = .05*torch.rand(n, 3, 6, width, generator=g)
-    row = torch.randint(6, (n,), generator=g)
-    other = (row+torch.randint(1, 6, (n,), generator=g)) % 6
-    centers = torch.randint(4, width-4, (2, n), generator=g)
-    distractor = torch.randint(1, 5, (n,), generator=g)*(2*torch.randint(2, (n,), generator=g)-1)
-    t = torch.arange(-1, 2)
-
-    def render(first, second):
-        x = bg.clone()
-        for j, (r, velocity, level) in enumerate(((row, first, intensity[:, None]),
-                                                 (other, second, .55))):
-            col = centers[j, :, None] + velocity.long()[:, None]*t
-            x[torch.arange(n)[:, None], torch.arange(3), r[:, None], col] += level
-        return x
-
-    a = torch.randn(groups, 15, generator=g).repeat_interleave(32, 0)
-    noise = .05*torch.randn(groups, 5, generator=g).repeat_interleave(32, 0)
-    factors = torch.stack((direction, signal, speed, intensity, speed*intensity), 1)
-    return dict(audio=a, target=.5*a[:, :5]+noise+factors, direction=direction,
-                vision=render(signal, distractor), reverse=render(-signal, distractor),
-                nuisance=render(signal, -distractor))
+RADIUS = 2
+MODES = ("original", "profile", "fusion", "blocks", "registered")
 
 
-def local_correlation(z):
-    # Ordered offsets 0,1,...,4,-4,...,-1 for project on nine bins.
-    w = z.size(3)
-    scores = []
-    for k in (0, 1, 2, 3, 4, -4, -3, -2, -1):
-        a = z[:, :-1, :, max(-k, 0):w-max(k, 0)]
-        b = z[:, 1:, :, max(k, 0):w-max(-k, 0)]
-        scores.append((a*b).sum((2, 3)).mean(1))
-    return torch.stack(scores, 1)
+def block_features(residual):
+    """Same 20x28 support for raw and registered residuals."""
+    blocks = F.avg_pool2d(residual, 4, stride=4).flatten(1)
+    peak = blocks.amax(1)
+    concentration = peak / blocks.sum(1).clamp_min(1e-8)
+    return torch.stack((peak, concentration), 1)
 
 
-class Local(Transfer):
-    def __init__(self, salient):
-        super().__init__("frozen")
-        self.salient = salient
+def local_motion(previous, current):
+    """Estimate a small global translation from past/current frames only.
 
-    def features(self, x):
-        if self.salient:
-            x = x*(x/x.amax((2, 3), keepdim=True).clamp_min(1e-8)).pow(4)
-        z = torch.tanh(self.encoder(x.unsqueeze(-1)))
-        pooled = z.mean((2, 3), keepdim=True)
-        z = z-pooled
-        energy = z.square().sum((2, 3)).mean(1).clamp_min(1e-12).sqrt()
-        return torch.cat((*project(local_correlation(z), False), energy,
-                          pooled.mean(1).flatten(1)), 1)
-
-
-def geometry(x):
-    flat = x.flatten(2)
-    velocity = (flat.argmax(2) % x.size(3)).float().diff(dim=1).mean(1)
-    intensity = flat.amax(2).mean(1)-.025
-    return torch.stack((velocity.sign(), velocity, velocity.abs(), intensity,
-                        velocity.abs()*intensity), 1)
-
-
-def trial(seed):
-    tr = data(32, seed, 16, (1, 4))
-    test = data(8, seed+10000, 20, (2, 3))
-    y = tr["target"]
-    center, scale = y.mean(0), y.std(0, unbiased=False)
-    y = (y-center)/scale
-    base = fit(tr["audio"], y)
-    residual = y-predict(base, tr["audio"])
-    audio = predict(base, test["audio"])
-    truth = (test["target"]-center)/scale
-    geom = fit(geometry(tr["vision"]), residual)
-    scores = dict(audio=metrics(audio, truth),
-                  geometry=metrics(audio+predict(geom, geometry(test["vision"])), truth))
-    costs, latents, effects, outputs = {}, {}, {}, {}
-    for mode in ("raw", "salient", "uncached"):
-        torch.manual_seed(seed)
-        m = Local(mode != "raw")
-        start = time.process_time()
-        x = tr["vision"] if mode == "uncached" else m.features(tr["vision"])
-        train(m, x, residual, seed)
-        costs[mode] = time.process_time()-start
-        with torch.no_grad():
-            p, z = m(test["vision"])
-            outputs[mode] = p
-            scores[mode] = metrics(audio+p, truth)
-            latents[mode] = latent_stats(z)
-            def change(key):
-                return (m(test[key])[0][:, 0]-p[:, 0])*scale[0]
-            effects[mode] = dict(correct=(change("reverse")*test["direction"] < 0).float().mean().item(),
-                                 nuisance_rmse=change("nuisance").square().mean().sqrt().item())
-    passed = (scores["salient"]["mse"] <= .8*min(scores[k]["mse"] for k in ("raw", "audio"))
-              and latents["salient"]["effective_rank"] >= 2
-              and effects["salient"]["correct"] >= .95
-              and effects["salient"]["nuisance_rmse"] <= .2)
-    return dict(scores=scores, latents=latents, effects=effects, training_cpu=costs,
-                cache_error=(outputs["salient"]-outputs["uncached"]).abs().max().item(),
-                gate=passed)
+    Use a clipped absolute difference to limit the influence of moving
+    objects. Compare all shifts on exactly the same central support.
+    A small displacement penalty favors zero in ambiguous regions.
+    """
+    if previous.shape != current.shape or previous.ndim != 4 or previous.shape[1:] != (1, 24, 32):
+        raise ValueError("expected matching N x 1 x 24 x 32 tensors")
+    raw, aligned, offsets = [], [], []
+    shifts = sorted(((dy, dx) for dy in range(-2, 3) for dx in range(-2, 3)),
+                    key=lambda s: (abs(s[0])+abs(s[1]), s))
+    for before, after in zip(previous.split(64), current.split(64)):
+        center = after[:, :, 2:22, 2:30]
+        best = torch.full((len(before),), float("inf"), dtype=before.dtype)
+        chosen = torch.zeros((len(before), 2), dtype=torch.long)
+        residue = (center - before[:, :, 2:22, 2:30]).abs()
+        plain = residue.clone()
+        for dy, dx in shifts:
+            diff = (center - before[:, :, 2+dy:22+dy, 2+dx:30+dx]).abs()
+            score = diff.clamp_max(.1).flatten(1).mean(1) + .001*(abs(dy)+abs(dx))
+            improve = score < best
+            best = torch.where(improve, score, best)
+            residue = torch.where(improve[:, None, None, None], diff, residue)
+            chosen[improve] = torch.tensor([dy, dx])
+        raw.append(block_features(plain))
+        aligned.append(block_features(residue))
+        offsets.append(chosen)
+    return torch.cat(raw), torch.cat(aligned), torch.cat(offsets)
 
 
-def run():
+def visual_views(frames):
+    before, after = frames[:-2], frames[1:-1]
+    diff = (after-before).abs().flatten(1)
+    raw = torch.stack((diff.mean(1), diff.quantile(.95, dim=1)), 1)
+    blocks, registered, shifts = local_motion(before, after)
+    return dict(fusion=raw, blocks=blocks, registered=registered), shifts
+
+
+def visual_windows(values, times, probes, delay=0.):
+    if delay < 0:
+        raise ValueError("future visual evidence is forbidden")
+    return pool(values, times, probes-delay)
+
+
+@torch.no_grad()
+def extract(path, annotations, info):
+    frames, meta = decode(path)
+    info.update(meta)
+    frames = F.interpolate(frames[:1200], (24, 32), mode="bilinear", align_corners=False)
+    samples, all_ends, rate, keep = audio_history(path, frames, info)
+    ends = all_ends[keep]
+    all_times = all_ends.double()/rate
+    t = ends.double()/rate
+    limit = min(t[-1].item(), 39.95)
+
+    def events(kind):
+        return torch.tensor([v for v in annotations[kind] if 2 <= v < limit-.15],
+                            dtype=torch.float64)
+
+    hit, scratch = events("hit"), events("scratch")
+    mids = (hit[:-1]+hit[1:])/2 + .05
+    stream = t[(t >= 2.) & (t < 39.95)]
+    probes = torch.cat((hit+.1, mids, scratch+.1, stream))
+    labels = torch.arange(len(hit)+len(mids)+len(scratch)) < len(hit)
+    sound = pool(bands(samples, ends, rate), t, probes)
+    last = torch.searchsorted(t, probes, right=True)-1
+    profile = torch.cat((sound, envelope(samples, ends[last], rate)), 1)
+    start = time.process_time()
+    visual, shifts = visual_views(frames)
+    inputs = dict(original=sound, profile=profile)
+    for mode, value in visual.items():
+        inputs[mode] = torch.cat((profile, visual_windows(value, all_times, probes)), 1)
+        inputs[mode+"_delayed"] = torch.cat(
+            (profile, visual_windows(value, all_times, probes, 1.)), 1)
+    info["visual_cpu"] = time.process_time()-start
+    info["shift_fraction"] = (shifts[keep] != 0).any(1).float().mean().item()
+    return dict(inputs=inputs, labels=labels, hits=hit.tolist(), other=annotations,
+                intervals=len(mids), times=stream)
+
+
+def predict_views(train, record):
+    predictions = {mode: classify(train, record, mode) for mode in MODES}
+    for mode in ("fusion", "blocks", "registered"):
+        # Same aligned training data and coefficients; alter only test visual inputs.
+        shifted = dict(record, inputs=dict(record["inputs"],
+                       **{mode: record["inputs"][mode+"_delayed"]}))
+        predictions[mode+"_delayed"] = classify(train, shifted, mode)
+    return predictions
+
+
+def run(data):
+    train = list(data["train"].values())
+    names = (*MODES, "fusion_delayed", "blocks_delayed", "registered_delayed")
+    rows = {name: {} for name in names}
+    ranking = {name: {} for name in names}
+    for key, record in data["test"].items():
+        predictions = predict_views(train, record)
+        for name in names:
+            rows[name][key] = evaluate(record, predictions, name, .2,
+                                       0. if name == "original" else .05)
+            ranking[name][key] = predictions[name][1]
+    summary = {}
+    for name in names:
+        values = list(rows[name].values())
+        scores = [v for v in ranking[name].values() if v is not None]
+        summary[name] = dict(summarize(values),
+                             f1_sd=statistics.stdev(v["f1"] for v in values),
+                             auc=statistics.mean(scores) if scores else None)
+    return dict(test=rows, ranking=ranking, summary=summary,
+                coefficients={mode: train[0]["inputs"][mode].shape[1] for mode in MODES})
+
+
+def main():
+    from contacts import splits
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("directory", type=Path)
+    args = p.parse_args()
     torch.set_num_threads(1)
-    seeds = {}
-    for seed in (9801, 9802, 9803):
-        start = time.process_time()
-        seeds[str(seed)] = trial(seed)
-        seeds[str(seed)]["cpu"] = time.process_time()-start
-    return dict(experiment="E8m", seeds=seeds, python=platform.python_version(),
-                torch=str(torch.__version__), trainable=357, cache_bytes=1024*16*4)
+    root = Path(__file__).parent
+    records = dict(train=splits()["train"],
+                   test=json.loads((root/"e7k_times.json").read_text()))
+    old = json.loads((root/"reports/e7k.json").read_text())["sources"]
+    sources, data = {}, {}
+    for group, items in records.items():
+        data[group] = {}
+        for key, labels in items.items():
+            begin = time.process_time()
+            sources[key] = {}
+            data[group][key] = extract(args.directory/key, labels, sources[key])
+            if sources[key]["sha256"] != old[key]["sha256"]:
+                raise ValueError("source bytes changed: "+key)
+            sources[key]["cpu"] = time.process_time()-begin
+    begin = time.process_time()
+    results = run(data)
+    print(json.dumps(dict(python=platform.python_version(), torch=str(torch.__version__),
+                          sources=sources, results=results, cpu=time.process_time()-begin),
+                     indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=2, allow_nan=False))
+    main()
