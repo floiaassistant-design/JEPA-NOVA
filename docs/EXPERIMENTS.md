@@ -2818,3 +2818,81 @@ séparés, en mesurant la latence et les frappes perdues. Comparer
 également une confirmation par mouvement visuel localisé. Ces mesures
 sur un seul corpus ne prouvent pas de généralisation hors collection.
 204 tests locaux réussis. E7h et E7i reproduits hors chronométrage.
+
+
+## 16 décembre 2026 — reprise E7j (protocole et implémentation)
+
+PR 41 fusionnée, base ddca88bf43520aecfccc8ac0799f24cdd3a8c05d.
+Le filtre E7i réduit les frottements mais perd 27 frappes sur 130.
+E7j introduit une candidature temporaire et une confirmation causale
+audio ou audiovisuelle. Voir [protocole](RESEARCH.md) et
+[implémentation](../delayed_confirmation.py). Tests unitaires
+d'invariance par préfixe, expiration, réfractaire et horodatage.
+Aucune mesure E7j sur films à ce stade. Le réseau du runtime local
+ne résout pas github.com et les vidéos ne sont pas accessibles via
+le téléchargement web. Le diagnostic peut être exécuté avec les
+médias E7i disponibles; validation indépendante ensuite. Ne pas
+fusionner avant contrôles et ne pas annoncer un résultat expérimental
+non mesuré. E1n et E4o restent ouverts.
+
+
+### E7j — résultats exploratoires sur les quatre films E7i
+
+[Rapport par film et latences](../reports/e7j.json).
+[Exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49763812843).
+Treize vidéos filmées Greatest Hits, six d'entraînement, trois de
+validation et quatre de test E7i réutilisées. Les SHA-256 des 13 médias
+correspondent à E7i; les empreintes des images décodées peuvent
+différer selon FFmpeg. Les scores du témoin E7i (appariés, extras,
+F1 par film) sont exactement reproduits. Python 3.11.18,
+PyTorch 2.7.1+cpu, FFmpeg 8.0.1-3ubuntu2, scikit-learn 1.8.0.
+Les deux modèles bornés choisissent 50 ms et un seuil de 0,20
+sur validation seule. À délai nul, seuil de 0,20 pour le profil
+et de 0,15 pour la fusion.
+
+| Méthode | Frappes / 130 | Extras | Frottements | Précision | Rappel | F1 moyen | Délai médian (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Initial | 114 | 143 | 52 | 44,4 % | 87,7 % | 0,565 | 46,7 |
+| E7i / profil instantané | 87 | 68 | 16 | 56,1 % | 66,9 % | 0,574 | 83,4 |
+| Profil borné | 97 | 75 | 17 | 56,4 % | 74,6 % | 0,617 | 82,1 |
+| Fusion instantanée | 90 | 67 | 13 | 57,3 % | 69,2 % | 0,583 | 83,5 |
+| Fusion bornée | 91 | 66 | 11 | 58,0 % | 70,0 % | 0,607 | 82,3 |
+
+Profil borné: +0,052 de F1 face à l'initial et +0,044 face au
+profil instantané, −67,3 % d'alertes sur frottement. Le rappel
+manque le seuil préfixé de 75 % d'une frappe (98 nécessaires).
+Fusion bornée: +0,043 de F1 face à l'initial et +0,024 face
+à la fusion instantanée, −78,8 % de frottements mais rappel
+70 %. F1 inférieur de 0,010 au profil borné; hypothèse d'un
+bénéfice visuel rejetée sur ce diagnostic. Aucun des deux ne
+satisfait tous les critères. Attente médiane et maximale des
+alertes émises proches de 33,4 ms pour les deux, cadence native.
+Le délai médian depuis l'annotation n'est pas la latence matérielle.
+Les 130 frappes annotées sont séparées d'au moins 200 ms;
+le réfractaire ne limite pas intrinsèquement le rappel sur ces
+films, mais des alertes parasites peuvent bloquer des frappes.
+Diagnostic post hoc sur les annotations, aucun changement de seuil.
+
+CPU du classement, du calibrage et des métriques 65,0 ms;
+somme du CPU Python de chargement/extraction 3,45 s
+(hors CPU des sous-processus FFmpeg, hors téléchargements).
+213 tests CI réussis, dont neuf nouveaux tests de causalité.
+Contrôle local complémentaire sur 100 flux de scores synthétiques
+de 1 200 instants (graines 0–99, cadence 30 Hz, deux suites
+indépendantes uniformes sur [−0,5; 0,5], seuils 0,20):
+équivalence à délai nul et 1 000 vérifications de préfixe
+(coupures 1, 17, 100, 501, 1199 pour 50 et 100 ms),
+0,245 s CPU indicatif. Ce contrôle n'évalue pas la perception.
+
+Exécution GitHub bornée; le premier essai s'est arrêté sur
+FFmpeg absent, corrigé avant toute mesure. Aucun média archivé;
+le workflow temporaire est restauré à la version initiale.
+Le rapport provient du second essai, réussi; une seule mesure
+E7j, pas de reproduction indépendante. Les quatre vidéos étaient
+connues, aucune preuve de généralisation ni de compréhension
+causale. Conserver le profil instantané et le détecteur initial
+comme témoins. Prochaine expérience E7k: tester les réglages
+gelés sur des enregistrements inédits, puis comparer une
+preuve visuelle localisée et un contrôle à visuel décalé à
+modèle audio constant. Ne pas augmenter le délai ni abaisser
+le seuil en fonction de ces quatre films.

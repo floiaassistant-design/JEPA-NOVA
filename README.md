@@ -488,3 +488,18 @@ do
 done
 python confirmation.py "$d"
 ```
+
+
+### Confirmation avec attente bornée (E7j)
+
+Avec les six films d'entraînement, trois de validation et quatre
+films E7i, exécuter `python delayed_confirmation.py "$d" > results-e7j.json`.
+Diagnostic sur les films E7i déjà examinés, pas de validation nouvelle.
+Pour des enregistrements indépendants annotés au même format, utiliser
+`python delayed_confirmation.py "$d" --independent-annotations /chemin/annotations.json`.
+Voir le protocole E7j et le journal scientifique. Aucun média inclus.
+
+[Résultats E7j](reports/e7j.json): diagnostic exploratoire sur 13
+vidéos (quatre films E7i réutilisés au test), rapport intégral issu
+de GitHub Actions. Aucun des modèles bornés n'atteint tous les
+critères annoncés. Voir le journal pour les limites et la suite.
