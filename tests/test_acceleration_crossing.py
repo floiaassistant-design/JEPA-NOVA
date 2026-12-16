@@ -2,7 +2,7 @@ import unittest
 
 import torch
 
-from acceleration_crossing import scenes, predict, fit, quantize, reliability
+from acceleration_crossing import trial, scenes, predict, fit, quantize, reliability
 
 
 class AccelerationTests(unittest.TestCase):
@@ -38,3 +38,8 @@ class AccelerationTests(unittest.TestCase):
         self.assertEqual(r["coverage"], .5)
         self.assertEqual(r["opposite_pair_brier"], .25)
         self.assertEqual(r["brier"], .25)
+
+    def test_trial_end_to_end(self):
+        r = trial(17)
+        self.assertIn("coverage", r["shock"]["scores"]["three"])
+        self.assertEqual(len(r["matrices"]["three"]), 4)

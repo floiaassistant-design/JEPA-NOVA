@@ -109,7 +109,7 @@ def evaluate(models, batch, calibration):
 
 
 def trial(seed):
-    train = scenes(4096, seed, False)
+    train, _ = scenes(4096, seed, False)
     start = time.process_time()
     models = fit(train)
     cost = time.process_time()-start

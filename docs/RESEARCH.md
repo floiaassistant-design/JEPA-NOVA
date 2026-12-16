@@ -2455,3 +2455,27 @@ MSE standardisée train, gain relatif moyen par film >=2 % et
 1000 ms, gain moyen positif face au mouvement global.
 Déterministe, un fil CPU. Pas de nouveaux films. Exécuter E8v
 en premier. SHA-256 et limites de téléchargement E8r inchangés.
+
+### E8w — proposer deux identités en cas d'incertitude
+
+Avant mesure. Évaluer une abstention à partir des deux détections
+finales, après le croisement. Elle n'est pas disponible pour
+anticiper le choc avant t=+1. Reprendre le prédicteur E8u à
+8 coefficients sur de nouvelles graines 10401–10403. Sur 4096
+croisements de calibration (+20000, probabilité de choc 1/2),
+calculer la distance carrée de la vraie détection moins le minimum
+des deux distances carrées. Seuil au rang ceil(0,95(n+1)).
+Inclure toute détection dont le score est au plus le seuil.
+Comparer à une prédiction unique et à une abstention indépendante
+au même taux (couverture attendue calculée analytiquement).
+Autre score descriptif, marge divisée par la distance entre
+les détections, seuil propre sur le même lot.
+
+Test principal indépendant de 4096 scènes (+10000, mélange 1/2).
+Critère par graine, couverture >=94 %, au moins 75 % de décisions
+uniques, erreur parmi ces décisions <=6 %, couverture supérieure
+d'au moins 1 point à l'abstention indépendante. Tests de stress
+appariés séparés (+30000, 2048 scènes sans et avec choc) et
+étiquettes contradictoires pour les mêmes observations. Aucun
+seuil spécifique choisi selon le régime test. La couverture sur
+un mélange ne garantit pas la couverture dans chaque régime.

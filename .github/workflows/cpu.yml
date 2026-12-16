@@ -27,3 +27,5 @@ jobs:
           retention-days: 14
       - name: E8u
         run: python acceleration_crossing.py
+      - name: E8w
+        run: python crossing_sets.py
