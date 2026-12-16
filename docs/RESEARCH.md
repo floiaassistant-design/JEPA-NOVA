@@ -1807,3 +1807,47 @@ changement local avec translation, préfixes, concentration et causalité.
 Aucune revendication de localisation physique ni de JEPA entraîné.
 Si succès, réserver de nouveaux films pour validation; sinon isoler
 les causes par ablation sans régler sur E7k.
+
+
+### E7m — correction visuelle résiduelle bornée
+
+Base PR 44, 674b06437a65dd5062f644f0c3d7c38808a17bb5.
+Conserver le détecteur initial et les 16 coefficients audio du profil
+E7j. Ajuster quatre coefficients visuels (blocs bruts E7l) par ridge
+0,1 sur les erreurs audio hors film: sur chacun des six films
+d'entraînement, calculer le score du profil entraîné sur les cinq
+autres, cible résiduelle = étiquette moins proportion positive des
+cinq autres moins score audio. Concaténer ces résidus, standardiser
+les quatre indices sur les six films seuls et apprendre sans
+intercept. Le profil utilisé ensuite est réajusté sur les six films
+comme E7j; la correction visuelle ne modifie pas ses coefficients.
+Score final = audio + clip(correction, -c, c). c=0 reproduit
+exactement le profil audio. Cette règle n'est pas une probabilité
+calibrée ni une estimation individuelle de fiabilité.
+
+Choisir c parmi 0, 0,05, 0,10 et 0,20 sur les trois films de
+validation E7h. Autoriser une correction uniquement si F1 moyen
+gagne au moins 0,01 et rappel global perd au plus 0,02 face à c=0;
+maximiser F1, égalité au plus petit c. Sinon c=0. Seuil 0,20
+et attente 50 ms pour toutes les confirmations, témoin initial
+sans attente. Comparer profil seul, fusion directe par blocs E7l,
+correction sélectionnée, correction fixe 0,10 (diagnostic) et
+leurs variantes visuelles retardées d'une seconde avec poids et
+borne identiques. Critère principal sur test indépendant: F1 de
+la correction sélectionnée supérieur de 0,02 au profil seul,
+rappel >= 75 % et perte <= 0,02 face au profil. Critère de synchronie:
+gain de 0,02 face au retard. Si c=0, hypothèse de gain rejetée,
+mais repli audio réussi; le diagnostic fixe ne sert pas à retoucher
+la sélection. Rapporter F1 par film et dispersion, rappel/précision,
+latences, coût et coefficients. Déterministe, pas de graines.
+
+Nouveau lot: même page et archive d'annotations E7k, même tri
+SHA-256 (sel E7k inchangé), exclusion de tous les identifiants
+des rapports E7h/i/k, prendre jusqu'à six nouveaux films, minimum
+trois. Aucun choix selon les scores. Vérifier les empreintes des
+six films d'entraînement et trois de validation, absence de
+doublons exacts avec les anciens fichiers et entre tests.
+Les annotations dérivées sont CC BY 4.0, auteurs et provenance E7e/k.
+Ne redistribuer aucun média. Même corpus, pas de preuve de transfert
+hors collection ni de compréhension causale. Réserver les résultats
+E7m à l'évaluation, pas au réglage de la borne.

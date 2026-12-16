@@ -524,3 +524,14 @@ Le traitement compare blocs bruts et compensés, et retarde le
 visuel de 1 s à poids constants. Diagnostic sur les mêmes films
 E7k: la fusion ne surpasse pas le profil sonore; aucun déplacement
 global non nul choisi. Voir le journal et le protocole.
+
+
+### Correction visuelle résiduelle (E7m)
+
+[Rapport E7m](reports/e7m.json), [annotations](e7m_times.json)
+(Greatest Hits, CC BY 4.0; attribution dans RESEARCH.md).
+Avec les quinze films du rapport (même URL de médias qu'E7e),
+exécuter `python residual_fusion.py "$d" e7m_times.json > results-e7m.json`.
+La validation choisit une correction nulle; le son seul conserve
+76,2 % de rappel sur les nouveaux fichiers. Aucune preuve de gain
+visuel ou d'indépendance des sessions. Voir le journal.

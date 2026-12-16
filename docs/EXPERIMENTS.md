@@ -3022,3 +3022,84 @@ Préfixer seuils et critère de sélection sur validation E7h,
 puis tester sur un lot de films inédit. Le déplacement global
 devra être évalué séparément sur des clips de caméra mobile
 et des perturbations synthétiques de translation fractionnaire.
+
+
+## E7m — correction résiduelle du score sonore
+
+Reprise PR 44. Protocole avant mesure dans RESEARCH.md. Correction
+visuelle à quatre coefficients, résidus audio hors film, borne choisie
+sur validation avec repli exact sur audio. Nouveau lot sélectionné
+sans scores et contrôlé par empreintes. Aucune mesure E7m à ce stade.
+
+
+### E7m — résultat sur six nouveaux fichiers, repli audio sélectionné
+
+[Rapport](../reports/e7m.json), [annotations](../e7m_times.json),
+[exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49768207708).
+Quinze vidéos: six d'entraînement et trois de validation historiques,
+six fichiers de test nouveaux selon les identifiants et SHA-256,
+101 frappes évaluables. Les empreintes des neuf fichiers historiques
+sont identiques. Les six empreintes de test sont distinctes et
+absentes des 25 médias E7h/i/k. Attention: deux nouveaux identifiants
+partagent une date et seconde de capture avec des identifiants
+historiques (2015-09-24-15-32-09 et 2015-09-23-16-13-51).
+L'indépendance des scènes et des sessions d'enregistrement n'est
+donc pas démontrée; ne pas qualifier ce lot de validation indépendante
+au niveau des scènes. Même collection, annotations dérivées CC BY 4.0,
+attribution/provenance dans RESEARCH.md et rapport.
+
+Sur validation, les quatre bornes donnent:
+
+| Borne | F1 moyen | Rappel |
+|---:|---:|---:|
+| 0 | 0,6819 | 85,7 % |
+| 0,05 | 0,6742 | 81,8 % |
+| 0,10 | 0,6742 | 81,8 % |
+| 0,20 | 0,6772 | 81,8 % |
+
+Borne zéro sélectionnée avant test; aucune amélioration de F1
+et perte de rappel de 3,9 points pour toutes les bornes non nulles.
+
+| Méthode | Frappes / 101 | Extras | Frottements | Précision | Rappel | F1 moyen ± écart type |
+|---|---:|---:|---:|---:|---:|---:|
+| Initial | 84 | 211 | 69 | 28,5 % | 83,2 % | 0,285 ± 0,257 |
+| Profil audio / sélection | 77 | 98 | 27 | 44,0 % | 76,2 % | 0,378 ± 0,275 |
+| Fusion par blocs | 72 | 88 | 25 | 45,0 % | 71,3 % | 0,380 ± 0,257 |
+| Correction fixe 0,10 | 73 | 87 | 24 | 45,6 % | 72,3 % | 0,376 ± 0,274 |
+| Correction fixe, visuel retardé | 71 | 90 | 23 | 44,1 % | 70,3 % | 0,372 ± 0,270 |
+
+Les résultats sélectionnés et retardés à borne zéro sont exactement
+identiques au profil audio par film (vérification du rapport).
+Le profil audio réduit les extras de 53,6 % face à l'initial et
+conserve le seuil de rappel de 75 %. La fusion directe gagne seulement
+0,0029 de F1 face au profil audio et perd 4,95 points de rappel.
+La correction fixe perd quatre frappes et ne gagne pas en F1.
+Son avantage sur le visuel retardé est de 0,0048 de F1, sous le
+critère 0,02. Hypothèse E7m de bénéfice visuel rejetée; le repli
+vers l'audio fonctionne comme prévu. Le mécanisme choisit une
+borne globale sur validation, non une confiance par événement.
+Les quatre coefficients visuels sont non nuls mais leur correction
+moyenne est négative sur les six films de test (voir rapport).
+Cela motive un diagnostic de dérive, pas un ajustement sur ce test.
+Le nombre de frappes par film varie fortement; le F1 macro donne
+le même poids à un film avec une frappe qu'à un film avec beaucoup
+de frappes. Ne pas comparer directement les F1 de lots différents.
+
+Python 3.11.18, PyTorch 2.7.1+cpu; CPU de classement, ajustement
+et métriques 27,3 ms, extraction visuelle 1,188 s cumulés,
+CPU Python total d'extraction 6,531 s (hors FFmpeg et réseau).
+238 tests CI réussis, huit nouveaux. Une exécution expérimentale,
+sans reproduction indépendante. Aucun média inclus. Workflow
+temporaire restauré après mesure.
+
+Décision: conserver le profil audio et le mécanisme de repli comme
+références, ne pas multiplier les variantes de fusion sur les mêmes
+événements. Proposer E8a, apprentissage autosupervisé d'un petit
+prédicteur intermodal: prédire un code audio futur à partir d'un
+contexte visuel causal et/ou audio, avec cible fixe non effondrée,
+témoin audio seul, visuel retardé et copie, séparation par session
+de capture avant tout ajustement, métriques d'erreur et de dispersion.
+Ce sera une expérience de prédiction distincte du classement E7,
+sans hypothèse de compréhension physique déjà acquise. Réserver
+des sessions réellement inédites et vérifier que les identifiants
+de capture et les empreintes n'indiquent pas de recouvrement.
