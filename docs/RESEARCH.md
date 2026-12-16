@@ -2736,3 +2736,28 @@ globale. Par graine, dépasser les trois de 1 point avec au plus
 50 % d'attente. Évaluation contrefactuelle des deux choix sur
 les mêmes scènes. Quatre lectures consommées en cas de disponibilité
 pour chaque choix, les deux branches sont calculées pour l'audit.
+
+### E10a — intégration mouvement et apparence sur pixels
+
+Hypothèse avant calcul. Sur les croisements E8s, ajouter une
+mémoire de couleur issue des pixels au coût du réseau améliore
+l'identité totale d'au moins deux points sur le réseau seul ET
+sur vitesse constante pour chaque graine, sans réduire la proportion
+de chemins entièrement corrects face au réseau. Graines 12001–12003,
+4096 scènes train E8q, 1024 tests exacts +10000 et 1024 passages
+proches +20000, poids égaux. Réserver +30000 et +40000 pour la
+suite. Garder les 82 paramètres, Adam et 350 mises à jour E8s.
+Aucun réglage sur les tests.
+
+Trois images 32×32. Intensité E8s et trois canaux synthétiques
+uniformes par objet, bruit gaussien σ=0,10 par canal et instant,
+fond nul dans les canaux additionnels. Marquage initial seul.
+Extraire la couleur aux deux maxima d'intensité, sans fournir
+l'identité suivante. Pour chacune des quatre associations E8s,
+ajouter au coût conjoint 0,3 fois la somme des résidus quadratiques
+à la couleur moyenne de chaque chemin divisée par 0,10². Coefficient
+fixé heuristiquement. Comparer à couleur seule et vitesse plus
+couleur. Contrôles appariés sans réentraînement, couleurs latentes
+identiques ou échangées au dernier instant. Égalités partagées,
+fusions et erreurs de détection valent zéro. L'association utilise
+les trois images, pas de prévision de couleur future.
