@@ -2225,3 +2225,10 @@ gelées avec et sans cache. Un pas d'échauffement Adam hors mesure,
 trois chronométrages alternés, médianes. Critère par graine,
 temps réduit de 30 % et écart maximal <=1e-4. Le cache ne
 s'applique pas à un encodeur entraîné ni à de nouvelles images.
+
+### Bilan E8j–l
+
+E8j échoue au rang, E8k échoue face à audio et retard, E8l passe
+les interventions et le cache. Garder le ridge audio pour le réel.
+Les diagnostics E8l ne remplacent aucun critère précédent.
+Voir EXPERIMENTS.md pour les chiffres et la proposition E8m.

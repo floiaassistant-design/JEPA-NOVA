@@ -1,0 +1,271 @@
+{
+  "experiment": "E8l",
+  "seeds": {
+    "9701": {
+      "full": {
+        "effects": {
+          "direction": {
+            "correct": 1.0,
+            "nrmse": 0.1584613174200058
+          },
+          "intensity": {
+            "correct": 1.0,
+            "nrmse": 0.030399139970541
+          },
+          "speed": {
+            "correct": 1.0,
+            "nrmse": 0.11476495116949081
+          }
+        },
+        "pooled": {
+          "dispersion": 0.15537159144878387,
+          "effective_rank": 1.5130072832107544,
+          "active": 16
+        },
+        "fixed": [
+          {
+            "dispersion": 0.1236860379576683,
+            "effective_rank": 1.342204213142395,
+            "active": 16
+          },
+          {
+            "dispersion": 0.1780317723751068,
+            "effective_rank": 1.2611329555511475,
+            "active": 16
+          }
+        ],
+        "gate": true
+      },
+      "frozen": {
+        "effects": {
+          "direction": {
+            "correct": 1.0,
+            "nrmse": 0.1540299504995346
+          },
+          "intensity": {
+            "correct": 1.0,
+            "nrmse": 0.04007429629564285
+          },
+          "speed": {
+            "correct": 1.0,
+            "nrmse": 0.12209190428256989
+          }
+        },
+        "pooled": {
+          "dispersion": 0.15552297234535217,
+          "effective_rank": 1.392729640007019,
+          "active": 16
+        },
+        "fixed": [
+          {
+            "dispersion": 0.1243191659450531,
+            "effective_rank": 1.2370935678482056,
+            "active": 15
+          },
+          {
+            "dispersion": 0.17842698097229004,
+            "effective_rank": 1.1739211082458496,
+            "active": 16
+          }
+        ],
+        "gate": true
+      },
+      "full_cpu": 1.763683176,
+      "times": {
+        "frozen": [
+          0.5903476169999999,
+          0.5692886699999997,
+          0.5484710750000001
+        ],
+        "cache": [
+          0.14071123899999982,
+          0.13789685599999935,
+          0.1396363410000001
+        ]
+      },
+      "ratio": 0.24528213603829527,
+      "cache_bytes": 65536,
+      "max_error": 0.0,
+      "cache_gate": true,
+      "cpu": 3.9975492559999997
+    },
+    "9702": {
+      "full": {
+        "effects": {
+          "direction": {
+            "correct": 1.0,
+            "nrmse": 0.19456325471401215
+          },
+          "intensity": {
+            "correct": 1.0,
+            "nrmse": 0.04453633725643158
+          },
+          "speed": {
+            "correct": 1.0,
+            "nrmse": 0.05520881712436676
+          }
+        },
+        "pooled": {
+          "dispersion": 0.1109878420829773,
+          "effective_rank": 2.014080047607422,
+          "active": 15
+        },
+        "fixed": [
+          {
+            "dispersion": 0.08203447610139847,
+            "effective_rank": 1.6213594675064087,
+            "active": 15
+          },
+          {
+            "dispersion": 0.12819397449493408,
+            "effective_rank": 1.5205262899398804,
+            "active": 15
+          }
+        ],
+        "gate": true
+      },
+      "frozen": {
+        "effects": {
+          "direction": {
+            "correct": 1.0,
+            "nrmse": 0.17805328965187073
+          },
+          "intensity": {
+            "correct": 1.0,
+            "nrmse": 0.03871646896004677
+          },
+          "speed": {
+            "correct": 1.0,
+            "nrmse": 0.06396502256393433
+          }
+        },
+        "pooled": {
+          "dispersion": 0.10162349045276642,
+          "effective_rank": 1.78584885597229,
+          "active": 15
+        },
+        "fixed": [
+          {
+            "dispersion": 0.07596475630998611,
+            "effective_rank": 1.4669691324234009,
+            "active": 15
+          },
+          {
+            "dispersion": 0.11749459058046341,
+            "effective_rank": 1.3584644794464111,
+            "active": 15
+          }
+        ],
+        "gate": true
+      },
+      "full_cpu": 1.3013456000000003,
+      "times": {
+        "frozen": [
+          0.5560373380000003,
+          0.5536151580000004,
+          0.5612518770000001
+        ],
+        "cache": [
+          0.1321827339999997,
+          0.13094134999999962,
+          0.13125346400000026
+        ]
+      },
+      "ratio": 0.2360515293309317,
+      "cache_bytes": 65536,
+      "max_error": 0.0,
+      "cache_gate": true,
+      "cpu": 3.460321403999999
+    },
+    "9703": {
+      "full": {
+        "effects": {
+          "direction": {
+            "correct": 1.0,
+            "nrmse": 0.15740162134170532
+          },
+          "intensity": {
+            "correct": 1.0,
+            "nrmse": 0.041050985455513
+          },
+          "speed": {
+            "correct": 1.0,
+            "nrmse": 0.052617333829402924
+          }
+        },
+        "pooled": {
+          "dispersion": 0.1360475718975067,
+          "effective_rank": 1.8918697834014893,
+          "active": 16
+        },
+        "fixed": [
+          {
+            "dispersion": 0.10433867573738098,
+            "effective_rank": 1.611279010772705,
+            "active": 15
+          },
+          {
+            "dispersion": 0.15613983571529388,
+            "effective_rank": 1.4810775518417358,
+            "active": 15
+          }
+        ],
+        "gate": true
+      },
+      "frozen": {
+        "effects": {
+          "direction": {
+            "correct": 1.0,
+            "nrmse": 0.14573056995868683
+          },
+          "intensity": {
+            "correct": 1.0,
+            "nrmse": 0.049465298652648926
+          },
+          "speed": {
+            "correct": 1.0,
+            "nrmse": 0.06365163624286652
+          }
+        },
+        "pooled": {
+          "dispersion": 0.12872734665870667,
+          "effective_rank": 1.7154566049575806,
+          "active": 16
+        },
+        "fixed": [
+          {
+            "dispersion": 0.09840262681245804,
+            "effective_rank": 1.466023325920105,
+            "active": 15
+          },
+          {
+            "dispersion": 0.14819511771202087,
+            "effective_rank": 1.3437227010726929,
+            "active": 15
+          }
+        ],
+        "gate": true
+      },
+      "full_cpu": 1.3365008370000009,
+      "times": {
+        "frozen": [
+          0.5535519219999987,
+          0.5592027300000009,
+          0.5536278150000005
+        ],
+        "cache": [
+          0.1311896180000005,
+          0.13042901700000087,
+          0.13188000399999922
+        ]
+      },
+      "ratio": 0.23696356007690905,
+      "cache_bytes": 65536,
+      "max_error": 0.0,
+      "cache_gate": true,
+      "cpu": 3.4901467729999993
+    }
+  },
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu"
+}

@@ -615,3 +615,11 @@ sélection sur la page en ligne. Pour rejouer exactement le même lot,
 utiliser le champ manifest du rapport et vérifier les empreintes des
 douze sources. La correction visuelle dégrade la prédiction audio en
 moyenne sur chaque graine. Aucune validation d'une JEPA jointe.
+
+### E8j à E8l
+
+- `python moment_transfer.py` teste [les vitesses 2 et 3](reports/e8j.json) sur deux largeurs. Les critères d'erreur passent mais le rang reste insuffisant.
+- `python visual_weight.py` rejoue [les douze films E8c](reports/e8k.json) avec FFmpeg, ffprobe et accès réseau (240 Mo maximum de médias temporaires). La calibration par date ne bat pas systématiquement l'audio.
+- `python paired_motion.py` mesure [les interventions et le cache](reports/e8l.json). Gains CPU limités à l'entraînement synthétique à encodeur gelé.
+
+Protocoles dans docs/RESEARCH.md, résultats et limites dans docs/EXPERIMENTS.md.
