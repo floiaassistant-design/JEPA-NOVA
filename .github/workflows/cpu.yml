@@ -25,3 +25,18 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
+
+      - name: E8b relative dynamics on new recordings
+        if: github.event_name == 'push' && github.ref == 'refs/heads/research/e8b-relative-dynamics'
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          python relative_samples.py "$d"
+          python relative_dynamics.py "$d" "$d/manifest.json" > results-e8b.json
+          python -c 'import json; q=json.load(open("results-e8b.json")); print("E8B_REPORT_BEGIN"); print(json.dumps(q,separators=(",",":"))); print("E8B_REPORT_END")'

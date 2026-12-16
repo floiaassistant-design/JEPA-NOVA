@@ -3184,3 +3184,11 @@ et des caractéristiques visuelles temporelles, plutôt qu'une
 simple reformulation du problème. Réserver de nouvelles dates
 pour la validation finale; mesurer dispersion et coût. Ce
 résultat ne démontre ni représentation commune ni causalité.
+
+
+## E8b — protocole de dynamique relative
+
+Reprise PR 46. Code de variation sonore, descripteurs temporels
+sans apparence, témoin audio à même nombre de coefficients,
+ablation d'équivalence affine. Protocole avant mesure dans
+RESEARCH.md. Aucun résultat à ce stade.
