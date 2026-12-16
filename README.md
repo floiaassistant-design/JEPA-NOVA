@@ -547,3 +547,15 @@ Cible spectrale fixe, prévision à 100 et 300 ms, sans annotations
 d'impacts. Les six dates de test sont nouvelles et distinctes
 de l'entraînement; la fusion ne surpasse pas l'audio seul.
 Ce prototype n'est pas encore une JEPA à encodeurs appris.
+
+
+### Dynamique spectrale relative (E8b)
+
+[Rapport E8b](reports/e8b.json), [manifeste](e8b_manifest.json).
+Télécharger les douze médias du manifeste selon la même URL
+qu'E7e, puis lancer
+`python relative_dynamics.py "$d" e8b_manifest.json > results-e8b.json`.
+Six dates de test inédites. Les caractéristiques relatives et
+la fusion dynamique ne surpassent pas le prédicteur audio
+absolu sur la même cible de variation. L'ablation confirme
+l'équivalence affine sans régularisation. Voir le journal.

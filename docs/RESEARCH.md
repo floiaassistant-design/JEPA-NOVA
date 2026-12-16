@@ -1900,3 +1900,47 @@ un code cible relatif aux changements; ne pas modifier ces tests.
 Pas de graines pour ridge déterministe. Tests synthétiques
 de fenêtre demi-ouverte, non-effondrement du code, préfixes,
 absence de fuite future et séparation par date.
+
+
+### E8b — dynamique relative, témoin de capacité et ablation affine
+
+Base PR 46, 7e4aa74d99d76607528d00a98f3faa9f21dca926.
+Cible = différence entre code spectral futur E8a et code courant,
+standardisation sur entraînement seul. Trois fenêtres audio
+passées, deux différences successives par bande (10 valeurs);
+invariance à un décalage spectral constant, sauf plancher FFT.
+Vision dynamique seule: quatre statistiques des différences
+absolues moyennées par blocs 4x4 (moyenne, maximum, écart type,
+part du bloc maximal), sur trois intervalles d'image successifs,
+12 valeurs sans apparence statique. Même contexte causal et
+horizons 100/300 ms, retard visuel de 1 s, mêmes cibles et fenêtres.
+Témoin audio de capacité égale: ajouter 10 valeurs absolues
+des différences et leurs deux moyennes (22 entrées comme fusion).
+Régression ridge 0,1 E8a, sans étiquette. Comparer variation
+nulle, moyenne, audio absolu E8a (reconverti en variation),
+audio relatif, audio capacité égale, mouvement seul, fusion,
+fusion entraînée avec visuel retardé, intervention retardée
+à poids fixes. Aucun réglage sur test.
+Ablation mathématique: moindres carrés affines sans pénalité en
+float64, même design audio absolu, prédire y ou y-x_courant
+puis rajouter x_courant; mesurer écart max des prédictions.
+Une simple reparamétrisation est équivalente si le courant
+est dans l'espace des entrées (hors conditionnement/rang).
+La pénalité ridge peut casser cette équivalence. E8b teste
+surtout le changement de caractéristiques, pas seulement la cible.
+
+Même six films d'entraînement que E8a, sélection publique E8a
+avec exclusion supplémentaire des six films E8a (même sel E8a,
+priorité dates inédites puis dates connues hors entraînement),
+six tests maximum, minimum trois dates distinctes. Vérifier
+empreintes, aucun fichier de test déjà utilisé. Si dates déjà
+connues, rapporter limite; aucune preuve d'indépendance des lieux.
+Aucune redistribution de médias. Hypothèse principale à 100 ms:
+fusion réduit MSE relative moyenne par film de 5 % face à
+chacun des témoins audio absolu, relatif et capacité égale,
+et aux deux contrôles retardés; gagne sur au moins deux tiers
+des films pour chacun, bat variation nulle et moyenne, dispersion
+>= 5 % de la cible. Horizon 300 ms secondaire. Rapporter MSE,
+dispersion, paramètres, écart affine, temps CPU, résultats par film.
+Déterministe; tests de causalité, invariance, capacité et équivalence.
+Cible fixe, pas encore apprentissage d'encodeur JEPA.
