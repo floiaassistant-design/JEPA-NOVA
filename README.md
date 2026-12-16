@@ -503,3 +503,14 @@ Voir le protocole E7j et le journal scientifique. Aucun média inclus.
 vidéos (quatre films E7i réutilisés au test), rapport intégral issu
 de GitHub Actions. Aucun des modèles bornés n'atteint tous les
 critères annoncés. Voir le journal pour les limites et la suite.
+
+
+### Transfert à réglages gelés (E7k)
+
+[Rapport E7k](reports/e7k.json) et [annotations](e7k_times.json)
+(Greatest Hits, CC BY 4.0; voir RESEARCH.md pour attribution).
+Télécharger les six films d'entraînement E7e et les six nouveaux
+identifiants du rapport selon la même URL de médias E7e. Exécuter
+`python frozen_transfer.py "$d" e7k_times.json > results-e7k.json`.
+Aucune recalibration. Le gain d'E7j ne se confirme pas sur les six
+nouveaux films; la fusion audiovisuelle est inférieure au son seul.

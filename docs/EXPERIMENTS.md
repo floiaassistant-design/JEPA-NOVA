@@ -2896,3 +2896,58 @@ gelés sur des enregistrements inédits, puis comparer une
 preuve visuelle localisée et un contrôle à visuel décalé à
 modèle audio constant. Ne pas augmenter le délai ni abaisser
 le seuil en fonction de ces quatre films.
+
+
+## E7k — protocole de transfert gelé
+
+Reprise PR 42. Implémentation de frozen_transfer.py et d'une sélection
+déterministe d'exemples annotés (transfer_samples.py), tests de
+duplication et d'intégrité. Protocole E7k inscrit avant les mesures.
+Aucune mesure E7k à ce stade. Ne pas modifier les seuils E7j.
+
+
+### E7k — résultat sur six enregistrements inédits
+
+[Rapport complet](../reports/e7k.json), [annotations dérivées](../e7k_times.json),
+[exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49765173253).
+Sélection fixée avant mesure: six nouveaux films du même corpus,
+166 frappes évaluables, six films d'entraînement historiques.
+Empreintes des médias d'entraînement identiques, aucun doublon exact
+des médias de test avec les 19 films E7h/i/j ni entre eux.
+Des réencodages ou des scènes similaires restent possibles.
+Les annotations sont dérivées des fichiers originaux *_times.txt,
+CC BY 4.0, auteurs et provenance dans RESEARCH.md et le rapport.
+
+| Méthode | Frappes / 166 | Extras | Frottements | Précision | Rappel | F1 moyen ± écart type | Délai médian (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Initial | 127 | 186 | 37 | 40,6 % | 76,5 % | 0,524 ± 0,143 | 45,8 |
+| Profil instantané | 107 | 93 | 7 | 53,5 % | 64,5 % | 0,544 ± 0,211 | 85,2 |
+| Profil borné | 111 | 107 | 11 | 50,9 % | 66,9 % | 0,545 ± 0,197 | 85,2 |
+| Fusion instantanée | 91 | 84 | 8 | 52,0 % | 54,8 % | 0,495 ± 0,203 | 86,1 |
+| Fusion bornée | 80 | 81 | 9 | 49,7 % | 48,2 % | 0,449 ± 0,199 | 86,0 |
+
+Hypothèses E7j non confirmées. Profil borné: +0,022 de F1 par
+rapport au détecteur initial, +0,0013 par rapport au profil instantané,
+−70,3 % de frottements; rappel insuffisant de 66,9 %. Fusion bornée:
+−0,096 de F1 face au profil borné, −0,045 face à sa propre version
+instantanée. Les deux variantes bornées échouent aux critères.
+Le profil borné gagne sur quatre films face à l'initial, mais perd sur
+deux; sur 2015-10-06-21-19-34-14, seuls 7/36 impacts appariés contre
+13/36 pour l'initial (3/36 en fusion bornée). Il ne faut pas conclure
+à une supériorité générale de la fusion ni de l'attente.
+Délai maximum de candidature observé 33,4 ms pour les deux variantes
+bornées. CPU de classement et métriques 9,64 ms; somme CPU Python
+de chargement/extraction 3,85 s (hors sous-processus FFmpeg et réseau).
+Python 3.11.18, PyTorch 2.7.1+cpu. 222 tests CI réussis.
+Une exécution réelle, pas de reproduction indépendante.
+Aucun média inclus; workflow temporaire restauré après mesure.
+
+E7l à tester: isoler la contribution de l'image par un contrôle de
+désynchronisation causale d'une seconde avec modèle audio et seuils
+identiques. Pour la localisation, comparer la différence brute à un
+résidu après compensation de translation globale, agréger les
+changements par blocs et mesurer la concentration spatiale. Ajouter
+des témoins sur mouvement de caméra, frottement et contact hors champ.
+Utiliser les films E7k seulement pour diagnostic ou développement,
+réserver de nouveaux films pour toute revendication de transfert.
+Ne pas supprimer les méthodes audio ni retoucher E7k après coup.
