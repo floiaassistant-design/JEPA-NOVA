@@ -632,3 +632,12 @@ et le [journal des résultats](docs/EXPERIMENTS.md).
 - `python distractor_probe.py` reproduit le test [E8m](reports/e8m.json) avec deux objets mobiles sur des lignes distinctes.
 - `python conditional_vision.py` évalue [E8n](reports/e8n.json) par date sur les six vidéos d'apprentissage E8c. Prévoir FFmpeg, ffprobe et le réseau pour les médias temporaires (120 Mo maximum).
 - `python anchor_stress.py` reproduit [E8o et E8p](reports/e8op.json) sur l'inversion de luminosité et la concentration du latent.
+
+### E8q à E8t
+
+- `python identity_crossing.py` teste [les croisements 2D](reports/e8q.json) avec deux positions initiales fournies.
+- `python local_audio_probe.py` évalue [le mouvement local](reports/e8r.json) sur les six vidéos train E8c avec FFmpeg et ffprobe (réseau, médias temporaires, 120 Mo maximum).
+- `python pixel_association.py` mesure [l'association de points](reports/e8s.json) sur images synthétiques avec abstention pour les détections fusionnées.
+- `python linear_crossing_probe.py` compare [la projection linéaire et le réseau](reports/e8t.json) en coordonnées et en pixels.
+
+Consulter les [protocoles](docs/RESEARCH.md) et le [journal](docs/EXPERIMENTS.md) pour les seuils et limites.

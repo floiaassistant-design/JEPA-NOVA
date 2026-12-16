@@ -2308,3 +2308,108 @@ E8m, E8o et E8p échouent au seuil de rang malgré les gains de
 précision. E8n échoue sur les films d'apprentissage et ne justifie
 pas de nouveaux films. Voir EXPERIMENTS.md pour les limites et
 la proposition E8q. Aucun changement de référence audiovisuelle.
+
+### E8q — association après croisement 2D
+
+Avant mesure. Test synthétique sur coordonnées, sans pixels.
+La cible est suivie à t0 et t1, t2 masqué, deux détections sans
+identité à t3 dans un ordre aléatoire. Mouvement rectiligne 2D,
+vitesses des deux points tirées indépendamment dans [-2,2]²,
+bruit d'observation gaussien 0,03 par axe. Entraînement sur
+4096 trajectoires, centres à t2 indépendants dans [-5,5]².
+Test sur 1024 croisements exacts à t2 (centre commun +10000).
+Aucun réglage sur test. Graines 10001–10003. Réseau 2→16 tanh→2
+prédit le déplacement t1→t3 depuis la différence t1−t0. MSE
+sur déplacement observé, Adam 350 pas, lr 0,003, lots de 128.
+Comparer à persistance et vitesse constante, choisir le candidat
+le plus proche de la prédiction. Mesurer exactitude, RMSE
+euclidienne avant association, rang du latent. Intervention
+appariée, changer le préfixe suivi pour celui de l'autre objet
+sans modifier les détections. Mesurer RMSE du changement prédit
+divisée par RMS du changement réel sans bruit, et taux de double
+identification correcte. Succès par graine si exactitude >=95 %,
+écart à vitesse constante <=2 points en défaveur du réseau, double
+succès >=90 %, erreur relative <=0,15 et rang >=2.
+
+Ambiguïté séparée, dupliquer les entrées de croisement avec
+identités finales opposées (échange ou traversée). Probabilités
+softmax des distances carrées négatives divisées par 0,25,
+température fixe sans calibration. Rapporter confiance, Brier
+binaire et exactitude. Aucun gain possible au-delà de 50 % sur
+ces paires. Expérience de diagnostic, pas de suivi vidéo appris.
+
+### E8r — mouvement local et prévision sonore
+
+Avant mesure. Utiliser uniquement les six vidéos train E8c,
+empreintes obligatoires, cinq plis par date, prévision spectrale
+à +100 ms et ridge audio E8a. Sur grille grise 6×8, extraire
+pour les deux variations absolues successives à 100 ms le maximum,
+la moyenne des quatre plus fortes variations et leur part de la
+somme, soit six entrées. Ridge sur le résidu audio, mêmes poids
+pour les interventions visuelles retardées de 250, 500 et 1000 ms,
+sans bouclage, mêmes fenêtres. Témoin additionnel à deux moyennes
+spatiales globales. Normalisations et ajustements par pli uniquement
+sur entraînement. Déterministe, un fil CPU. Succès si gain relatif
+moyen par film >=2 % et au moins 4 victoires sur 6 face à l'audio
+et à chacun des trois retards, et gain moyen strict sur le témoin
+global. Pas de nouveau film. Exécuter E8r en premier.
+
+### E8s — association sur images synthétiques, avant mesure
+
+Supprimer le préfixe déjà associé d'E8q. Graines 10101–10103,
+réentraîner le même prédicteur sur les coordonnées E8q (4096).
+Tests de 1024 scènes par graine à croisement exact (+10000) puis
+passage proche (+20000, décalage indépendant uniforme dans
+[-1,1] par axe pour le second centre). Mêmes vitesses et bruit.
+Rendu arrondi sur 32×32, 1,5 pixel par unité, fond uniforme
+[0,0,05]. Deux points, seul le premier instant marque la cible
+(1 contre 0,7), ensuite 0,7 tous deux. Pas d'image à t2.
+Détection fixe par seuil 0,5 et deux maxima. Si fusion de pixels
+à une date visible, abstention comptée dans la couverture et comme
+échec dans le taux total. Pas de filtrage selon la performance.
+
+Tester les quatre permutations possibles aux temps t1 et t3
+avec les deux points, minimiser la somme des deux distances
+quadratiques entre prévisions et détections. Comparer au même
+calcul à vitesse constante, au réseau utilisant seulement la
+distance de la cible et à la proximité t0→t3. Partager le crédit
+entre solutions ex æquo à 1e-5 près. Mesurer identité t3 et
+chemin complet t1+t3 sur cas visibles, couverture, succès total
+et marge entre les deux meilleures solutions. Succès par graine
+et condition pour le réseau conjoint si couverture >=85 %,
+identité sur visibles >=90 %, chemin complet >=85 %,
+identité sur visibles à 3 points au plus sous vitesse constante,
+et au moins 10 points au-dessus de proximité. Pas de suivi vidéo
+réel, détection et contrainte bijective fournies.
+
+### E8t — projection linéaire et limites, avant mesure
+
+E8q rate l'amplitude. Sur la physique rectiligne imposée,
+tester une application 2×2 sans biais, quatre coefficients ajustés
+aux moindres carrés sur exactement le même train que le MLP
+réentraîné, sans fournir le facteur temporel 2. Graines
+10201–10203, protocole E8q, 4096 train et 1024 tests +10000.
+Conserver les témoins MLP et géométrie. Par graine, exactitude
+>=95 %, écart défavorable au plus 2 points face à géométrie,
+double identification >=90 %, NRMSE <=0,15 et réduction de
+RMSE de position >=25 % face au MLP. Rapporter le rang des deux
+sorties sans seuil, pas de couche cachée. Aucun remplacement
+des critères E8q. Mesurer aussi l'association E8s avec exactement
+la même projection, sans réglage, sur les deux lots synthétiques
+de ces nouvelles graines. Les scènes exactes E8s réutilisent
+les trajectoires du test continu, donc comparaisons appariées.
+
+Stress descriptif séparé +30000, même croisement à t2 mais
+changement indépendant de vitesse après t2, bruit uniforme par
+axe dans [-1,1] ajouté à la position finale. Mesurer également
+le Brier des entrées contradictoires face à une prévision
+constante 0,5 (Brier 0,25). Ne pas attribuer à la méthode la
+détection des ambiguïtés impossibles à distinguer.
+
+### Bilan E8q–t
+
+E8q échoue sur l'amplitude, E8s passe sur images synthétiques,
+E8t passe en coordonnées sur la loi rectiligne, E8r échoue
+à améliorer l'audio. Aucune validation d'une JEPA conjointe
+ou d'un suivi sur vidéo réelle. Détails et suite E8u dans
+EXPERIMENTS.md.

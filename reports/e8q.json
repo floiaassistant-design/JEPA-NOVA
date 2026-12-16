@@ -1,0 +1,137 @@
+{
+  "experiment": "E8q",
+  "seeds": {
+    "10001": {
+      "learned": {
+        "accuracy": 0.98046875,
+        "both": 0.9560546875,
+        "rmse": 0.33465105295181274,
+        "nrmse": 0.20264172554016113,
+        "ambiguous": {
+          "accuracy": 0.5,
+          "confidence": 0.9634543061256409,
+          "brier": 0.47498881816864014
+        }
+      },
+      "geometry": {
+        "accuracy": 0.9951171875,
+        "both": 0.9912109375,
+        "rmse": 0.15881924331188202,
+        "nrmse": 0.09229916334152222,
+        "ambiguous": {
+          "accuracy": 0.5,
+          "confidence": 0.9692171216011047,
+          "brier": 0.47850558161735535
+        }
+      },
+      "persistence": {
+        "accuracy": 0.2001953125,
+        "both": 0.0,
+        "rmse": 3.3060338497161865,
+        "nrmse": 1.9996296167373657,
+        "ambiguous": {
+          "accuracy": 0.5,
+          "confidence": 0.9838435053825378,
+          "brier": 0.48817986249923706
+        }
+      },
+      "latent": {
+        "dispersion": 0.30501025915145874,
+        "effective_rank": 2.2016677856445312,
+        "active": 16
+      },
+      "train_cpu": 0.687848607,
+      "gate": false,
+      "cpu": 0.691342019
+    },
+    "10002": {
+      "learned": {
+        "accuracy": 0.978515625,
+        "both": 0.955078125,
+        "rmse": 0.37164485454559326,
+        "nrmse": 0.22177113592624664,
+        "ambiguous": {
+          "accuracy": 0.5,
+          "confidence": 0.9657449722290039,
+          "brier": 0.4768975079059601
+        }
+      },
+      "geometry": {
+        "accuracy": 0.998046875,
+        "both": 0.990234375,
+        "rmse": 0.16055038571357727,
+        "nrmse": 0.0925426334142685,
+        "ambiguous": {
+          "accuracy": 0.5,
+          "confidence": 0.9699826240539551,
+          "brier": 0.47957685589790344
+        }
+      },
+      "persistence": {
+        "accuracy": 0.205078125,
+        "both": 0.0,
+        "rmse": 3.269484758377075,
+        "nrmse": 2.000166654586792,
+        "ambiguous": {
+          "accuracy": 0.5,
+          "confidence": 0.9795770049095154,
+          "brier": 0.48537370562553406
+        }
+      },
+      "latent": {
+        "dispersion": 0.3114020526409149,
+        "effective_rank": 2.274531364440918,
+        "active": 16
+      },
+      "train_cpu": 0.06913944099999991,
+      "gate": false,
+      "cpu": 0.07154782299999995
+    },
+    "10003": {
+      "learned": {
+        "accuracy": 0.9755859375,
+        "both": 0.9521484375,
+        "rmse": 0.3625307083129883,
+        "nrmse": 0.22132492065429688,
+        "ambiguous": {
+          "accuracy": 0.5,
+          "confidence": 0.9629040956497192,
+          "brier": 0.4745205342769623
+        }
+      },
+      "geometry": {
+        "accuracy": 0.9990234375,
+        "both": 0.9970703125,
+        "rmse": 0.1556367129087448,
+        "nrmse": 0.09267241507768631,
+        "ambiguous": {
+          "accuracy": 0.5,
+          "confidence": 0.9706348180770874,
+          "brier": 0.4792807102203369
+        }
+      },
+      "persistence": {
+        "accuracy": 0.2392578125,
+        "both": 0.0,
+        "rmse": 3.2870540618896484,
+        "nrmse": 2.0008544921875,
+        "ambiguous": {
+          "accuracy": 0.5,
+          "confidence": 0.9798473119735718,
+          "brier": 0.48513224720954895
+        }
+      },
+      "latent": {
+        "dispersion": 0.34040379524230957,
+        "effective_rank": 2.292922019958496,
+        "active": 16
+      },
+      "train_cpu": 0.06908110499999998,
+      "gate": false,
+      "cpu": 0.07142467000000008
+    }
+  },
+  "parameters": 82,
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu"
+}
