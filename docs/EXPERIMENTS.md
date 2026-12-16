@@ -4910,3 +4910,62 @@ sorties apprises par score d'énergie à la moyenne et au témoin
 supervisé E10s. Vérifier la séparation des hypothèses et le coût
 sur scènes inédites. Garder les paires pour l'évaluation et
 conserver la piste audio sur films train.
+
+### E10t–u — une seule suite observée par préfixe
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Depuis la racine
+`python single_future.py > reports/e10t.json` puis
+`python forecast_axis.py > reports/e10u.json`. Le second script
+peut aussi lire directement les coefficients archivés. Une exécution
+par protocole. [E10t](../reports/e10t.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49913323640))
+2,50 s CPU et [E10u](../reports/e10u.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49913656273))
+0,020 s CPU. Moyennes sur trois graines, 1024 préfixes de test
+par graine et par condition. Erreurs standards appariées du score
+d'énergie conditionnelles aux modèles, face à la moyenne puis au
+contrôle tourné. Pas de sélection de la meilleure destination.
+
+#### E10t — score d'énergie sur les virages, plus faible est meilleur
+
+| Côté | Moyenne | Deux sorties initialement identiques | Une cible par préfixe | Deux cibles étiquetées E10s |
+|---|---:|---:|---:|---:|
+| 48 | 0,8258 | 0,8350 | 0,6908 | 0,7107 |
+| 192 | 0,5831 | 0,5880 | 0,4272 | 0,4241 |
+
+Succès 3/3. À 192, baisse de 26,7 % face à la moyenne, score
+environ 0,7 % au-dessus du témoin à deux cibles. Le témoin utilise
+les moindres carrés et non la même perte, il ne constitue donc
+pas une borne. Rapports des séparations moyennes prédites et
+réelles 1,020, 1,072 et 1,026. Corrélations 0,931, 0,936 et
+0,929. Sans perturbation initiale les sorties restent confondues.
+Moyenne des temps médians de prédiction pour 1024 historiques
+à 192, 152,3 µs contre 151,5 µs pour la moyenne avec les mêmes
+caractéristiques. Les matrices 8×2 enregistrées incluent déjà
+le changement de base. Elles suffisent pour prédire, mais ne
+contiennent pas l'état Adam pour reprendre une optimisation.
+
+#### E10u — orientation sur nouvelles scènes, sans réentraînement
+
+| Côté | Score appris | Rotation 90° | Axe à moins de 20° | Écart ≥ 1 sur droites |
+|---|---:|---:|---:|---:|
+| 48 | 0,6943 | 0,7211 | 59,04 % | 30,57 % |
+| 192 | 0,4281 | 0,5251 | 98,20 % | 0,03 % |
+
+Succès 3/3 à 192. Les scores portent sur toutes les courbes.
+L'orientation est mesurée seulement sur les 1384 paires sur 3072
+dont les destinations réelles sont distantes d'au moins une unité.
+L'erreur moyenne d'appariement y passe de 1,103 à 0,339.
+L'axe ne distingue pas l'ordre des deux branches. Sur les droites,
+l'écart réel est nul mais l'écart prédit moyen vaut encore 0,368
+à 192 et 0,890 à 48. Il peut aussi refléter le bruit de mesure.
+Aucune preuve de probabilités calibrées. Les deux sorties et leurs
+poids égaux sont imposés, les trajectoires passées sont fournies
+correctement associées. Aucune validation sur des vidéos réelles.
+
+### Reprise E10v
+
+Changer la fréquence des interruptions (20/80 et 80/20) sur des
+graines inédites et vérifier si deux sorties à poids fixes se
+confondent ou ignorent le futur rare. Comparer à une probabilité
+apprise sur calibration distincte sans étiquette de branche.
+Préserver l'invariance à la permutation et mesurer le coût des
+erreurs sur le futur rare. Conserver la piste audio sur films train.
