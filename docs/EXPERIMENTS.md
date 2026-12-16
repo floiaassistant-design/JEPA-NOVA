@@ -4841,3 +4841,72 @@ continue d'angles avec un lot séparé de lignes droites. Réserver les
 virages qui s'interrompent après la dernière observation pour le stress.
 Mesurer séparément la RMSE, l'identité et le coût. Garder la piste
 de localisation audio sur les films train.
+
+### E10q–s — courbure compacte et futurs ambigus
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Depuis la racine
+`python compact_turn.py > reports/e10qr.json` puis
+`python dual_turn.py > reports/e10s.json`. Une exécution par protocole.
+[E10q–r](../reports/e10qr.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49911559594))
+12,33 s CPU, [E10s](../reports/e10s.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49911952670))
+0,51 s CPU. Trois graines de 1024 préfixes chacune, nouvelles
+graines pour E10s. Moyennes par graine. Les triplets E10q–r
+donnent RMSE sur historique correct, identité totale sans puis avec
+couleur bornée (fusions à zéro). Les erreurs standards concernent
+les différences appariées de MSE huit moins six sur virage ou de
+score d'énergie double moins milieu, conditionnellement au modèle.
+
+#### E10q — prédiction à 192 pixels
+
+| Modèle | RMSE droite | RMSE virage | Identité en virage avec couleur | µs / 1024 prédictions |
+|---|---:|---:|---:|---:|
+| Vitesse | 0,811 | 1,596 | 83,11 % | 5,8 |
+| Réseau direct | 0,512 | 0,690 | 95,41 % | 34,0 |
+| Six coefficients | 0,503 | 0,630 | 97,62 % | 41,1 |
+| Huit coefficients | 0,403 | 0,429 | 99,32 % | 69,9 |
+| Rotation explicite | 0,421 | 0,403 | 99,38 % | 380,8 |
+
+Succès 3/3. Baisses de RMSE de 31,5, 33,0 et 31,2 % sur six
+coefficients. Temps indicatifs hors rendu et recherche des chemins,
+moyennes des médianes par graine. Le modèle à huit coefficients
+coûte davantage que celui à six, mais environ 5,4 fois moins que
+la rotation explicite. À 48, le gain de position se réduit
+(1,018 contre 1,051). En virage interrompu à 192, l'erreur augmente
+(1,155 contre 1,013). Le modèle exploite la continuité du virage.
+
+#### E10r — une destination unique pour deux futurs
+
+Succès 3/3 à 192. En mélange équilibré, la RMSE passe de 0,871
+à 0,676 pour un plancher de 0,595. Sur les interruptions seules,
+elle passe de 1,155 à 0,615. Sur les virages poursuivis, elle
+monte de 0,429 à 0,733. À 48, la RMSE du mélange ne passe que
+de 1,028 à 0,966. Le plancher dépend des paires construites et
+ne constitue pas une limite pour d'autres distributions.
+
+#### E10s — score d'énergie, plus faible est meilleur
+
+| Part des virages poursuivis, 192 pixels | Milieu | Deux destinations | Poursuite seule |
+|---|---:|---:|---:|
+| 20 % | 0,541 | 0,385 | 0,828 |
+| 50 % | 0,581 | 0,425 | 0,662 |
+| 80 % | 0,621 | 0,464 | 0,496 |
+| 100 % | 0,647 | 0,490 | 0,386 |
+
+Succès 3/3. En 50/50, baisse relative de 27,2, 27,2 et 26,4 %
+face au milieu. À 48, baisse moyenne de 13,4 %. Coût à 192 de
+116,5 µs pour deux sorties contre 107,6 pour le milieu avec la même
+construction explicite de caractéristiques, différente du calcul
+regroupé E10q. Ces prédictions utilisent les historiques corrects.
+Les deux branches sont entraînées avec les deux futurs simulés
+par préfixe et les probabilités restent fixées à 50/50. Le modèle
+ne devine pas la décision future. Si tous les virages continuent,
+la poursuite seule gagne. Pas de validation sur vidéo réelle.
+
+### Reprise E10t
+
+Retirer les futurs appariés à l'entraînement. Une seule destination
+observée par préfixe, sans étiquette de branche. Comparer deux
+sorties apprises par score d'énergie à la moyenne et au témoin
+supervisé E10s. Vérifier la séparation des hypothèses et le coût
+sur scènes inédites. Garder les paires pour l'évaluation et
+conserver la piste audio sur films train.
