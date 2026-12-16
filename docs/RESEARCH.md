@@ -3017,3 +3017,37 @@ grilles et modèles E10n. À 192, exiger par graine une RMSE en
 ligne droite au moins 5 % sous E10o et à 25 degrés au plus 105 %
 de E10n. Stress de virages faibles à 10 degrés inédit sans réglage.
 Les temps CPU mesurent séparément les prédicteurs comme dans E10h.
+
+### E10q — deux coefficients pour la courbure
+
+Protocole avant mesure. Graines 13001–13003, train 4096 scènes
+E10n hors croisement, 1/3 de lignes droites, sinon amplitude uniforme
+entre 0 et 35 degrés, sens opposés. Tests +10000, 1024 croisements
+par graine, angles continus entre 0 et 35 degrés, contrôle apparié
+à zéro et stress de virage interrompu après t=2. Même préfixe et
+même bruit pour les deux futurs, freinage maintenu. Grilles 48 et
+192. Réserver +20000. Même borne de couleur et coûts E10n.
+
+Ajouter aux six colonnes E10m les vecteurs a et b des deux pas
+multipliés par 1−cos(angle), nul si un pas est nul. Ajuster les
+huit poids conjointement par moindres carrés. Comparer à six poids,
+rotation explicite, vitesse et réseaux. À 192, succès par graine si
+RMSE en virage au moins 10 % sous six poids, au plus 115 % de la
+rotation explicite, perte d'identité avec couleur au plus un point
+sur six poids, pas plus de 5 % de hausse de RMSE en ligne droite
+sur six poids et temps de prédiction inférieur à la moitié de la
+rotation E10n. Mesure CPU E10h, hors rendu et recherche des chemins.
+
+### E10r — deux futurs indiscernables depuis le préfixe
+
+Sur les mêmes scènes, comparer le modèle E10q à huit poids ajustés
+sur la moyenne des deux destinations train (même nombre de préfixes).
+À t=2, l'objet conserve son freinage mais cesse de tourner ou poursuit
+son virage, à parts égales. Aucune étiquette de futur à l'inférence.
+Pour deux cibles finales y et z, la moyenne des erreurs quadratiques
+d'une prédiction p vaut ‖p−(y+z)/2‖² + ‖y−z‖²/4. Le second terme
+donne un plancher pour tout prédicteur ponctuel commun sur ces paires.
+Il ne s'applique pas à l'identification après observation finale.
+À 192, exiger une baisse de RMSE du mélange d'au moins 15 % face à
+E10q et une RMSE au plus 115 % du plancher sur chaque graine.
+Rapporter le coût sur les virages poursuivis. Ce mélange est artificiel.
