@@ -3942,3 +3942,125 @@ un autre poids, mesurer sur les seules dates train si les changements
 visuels locaux apportent une information temporelle face à des
 décalages multiples et au passé audio. Ne pas solliciter de nouveaux
 films sur la base de ces essais. Workflow standard restauré.
+
+### E8q — prédire la position après un croisement
+
+[Résultats](../reports/e8q.json) · [303 tests et calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49836756478).
+82 paramètres, t0 et t1 associés par construction, t2 absent.
+4096 exemples train puis 1024 croisements par graine. Les deux
+préfixes sont évalués séparément sur les mêmes détections finales.
+RMSE mesurée avant choix du candidat. NRMSE sur la variation
+entre préfixes, par rapport aux déplacements sans bruit.
+
+| Graine | Identité MLP | Géométrie | Deux corrects MLP | RMSE MLP | NRMSE MLP | Rang |
+|---|---:|---:|---:|---:|---:|---:|
+| 10001 | 0.9805 | 0.9951 | 0.9561 | 0.3347 | 0.2026 | 2.2017 |
+| 10002 | 0.9785 | 0.9980 | 0.9551 | 0.3716 | 0.2218 | 2.2745 |
+| 10003 | 0.9756 | 0.9990 | 0.9521 | 0.3625 | 0.2213 | 2.2929 |
+
+Critère rejeté sur 3/3 graines. NRMSE supérieure à 0,15 partout,
+écart supérieur à deux points face à géométrie sur 10003.
+Identité moyenne 97,82 % contre 99,74 % pour vitesse constante
+et 21,48 % pour persistance. Sur les entrées volontairement
+contradictoires, exactitude forcément 50 %, confiance moyenne
+du score MLP environ 96,4 %, Brier ≈0,475 (référence uniforme
+0,25). Cette confiance dépend de la température choisie, aucune
+incertitude calibrée. Les deux issues sont indiscernables dans
+ces observations. CPU 0.834 s, initialisation Adam sur première graine.
+
+### E8r — prévision audio +100 ms, mouvement local
+
+[Résultats par film](../reports/e8r.json) · [exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49837066480).
+Premier essai interrompu par expiration réseau au premier film,
+avant mesure. Deuxième essai, mêmes six fichiers train E8c,
+empreintes vérifiées, 6960 fenêtres, cinq plis par date,
+aucun film réservé consommé. Audio 80 coefficients, correction
+locale 35, globale 15. CPU Python 2.615 s hors téléchargement
+et processus FFmpeg. Gains relatifs moyens à poids égaux par film.
+
+| Référence | Gain de la correction locale synchronisée | Victoires |
+|---|---:|---:|
+| Audio seul | -0.112 % | 4/6 |
+| Mouvement global | -0.557 % | 3/6 |
+| Retard 250 ms | 2.730 % | 5/6 |
+| Retard 500 ms | 1.588 % | 6/6 |
+| Retard 1000 ms | 1.060 % | 6/6 |
+
+Échec. La désynchronisation dégrade souvent la correction locale,
+mais cela ne démontre pas une valeur ajoutée sur l'audio. Face à
+audio, gains de −6,41 à +6,01 %. Les films du 3 octobre partagent
+une date, les fenêtres voisines et plis sont dépendants. Ne pas
+passer à une confirmation sur de nouvelles dates.
+
+### E8s — deux trajectoires sur images 32×32
+
+[Rapport](../reports/e8s.json) · même exécution que E8r, 306 tests.
+Une seule image marquée au départ, pas de suivi fourni à t1.
+Le réseau prédit le déplacement. Le seuil, les détections,
+le choix bijectif et le coût de mouvement sont explicites.
+Le contrôle proximité mesure seulement l'identité finale, ses
+choix intermédiaires sont à égalité. Crédit partagé en cas d'égalité.
+Les taux sont des moyennes des six conditions graine × type.
+
+| Graine et passage | Couverture | Identité sur visibles | Chemin visible | Total | Géométrie visible |
+|---|---:|---:|---:|---:|---:|
+| 10101 exact | 95.61 % | 93.56 % | 93.36 % | 89.45 % | 93.87 % |
+| 10101 proche | 94.43 % | 94.21 % | 94.11 % | 88.96 % | 93.95 % |
+| 10102 exact | 97.66 % | 92.20 % | 92.00 % | 90.04 % | 92.65 % |
+| 10102 proche | 95.02 % | 92.86 % | 92.45 % | 88.23 % | 93.63 % |
+| 10103 exact | 96.97 % | 92.45 % | 92.25 % | 89.65 % | 93.20 % |
+| 10103 proche | 96.19 % | 94.21 % | 93.81 % | 90.63 % | 94.62 % |
+
+Critère passé dans 6/6 conditions. Identité visible 93,25 % pour
+l'association conjointe, 88,36 % avec le seul coût de la cible,
+19,12 % pour proximité, 93,65 % avec vitesse constante.
+247 abstentions sur 6144 scènes, taux total 89,49 % en les
+comptant comme échecs. CPU 1.272 s, 82 paramètres appris.
+Pas de supériorité sur la géométrie, pas de détection apprise,
+pas de preuve sur des vidéos naturelles.
+
+### E8t — quatre coefficients suffisent sur mouvement rectiligne
+
+[Rapport par graine](../reports/e8t.json) · [308 tests et calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49837384783).
+Régression linéaire sans biais et MLP de 82 paramètres, mêmes
+données au sein de chaque graine. Les graines diffèrent d'E8q.
+Critère passé sur les trois graines en coordonnées.
+
+| Graine | Identité linéaire | Deux corrects | RMSE linéaire | RMSE MLP | NRMSE linéaire | Identité vitesse changée |
+|---|---:|---:|---:|---:|---:|---:|
+| 10201 | 0.99512 | 0.99414 | 0.15829 | 0.41353 | 0.09315 | 0.90039 |
+| 10202 | 0.99219 | 0.98926 | 0.16437 | 0.33740 | 0.10056 | 0.92090 |
+| 10203 | 0.99707 | 0.99219 | 0.15997 | 0.38616 | 0.09444 | 0.90430 |
+
+Diagonales ajustées entre 1,995 et 2,000, autres coefficients
+de module <0,0025. La durée à extrapoler est le double de la
+durée observée et le générateur impose une vitesse constante.
+Le rang des sorties est entre 1,997 et 2. Identité moyenne
+99,48 % en linéaire et géométrie, 96,97 % MLP. RMSE moyenne
+0,16088 contre 0,37903. Cette loi simple est adaptée au générateur.
+La perturbation de vitesse abaisse l'identité linéaire à 90,85 %.
+Les paires contradictoires conservent 50 % d'exactitude et un
+Brier proche de 0,479 contre 0,25 pour la prévision uniforme.
+
+Sur les six conditions en pixels du même essai, taux total avec
+abstentions 88,53 % en linéaire et 89,12 % MLP. Le gain continu
+ne se retrouve pas sur les détections arrondies. Les scènes exactes
+partagent les trajectoires continues. Comparaison descriptive.
+Temps CPU total E8t 1,265 s. Ajustement linéaire 0,19 à 0,37 ms,
+MLP 106 à 812 ms avec initialisation Adam au premier essai.
+Mesures uniques, précision limitée pour ces durées courtes.
+E8q–t sous Python 3.11.18, PyTorch 2.7.1+cpu, un fil CPU.
+Une exécution par protocole achevé, pas de validation indépendante.
+
+### Reprise E8u
+
+Tester les changements de vitesse prévisibles avec une observation
+supplémentaire avant le croisement, distinguer accélération passée
+et choc futur indépendant. Comparer position, vitesse et accélération
+constantes à un prédicteur appris, avec incertitude sur trajectoires
+ambiguës. Séparer perte due aux détections fusionnées et erreur
+d'association. Pour le réel, garder le ridge audio. Avant de
+réserver de nouveaux films, tester sur train seulement une cible
+de variation sonore locale avec contrôle de décalage et préfixer
+les critères. Ne pas traiter une dégradation sous retard comme
+une amélioration face à audio. Workflow standard restauré.

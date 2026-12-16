@@ -2405,3 +2405,11 @@ axe dans [-1,1] ajouté à la position finale. Mesurer également
 le Brier des entrées contradictoires face à une prévision
 constante 0,5 (Brier 0,25). Ne pas attribuer à la méthode la
 détection des ambiguïtés impossibles à distinguer.
+
+### Bilan E8q–t
+
+E8q échoue sur l'amplitude, E8s passe sur images synthétiques,
+E8t passe en coordonnées sur la loi rectiligne, E8r échoue
+à améliorer l'audio. Aucune validation d'une JEPA conjointe
+ou d'un suivi sur vidéo réelle. Détails et suite E8u dans
+EXPERIMENTS.md.
