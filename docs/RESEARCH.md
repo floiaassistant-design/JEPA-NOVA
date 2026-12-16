@@ -3051,3 +3051,24 @@ Il ne s'applique pas à l'identification après observation finale.
 À 192, exiger une baisse de RMSE du mélange d'au moins 15 % face à
 E10q et une RMSE au plus 115 % du plancher sur chaque graine.
 Rapporter le coût sur les virages poursuivis. Ce mélange est artificiel.
+
+### E10s — conserver deux hypothèses
+
+Après E10r, nouvelles graines 13101–13103, train 4096 et test +20000
+1024 scènes appariées. Même loi. Ajuster deux sorties de huit poids
+aux destinations poursuite et arrêt de rotation. Partager les huit
+caractéristiques et ne fournir aucune information future au test.
+Distribution à deux points équiprobables contre prévision unique
+de leur milieu, contre poursuite seule et contre deux copies du
+milieu. Évaluer par score d'énergie E‖X−y‖−½E‖X−X'‖ avec X et X'
+indépendants de même distribution prédite. Pour deux points, moyenne
+des distances à la cible moins un quart de leur séparation. Plus
+faible est meilleur. Aucun choix de la meilleure branche après coup.
+
+Succès par graine à 192 si baisse d'au moins 10 % du score moyen
+face au milieu dans le mélange 50/50 et baisse d'au moins 5 %
+quand chaque cas représente tour à tour 80 % du mélange, sans
+changer les poids. Contrôles secondaires à 48, sur droites et sur
+chaque futur pur. Rapporter le coût de projection des caractéristiques
+vers les deux sorties avec construction des caractéristiques incluse.
+Ne pas confondre ce score avec la RMSE ou l'identité après détection.

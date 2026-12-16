@@ -1,6 +1,6 @@
 import json
 import unittest
-from compact_turn import run
+from dual_turn import run
 
 
 class Measure(unittest.TestCase):
