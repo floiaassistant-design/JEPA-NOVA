@@ -723,3 +723,11 @@ Les probabilités restent fixées. Voir le [journal](docs/EXPERIMENTS.md).
 
 L'effet de la fréquence dépend du scénario rare. Les scores globaux
 peuvent masquer une dégradation sur ce scénario. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E10y et E10z — fréquence et adaptation temporelle
+
+- `python frequency_noise.py` reproduit [E10y](reports/e10y.json).
+- `python online_mass.py` réutilise les coefficients E10y pour [E10z](reports/e10z.json).
+
+Une mise à jour causale sur 64 observations réduit le score global
+en régime variable mais pénalise le scénario rare. Voir le [journal](docs/EXPERIMENTS.md).

@@ -5029,3 +5029,69 @@ avec une branche de poursuite plus incertaine ou de bruit égalisé.
 Mesurer l'erreur par destination avant et après calibration. Réserver
 les changements de régime temporels à un test inédit. Garder la
 localisation temporelle audio comme piste sur films réels.
+
+### E10y–z — fréquence, difficulté et adaptation temporelle
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Depuis la racine
+`python frequency_noise.py > reports/e10y.json` puis
+`python online_mass.py > reports/e10z.json`. E10z recharge les
+coefficients enregistrés de E10y. Une exécution par protocole.
+[E10y](../reports/e10y.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49916638134))
+7,49 s CPU, [E10z](../reports/e10z.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49917038869))
+0,090 s CPU. Moyennes de trois graines, grille 192, historiques
+synthétiques fournis correctement associés. Score d'énergie plus
+faible préférable. Les paires et flux appariés ne sont pas des
+réplications indépendantes.
+
+#### E10y — géométrie équilibrée, masses égales
+
+| Bruit supplémentaire | Score poursuite | Score interruption | Distance minimale poursuite | Distance minimale interruption |
+|---|---:|---:|---:|---:|
+| Aucun | 0,4920 | 0,3652 | 0,3562 | 0,2453 |
+| Poursuite | 0,6026 | 0,3616 | 0,5000 | 0,2450 |
+| Interruption | 0,4856 | 0,5033 | 0,3533 | 0,4154 |
+
+Succès 3/3. Sans bruit ajouté, écarts de score 0,1485, 0,1174
+et 0,1145. La différence persiste même à fréquence équilibrée.
+Ajouter du bruit à l'interruption inverse légèrement le classement
+moyen. Le bruit est manipulé à la fois au train et au test. Cela
+ne prouve pas qu'il explique seul l'asymétrie initiale. La distance
+minimale est un diagnostic après observation. Les rapports donnent
+les erreurs standards appariées conditionnelles aux ajustements.
+
+À 20 % de poursuite, sans bruit supplémentaire, l'entraînement
+équilibré puis calibré ramène le score rare de 0,9164 à 0,6889
+(−24,8 %), mais le global de 0,3432 à 0,3441. À 20 % d'interruption,
+le score rare passe de 0,6646 à 0,5621 et le global de 0,4134
+à 0,4221. Préserver la destination rare n'implique pas de gain global.
+
+#### E10z — ajustement causal d'une masse, prédicteur gelé
+
+Moyenne des deux ordres des blocs pour les flux variables. Les
+scores sont les espérances aux fréquences simulées. Les réalisations
+observées et masses moyennes par bloc figurent dans le rapport.
+
+| Pondération | Global variable | Rare | 64 premiers pas après bascule | Stationnaire 50/50 |
+|---|---:|---:|---:|---:|
+| Fixe 50/50 | 0,4252 | 0,4252 | 0,4113 | 0,4252 |
+| Tout le passé | 0,4257 | 0,4615 | 0,4582 | 0,4256 |
+| 64 derniers | 0,3885 | 0,5793 | 0,4284 | 0,4279 |
+| 64 derniers, borné | 0,3881 | 0,5660 | 0,4276 | 0,4279 |
+
+Succès 3/3 selon le critère global. Baisse de 8,24 à 8,92 %
+sur les six combinaisons graine × ordre face à 50/50. Perte de
+0,52 à 0,78 % en stationnaire. La fenêtre pénalise le scénario
+rare (+36,2 %) et réagit en retard juste après les bascules.
+La borne atténue peu cette perte. Aucune mise à jour des 16
+coefficients, aucune détection explicite du changement ni accès
+au taux réel. Calcul vectorisé causal, pas de mesure de latence
+d'un système temps réel. Ne pas activer ce choix par défaut.
+
+### Reprise E11a proposée
+
+Tester un compromis explicite entre score moyen et protection
+du futur rare. Fixer le budget de dégradation avant les essais,
+calibrer sur des flux séparés, vérifier sur durées de blocs et
+taux inédits. Comparer à 50/50 et à E10z. Distinguer une meilleure
+prévision d'une préférence pour un risque plus faible. Garder la
+piste de localisation audio sur vidéos réelles.
