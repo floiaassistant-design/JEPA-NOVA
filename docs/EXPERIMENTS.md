@@ -3711,3 +3711,116 @@ du résidu E8c par validation interne séparée par film avant
 une nouvelle confirmation. Maintenir le témoin audio et interdire
 la réutilisation des tests E8c comme nouvelle confirmation.
 Workflow standard restauré.
+
+### E8j — transfert hors milieu, critère conjoint rejeté
+
+[Mesures par graine et facteur](../reports/e8j.json) · [exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49830488072).
+MSE standardisées, moyennes des graines 9601–9603. Train 1024 lignes,
+tests 256 lignes chacun. Les groupes partagent leurs nuisances, les
+lignes ne sont pas indépendantes. Décalages des graines de test
++10000, +20000, +30000, +40000 dans l'ordre des colonnes.
+
+| Variante | 12 / v2 | 12 / v3 | 16 / v2 | 16 / v3 | Moyenne |
+|---|---:|---:|---:|---:|---:|
+| audio | 0.35132 | 0.49679 | 0.35633 | 0.49664 | 0.42527 |
+| full | 0.03008 | 0.02676 | 0.03389 | 0.02782 | 0.02964 |
+| swap | 0.20274 | 0.23311 | 0.17845 | 0.25017 | 0.21612 |
+| no_energy | 0.08573 | 0.11217 | 0.08980 | 0.11331 | 0.10025 |
+| no_moments | 0.30309 | 0.40371 | 0.30982 | 0.40269 | 0.35483 |
+| frozen | 0.03032 | 0.02857 | 0.03320 | 0.03005 | 0.03053 |
+
+Toutes les conditions sur les MSE passent dans 12/12 cas.
+Le rang effectif à vitesse fixée varie de 1,261 à 1,581, sous 2
+dans les douze cas. Critère global rejeté sur les trois graines.
+MSE moyenne par graine du modèle complet 0,02630, 0,04138, 0,02123.
+L'échange des coordonnées dégrade cette fois fortement la prédiction.
+L'énergie et les moments contribuent tous deux. Ce résultat porte
+sur la géométrie fournie et un point lumineux. Les tirages changent
+entre largeurs, donc comparaison de largeur non appariée. Le modèle
+gelé conserve presque toute la précision, ce qui limite ce qu'on
+peut attribuer à l'apprentissage du projecteur.
+
+Python 3.11.18, torch 2.7.1+cpu, un fil, 14,549 s CPU pour les
+trois essais. 365 paramètres visuels dont 357 ajustés si gelé,
+plus ridge 80. Première initialisation Adam comprise dans full.
+Corrélation FFT vérifiée contre la somme directe. Les bras sans
+énergie ou sans moments remplacent les entrées par zéro.
+
+### E8k — réduire le poids du visuel aide face à E8c mais pas face à l'audio
+
+[Résultats complets](../reports/e8k.json) · [exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49830174004).
+Les douze fichiers, les pixels décodés et l'audio ont les mêmes
+empreintes que dans E8c. Écart absolu maximal de MSE par film
+sur les deux témoins communs inférieur à 0,000006. Cinq plis par date,
+avec les deux films du 3 octobre 2015 toujours ensemble. Les poids
+ont été recalculés indépendamment à partir des produits scalaires
+et énergies archivés. MSE pondérée désigne ici la prédiction
+audio corrigée par alpha fois le résidu visuel. Moyennes à poids
+égaux par film, gains relatifs calculés avant agrégation.
+
+| Graine | Alpha | MSE pondérée | vs audio | vs poids 1 | vs retard 1 s |
+|---|---:|---:|---:|---:|---:|
+| 801 | 0.06679 | 0.796831 | -0.282 % (3/6) | 13.408 % (5/6) | 0.042 % (5/6) |
+| 802 | 0.18687 | 0.804847 | -1.662 % (2/6) | 15.384 % (4/6) | 0.089 % (4/6) |
+| 803 | 0.19457 | 0.791541 | 0.015 % (4/6) | 10.498 % (3/6) | 0.029 % (4/6) |
+
+MSE ridge audio 0,794625. Échec sur 3/3 graines. La pondération
+globale atténue les dégâts de la fusion complète, sans établir
+d'avantage du bon alignement temporel. Un poids par graine ne
+peut pas choisir les instants utiles. Une date influence fortement
+la calibration, notamment en graine 801. Six films test déjà
+examinés, trois initialisations corrélées, aucune confirmation
+indépendante. Conserver le ridge audio. 80 coefficients audio,
+2501 visuels et un scalaire. Python 3.11.18, PyTorch 2.7.1+cpu,
+un fil, 6.877 s CPU Python hors téléchargement et sous-processus
+FFmpeg, y compris les réajustements. Aucune vidéo redistribuée.
+
+### E8l — interventions et coût du cache
+
+[Rapport](../reports/e8l.json) · [289 tests et mesures](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49830907158).
+Graines 9701–9703. Changement de direction et d'intensité sur
+512 trajectoires par graine, 256 paires pour la vitesse. Le ridge
+audio s'annule dans les différences car l'audio est inchangé.
+RMSE des variations divisée par l'amplitude de la variation cible.
+
+| Graine | Encodeur | Direction | Vitesse | Intensité | Rang groupé |
+|---|---|---:|---:|---:|---:|
+| 9701 | full | 0.1585 | 0.1148 | 0.0304 | 1.513 |
+| 9701 | frozen | 0.1540 | 0.1221 | 0.0401 | 1.393 |
+| 9702 | full | 0.1946 | 0.0552 | 0.0445 | 2.014 |
+| 9702 | frozen | 0.1781 | 0.0640 | 0.0387 | 1.786 |
+| 9703 | full | 0.1574 | 0.0526 | 0.0411 | 1.892 |
+| 9703 | frozen | 0.1457 | 0.0637 | 0.0495 | 1.715 |
+
+Les deux modèles passent les trois interventions sur chaque graine,
+avec 100 % de signes corrects. Le rang groupé reste sous 2 dans
+cinq cas sur six. Ces réponses locales peuvent donc coexister
+avec une variance très concentrée. Les sorties ne démontrent ni
+trois dimensions indépendantes ni une compréhension causale du réel.
+Le seuil de rang E8j reste échoué.
+
+| Graine | Gelé (s) | Gelé avec cache (s) | CPU économisé | Écart max |
+|---|---:|---:|---:|---:|
+| 9701 | 0.5693 | 0.1396 | 75.47 % | 0 |
+| 9702 | 0.5560 | 0.1313 | 76.39 % | 0 |
+| 9703 | 0.5536 | 0.1312 | 76.30 % | 0 |
+
+Trois mesures alternées par graine après échauffement, médianes.
+Le cache de 1024 × 16 flottants 32 bits occupe 64 Kio, hors mémoire
+de travail. Critère passé sur les trois graines. L'écart est mesuré
+sur les sorties finales du dernier couple entraîné. Comparaison
+à encodeur gelé identique, 357 paramètres entraînés. Coût CPU
+total des essais 10,948 s hors échauffement, même environnement
+que E8j. Gain limité à l'entraînement répété sur données fixes,
+non mesuré en inférence vidéo. Pas de reproduction indépendante.
+
+### Reprise E8m
+
+Tester le cache sur une tâche avec distracteur et mouvement local
+non périodique. Comparer à une règle géométrique fixe, conserver
+le contrôle de rang et les interventions. Côté vidéo, tester d'abord
+sur les dates d'apprentissage une pondération conditionnelle
+causale (mouvement récent et évolution audio passée), avec contrôle
+retardé et possibilité d'abstention. Ne réserver de nouveaux films
+qu'après un gain interne reproductible, exclure tout le manifeste
+E8c et l'historique antérieur. Workflow standard restauré.

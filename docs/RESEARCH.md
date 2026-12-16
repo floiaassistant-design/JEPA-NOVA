@@ -2168,3 +2168,67 @@ géométriquement guidée et le ridge audio pour le réel. Voir
 EXPERIMENTS.md pour les mesures, limites et hypothèses E8j.
 Inclure reports/e8c-real.json dans l'historique des exclusions
 pour les futures évaluations indépendantes.
+
+### E8j — transfert hors milieu et ablations E8i
+
+Graines 9601–9603. Entraîner sur 6×12, vitesses 1 et 4,
+évaluer séparément 2 et 3 sur 6×12 puis 6×16 sans réajuster.
+Point périodique, 32 groupes audio train, 8 test, 32 configurations
+par groupe (directions et intensités équilibrées, positions tirées
+uniformément). Mêmes nuisances et cibles E8e, ridge audio commun,
+normalisation train, 350 pas Adam, lot 128, lr 0,003, un fil.
+Moments E8i divisés par 4, demi-tour de signe nul. Comparer à
+l'échange des coordonnées 1 et 4 des deux côtés, sans énergie,
+sans moments et encodeur gelé. Même initialisation. Critère sur
+chaque graine et chacun des quatre tests, MSE du modèle complet
+au moins 20 % sous audio et sans moments, 10 % sous échange,
+rang effectif >=2. Les autres ablations sont descriptives.
+Géométrie explicite, test synthétique de développement.
+
+### E8k — pondération visuelle sur les films E8c
+
+Rejouer les douze fichiers figés E8c, SHA-256 obligatoires.
+Exploration sur films connus uniquement. Même architecture et
+graines 801–803. Sur les six films train, retenir à tour de rôle
+chaque date entière (cinq plis). Réajuster normalisation, ridge
+et réseau sur le complément. Minimiser la MSE moyenne par film
+hors pli du résidu audio moins alpha fois la correction visuelle.
+Alpha unique par graine, produit scalaire moyen divisé par énergie
+moyenne, borné à [0,1], zéro si énergie nulle. Réentraîner sur les
+six puis mesurer les six autres avec alpha figé. Comparer audio,
+poids 1, poids appris et retard de 1 s à poids appris. Critère
+sur chaque graine, gain relatif moyen par film >=5 % face à audio
+et retard, au moins quatre victoires sur six face à chacun.
+Un retour à zéro est une abstention. Aucun nouveau film de
+confirmation consommé ici. Ordre d'exécution libre.
+
+### E8l — interventions appariées et cache, avant mesure
+
+E8j échoue au rang, mesuré à vitesse fixe. Tester si plusieurs
+facteurs restent décodables malgré cette concentration. Nouvelles
+graines 9701–9703. Même train que E8j. Tests 6×16, huit groupes
+par graine (+10000), même banque, centre, audio et bruit pour
+toutes les interventions. Comparer 2 à 3, chaque trajectoire à
+son inverse, et inverser 0,45/0,90 au même endroit. Mesurer
+sur les sorties dénormalisées la fraction des changements de bon
+signe pour la coordonnée concernée et RMSE du changement divisée
+par la taille du vrai changement. Critère diagnostic par facteur
+et graine pour modèle complet et gelé, >=95 % de signes corrects
+et erreur relative <=0,35. Rang par vitesse et groupé descriptifs.
+Aucun remplacement du seuil E8j.
+
+Tester aussi le calcul unique des 16 entrées de tête pour le
+modèle gelé. Même initialisation, lots et pas, apprentissage de
+la tête seule. Mesurer CPU incluant le cache train, octets du
+tenseur persistant, erreur maximale entre sorties standardisées
+gelées avec et sans cache. Un pas d'échauffement Adam hors mesure,
+trois chronométrages alternés, médianes. Critère par graine,
+temps réduit de 30 % et écart maximal <=1e-4. Le cache ne
+s'applique pas à un encodeur entraîné ni à de nouvelles images.
+
+### Bilan E8j–l
+
+E8j échoue au rang, E8k échoue face à audio et retard, E8l passe
+les interventions et le cache. Garder le ridge audio pour le réel.
+Les diagnostics E8l ne remplacent aucun critère précédent.
+Voir EXPERIMENTS.md pour les chiffres et la proposition E8m.

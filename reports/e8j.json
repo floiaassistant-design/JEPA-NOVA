@@ -1,0 +1,1171 @@
+{
+  "experiment": "E8j",
+  "seeds": {
+    "9601": {
+      "splits": {
+        "w12_s2": {
+          "scores": {
+            "audio": {
+              "mse": 0.35565152764320374,
+              "factors": {
+                "direction": 0.8084018230438232,
+                "signed_speed": 0.45512840151786804,
+                "speed": 0.10234656929969788,
+                "intensity": 0.2156176120042801,
+                "speed_intensity": 0.1967635154724121
+              }
+            },
+            "full": {
+              "mse": 0.02644026279449463,
+              "factors": {
+                "direction": 0.0350881889462471,
+                "signed_speed": 0.018235724419355392,
+                "speed": 0.014378128573298454,
+                "intensity": 0.04863131791353226,
+                "speed_intensity": 0.01586795598268509
+              }
+            },
+            "swap": {
+              "mse": 0.2134491205215454,
+              "factors": {
+                "direction": 0.058711662888526917,
+                "signed_speed": 0.5078141093254089,
+                "speed": 0.2636246383190155,
+                "intensity": 0.05390237271785736,
+                "speed_intensity": 0.18319281935691833
+              }
+            },
+            "no_energy": {
+              "mse": 0.08417870104312897,
+              "factors": {
+                "direction": 0.032376810908317566,
+                "signed_speed": 0.021738290786743164,
+                "speed": 0.011687280610203743,
+                "intensity": 0.22795864939689636,
+                "speed_intensity": 0.12713247537612915
+              }
+            },
+            "no_moments": {
+              "mse": 0.2942947745323181,
+              "factors": {
+                "direction": 0.8080769777297974,
+                "signed_speed": 0.45523351430892944,
+                "speed": 0.09638267755508423,
+                "intensity": 0.03334299102425575,
+                "speed_intensity": 0.07843785732984543
+              }
+            },
+            "frozen": {
+              "mse": 0.02798139490187168,
+              "factors": {
+                "direction": 0.03332376852631569,
+                "signed_speed": 0.020073216408491135,
+                "speed": 0.015473981387913227,
+                "intensity": 0.06371583789587021,
+                "speed_intensity": 0.007320163771510124
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.0719427615404129,
+              "effective_rank": 1.5459202527999878,
+              "active": 15
+            },
+            "swap": {
+              "dispersion": 0.10062013566493988,
+              "effective_rank": 1.4738444089889526,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.07874615490436554,
+              "effective_rank": 1.0050472021102905,
+              "active": 15
+            },
+            "no_moments": {
+              "dispersion": 0.00767746614292264,
+              "effective_rank": 1.0000630617141724,
+              "active": 9
+            },
+            "frozen": {
+              "dispersion": 0.0681283250451088,
+              "effective_rank": 1.324700951576233,
+              "active": 15
+            }
+          },
+          "gate": false
+        },
+        "w12_s3": {
+          "scores": {
+            "audio": {
+              "mse": 0.48957711458206177,
+              "factors": {
+                "direction": 0.8052263259887695,
+                "signed_speed": 1.0225536823272705,
+                "speed": 0.08864837139844894,
+                "intensity": 0.20924599468708038,
+                "speed_intensity": 0.3222111463546753
+              }
+            },
+            "full": {
+              "mse": 0.02292850986123085,
+              "factors": {
+                "direction": 0.029638992622494698,
+                "signed_speed": 0.010598519816994667,
+                "speed": 0.028989259153604507,
+                "intensity": 0.030939824879169464,
+                "speed_intensity": 0.014475936070084572
+              }
+            },
+            "swap": {
+              "mse": 0.20276546478271484,
+              "factors": {
+                "direction": 0.020135847851634026,
+                "signed_speed": 0.04288700222969055,
+                "speed": 0.5163424015045166,
+                "intensity": 0.03172674402594566,
+                "speed_intensity": 0.4027353823184967
+              }
+            },
+            "no_energy": {
+              "mse": 0.10884076356887817,
+              "factors": {
+                "direction": 0.027809608727693558,
+                "signed_speed": 0.010946118272840977,
+                "speed": 0.024326089769601822,
+                "intensity": 0.21048115193843842,
+                "speed_intensity": 0.27064085006713867
+              }
+            },
+            "no_moments": {
+              "mse": 0.40440312027931213,
+              "factors": {
+                "direction": 0.8045820593833923,
+                "signed_speed": 1.0228980779647827,
+                "speed": 0.09426330029964447,
+                "intensity": 0.025938833132386208,
+                "speed_intensity": 0.07433340698480606
+              }
+            },
+            "frozen": {
+              "mse": 0.02562081813812256,
+              "factors": {
+                "direction": 0.02975122071802616,
+                "signed_speed": 0.010745365172624588,
+                "speed": 0.030369797721505165,
+                "intensity": 0.03875157982110977,
+                "speed_intensity": 0.018486132845282555
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.11311947554349899,
+              "effective_rank": 1.397361397743225,
+              "active": 15
+            },
+            "swap": {
+              "dispersion": 0.1266953945159912,
+              "effective_rank": 1.3220425844192505,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.1290237456560135,
+              "effective_rank": 1.0024584531784058,
+              "active": 16
+            },
+            "no_moments": {
+              "dispersion": 0.007714578881859779,
+              "effective_rank": 1.0000622272491455,
+              "active": 9
+            },
+            "frozen": {
+              "dispersion": 0.10646206140518188,
+              "effective_rank": 1.2257882356643677,
+              "active": 15
+            }
+          },
+          "gate": false
+        },
+        "w16_s2": {
+          "scores": {
+            "audio": {
+              "mse": 0.35858309268951416,
+              "factors": {
+                "direction": 0.8110308051109314,
+                "signed_speed": 0.45519617199897766,
+                "speed": 0.09911157935857773,
+                "intensity": 0.24130667746067047,
+                "speed_intensity": 0.18627019226551056
+              }
+            },
+            "full": {
+              "mse": 0.02951105311512947,
+              "factors": {
+                "direction": 0.03087695501744747,
+                "signed_speed": 0.015668045729398727,
+                "speed": 0.025164306163787842,
+                "intensity": 0.054601676762104034,
+                "speed_intensity": 0.021244267001748085
+              }
+            },
+            "swap": {
+              "mse": 0.18219110369682312,
+              "factors": {
+                "direction": 0.04707203432917595,
+                "signed_speed": 0.43063583970069885,
+                "speed": 0.22008942067623138,
+                "intensity": 0.056410469114780426,
+                "speed_intensity": 0.1567477583885193
+              }
+            },
+            "no_energy": {
+              "mse": 0.08805178105831146,
+              "factors": {
+                "direction": 0.026347815990447998,
+                "signed_speed": 0.01901348866522312,
+                "speed": 0.01963457651436329,
+                "intensity": 0.234686478972435,
+                "speed_intensity": 0.14057660102844238
+              }
+            },
+            "no_moments": {
+              "mse": 0.2984742224216461,
+              "factors": {
+                "direction": 0.8103814721107483,
+                "signed_speed": 0.45539429783821106,
+                "speed": 0.09338408708572388,
+                "intensity": 0.05829915776848793,
+                "speed_intensity": 0.07491206377744675
+              }
+            },
+            "frozen": {
+              "mse": 0.028228888288140297,
+              "factors": {
+                "direction": 0.028276681900024414,
+                "signed_speed": 0.017383722588419914,
+                "speed": 0.026117781177163124,
+                "intensity": 0.05756426602602005,
+                "speed_intensity": 0.011801999062299728
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.06893370300531387,
+              "effective_rank": 1.5812830924987793,
+              "active": 15
+            },
+            "swap": {
+              "dispersion": 0.09660010039806366,
+              "effective_rank": 1.5162246227264404,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.07604363560676575,
+              "effective_rank": 1.0170334577560425,
+              "active": 16
+            },
+            "no_moments": {
+              "dispersion": 0.00758323073387146,
+              "effective_rank": 1.0000529289245605,
+              "active": 9
+            },
+            "frozen": {
+              "dispersion": 0.06516741961240768,
+              "effective_rank": 1.3496549129486084,
+              "active": 15
+            }
+          },
+          "gate": false
+        },
+        "w16_s3": {
+          "scores": {
+            "audio": {
+              "mse": 0.49023762345314026,
+              "factors": {
+                "direction": 0.8068475127220154,
+                "signed_speed": 1.0240100622177124,
+                "speed": 0.08980264514684677,
+                "intensity": 0.21123729646205902,
+                "speed_intensity": 0.3192906081676483
+              }
+            },
+            "full": {
+              "mse": 0.02632724866271019,
+              "factors": {
+                "direction": 0.02628782019019127,
+                "signed_speed": 0.01001648884266615,
+                "speed": 0.034159254282712936,
+                "intensity": 0.03556307032704353,
+                "speed_intensity": 0.025609610602259636
+              }
+            },
+            "swap": {
+              "mse": 0.21638385951519012,
+              "factors": {
+                "direction": 0.019238954409956932,
+                "signed_speed": 0.06745728105306625,
+                "speed": 0.5584989190101624,
+                "intensity": 0.0371408611536026,
+                "speed_intensity": 0.39958328008651733
+              }
+            },
+            "no_energy": {
+              "mse": 0.11267826706171036,
+              "factors": {
+                "direction": 0.024533115327358246,
+                "signed_speed": 0.010569598525762558,
+                "speed": 0.027393953874707222,
+                "intensity": 0.21674412488937378,
+                "speed_intensity": 0.2841505706310272
+              }
+            },
+            "no_moments": {
+              "mse": 0.40379342436790466,
+              "factors": {
+                "direction": 0.8064860105514526,
+                "signed_speed": 1.0250033140182495,
+                "speed": 0.09542502462863922,
+                "intensity": 0.027807144448161125,
+                "speed_intensity": 0.06424586474895477
+              }
+            },
+            "frozen": {
+              "mse": 0.028821855783462524,
+              "factors": {
+                "direction": 0.02639457769691944,
+                "signed_speed": 0.010383788496255875,
+                "speed": 0.035193923860788345,
+                "intensity": 0.044100306928157806,
+                "speed_intensity": 0.0280366912484169
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.11016488820314407,
+              "effective_rank": 1.4093937873840332,
+              "active": 15
+            },
+            "swap": {
+              "dispersion": 0.12387268245220184,
+              "effective_rank": 1.3357974290847778,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.12628088891506195,
+              "effective_rank": 1.0063337087631226,
+              "active": 16
+            },
+            "no_moments": {
+              "dispersion": 0.007626374252140522,
+              "effective_rank": 1.0000592470169067,
+              "active": 9
+            },
+            "frozen": {
+              "dispersion": 0.10360946506261826,
+              "effective_rank": 1.2331937551498413,
+              "active": 15
+            }
+          },
+          "gate": false
+        }
+      },
+      "gate": false,
+      "training_cpu": {
+        "full": 1.8499222260000001,
+        "swap": 1.227080021,
+        "no_energy": 1.187350075,
+        "no_moments": 0.4132492689999996,
+        "frozen": 0.3774139280000002
+      },
+      "trainable": {
+        "full": 365,
+        "swap": 365,
+        "no_energy": 365,
+        "no_moments": 365,
+        "frozen": 357
+      },
+      "cpu": 5.115930688
+    },
+    "9602": {
+      "splits": {
+        "w12_s2": {
+          "scores": {
+            "audio": {
+              "mse": 0.36686795949935913,
+              "factors": {
+                "direction": 0.8041442036628723,
+                "signed_speed": 0.45486825704574585,
+                "speed": 0.09321091324090958,
+                "intensity": 0.2862994074821472,
+                "speed_intensity": 0.19581693410873413
+              }
+            },
+            "full": {
+              "mse": 0.04177826642990112,
+              "factors": {
+                "direction": 0.05176611989736557,
+                "signed_speed": 0.013658448122441769,
+                "speed": 0.020923279225826263,
+                "intensity": 0.09687257558107376,
+                "speed_intensity": 0.025670897215604782
+              }
+            },
+            "swap": {
+              "mse": 0.2196374237537384,
+              "factors": {
+                "direction": 0.06882459670305252,
+                "signed_speed": 0.5370854139328003,
+                "speed": 0.24593853950500488,
+                "intensity": 0.09872229397296906,
+                "speed_intensity": 0.14761623740196228
+              }
+            },
+            "no_energy": {
+              "mse": 0.10505584627389908,
+              "factors": {
+                "direction": 0.0735151544213295,
+                "signed_speed": 0.008842537179589272,
+                "speed": 0.018734874203801155,
+                "intensity": 0.28841647505760193,
+                "speed_intensity": 0.13577021658420563
+              }
+            },
+            "no_moments": {
+              "mse": 0.31391891837120056,
+              "factors": {
+                "direction": 0.803995668888092,
+                "signed_speed": 0.45507001876831055,
+                "speed": 0.11467486619949341,
+                "intensity": 0.09588871151208878,
+                "speed_intensity": 0.09996545314788818
+              }
+            },
+            "frozen": {
+              "mse": 0.041264571249485016,
+              "factors": {
+                "direction": 0.05277075991034508,
+                "signed_speed": 0.014195239171385765,
+                "speed": 0.02619939297437668,
+                "intensity": 0.09646071493625641,
+                "speed_intensity": 0.016696754842996597
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.10727161169052124,
+              "effective_rank": 1.431032657623291,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.13024303317070007,
+              "effective_rank": 1.426243543624878,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.10589945316314697,
+              "effective_rank": 1.0042424201965332,
+              "active": 15
+            },
+            "no_moments": {
+              "dispersion": 0.007105859462171793,
+              "effective_rank": 1.000070333480835,
+              "active": 10
+            },
+            "frozen": {
+              "dispersion": 0.10360406339168549,
+              "effective_rank": 1.2673733234405518,
+              "active": 16
+            }
+          },
+          "gate": false
+        },
+        "w12_s3": {
+          "scores": {
+            "audio": {
+              "mse": 0.517690896987915,
+              "factors": {
+                "direction": 0.8132144212722778,
+                "signed_speed": 1.0233908891677856,
+                "speed": 0.09937918186187744,
+                "intensity": 0.28684863448143005,
+                "speed_intensity": 0.36562126874923706
+              }
+            },
+            "full": {
+              "mse": 0.0392727293074131,
+              "factors": {
+                "direction": 0.03828645870089531,
+                "signed_speed": 0.010631975717842579,
+                "speed": 0.022556984797120094,
+                "intensity": 0.09743236005306244,
+                "speed_intensity": 0.027455873787403107
+              }
+            },
+            "swap": {
+              "mse": 0.24965648353099823,
+              "factors": {
+                "direction": 0.04064212366938591,
+                "signed_speed": 0.028042616322636604,
+                "speed": 0.5747264623641968,
+                "intensity": 0.10146880894899368,
+                "speed_intensity": 0.5034024715423584
+              }
+            },
+            "no_energy": {
+              "mse": 0.13367745280265808,
+              "factors": {
+                "direction": 0.055777788162231445,
+                "signed_speed": 0.006834732834249735,
+                "speed": 0.020305873826146126,
+                "intensity": 0.29188087582588196,
+                "speed_intensity": 0.29358798265457153
+              }
+            },
+            "no_moments": {
+              "mse": 0.4163666367530823,
+              "factors": {
+                "direction": 0.8135156035423279,
+                "signed_speed": 1.0229623317718506,
+                "speed": 0.07984534651041031,
+                "intensity": 0.09688195586204529,
+                "speed_intensity": 0.06862784922122955
+              }
+            },
+            "frozen": {
+              "mse": 0.04149644449353218,
+              "factors": {
+                "direction": 0.04179062694311142,
+                "signed_speed": 0.009598709642887115,
+                "speed": 0.026750486344099045,
+                "intensity": 0.09638242423534393,
+                "speed_intensity": 0.03295998275279999
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.15531675517559052,
+              "effective_rank": 1.3460263013839722,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.16806520521640778,
+              "effective_rank": 1.3011080026626587,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.1597883552312851,
+              "effective_rank": 1.0022337436676025,
+              "active": 16
+            },
+            "no_moments": {
+              "dispersion": 0.007172226905822754,
+              "effective_rank": 1.0000840425491333,
+              "active": 10
+            },
+            "frozen": {
+              "dispersion": 0.14726650714874268,
+              "effective_rank": 1.2009165287017822,
+              "active": 16
+            }
+          },
+          "gate": false
+        },
+        "w16_s2": {
+          "scores": {
+            "audio": {
+              "mse": 0.3721369206905365,
+              "factors": {
+                "direction": 0.8067237734794617,
+                "signed_speed": 0.4552965462207794,
+                "speed": 0.09312132000923157,
+                "intensity": 0.2732483744621277,
+                "speed_intensity": 0.23229461908340454
+              }
+            },
+            "full": {
+              "mse": 0.046290017664432526,
+              "factors": {
+                "direction": 0.04020113870501518,
+                "signed_speed": 0.012193338945508003,
+                "speed": 0.03995489701628685,
+                "intensity": 0.08017950505018234,
+                "speed_intensity": 0.0589212104678154
+              }
+            },
+            "swap": {
+              "mse": 0.18978649377822876,
+              "factors": {
+                "direction": 0.05101466551423073,
+                "signed_speed": 0.43245524168014526,
+                "speed": 0.20250250399112701,
+                "intensity": 0.08747772127389908,
+                "speed_intensity": 0.17548233270645142
+              }
+            },
+            "no_energy": {
+              "mse": 0.10879199206829071,
+              "factors": {
+                "direction": 0.061576493084430695,
+                "signed_speed": 0.008155141025781631,
+                "speed": 0.031364936381578445,
+                "intensity": 0.2787044942378998,
+                "speed_intensity": 0.16415895521640778
+              }
+            },
+            "no_moments": {
+              "mse": 0.3212204575538635,
+              "factors": {
+                "direction": 0.8066055774688721,
+                "signed_speed": 0.45475098490715027,
+                "speed": 0.11460680514574051,
+                "intensity": 0.08008483797311783,
+                "speed_intensity": 0.1500539779663086
+              }
+            },
+            "frozen": {
+              "mse": 0.046164847910404205,
+              "factors": {
+                "direction": 0.040387287735939026,
+                "signed_speed": 0.012972289696335793,
+                "speed": 0.048638444393873215,
+                "intensity": 0.07774229347705841,
+                "speed_intensity": 0.051083918660879135
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.10352787375450134,
+              "effective_rank": 1.4557385444641113,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.12261101603507996,
+              "effective_rank": 1.4715267419815063,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.10259215533733368,
+              "effective_rank": 1.01995849609375,
+              "active": 15
+            },
+            "no_moments": {
+              "dispersion": 0.007003159262239933,
+              "effective_rank": 1.0000584125518799,
+              "active": 10
+            },
+            "frozen": {
+              "dispersion": 0.09942992031574249,
+              "effective_rank": 1.2872194051742554,
+              "active": 16
+            }
+          },
+          "gate": false
+        },
+        "w16_s3": {
+          "scores": {
+            "audio": {
+              "mse": 0.517596960067749,
+              "factors": {
+                "direction": 0.8065091967582703,
+                "signed_speed": 1.023984670639038,
+                "speed": 0.09811248630285263,
+                "intensity": 0.2851293683052063,
+                "speed_intensity": 0.3742491602897644
+              }
+            },
+            "full": {
+              "mse": 0.038171444088220596,
+              "factors": {
+                "direction": 0.023001253604888916,
+                "signed_speed": 0.008735708892345428,
+                "speed": 0.034627582877874374,
+                "intensity": 0.10013723373413086,
+                "speed_intensity": 0.024355437606573105
+              }
+            },
+            "swap": {
+              "mse": 0.2732592821121216,
+              "factors": {
+                "direction": 0.021785764023661613,
+                "signed_speed": 0.0625026673078537,
+                "speed": 0.626801073551178,
+                "intensity": 0.09897767752408981,
+                "speed_intensity": 0.5562292337417603
+              }
+            },
+            "no_energy": {
+              "mse": 0.1308584213256836,
+              "factors": {
+                "direction": 0.03927089646458626,
+                "signed_speed": 0.006166159175336361,
+                "speed": 0.027376729995012283,
+                "intensity": 0.2844218909740448,
+                "speed_intensity": 0.2970563769340515
+              }
+            },
+            "no_moments": {
+              "mse": 0.415234237909317,
+              "factors": {
+                "direction": 0.8066858649253845,
+                "signed_speed": 1.0236648321151733,
+                "speed": 0.07880008220672607,
+                "intensity": 0.09772510826587677,
+                "speed_intensity": 0.06929570436477661
+              }
+            },
+            "frozen": {
+              "mse": 0.041735704988241196,
+              "factors": {
+                "direction": 0.025071758776903152,
+                "signed_speed": 0.00815840344876051,
+                "speed": 0.040206026285886765,
+                "intensity": 0.10167554765939713,
+                "speed_intensity": 0.03356678783893585
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.15107837319374084,
+              "effective_rank": 1.3524903059005737,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.15993952751159668,
+              "effective_rank": 1.3183441162109375,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.15585669875144958,
+              "effective_rank": 1.0076704025268555,
+              "active": 16
+            },
+            "no_moments": {
+              "dispersion": 0.0070072659291327,
+              "effective_rank": 1.0000643730163574,
+              "active": 10
+            },
+            "frozen": {
+              "dispersion": 0.14274227619171143,
+              "effective_rank": 1.2054405212402344,
+              "active": 16
+            }
+          },
+          "gate": false
+        }
+      },
+      "gate": false,
+      "training_cpu": {
+        "full": 1.1902513499999996,
+        "swap": 1.2394421219999998,
+        "no_energy": 1.244330703000001,
+        "no_moments": 0.4208945469999996,
+        "frozen": 0.39710708399999994
+      },
+      "trainable": {
+        "full": 365,
+        "swap": 365,
+        "no_energy": 365,
+        "no_moments": 365,
+        "frozen": 357
+      },
+      "cpu": 4.562031418000001
+    },
+    "9603": {
+      "splits": {
+        "w12_s2": {
+          "scores": {
+            "audio": {
+              "mse": 0.3314509987831116,
+              "factors": {
+                "direction": 0.7818373441696167,
+                "signed_speed": 0.4627061188220978,
+                "speed": 0.08119507133960724,
+                "intensity": 0.14672526717185974,
+                "speed_intensity": 0.18479087948799133
+              }
+            },
+            "full": {
+              "mse": 0.02202407643198967,
+              "factors": {
+                "direction": 0.06682415306568146,
+                "signed_speed": 0.007900028489530087,
+                "speed": 0.007909419015049934,
+                "intensity": 0.015924233943223953,
+                "speed_intensity": 0.011562560684978962
+              }
+            },
+            "swap": {
+              "mse": 0.17513449490070343,
+              "factors": {
+                "direction": 0.05594300478696823,
+                "signed_speed": 0.4674410820007324,
+                "speed": 0.23190921545028687,
+                "intensity": 0.01638839766383171,
+                "speed_intensity": 0.10399074852466583
+              }
+            },
+            "no_energy": {
+              "mse": 0.06796833872795105,
+              "factors": {
+                "direction": 0.05150647088885307,
+                "signed_speed": 0.010351918637752533,
+                "speed": 0.004753460176289082,
+                "intensity": 0.14625698328018188,
+                "speed_intensity": 0.12697286903858185
+              }
+            },
+            "no_moments": {
+              "mse": 0.3010697066783905,
+              "factors": {
+                "direction": 0.7821430563926697,
+                "signed_speed": 0.46305051445961,
+                "speed": 0.11763471364974976,
+                "intensity": 0.019630685448646545,
+                "speed_intensity": 0.12288962304592133
+              }
+            },
+            "frozen": {
+              "mse": 0.02171120047569275,
+              "factors": {
+                "direction": 0.06579369306564331,
+                "signed_speed": 0.009929233230650425,
+                "speed": 0.007012904621660709,
+                "intensity": 0.017489135265350342,
+                "speed_intensity": 0.008331038057804108
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.12140657007694244,
+              "effective_rank": 1.3572590351104736,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.17155438661575317,
+              "effective_rank": 1.2871816158294678,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.12609100341796875,
+              "effective_rank": 1.0028482675552368,
+              "active": 14
+            },
+            "no_moments": {
+              "dispersion": 0.0070098950527608395,
+              "effective_rank": 1.0000488758087158,
+              "active": 10
+            },
+            "frozen": {
+              "dispersion": 0.11921839416027069,
+              "effective_rank": 1.2296345233917236,
+              "active": 16
+            }
+          },
+          "gate": false
+        },
+        "w12_s3": {
+          "scores": {
+            "audio": {
+              "mse": 0.4830974042415619,
+              "factors": {
+                "direction": 0.7795661091804504,
+                "signed_speed": 1.0398530960083008,
+                "speed": 0.09970134496688843,
+                "intensity": 0.1433463841676712,
+                "speed_intensity": 0.353019654750824
+              }
+            },
+            "full": {
+              "mse": 0.01808449625968933,
+              "factors": {
+                "direction": 0.0342617966234684,
+                "signed_speed": 0.006613362580537796,
+                "speed": 0.02165561355650425,
+                "intensity": 0.01487757358700037,
+                "speed_intensity": 0.013014130294322968
+              }
+            },
+            "swap": {
+              "mse": 0.246903657913208,
+              "factors": {
+                "direction": 0.02303343266248703,
+                "signed_speed": 0.04958738014101982,
+                "speed": 0.5802088379859924,
+                "intensity": 0.014020309783518314,
+                "speed_intensity": 0.5676683783531189
+              }
+            },
+            "no_energy": {
+              "mse": 0.0939977690577507,
+              "factors": {
+                "direction": 0.028255730867385864,
+                "signed_speed": 0.006620623171329498,
+                "speed": 0.0170562993735075,
+                "intensity": 0.14398661255836487,
+                "speed_intensity": 0.27406957745552063
+              }
+            },
+            "no_moments": {
+              "mse": 0.39037224650382996,
+              "factors": {
+                "direction": 0.7806203365325928,
+                "signed_speed": 1.0397098064422607,
+                "speed": 0.06727436184883118,
+                "intensity": 0.01433346513658762,
+                "speed_intensity": 0.04992324113845825
+              }
+            },
+            "frozen": {
+              "mse": 0.0185928326100111,
+              "factors": {
+                "direction": 0.03346077725291252,
+                "signed_speed": 0.007086502853780985,
+                "speed": 0.019142605364322662,
+                "intensity": 0.018229665234684944,
+                "speed_intensity": 0.015044624917209148
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.1767142117023468,
+              "effective_rank": 1.2610483169555664,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.22831042110919952,
+              "effective_rank": 1.173819661140442,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.19294922053813934,
+              "effective_rank": 1.0015316009521484,
+              "active": 14
+            },
+            "no_moments": {
+              "dispersion": 0.0070607298985123634,
+              "effective_rank": 1.0000511407852173,
+              "active": 10
+            },
+            "frozen": {
+              "dispersion": 0.17288583517074585,
+              "effective_rank": 1.1676232814788818,
+              "active": 16
+            }
+          },
+          "gate": false
+        },
+        "w16_s2": {
+          "scores": {
+            "audio": {
+              "mse": 0.3382672667503357,
+              "factors": {
+                "direction": 0.7837345004081726,
+                "signed_speed": 0.46299171447753906,
+                "speed": 0.12943069636821747,
+                "intensity": 0.13652662932872772,
+                "speed_intensity": 0.17865273356437683
+              }
+            },
+            "full": {
+              "mse": 0.025855684652924538,
+              "factors": {
+                "direction": 0.0636112168431282,
+                "signed_speed": 0.006500857416540384,
+                "speed": 0.03894424065947533,
+                "intensity": 0.007037675939500332,
+                "speed_intensity": 0.013184442184865475
+              }
+            },
+            "swap": {
+              "mse": 0.16336558759212494,
+              "factors": {
+                "direction": 0.04742040857672691,
+                "signed_speed": 0.4055931866168976,
+                "speed": 0.2680296003818512,
+                "intensity": 0.0071200099773705006,
+                "speed_intensity": 0.08866475522518158
+              }
+            },
+            "no_energy": {
+              "mse": 0.07254771888256073,
+              "factors": {
+                "direction": 0.05018039420247078,
+                "signed_speed": 0.0075226821936666965,
+                "speed": 0.029696233570575714,
+                "intensity": 0.13648958504199982,
+                "speed_intensity": 0.13884972035884857
+              }
+            },
+            "no_moments": {
+              "mse": 0.3097781538963318,
+              "factors": {
+                "direction": 0.7847743034362793,
+                "signed_speed": 0.4623379111289978,
+                "speed": 0.1737925261259079,
+                "intensity": 0.009114233776926994,
+                "speed_intensity": 0.1188717633485794
+              }
+            },
+            "frozen": {
+              "mse": 0.025192711502313614,
+              "factors": {
+                "direction": 0.062140438705682755,
+                "signed_speed": 0.007930364459753036,
+                "speed": 0.036918286234140396,
+                "intensity": 0.00949858594685793,
+                "speed_intensity": 0.009475870989263058
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.11879977583885193,
+              "effective_rank": 1.3691054582595825,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.16523288190364838,
+              "effective_rank": 1.3129901885986328,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.12347845733165741,
+              "effective_rank": 1.0099914073944092,
+              "active": 14
+            },
+            "no_moments": {
+              "dispersion": 0.006971510127186775,
+              "effective_rank": 1.0000419616699219,
+              "active": 10
+            },
+            "frozen": {
+              "dispersion": 0.11653859168291092,
+              "effective_rank": 1.2401865720748901,
+              "active": 16
+            }
+          },
+          "gate": false
+        },
+        "w16_s3": {
+          "scores": {
+            "audio": {
+              "mse": 0.4820815920829773,
+              "factors": {
+                "direction": 0.7777921557426453,
+                "signed_speed": 1.0402804613113403,
+                "speed": 0.11829684674739838,
+                "intensity": 0.1437242329120636,
+                "speed_intensity": 0.3303142488002777
+              }
+            },
+            "full": {
+              "mse": 0.01894785836338997,
+              "factors": {
+                "direction": 0.028549904003739357,
+                "signed_speed": 0.005797938443720341,
+                "speed": 0.02058319002389908,
+                "intensity": 0.017379479482769966,
+                "speed_intensity": 0.022428788244724274
+              }
+            },
+            "swap": {
+              "mse": 0.26086294651031494,
+              "factors": {
+                "direction": 0.01679215207695961,
+                "signed_speed": 0.07286462932825089,
+                "speed": 0.6684874296188354,
+                "intensity": 0.014827670529484749,
+                "speed_intensity": 0.5313428640365601
+              }
+            },
+            "no_energy": {
+              "mse": 0.09638875722885132,
+              "factors": {
+                "direction": 0.022537056356668472,
+                "signed_speed": 0.008451598696410656,
+                "speed": 0.015883876010775566,
+                "intensity": 0.14582790434360504,
+                "speed_intensity": 0.28924334049224854
+              }
+            },
+            "no_moments": {
+              "mse": 0.38903889060020447,
+              "factors": {
+                "direction": 0.7782238125801086,
+                "signed_speed": 1.0419143438339233,
+                "speed": 0.08252836018800735,
+                "intensity": 0.010102575644850731,
+                "speed_intensity": 0.03242548555135727
+              }
+            },
+            "frozen": {
+              "mse": 0.019593190401792526,
+              "factors": {
+                "direction": 0.027850236743688583,
+                "signed_speed": 0.007332883775234222,
+                "speed": 0.018295254558324814,
+                "intensity": 0.023241614922881126,
+                "speed_intensity": 0.02124597132205963
+              }
+            }
+          },
+          "latents": {
+            "full": {
+              "dispersion": 0.17450909316539764,
+              "effective_rank": 1.262050747871399,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.2232619673013687,
+              "effective_rank": 1.1811848878860474,
+              "active": 16
+            },
+            "no_energy": {
+              "dispersion": 0.1905398815870285,
+              "effective_rank": 1.0040559768676758,
+              "active": 14
+            },
+            "no_moments": {
+              "dispersion": 0.006946546956896782,
+              "effective_rank": 1.0000436305999756,
+              "active": 10
+            },
+            "frozen": {
+              "dispersion": 0.17067193984985352,
+              "effective_rank": 1.1690658330917358,
+              "active": 16
+            }
+          },
+          "gate": false
+        }
+      },
+      "gate": false,
+      "training_cpu": {
+        "full": 1.358130396,
+        "swap": 1.3144996960000004,
+        "no_energy": 1.3228790200000002,
+        "no_moments": 0.41449836299999987,
+        "frozen": 0.3926685679999995
+      },
+      "trainable": {
+        "full": 365,
+        "swap": 365,
+        "no_energy": 365,
+        "no_moments": 365,
+        "frozen": 357
+      },
+      "cpu": 4.871528895000001
+    }
+  },
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu"
+}
