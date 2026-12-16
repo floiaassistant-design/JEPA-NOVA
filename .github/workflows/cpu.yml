@@ -25,18 +25,3 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
-
-      - name: E8a self-supervised audio forecasting
-        if: github.event_name == 'push' && github.ref == 'refs/heads/research/e8a-crossmodal-forecast'
-        timeout-minutes: 7
-        run: |
-          set -euo pipefail
-          if ! command -v ffmpeg || ! command -v ffprobe; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          d=$(mktemp -d)
-          trap 'rm -rf "$d"' EXIT
-          python forecast_samples.py "$d"
-          python crossmodal_forecast.py "$d" "$d/manifest.json" > results-e8a.json
-          python -c 'import json; q=json.load(open("results-e8a.json")); print("E8A_REPORT_BEGIN"); print(json.dumps(q,separators=(",",":"))); print("E8A_REPORT_END")'

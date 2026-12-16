@@ -535,3 +535,15 @@ exécuter `python residual_fusion.py "$d" e7m_times.json > results-e7m.json`.
 La validation choisit une correction nulle; le son seul conserve
 76,2 % de rappel sur les nouveaux fichiers. Aucune preuve de gain
 visuel ou d'indépendance des sessions. Voir le journal.
+
+
+### Prévision audiovisuelle sans annotations (E8a)
+
+[Rapport E8a](reports/e8a.json) et [manifeste](e8a_manifest.json).
+Télécharger les douze médias du manifeste selon la même URL
+qu'E7e, puis lancer
+`python crossmodal_forecast.py "$d" e8a_manifest.json > results-e8a.json`.
+Cible spectrale fixe, prévision à 100 et 300 ms, sans annotations
+d'impacts. Les six dates de test sont nouvelles et distinctes
+de l'entraînement; la fusion ne surpasse pas l'audio seul.
+Ce prototype n'est pas encore une JEPA à encodeurs appris.
