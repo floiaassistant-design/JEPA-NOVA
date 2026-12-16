@@ -4242,3 +4242,42 @@ au témoin triple et aux deux références par strate sur graines
 neuves. Tester si l'écart entre préfixes permet de moduler
 l'extrapolation sans connaître le centre futur. Conserver le ridge
 audio sur films et le projet de localisation temporelle sur train.
+
+### E9a–b — séparation estimée et attribution conjointe
+
+Python 3.12.16 standard, un fil. Depuis la racine lancer
+`python adaptive_pairs.py > reports/e9a.json` puis
+`python joint_pairs.py > reports/e9b.json`. CPU processus 3,45 s
+puis 3,97 s. Seconde exécution identique hors temps, y compris
+pour le contrôle E8y après extension du générateur. Voir [E9a](../reports/e9a.json)
+et [E9b](../reports/e9b.json) pour les graines, effectifs, erreurs
+standards appariées par rayon et poids. Les rayons partagent les
+mêmes mouvements, les erreurs standards conditionnent sur les poids.
+
+| Rayon | E9a global | E9a modulé | E9b individuel | E9b conjoint | Vitesse conjointe |
+|---|---:|---:|---:|---:|---:|
+| 0 | 83,57 | 84,84 | 83,76 | 90,14 | 88,25 |
+| 1 | 84,85 | 84,11 | 84,60 | 90,15 | 89,75 |
+| 2 | 87,47 | 87,17 | 87,08 | 91,94 | 92,37 |
+| 3 | 91,85 | 93,04 | 91,69 | 95,21 | 96,05 |
+
+Identité totale en %, sans choc, trois graines. Jeux distincts
+entre E9a et E9b. E9a échoue 3/3 (+0,62, +0,47 et +0,63 point
+sur rayons vus). Les extrêmes profitent du seuil, les distances
+intermédiaires perdent en moyenne.
+
+E9b passe 3/3 (+5,30, +4,71 et +5,23 points). Avec les mêmes trois
+poids globaux, passage de 86,78 à 91,86 % et sous choc de 82,99
+à 89,23 %. Le gain vient de l'exploitation des deux historiques
+et de la contrainte bijective, déjà explorée dans E8. Vitesse
+conjointe à 91,61 et 88,95 %, donc avantage appris incertain.
+La modulation ajoute 0,24 point sans choc, sous le seuil secondaire.
+Préfixes fournis, scènes synthétiques, aucune conclusion vidéo.
+
+### Reprise E9c
+
+Tester la fragilité de la bijection quand une détection manque
+et qu'un distracteur la remplace. Distinguer cible absente et
+concurrent absent. Calibrer un rejet sur des graines séparées,
+mesurer couverture, erreurs et faux rejets face à vitesse conjointe.
+Conserver le ridge audio pour les films et le test temporel sur train.

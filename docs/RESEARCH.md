@@ -2545,3 +2545,31 @@ exploratoire à trois fois le dernier déplacement, suggéré par E8y.
 Succès de transfert si le classement conserve au moins deux points
 sur vitesse à 1 et 3 unités pour les trois graines. Mesurer aussi
 l'écart apparié et son erreur standard conditionnelle par graine.
+
+### E9a — modulation par la séparation estimée
+
+Graines 10701–10703. Pour chacune, entraîner sur 6144 scènes E8y
+avec rayon du décalage uniforme sur {0,1,3}, angle uniforme sur le
+cercle, appliqué avant arrondi. Évaluer sans choc sur 2048 scènes
+par rayon 0,1,2,3 (2 inédit), graines +10000 et mêmes tirages entre
+rayons. Garder les règles de crédit E8y. Estimer la séparation r
+à t=0 en prolongeant chaque dernier déplacement d'un pas depuis
+t=-1. Ajuster deux classements E8y séparés pour r ≤ 1,5 et r > 1,5
+(six paramètres). Comparer au classement global, à la régression,
+à vitesse constante et au triple. Critère par graine sur la moyenne
+des trois rayons vus, gagner au moins un point sur le classement
+global et rester à moins de deux points de la meilleure référence
+fixe ou régression sur chaque rayon vu. Rayon 2 secondaire.
+
+### E9b — imposer une correspondance un à un
+
+Après E9a, geler ses poids et comparer les mêmes scores sur de
+nouvelles scènes (+30000 sur les graines E9a). Hypothèse principale,
+soustraire le contraste du second préfixe à celui du premier gagne
+au moins deux points sur le classement global individuel en moyenne
+sur les quatre rayons pour chaque graine, sans perte par rayon.
+Secondaire, la modulation E9a gagne-t-elle au moins un point sur
+le classement global quand tous deux utilisent les deux préfixes ?
+2048 scènes par rayon, même protocole apparié. Stress avec chocs
+sans réajustement. Les deux préfixes sont déjà associés et chaque
+objet fournit exactement une détection finale hors fusion.
