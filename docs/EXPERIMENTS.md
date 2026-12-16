@@ -4064,3 +4064,144 @@ réserver de nouveaux films, tester sur train seulement une cible
 de variation sonore locale avec contrôle de décalage et préfixer
 les critères. Ne pas traiter une dégradation sous retard comme
 une amélioration face à audio. Workflow standard restauré.
+
+### E8u — accélération, prévision et choc
+
+[Rapport par graine](../reports/e8u.json) · [318 tests, E8u et E8w](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49841035503).
+Premier lancement E8u arrêté avant mesure par passage du couple
+trajectoires/étiquettes au lieu des seules trajectoires à fit.
+Correction de l'appel et ajout de tests de bout en bout.
+Centres uniformes dans [-3,3]². Train 4096 scènes, 1024 tests
+par graine et condition. Aucun accès aux étiquettes pour ajuster
+les projections. Comparaison sur la première trajectoire.
+
+| Modèle | RMSE normale | RMSE choc | Identité normale | Identité choc | Pixels, total normal |
+|---|---:|---:|---:|---:|---:|
+| Position | 3.24983 | 3.34566 | 0.22786 | 0.26465 | 0.22152 |
+| Vitesse | 0.98495 | 1.26956 | 0.88249 | 0.82617 | 0.82568 |
+| Accélération | 0.44387 | 0.92329 | 0.96940 | 0.88281 | 0.72038 |
+| 2 observations | 0.94825 | 1.24071 | 0.86198 | 0.79818 | 0.80583 |
+| 3 observations | 0.41974 | 0.91086 | 0.97298 | 0.88314 | 0.73633 |
+
+| Graine | RMSE apprise | RMSE choc | Rayon 90 % | Couverture normale | Couverture choc |
+|---|---:|---:|---:|---:|---:|
+| 10301 | 0.41506 | 0.90930 | 1.18819 | 1.00000 | 0.83203 |
+| 10302 | 0.42456 | 0.91441 | 1.17712 | 0.99902 | 0.80469 |
+| 10303 | 0.41960 | 0.90888 | 1.17512 | 1.00000 | 0.81445 |
+
+Critère passé 3/3. Pour une accélération constante sans bruit,
+la règle est dernière position + 2 fois la dernière différence
++ 3 fois la seconde différence. Le prédicteur ajusté à huit
+coefficients atténue cette extrapolation. Il bénéficie d'un point
+supplémentaire, pas d'une connaissance du choc futur.
+73 fusions de pixels sur 3072 scènes sans choc. L'identité passe
+de 97,30 % en coordonnées à 75,42 % sur positions arrondies
+visibles et 73,63 % en comptant les fusions comme échecs.
+L'essentiel de la perte vient donc des erreurs sur cas visibles.
+Les préfixes sont fournis, sans détection ni association apprise.
+
+Température sélectionnée 0,5 sur chaque calibration. Le Brier
+moyen baisse sous choc de 0,08949 à 0,07854 mais augmente sans
+choc de 0,01876 à 0,02311. Sur les paires contradictoires, Brier
+0,459 sans choc et 0,450 avec choc, contre 0,25 pour la prévision
+uniforme. Le rayon marginal à 90 % couvre 99,97 % sans choc et
+81,71 % avec choc. Ces chiffres concernent la position avant
+observation des candidats. CPU total 0.0292 s.
+
+### E8v — amplitude du changement sonore
+
+[Rapport par film](../reports/e8v.json) · [310 tests et exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49840430293).
+Les six empreintes de fichiers, images décodées et pistes audio
+correspondent à E8r. 6960 fenêtres, cinq plis par date, deux
+films du 3 octobre maintenus ensemble. Gain relatif de la
+correction visuelle synchronisée calculé par film avant moyenne.
+
+| Référence | Gain | Victoires |
+|---|---:|---:|
+| Audio seul | -0.443 % | 2/6 |
+| Mouvement global | 0.593 % | 4/6 |
+| Retard 250 ms | 0.713 % | 4/6 |
+| Retard 500 ms | -0.301 % | 4/6 |
+| Retard 1000 ms | -0.533 % | 4/6 |
+
+Échec. Face à audio, étendue de −2,68 à +2,44 %. Aucun bénéfice
+moyen stable des mouvements locaux sur ces variations absolues.
+Ne pas assimiler cette absence de gain sur six films à une absence
+générale d'information visuelle. Conserver le ridge audio et les
+films réservés. Coefficients audio 80, correction locale 35,
+globale 15. CPU Python 3.027 s, téléchargement et processus FFmpeg
+exclus. Une exécution déterministe, aucun média redistribué.
+
+### E8w — ensembles d'identités après détection
+
+[Rapport](../reports/e8w.json), même exécution que E8u.
+Projection à huit coefficients et un seuil calibré, 4096 scènes
+de calibration, 4096 autres scènes de test par graine. Sur le
+mélange 50/50, couverture de l'ensemble, fraction de prédictions
+uniques et erreur parmi les seules décisions uniques.
+
+| Graine | Couverture | Uniques | Erreur si unique | Choix forcé correct | Couverture aléatoire |
+|---|---:|---:|---:|---:|---:|
+| 10401 | 94.36 % | 95.70 % | 5.89 % | 92.94 % | 93.25 % |
+| 10402 | 95.73 % | 92.02 % | 4.64 % | 92.85 % | 93.42 % |
+| 10403 | 95.14 % | 95.39 % | 5.09 % | 93.12 % | 93.43 % |
+
+Critère passé 3/3. Couverture moyenne 95,08 % en autorisant
+deux réponses dans 5,63 % des cas, contre 92,97 % de bonnes
+réponses si choix forcé et 93,37 % de couverture avec abstention
+indépendante au même taux. Le score normalisé secondaire donne
+95,13 % de couverture. Pas de sélection entre variantes.
+Sur les deux stress de 2048 scènes par graine, couverture
+99,04 % sans choc et 91,62 % avec choc. Sur le mélange avec
+étiquettes volontairement contradictoires, couverture 52,82 %.
+L'ensemble est produit après observation des deux détections,
+pas une prédiction d'un choc. CPU total 0.0352 s.
+
+### E8x — correction analytique de l'arrondi
+
+[Mesures et matrices](../reports/e8x.json) · [321 tests et calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49841426448).
+Même physique et mêmes effectifs qu'E8u, tirages indépendants.
+RMSE sur détections non fusionnées, identité totale en comptant
+les fusions comme échecs. L'association conjointe minimise le
+coût des deux préfixes fournis. Une égalité vaut un demi-point.
+
+| Ajustement | RMSE | Identité | Conjointe | RMSE choc | Identité choc | Conjointe choc |
+|---|---:|---:|---:|---:|---:|---:|
+| Continu | 1.96815 | 0.72624 | 0.79590 | 2.12493 | 0.69515 | 0.76693 |
+| Train arrondi | 1.19985 | 0.77279 | 0.85677 | 1.45257 | 0.71794 | 0.81608 |
+| Correction | 1.19943 | 0.77539 | 0.85775 | 1.45220 | 0.72152 | 0.81836 |
+| Sans terme croisé | 1.20009 | 0.77995 | 0.85840 | 1.45230 | 0.72965 | 0.81901 |
+| Vitesse constante | 1.25739 | 0.80924 | 0.87891 | 1.49854 | 0.75260 | 0.83789 |
+
+| Graine | RMSE corrigée | Gain d'identité sur continu (points) | Écart à vitesse (points) |
+|---|---:|---:|---:|
+| 10501 | 1.21159 | 3.52 | -3.96 |
+| 10502 | 1.19935 | 6.54 | -3.27 |
+| 10503 | 1.18736 | 4.69 | -2.93 |
+
+Échec conjoint 3/3. Les critères de RMSE passent, la correction
+réduit l'erreur de position moyenne de 39,1 % face à l'ajustement
+continu et se rapproche du réentraînement arrondi. Le gain de
+cinq points d'identité n'est atteint que sur 10502 et la vitesse
+constante garde plus de deux points d'avance partout. L'ablation
+sans terme croisé donne une identité moyenne légèrement supérieure,
+sans preuve d'une différence robuste. Une plus faible erreur de
+position ne garantit pas une meilleure association. Les positions
+sont arrondies, pas extraites d'une caméra. CPU total 0.0193 s.
+
+E8u–x, Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Une exécution par
+protocole achevé. Mesures CPU courtes indicatives, valeurs par
+graine dans les rapports. Les lots appariés ne constituent pas
+des réplications indépendantes. Workflow standard restauré.
+
+### Reprise E8y
+
+Distinguer erreur de localisation et association. Sur de nouvelles
+graines, comparer une fonction de coût d'identité directement
+apprise sur paires de candidats à la distance géométrique et à
+la vitesse constante. Éviter les raccourcis d'ordre des candidats,
+contrôler l'inversion et les fusions, réserver les chocs pour
+l'évaluation. Conserver le ridge audio pour les films. Avant un
+nouveau lot réel, tester la localisation temporelle d'événements
+sur train avec une référence audio et des contrôles de décalage.
+Ne pas généraliser ces résultats à une JEPA jointe.

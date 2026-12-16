@@ -2413,3 +2413,103 @@ E8t passe en coordonnées sur la loi rectiligne, E8r échoue
 à améliorer l'audio. Aucune validation d'une JEPA conjointe
 ou d'un suivi sur vidéo réelle. Détails et suite E8u dans
 EXPERIMENTS.md.
+
+### E8u — accélération et incertitude, avant mesure
+
+Graines 10301–10303, trajectoires 2D p(t)=c+vt+at²/2,
+v uniforme [-2,2], a uniforme [-0,4 ; 0,4] par axe, bruit
+gaussien 0,03 indépendant. Trois observations t=-3,-2,-1,
+croisement masqué à 0, prévision à +1. 4096 scènes train à
+centres indépendants, 1024 tests à centre partagé (+10000).
+Ajuster sans biais un déplacement depuis la dernière différence
+seule (4 coefficients), puis les deux dernières (8 coefficients).
+Comparer à persistance, vitesse constante et accélération constante.
+Critère par graine en coordonnées, RMSE euclidienne du modèle à
+trois observations au moins 30 % sous vitesse et modèle à deux
+observations, au plus 105 % de la règle accélérée, identité
+finale >=90 %. Mesurer aussi des chocs indépendants uniformes
+[-1,1] par axe après le croisement sur les mêmes préfixes.
+
+Incertitude descriptive sur le modèle à trois observations.
+Calibrer un rayon de prévision de position à 90 % sur 2048 autres
+croisements (+20000), choc Bernoulli 1/2, rang ceil(0,9(n+1))
+des distances à la cible. Sur les mêmes données de calibration,
+choisir la température minimisant le Brier parmi 0,0625, 0,125,
+0,25, 0,5, 1, 2, 4 sur distances carrées négatives. Comparer à
+0,25 et à la prévision uniforme. Rapporter séparément couverture,
+confiance et Brier avec et sans choc et sur paires à étiquettes
+opposées. Une calibration marginale ne garantit pas la couverture
+par sous-groupe. En pixels (48×48, deux pixels/unité), quantifier
+séparément les fusions et erreurs d'association à historique
+fourni. Pas de détecteur appris.
+
+### E8v — amplitude du changement sonore, avant mesure
+
+Même protocole, six films train, décodage, cinq plis par date,
+modèles et critères qu'E8r. Seule la cible change. Prédire les
+valeurs absolues des variations des cinq log-énergies à +100 ms
+par rapport aux 100 ms courantes. Contrairement à la différence
+signée d'E8b, la phase de hausse ou de baisse est ignorée.
+MSE standardisée train, gain relatif moyen par film >=2 % et
+>=4 victoires sur 6 contre audio et chacun des retards 250, 500,
+1000 ms, gain moyen positif face au mouvement global.
+Déterministe, un fil CPU. Pas de nouveaux films. Exécuter E8v
+en premier. SHA-256 et limites de téléchargement E8r inchangés.
+
+### E8w — proposer deux identités en cas d'incertitude
+
+Avant mesure. Évaluer une abstention à partir des deux détections
+finales, après le croisement. Elle n'est pas disponible pour
+anticiper le choc avant t=+1. Reprendre le prédicteur E8u à
+8 coefficients sur de nouvelles graines 10401–10403. Sur 4096
+croisements de calibration (+20000, probabilité de choc 1/2),
+calculer la distance carrée de la vraie détection moins le minimum
+des deux distances carrées. Seuil au rang ceil(0,95(n+1)).
+Inclure toute détection dont le score est au plus le seuil.
+Comparer à une prédiction unique et à une abstention indépendante
+au même taux (couverture attendue calculée analytiquement).
+Autre score descriptif, marge divisée par la distance entre
+les détections, seuil propre sur le même lot.
+
+Test principal indépendant de 4096 scènes (+10000, mélange 1/2).
+Critère par graine, couverture >=94 %, au moins 75 % de décisions
+uniques, erreur parmi ces décisions <=6 %, couverture supérieure
+d'au moins 1 point à l'abstention indépendante. Tests de stress
+appariés séparés (+30000, 2048 scènes sans et avec choc) et
+étiquettes contradictoires pour les mêmes observations. Aucun
+seuil spécifique choisi selon le régime test. La couverture sur
+un mélange ne garantit pas la couverture dans chaque régime.
+
+### E8x — apprentissage adapté à la quantification
+
+E8u suggère une amplification du bruit des positions arrondies.
+Nouvelles graines 10501–10503, même générateur et effectifs
+qu'E8u, mêmes observations arrondies à 0,5 unité pour tous les
+tests. Préfixes associés fournis. Entraîner sur 4096 trajectoires
+continues puis comparer (a) ajustement continu brut, (b) mêmes
+trajectoires arrondies, (c) correction analytique sans nouvel
+échantillon, (d) vitesse constante. Conserver les lignes train
+même si fusion, car seule la trajectoire cible est utilisée.
+Test +10000 apparié avec et sans choc. Cible de régression et
+détections au test arrondies. Par graine, succès principal pour
+(c) sans choc si RMSE visible au moins 20 % sous (a), au plus
+105 % de (b), identité totale au moins 5 points au-dessus de (a)
+et au plus 2 points sous vitesse constante. Test avec choc et
+association conjointe secondaires sans sélection.
+
+Approximer l'arrondi par des erreurs indépendantes de variance
+q = 0,5²/12 par observation et par axe. Pour les deux différences
+de position successives X et le déplacement futur Y depuis la
+dernière position, ajouter à XᵀX/n les blocs q[[2I,−I],[−I,2I]]
+et à XᵀY/n les blocs q[0;−I]. Le terme croisé vient de la
+dernière observation commune, avec signes opposés. Comparer à
+l'ablation sans ce terme. Huit coefficients, aucun paramètre
+de bruit choisi sur les tests. Approximation à tester, pas de
+prétention de nouveauté théorique.
+
+### Bilan E8u–x
+
+E8u réussit en coordonnées, E8w sur son mélange de calibration
+et test, E8v et E8x échouent aux critères conjoints. Garder la
+vitesse constante comme témoin en pixels et le ridge audio en
+vidéo réelle. Résultats, limites et suite E8y dans EXPERIMENTS.md.

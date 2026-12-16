@@ -641,3 +641,12 @@ et le [journal des résultats](docs/EXPERIMENTS.md).
 - `python linear_crossing_probe.py` compare [la projection linéaire et le réseau](reports/e8t.json) en coordonnées et en pixels.
 
 Consulter les [protocoles](docs/RESEARCH.md) et le [journal](docs/EXPERIMENTS.md) pour les seuils et limites.
+
+### E8u à E8x
+
+- `python acceleration_crossing.py` reproduit [E8u](reports/e8u.json) sur les accélérations et les chocs appariés.
+- `python audio_innovation_probe.py` mesure [E8v](reports/e8v.json) sur les six vidéos train E8c (FFmpeg, ffprobe et réseau, 120 Mo maximum de médias temporaires).
+- `python crossing_sets.py` teste [E8w](reports/e8w.json) sur la proposition de deux identités après détection.
+- `python quantized_crossing.py` compare [E8x](reports/e8x.json) sur les effets de l'arrondi et les erreurs d'association.
+
+Consulter les [protocoles](docs/RESEARCH.md) et le [journal](docs/EXPERIMENTS.md) pour les seuils et limites.
