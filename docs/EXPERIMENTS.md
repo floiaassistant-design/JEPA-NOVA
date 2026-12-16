@@ -3192,3 +3192,79 @@ Reprise PR 46. Code de variation sonore, descripteurs temporels
 sans apparence, témoin audio à même nombre de coefficients,
 ablation d'équivalence affine. Protocole avant mesure dans
 RESEARCH.md. Aucun résultat à ce stade.
+
+
+### E8b — dynamique relative: résultats et ablation affine
+
+[Rapport](../reports/e8b.json), [manifeste](../e8b_manifest.json),
+[exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49770963585).
+Six films historiques d'entraînement et six films de test de six
+dates inédites par rapport à E7h/i/k/m et E8a. Aucune date commune
+avec l'entraînement; empreintes des six films historiques conformes,
+douze empreintes distinctes, aucun test déjà présent dans ces rapports.
+Les dates ne prouvent pas l'indépendance des lieux ou objets.
+Même collection Greatest Hits, sans annotations d'événements.
+6960 fenêtres d'apprentissage par horizon, 5058/5028 fenêtres de
+test à 100/300 ms; fenêtres corrélées, comparaison par film.
+
+MSE de variation du code sonore, standardisée sur entraînement
+seul, moyenne ± écart type entre les six films. Cette métrique
+diffère de la MSE absolue E8a; ne pas comparer les valeurs entre
+expériences. Tous les témoins E8b utilisent les mêmes cibles.
+
+| Méthode | +100 ms | +300 ms |
+|---|---:|---:|
+| Variation nulle | 0,995 ± 0,412 | 1,083 ± 0,590 |
+| Moyenne de variation | 0,995 ± 0,412 | 1,083 ± 0,590 |
+| Audio absolu E8a, converti en variation | 0,703 ± 0,257 | 0,423 ± 0,149 |
+| Audio relatif | 0,949 ± 0,432 | 0,683 ± 0,356 |
+| Audio relatif à capacité égale | 0,858 ± 0,317 | 0,667 ± 0,315 |
+| Mouvement seul | 1,003 ± 0,436 | 1,074 ± 0,590 |
+| Fusion relative | 0,942 ± 0,429 | 0,680 ± 0,364 |
+| Fusion entraînée avec retard | 0,953 ± 0,434 | 0,683 ± 0,355 |
+| Fusion, intervention retardée | 0,967 ± 0,444 | 0,685 ± 0,354 |
+
+À 100 ms, la fusion gagne seulement 0,79 % en moyenne relative
+par film face à l'audio relatif (4/6 films), 1,15 % face au
+modèle entraîné avec retard (4/6), 2,55 % face au contrôle
+à poids fixes (5/6). Elle perd 7,46 % face à l'audio de même
+capacité et 30,89 % face à l'audio absolu (0/6 films).
+À 300 ms, gain relatif de 0,76 % face à l'audio relatif,
+perte de 0,95 % face à l'audio de même capacité et de 56,31 %
+face à l'audio absolu (0/6 films). Gains définis par
+1 - MSE_fusion/MSE_témoin, moyennés par film. Aucun critère
+conjoint de bénéfice visuel n'est atteint. Le meilleur témoin
+garde le niveau audio absolu; retirer cette information nuit
+ici aux prévisions. Le descripteur de mouvement seul ne dépasse
+pas la variation nulle à 100 ms.
+
+Ablation affine sans régularisation en float64: l'écart maximal
+entre prévision directe et prévision de variation reconstruite
+est inférieur à 7e-13 sur les deux horizons. Cela confirme
+numériquement l'équivalence prévue avec le même espace d'entrées.
+Le changement de caractéristiques et la régularisation, non la
+seule reformulation de la cible, sont les différences pertinentes.
+Les coefficients ajustés, intercepts inclus, sont 80 pour audio
+absolu, 55 pour audio relatif, 65 pour mouvement seul, 115 pour
+audio enrichi et chaque fusion. Dispersion cible 0,9947/1,0828,
+fusion 0,1017/0,3425, audio absolu 0,3566/0,5751. Le seuil
+de dispersion de fusion est atteint sans bénéfice prédictif.
+Aucun encodeur appris, aucune preuve de représentation commune.
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil; CPU de l'ajustement
+et des métriques (dont ablation affine) 50,2 ms, extraction
+cumulée CPU Python 7,55 s hors FFmpeg et réseau. 250 tests CI
+réussis, six nouveaux. Une seule exécution expérimentale,
+sans reproduction indépendante. Workflow temporaire restauré;
+aucun média stocké.
+
+Décision E8c: ne pas poursuivre les variantes de caractéristiques
+manuelles relatives seules. Conserver l'audio absolu comme
+référence forte et tester un petit encodeur visuel temporel appris
+sur une cible audio fixe, avec correction résiduelle du prédicteur
+audio, contrôles audio à capacité égale et image retardée.
+Tester d'abord l'information visuelle sur données synthétiques
+contrôlées où elle est nécessaire, puis sur films réels avec
+dates réservées et plusieurs graines. Ne pas optimiser sur
+E8a/E8b; mesurer dispersion latente, coût et gains par film.
+Cette proposition reste à implémenter et tester.
