@@ -25,3 +25,5 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
+      - name: E8f
+        run: python spatial_correlation.py

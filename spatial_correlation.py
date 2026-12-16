@@ -1,4 +1,5 @@
 """E8f: spatially shared correlation, controlled transfer."""
+import platform
 import json
 import time
 import torch
@@ -27,9 +28,10 @@ class Correlation(nn.Module):
     def forward(self,x):
         z=torch.tanh(self.encoder(x.reshape(-1,3,6,8,1)))
         pooled=z.mean((1,2,3))
-        c=torch.stack([(z[:,:-1]*torch.roll(z[:,1:],-k,dims=3)).mean((1,2,3)) for k in range(8)],1)
-        if not self.correlate:
-            c=torch.zeros_like(c)
+        if self.correlate:
+            c=torch.stack([(z[:,:-1]*torch.roll(z[:,1:],-k,dims=3)).mean((1,2,3)) for k in range(8)],1)
+        else:
+            c=z.new_zeros(len(z),8,4)
         h=torch.tanh(self.hidden(torch.cat((c.flatten(1),pooled),1)))
         return self.head(h),h
 
@@ -44,6 +46,9 @@ def trial(seed):
     splits={"known":data(6,seed+10000,(1,3)),
             "interpolation":data(6,seed+20000,(2,)),
             "intensity":data(6,seed+30000,(1,3),1.1/.9)}
+    mixed=splits["intensity"]
+    high=mixed["factors"][:,3] > .9
+    splits["intensity_1.1"]={k:v[high] for k,v in mixed.items()}
     a,v,y=(tr[k] for k in ("audio","vision","target"))
     yc,ys=y.mean(0),y.std(0,unbiased=False).clamp_min(1e-6)
     y=(y-yc)/ys
@@ -82,7 +87,7 @@ def run():
         t=time.process_time()
         results[str(seed)]=trial(seed)
         results[str(seed)]["cpu"]=time.process_time()-t
-    return {"seeds":results,"torch":str(torch.__version__)}
+    return {"python":platform.python_version(),"seeds":results,"torch":str(torch.__version__)}
 
 if __name__=="__main__":
     print(json.dumps(run(),indent=2,allow_nan=False))
