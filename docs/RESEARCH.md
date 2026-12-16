@@ -2775,3 +2775,25 @@ vitesse et réseau. Par graine, gain d'identité totale du réseau
 borné sur réseau seul d'au moins deux points en couleur stable,
 perte au plus cinq points si échange et au plus un si identique.
 Aucun balayage de seuil. Le coût reste heuristique.
+
+### E10c — mouvement courbe sur quatre images
+
+Hypothèse avant calcul. Le réseau à deux déplacements passés
+gagne au moins un point d'identité totale sur chacun des témoins
+vitesse, accélération et régression linéaire avec la même couleur
+bornée, pour chaque graine sur couleurs stables sans choc. Contrôle
+de robustesse, sous échange final la borne récupère au moins dix
+points sur couleur brute pour le réseau. Évaluer aussi sans couleur,
+avec couleur identique et sous choc imprévisible, sans sélection.
+
+Graines 12101–12103. Physique E8u, instants −3, −2, −1, +1.
+4096 trajectoires hors croisement arrondies au demi-pixel physique
+(pas 0,5), préfixes associés au train. Régression E8u et réseau
+4→16 tanh→2, Adam 350 pas de 128, taux 0,003, erreur quadratique
+de déplacement. Test +10000 sur 1024 croisements par graine
+appariés avec et sans choc. Réserver +20000 pour la suite.
+Images 48×48, marquage initial E8s, couleurs E10a. Huit chemins,
+même pénalité de variation de vitesse passée pour tous (somme des
+carrés des différences de déplacements successifs), plus erreur
+quadratique finale des deux pistes et coût couleur E10a ou E10b.
+Fusions et erreurs de détection valent zéro. Crédit partagé à 1e−5.
