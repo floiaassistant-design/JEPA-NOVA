@@ -59,7 +59,7 @@ class Transfer(MomentModel):
         if mode == "frozen":
             self.encoder.requires_grad_(False)
 
-    def forward(self, x):
+    def features(self, x):
         z = torch.tanh(self.encoder(x.unsqueeze(-1)))
         pooled = z.mean((1, 2, 3))
         z = z - z.mean((2, 3), keepdim=True)
@@ -70,7 +70,11 @@ class Transfer(MomentModel):
             signed = distance = torch.zeros_like(pooled)
         else:
             signed, distance = project(correlations(z), self.swap)
-        h = torch.tanh(self.hidden(torch.cat((signed, distance, energy, pooled), 1)))
+        return torch.cat((signed, distance, energy, pooled), 1)
+
+    def forward(self, x):
+        features = x if x.ndim == 2 else self.features(x)
+        h = torch.tanh(self.hidden(features))
         return self.head(h), h
 
 

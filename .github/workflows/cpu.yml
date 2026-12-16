@@ -25,5 +25,5 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
-      - name: E8j
-        run: python moment_transfer.py
+      - name: E8l
+        run: python paired_motion.py
