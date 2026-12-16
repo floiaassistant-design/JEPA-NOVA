@@ -4281,3 +4281,50 @@ et qu'un distracteur la remplace. Distinguer cible absente et
 concurrent absent. Calibrer un rejet sur des graines séparées,
 mesurer couverture, erreurs et faux rejets face à vitesse conjointe.
 Conserver le ridge audio pour les films et le test temporel sur train.
+
+### E9c–d — disparition et remplacement
+
+Python 3.12.16 standard, un fil. Depuis la racine exécuter
+`python missing_pairs.py > reports/e9c.json` puis
+`python partial_pairs.py > reports/e9d.json`. CPU processus 3,79 s
+et 2,18 s, reproduction identique hors durée. [E9c](../reports/e9c.json)
+et [E9d](../reports/e9d.json) détaillent effectifs, seuils et gains
+appariés par graine. Les erreurs standards des différences sont
+conditionnelles aux seuils. Aucune mise à jour des trois poids E9a.
+Deux seuils en vitesse plafonnée, un en attribution partielle.
+Les taux sont des moyennes à poids égal des trois graines, après
+exclusion des fusions initiales, contrairement aux totaux E9b.
+
+| Mesure en % | E9c vitesse avec rejet | E9c plafond concurrent | E9d plafond concurrent | E9d partielle |
+|---|---:|---:|---:|---:|
+| Faux rejets intacts | 3,75 | 3,77 | 3,67 | 4,66 |
+| Identité correcte sans concurrent | 54,04 | 91,76 | 92,29 | 82,13 |
+| Rejet sans cible | 75,45 | 59,87 | 59,70 | 79,41 |
+| Identité correcte sans concurrent, proche | 89,32 | 88,24 | 88,01 | 86,81 |
+| Rejet sans cible, proche | 6,72 | 6,62 | 6,39 | 7,69 |
+
+Comparer les colonnes au sein de chaque expérience sur scènes
+appariées. E9c passe 2/3. Rejet sans cible 58,49, 60,77 et
+60,36 %. Plafonner évite qu'un intrus lointain impose l'attribution
+de la cible, mais favorise les fausses acceptations en son absence.
+Le classement appris plafonné donne 90,30 % d'identités correctes
+sans concurrent et 58,18 % de rejets sans cible. Aucun avantage net.
+
+E9d échoue 3/3. Gains de rejet de 19,34, 20,24 et 19,56 points
+mais pertes de 10,15, 10,16 et 10,17 points sans concurrent.
+À égalité des coûts plafonnés, on partage le crédit même si une
+seule permutation rejette la cible. Un test supposait à tort un
+choix déterministe à la frontière, corrigé selon la convention.
+Les deux méthodes acceptent plus de 92 % des remplacements proches
+sans cible. Ce stress utilise la vraie position pour construire un
+leurre plausible, sans la communiquer au modèle. Ni apparition
+visuelle ni vidéo réelle dans cette tâche.
+
+### Reprise E9e
+
+Tester un indice d'apparence synthétique persistant, bruité et parfois
+indisponible. Comparer à mouvement seul, apparence seule et apparence
+permutée avec taux de faux rejet calibrés sur scènes propres distinctes.
+Réserver des niveaux de bruit et des objets d'apparence identique
+au stress. Ne pas sélectionner sur les tests E9c–d. Garder la piste
+de localisation temporelle audio sur train pour les films.
