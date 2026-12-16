@@ -2353,3 +2353,31 @@ sur entraînement. Déterministe, un fil CPU. Succès si gain relatif
 moyen par film >=2 % et au moins 4 victoires sur 6 face à l'audio
 et à chacun des trois retards, et gain moyen strict sur le témoin
 global. Pas de nouveau film. Exécuter E8r en premier.
+
+### E8s — association sur images synthétiques, avant mesure
+
+Supprimer le préfixe déjà associé d'E8q. Graines 10101–10103,
+réentraîner le même prédicteur sur les coordonnées E8q (4096).
+Tests de 1024 scènes par graine à croisement exact (+10000) puis
+passage proche (+20000, décalage indépendant uniforme dans
+[-1,1] par axe pour le second centre). Mêmes vitesses et bruit.
+Rendu arrondi sur 32×32, 1,5 pixel par unité, fond uniforme
+[0,0,05]. Deux points, seul le premier instant marque la cible
+(1 contre 0,7), ensuite 0,7 tous deux. Pas d'image à t2.
+Détection fixe par seuil 0,5 et deux maxima. Si fusion de pixels
+à une date visible, abstention comptée dans la couverture et comme
+échec dans le taux total. Pas de filtrage selon la performance.
+
+Tester les quatre permutations possibles aux temps t1 et t3
+avec les deux points, minimiser la somme des deux distances
+quadratiques entre prévisions et détections. Comparer au même
+calcul à vitesse constante, au réseau utilisant seulement la
+distance de la cible et à la proximité t0→t3. Partager le crédit
+entre solutions ex æquo à 1e-5 près. Mesurer identité t3 et
+chemin complet t1+t3 sur cas visibles, couverture, succès total
+et marge entre les deux meilleures solutions. Succès par graine
+et condition pour le réseau conjoint si couverture >=85 %,
+identité sur visibles >=90 %, chemin complet >=85 %,
+identité sur visibles à 3 points au plus sous vitesse constante,
+et au moins 10 points au-dessus de proximité. Pas de suivi vidéo
+réel, détection et contrainte bijective fournies.
