@@ -1,0 +1,288 @@
+{
+  "experiment": "E8m",
+  "seeds": {
+    "9801": {
+      "scores": {
+        "audio": {
+          "mse": 0.39186346530914307,
+          "factors": {
+            "direction": 0.8247414231300354,
+            "signed_speed": 0.748088538646698,
+            "speed": 0.10614584386348724,
+            "intensity": 0.09755797684192657,
+            "speed_intensity": 0.18278342485427856
+          }
+        },
+        "geometry": {
+          "mse": 0.01014758087694645,
+          "factors": {
+            "direction": 0.01024087518453598,
+            "signed_speed": 0.0022143686655908823,
+            "speed": 0.004634181037545204,
+            "intensity": 0.014403566718101501,
+            "speed_intensity": 0.019244909286499023
+          }
+        },
+        "raw": {
+          "mse": 0.04868580028414726,
+          "factors": {
+            "direction": 0.05235892906785011,
+            "signed_speed": 0.05507928505539894,
+            "speed": 0.0367434099316597,
+            "intensity": 0.02812317945063114,
+            "speed_intensity": 0.07112420350313187
+          }
+        },
+        "salient": {
+          "mse": 0.029128625988960266,
+          "factors": {
+            "direction": 0.06075330078601837,
+            "signed_speed": 0.010734761133790016,
+            "speed": 0.017418744042515755,
+            "intensity": 0.015515717677772045,
+            "speed_intensity": 0.041220612823963165
+          }
+        },
+        "uncached": {
+          "mse": 0.029128625988960266,
+          "factors": {
+            "direction": 0.06075330078601837,
+            "signed_speed": 0.010734761133790016,
+            "speed": 0.017418744042515755,
+            "intensity": 0.015515717677772045,
+            "speed_intensity": 0.041220612823963165
+          }
+        }
+      },
+      "latents": {
+        "raw": {
+          "dispersion": 0.1630915403366089,
+          "effective_rank": 1.3473669290542603,
+          "active": 16
+        },
+        "salient": {
+          "dispersion": 0.1527434140443802,
+          "effective_rank": 1.3596768379211426,
+          "active": 16
+        },
+        "uncached": {
+          "dispersion": 0.1527434140443802,
+          "effective_rank": 1.3596768379211426,
+          "active": 16
+        }
+      },
+      "effects": {
+        "raw": {
+          "correct": 1.0,
+          "nuisance_rmse": 0.3656466007232666
+        },
+        "salient": {
+          "correct": 1.0,
+          "nuisance_rmse": 0.01735227182507515
+        },
+        "uncached": {
+          "correct": 1.0,
+          "nuisance_rmse": 0.01735227182507515
+        }
+      },
+      "training_cpu": {
+        "raw": 1.0198780790000002,
+        "salient": 0.20085365700000013,
+        "uncached": 0.961805617
+      },
+      "cache_error": 0.0,
+      "gate": false,
+      "cpu": 2.2420466059999997
+    },
+    "9802": {
+      "scores": {
+        "audio": {
+          "mse": 0.3944949805736542,
+          "factors": {
+            "direction": 0.8228048086166382,
+            "signed_speed": 0.74656742811203,
+            "speed": 0.10727419704198837,
+            "intensity": 0.1293710172176361,
+            "speed_intensity": 0.16645735502243042
+          }
+        },
+        "geometry": {
+          "mse": 0.01558994222432375,
+          "factors": {
+            "direction": 0.026356564834713936,
+            "signed_speed": 0.0023621160071343184,
+            "speed": 0.005782751366496086,
+            "intensity": 0.03228520229458809,
+            "speed_intensity": 0.011163083836436272
+          }
+        },
+        "raw": {
+          "mse": 0.062095027416944504,
+          "factors": {
+            "direction": 0.09691717475652695,
+            "signed_speed": 0.056454118341207504,
+            "speed": 0.04084111377596855,
+            "intensity": 0.058658160269260406,
+            "speed_intensity": 0.05760456249117851
+          }
+        },
+        "salient": {
+          "mse": 0.026747167110443115,
+          "factors": {
+            "direction": 0.04886147007346153,
+            "signed_speed": 0.0041872598230838776,
+            "speed": 0.008875441737473011,
+            "intensity": 0.038525618612766266,
+            "speed_intensity": 0.03328603878617287
+          }
+        },
+        "uncached": {
+          "mse": 0.026747167110443115,
+          "factors": {
+            "direction": 0.04886147007346153,
+            "signed_speed": 0.0041872598230838776,
+            "speed": 0.008875441737473011,
+            "intensity": 0.038525618612766266,
+            "speed_intensity": 0.03328603878617287
+          }
+        }
+      },
+      "latents": {
+        "raw": {
+          "dispersion": 0.11663469672203064,
+          "effective_rank": 1.4191911220550537,
+          "active": 16
+        },
+        "salient": {
+          "dispersion": 0.1445465236902237,
+          "effective_rank": 1.365722894668579,
+          "active": 16
+        },
+        "uncached": {
+          "dispersion": 0.1445465236902237,
+          "effective_rank": 1.365722894668579,
+          "active": 16
+        }
+      },
+      "effects": {
+        "raw": {
+          "correct": 1.0,
+          "nuisance_rmse": 0.45001351833343506
+        },
+        "salient": {
+          "correct": 1.0,
+          "nuisance_rmse": 0.020355254411697388
+        },
+        "uncached": {
+          "correct": 1.0,
+          "nuisance_rmse": 0.020355254411697388
+        }
+      },
+      "training_cpu": {
+        "raw": 0.197487545,
+        "salient": 0.198522246,
+        "uncached": 0.9684803420000003
+      },
+      "cache_error": 0.0,
+      "gate": false,
+      "cpu": 1.4159323499999998
+    },
+    "9803": {
+      "scores": {
+        "audio": {
+          "mse": 0.3850802481174469,
+          "factors": {
+            "direction": 0.7616493105888367,
+            "signed_speed": 0.750626802444458,
+            "speed": 0.10794131457805634,
+            "intensity": 0.14729806780815125,
+            "speed_intensity": 0.15788564085960388
+          }
+        },
+        "geometry": {
+          "mse": 0.01444188691675663,
+          "factors": {
+            "direction": 0.014531919732689857,
+            "signed_speed": 0.003994608763605356,
+            "speed": 0.005215429235249758,
+            "intensity": 0.044044505804777145,
+            "speed_intensity": 0.004422968719154596
+          }
+        },
+        "raw": {
+          "mse": 0.06522476673126221,
+          "factors": {
+            "direction": 0.08722057193517685,
+            "signed_speed": 0.061150841414928436,
+            "speed": 0.04747471958398819,
+            "intensity": 0.06544830650091171,
+            "speed_intensity": 0.06482940912246704
+          }
+        },
+        "salient": {
+          "mse": 0.03133620321750641,
+          "factors": {
+            "direction": 0.03603874891996384,
+            "signed_speed": 0.01299218088388443,
+            "speed": 0.01709132269024849,
+            "intensity": 0.045516543090343475,
+            "speed_intensity": 0.04504220932722092
+          }
+        },
+        "uncached": {
+          "mse": 0.03133620321750641,
+          "factors": {
+            "direction": 0.03603874891996384,
+            "signed_speed": 0.01299218088388443,
+            "speed": 0.01709132269024849,
+            "intensity": 0.045516543090343475,
+            "speed_intensity": 0.04504220932722092
+          }
+        }
+      },
+      "latents": {
+        "raw": {
+          "dispersion": 0.11968772858381271,
+          "effective_rank": 1.3841638565063477,
+          "active": 16
+        },
+        "salient": {
+          "dispersion": 0.11820077151060104,
+          "effective_rank": 1.3735806941986084,
+          "active": 16
+        },
+        "uncached": {
+          "dispersion": 0.11820077151060104,
+          "effective_rank": 1.3735806941986084,
+          "active": 16
+        }
+      },
+      "effects": {
+        "raw": {
+          "correct": 1.0,
+          "nuisance_rmse": 0.44035908579826355
+        },
+        "salient": {
+          "correct": 1.0,
+          "nuisance_rmse": 0.03317558765411377
+        },
+        "uncached": {
+          "correct": 1.0,
+          "nuisance_rmse": 0.03317558765411377
+        }
+      },
+      "training_cpu": {
+        "raw": 0.1979456810000002,
+        "salient": 0.20018348600000024,
+        "uncached": 0.972124322
+      },
+      "cache_error": 0.0,
+      "gate": false,
+      "cpu": 1.420891556
+    }
+  },
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu",
+  "trainable": 357,
+  "cache_bytes": 65536
+}
