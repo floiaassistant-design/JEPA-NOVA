@@ -1,0 +1,193 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "sklearn": "1.8.0",
+  "sources": {
+    "nasa_13013.mp4": {
+      "sha256": "53705221cac65086253367787e964e5d7d37beeba007646106a2c780d087c9e1",
+      "decoded_sha256": "63d9624a08b1cfae91e4868e273297506c21937c1af792b1827cb9232ce867e3",
+      "shape": [
+        325,
+        1,
+        24,
+        42
+      ],
+      "rate": 8000,
+      "audio_sha256": "bd3fc9870c18013b78f74ab5280eecb152c6867044aa6acb1d7a44ff59d19ccb",
+      "first_current": 30
+    }
+  },
+  "runs": [
+    {
+      "seed": 540,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 2.1078082489999996,
+      "evaluation_cpu": 0.3028832560000003,
+      "results": [
+        {
+          "nasa_13013.mp4": {
+            "count": 177,
+            "dispersion": 0.5080606341362,
+            "alerts": [
+              202
+            ],
+            "enabled": {
+              "vision": 1.390722445648862e-05,
+              "vision_cpu": 0.03473103900000041,
+              "aligned": 1.3943944395578e-05,
+              "aligned_cpu": 0.033673975000000134,
+              "delayed": 1.425403661414748e-05,
+              "delayed_cpu": 0.03475385299999978
+            },
+            "disabled": {
+              "vision": 1.9801191228907555e-05,
+              "vision_cpu": 0.03407602399999998,
+              "aligned": 1.706023613223806e-05,
+              "aligned_cpu": 0.03481832899999926,
+              "delayed": 2.014092206081841e-05,
+              "delayed_cpu": 0.03312410599999982
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 541,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 1.952084664,
+      "evaluation_cpu": 0.29850978600000033,
+      "results": [
+        {
+          "nasa_13013.mp4": {
+            "count": 177,
+            "dispersion": 0.2703701853752136,
+            "alerts": [
+              202
+            ],
+            "enabled": {
+              "vision": 1.0157354154216591e-05,
+              "vision_cpu": 0.0398590040000002,
+              "aligned": 1.0161763384530786e-05,
+              "aligned_cpu": 0.03539072200000071,
+              "delayed": 1.0220678632322233e-05,
+              "delayed_cpu": 0.03437555000000003
+            },
+            "disabled": {
+              "vision": 1.40133006425458e-05,
+              "vision_cpu": 0.03462927799999882,
+              "aligned": 1.2872157640231308e-05,
+              "aligned_cpu": 0.03459416499999968,
+              "delayed": 1.437257287761895e-05,
+              "delayed_cpu": 0.03565770899999876
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 542,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 1.9568659640000003,
+      "evaluation_cpu": 0.30060180999999986,
+      "results": [
+        {
+          "nasa_13013.mp4": {
+            "count": 177,
+            "dispersion": 0.5004121661186218,
+            "alerts": [
+              202
+            ],
+            "enabled": {
+              "vision": 1.330467603111174e-05,
+              "vision_cpu": 0.03640277799999936,
+              "aligned": 1.3323470739123877e-05,
+              "aligned_cpu": 0.03468211600000082,
+              "delayed": 1.3640581528306939e-05,
+              "delayed_cpu": 0.03600813100000089
+            },
+            "disabled": {
+              "vision": 1.8501596059650183e-05,
+              "vision_cpu": 0.03718840699999859,
+              "aligned": 1.5701214579166844e-05,
+              "aligned_cpu": 0.03540865800000148,
+              "delayed": 1.8912000086857006e-05,
+              "delayed_cpu": 0.035565351999998995
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 543,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 1.9774615020000006,
+      "evaluation_cpu": 0.31781607499999964,
+      "results": [
+        {
+          "nasa_13013.mp4": {
+            "count": 177,
+            "dispersion": 0.4722538888454437,
+            "alerts": [
+              202
+            ],
+            "enabled": {
+              "vision": 1.32580253193737e-05,
+              "vision_cpu": 0.03541976400000024,
+              "aligned": 1.3282563486427534e-05,
+              "aligned_cpu": 0.044436249000000316,
+              "delayed": 1.3505058632290456e-05,
+              "delayed_cpu": 0.035282490000000166
+            },
+            "disabled": {
+              "vision": 1.8811218978953548e-05,
+              "vision_cpu": 0.0346711399999986,
+              "aligned": 1.6308476915583014e-05,
+              "aligned_cpu": 0.0340300150000008,
+              "delayed": 1.9232013073633425e-05,
+              "delayed_cpu": 0.06159062399999904
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 544,
+      "steps": 250,
+      "parameters": 240,
+      "cpu": 2.0098382380000004,
+      "evaluation_cpu": 0.5746284680000002,
+      "results": [
+        {
+          "nasa_13013.mp4": {
+            "count": 177,
+            "dispersion": 0.4686059057712555,
+            "alerts": [
+              202
+            ],
+            "enabled": {
+              "vision": 1.3003043932258151e-05,
+              "vision_cpu": 0.2694210770000005,
+              "aligned": 1.3027265595155768e-05,
+              "aligned_cpu": 0.04000232700000339,
+              "delayed": 1.3235693586466368e-05,
+              "delayed_cpu": 0.04024204399999931
+            },
+            "disabled": {
+              "vision": 1.750211049511563e-05,
+              "vision_cpu": 0.038579970000000685,
+              "aligned": 1.5446510587935336e-05,
+              "aligned_cpu": 0.03661524500000013,
+              "delayed": 1.7827011106419377e-05,
+              "delayed_cpu": 0.03825981299999981
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+}

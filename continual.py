@@ -83,18 +83,20 @@ def evaluate(model, videos, seed, lag):
     return dict(online=online, pairs=pairs)
 
 
-def run(evaluator, seeds):
+def run(evaluator, seeds, films=FILMS, prepare=None, limit=224):
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
     torch.set_num_threads(1)
     train, _, version = data()
     videos, sources = {}, {}
-    for key in FILMS:
+    for key in films:
         frames, sources[key] = decode(args.directory / key)
-        if len(frames) < 224:
+        if len(frames) < limit:
             raise ValueError(key)
-        videos[key] = F.interpolate(frames[:224], (24, 32), mode="bilinear", align_corners=False)
+        videos[key] = F.interpolate(frames[:limit], (24, 32), mode="bilinear", align_corners=False)
+        if prepare is not None:
+            videos[key] = prepare(args.directory / key, videos[key], sources[key])
     runs = [trial(train, videos, s, "spatial", evaluator=evaluator, noises=(1,))
             for s in seeds]
     print(json.dumps(dict(python=platform.python_version(), torch=str(torch.__version__),

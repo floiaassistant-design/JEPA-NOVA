@@ -65,13 +65,15 @@ def replay(x, y, cuts, mode):
 
 
 @torch.no_grad()
-def evaluate(model, videos, seed, lag, comparator=None):
+def evaluate(model, videos, seed, lag, comparator=None, films=FILMS, detect=True):
     rows = []
-    for order in (FILMS, FILMS[::-1]):
+    for order in (films, films[::-1]):
         frames = torch.cat([videos[k][start:start+96] for start in (0, 128) for k in order])
-        cuts = similarity(frames, detectors(frames, spatial=True)["hybrid"], 2)
+        begin = time.process_time()
+        cuts = similarity(frames, detectors(frames, spatial=True)["hybrid"], 2) if detect else torch.zeros(len(frames)-1, dtype=torch.bool)
+        detection_cpu = time.process_time()-begin
         x, y, dispersion = features(model, frames)
-        row = dict(order=order, dispersion=dispersion, alerts=(cuts.nonzero().flatten()+1).tolist())
+        row = dict(order=order, detection_cpu=detection_cpu, dispersion=dispersion, alerts=(cuts.nonzero().flatten()+1).tolist())
         if comparator is not None:
             results, row["cpu"] = comparator(x, y, cuts)
             modes = ("copy", "single", *results)
@@ -85,7 +87,7 @@ def evaluate(model, videos, seed, lag, comparator=None):
             else:
                 loss, stats = replay(x, y, cuts, mode)
             stats["all"] = loss.mean().item()
-            for group, offset, size in (("initial", 0, 94), ("return", 6, 94), ("early", 6, 12)):
+            for group, offset, size in (("initial", 0, 94), ("return", len(order), 94), ("early", len(order), 12)):
                 stats[group] = {k: loss[i*96:i*96+size].mean().item()
                                 for i, k in enumerate(order, offset)}
             row[mode] = stats
