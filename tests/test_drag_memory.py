@@ -25,3 +25,16 @@ class DragTests(unittest.TestCase):
         for side in (48, 192):
             rounded = grid(a, side)[0]
             self.assertLessEqual((rounded-a).abs().max().item(), 12/side+1e-6)
+
+    def test_drag_gate(self):
+        from drag_transfer import passes
+        data = dict(radial=[.17, .94], linear=[.2, .95], residual=[.21, .95])
+        self.assertTrue(passes(data))
+        self.assertFalse(passes(dict(data, radial=[.17, .91])))
+        self.assertFalse(passes(dict(data, linear=[.18, .95])))
+
+    def test_isotropic_parameter_counts(self):
+        from drag_memory import isotropic
+        xy = grid(scenes(64, 101), 192)[0]
+        self.assertEqual(len(isotropic(xy, True)), 4)
+        self.assertEqual(len(isotropic(xy, False)), 2)

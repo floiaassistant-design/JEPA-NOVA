@@ -2895,3 +2895,17 @@ corrigé et identité bornée à un point au plus sous ce réseau.
 Cas 48 et intensités vues secondaires. Mesurer le CPU de prédiction
 sur 1024 historiques préparés, hors rendu et association, un fil,
 cinq échauffements puis médiane de sept séries de 50 appels.
+
+### E10j — interpolation décentrée et extrapolation
+
+Après E10i, tester si le gain radial repose sur le milieu des
+deux intensités. Conserver les ajustements de 192 pixels, mêmes
+graines et réentraînement déterministe. Scènes +20000, 1024 par
+graine, appariées entre k=0,09 et 0,19 inédits. Stress k=0,34 hors
+intervalle. Ajouter le témoin physique avec k fixé à 0,14 pour
+tous les cas, sans accès à la vraie valeur. Par graine, aux deux
+intensités intérieures séparément, exiger une RMSE du modèle
+radial au moins 10 % sous le linéaire et sous le réseau corrigé,
+avec au plus un point de perte d'identité sans couleur face à
+ce dernier. Mesurer aussi la RMSE du réseau direct et celle du
+témoin informé. Aucun réajustement après lecture des résultats.

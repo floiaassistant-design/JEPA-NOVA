@@ -1,6 +1,6 @@
 import json
 import unittest
-from drag_memory import run
+from drag_transfer import run
 
 
 class Measure(unittest.TestCase):
