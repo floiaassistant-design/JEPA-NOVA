@@ -25,3 +25,33 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
+
+      - name: E7j bounded diagnostic on existing filmed recordings
+        if: github.event_name == 'push' && github.ref == 'refs/heads/research/e7j-delayed-confirmation'
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install scikit-learn==1.8.0
+          command -v ffmpeg
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          python -c 'from delayed_confirmation import groups; print("\n".join(k for g in groups().values() for k in g))' > "$d/recordings.txt"
+          while IFS= read -r name; do
+            curl --fail --location --silent --show-error --max-time 15 --max-filesize 20000000 "https://andrewowens.com/vis/vis-data/${name%.mp4}_denoised_thumb.mp4" -o "$d/$name"
+          done < "$d/recordings.txt"
+          python - "$d" <<'PY'
+          import hashlib, json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          reference = json.loads(pathlib.Path("reports/e7i.json").read_text())["sources"]
+          for path in root.glob("*.mp4"):
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == reference[path.name]["sha256"], path.name
+          PY
+          python delayed_confirmation.py "$d" > results-e7j.json
+          python -c 'import json; q=json.load(open("results-e7j.json")); print(json.dumps(q["results"], indent=2))'
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/research/e7j-delayed-confirmation'
+        with:
+          name: e7j-diagnostic
+          path: results-e7j.json
+          retention-days: 7
