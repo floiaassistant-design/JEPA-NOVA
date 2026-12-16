@@ -1701,3 +1701,46 @@ filtre le moins strict. Objectif sur les nouveaux films, gagner 0,03
 de F1 moyen face au témoin initial, réduire les alertes sur frottement
 de 25 % et conserver 75 % de rappel. Rapporter aussi la variante
 entraînée avec frottements et la décision sur profil seul.
+
+
+### E7j — confirmation audiovisuelle à attente bornée
+
+Protocole fixé avant toute nouvelle mesure, base PR 41 fusionnée
+`ddca88bf43520aecfccc8ac0799f24cdd3a8c05d`. Reprendre les six
+enregistrements d'entraînement et trois de validation E7h/E7i. Le
+premier détecteur garde son seuil 0,20. À sa première activation,
+ouvrir une candidature; la confirmer à la première observation
+dont le score de profil (son seul) ou de fusion E7h (profil et quatre
+indices visuels) atteint le seuil. Expirer au-delà de 0, 50 ou 100 ms
+sur la chronologie décodée, sans rétrodater l'alerte. Une candidature
+expirée peut être remplacée. Délai réfractaire de 200 ms à partir
+de l'émission, appariement à 150 ms après une frappe comme E7i.
+Aucun accès aux annotations pendant la détection. Le 95e centile
+visuel est un indice de changement local, pas une localisation spatiale
+ni une preuve de contact.
+
+Pour chaque modalité de confirmation, sélectionner sur validation
+seule parmi les seuils 0 à 0,50 par pas de 0,025 et les délais
+indiqués; maximiser F1 moyen sous rappel global >= 75 %, sinon
+maximiser le rappel. Égalités: délai puis seuil les plus faibles.
+Comparer à la confirmation à délai nul recalibrée, à E7i fixé
+(0,20 et délai nul) et au détecteur initial (0,20). Mesurer
+F1 moyen par film, précision et rappel agrégés, alertes sur frottement,
+délai médian depuis l'annotation, attente médiane et maximale depuis
+la candidature, coût CPU et empreintes des sources. Hypothèse: la
+confirmation bornée gagne 0,03 de F1 face au détecteur initial,
+réduit les alertes sur frottement de 25 %, conserve 75 % de rappel,
+et améliore le F1 de 0,02 face à sa version instantanée. Pour
+attribuer un gain à la vision, la fusion doit battre le profil sonore
+borné de 0,02 de F1 sans réduire le rappel sous 75 %. Classification
+supervisée déterministe, pas de graines; ne pas confondre avec
+l'apprentissage prédictif JEPA.
+
+Le premier diagnostic réutilise les quatre films E7i déjà examinés:
+aucune validation indépendante. Pour une validation ultérieure, fournir
+un JSON de nouvelles annotations, mêmes champs hit, scratch, None,
+provenance et licence E7e, et des enregistrements distincts de tous les
+lots E7h/E7i. Vérifier également l'absence de doublons de contenu,
+pas uniquement les identifiants. Ne pas retoucher les réglages sur ces
+films. Si la fusion semble aider, contrôler son apport par décalage
+temporel du visuel et par un véritable détecteur spatial local.

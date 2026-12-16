@@ -2818,3 +2818,19 @@ séparés, en mesurant la latence et les frappes perdues. Comparer
 également une confirmation par mouvement visuel localisé. Ces mesures
 sur un seul corpus ne prouvent pas de généralisation hors collection.
 204 tests locaux réussis. E7h et E7i reproduits hors chronométrage.
+
+
+## 16 décembre 2026 — reprise E7j (protocole et implémentation)
+
+PR 41 fusionnée, base ddca88bf43520aecfccc8ac0799f24cdd3a8c05d.
+Le filtre E7i réduit les frottements mais perd 27 frappes sur 130.
+E7j introduit une candidature temporaire et une confirmation causale
+audio ou audiovisuelle. Voir [protocole](RESEARCH.md) et
+[implémentation](../delayed_confirmation.py). Tests unitaires
+d'invariance par préfixe, expiration, réfractaire et horodatage.
+Aucune mesure E7j sur films à ce stade. Le réseau du runtime local
+ne résout pas github.com et les vidéos ne sont pas accessibles via
+le téléchargement web. Le diagnostic peut être exécuté avec les
+médias E7i disponibles; validation indépendante ensuite. Ne pas
+fusionner avant contrôles et ne pas annoncer un résultat expérimental
+non mesuré. E1n et E4o restent ouverts.
