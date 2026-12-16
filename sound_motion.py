@@ -26,7 +26,7 @@ def amplitude(samples, ends, rate):
     return ((recent-prior)/(recent+prior+1e-8)).float()
 
 
-def prepare(path, frames, info):
+def audio_history(path, frames, info):
     def timestamps(track):
         result = json.loads(subprocess.check_output([
             "ffprobe", "-v", "error", "-select_streams", track, "-show_entries",
@@ -52,6 +52,11 @@ def prepare(path, frames, info):
     keep = ends >= rate + rate//5
     info.update(rate=rate, audio_sha256=hashlib.sha256(raw).hexdigest(),
                 first_current=int(keep.nonzero()[0].item())+1)
+    return samples, ends, rate, keep
+
+
+def prepare(path, frames, info):
+    samples, ends, rate, keep = audio_history(path, frames, info)
     return (frames, keep, amplitude(samples, ends[keep], rate),
             amplitude(samples, ends[keep]-rate, rate))
 

@@ -1596,3 +1596,68 @@ les mêmes graines et injecter une alerte à l'image 202 (base zéro),
 observée après inspection. Hypothèse, le gain moyen du son passe sous
 1 %. Ce contrôle utilise une annotation manuelle, exclure de toute
 revendication de performance autonome.
+
+### E7e — prédiction après un impact réel sur une autre vidéo
+
+Sources du 16 décembre 2026. A. Owens, P. Isola, J. McDermott,
+A. Torralba, E. H. Adelson et W. T. Freeman, *Visually Indicated
+Sounds*, [arXiv:1512.08512](https://arxiv.org/abs/1512.08512).
+[Greatest Hits](https://andrewowens.com/vis/), [exemples](https://andrewowens.com/vis/hits.html),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+hit_times.json est une extraction des annotations *_times.txt de
+[vis-data.zip](https://web.eecs.umich.edu/~ahowens/vis/vis-data.zip).
+Seuls les temps marqués hit entre 2 s incluses et 39,8 s exclues
+sont gardés. Premiers exemples débruités des rubriques carpet, ceramic,
+glass, metal, plastic et wood. Les matériaux changent dans chaque clip.
+Aucun média inclus. Pas de reproduction de l'algorithme de l'article.
+
+Graines 545–549. 1 200 images par film, gris 32×24. Extraire les
+entrées E6a, le volume E7a et trois variations d'énergie spectrale
+(0–500, 500–2 000, 2 000–8 000 Hz, fenêtres de Hann de 20 ms,
+40 dernières ms contre 160 précédentes). Moduler le changement central
+et la banque comme en E7a. Comparer à l'image seule, la copie et aux
+deux sons retardés de 1 s. À chaque tour, apprendre par ridge E6a sur
+les cinq autres vidéos entières après 1,2 s de contexte puis geler
+les coefficients sur la sixième. Les annotations ne servent qu'au score.
+Mesurer les trois prévisions à partir de la première image à ou après
+chaque impact, puis toutes les prévisions. Moyenne des erreurs par film
+avant calcul des ratios, même poids par film. Hypothèse, diminuer de
+2 % l'erreur latente après impact face au visuel et au son multibande
+retardé, avec gain sur au moins quatre films face aux deux. Contrôler
+le volume seul et la proportion d'événements améliorés.
+
+### E7f — distinguer un impact récent d'un intervalle
+
+Diagnostic supervisé après E7e, sur les mêmes clips. Les annotations
+servent cette fois à entraîner un classifieur linéaire et à l'évaluer
+sur la sixième vidéo exclue. Comparer les 100 ms suivant chaque impact
+aux 100 ms autour du milieu de deux impacts consécutifs (aucun autre
+impact retenu dans cette fenêtre, un frottement reste possible).
+Prendre les trois dernières observations disponibles à la fin de chaque
+fenêtre. Moyenne et maximum de la différence absolue entre images
+(moyenne spatiale et 95e centile) et des variations spectrales E7e.
+Régression linéaire ridge (pénalité 0,1 sur la perte moyenne), centrage
+et standardisation calculés sur l'entraînement seul. Aire sous la courbe
+ROC par film avec demi-crédit aux égalités. Hypothèse, AUC moyenne
+supérieure à 0,75 en fusion et au moins 0,05 au-dessus de la vision et
+de la fusion avec son retardé. Comparer aussi au son seul. Mesure
+déterministe sans graine. Ce test localise des événements dans des
+fenêtres proposées, sans prédire les impacts futurs.
+
+### E7g — détecter sans fenêtres proposées au test
+
+Sur les mêmes films, même apprentissage supervisé E7f hors film testé.
+Appliquer le score à chaque image, seuil fixé à 0,25 (la régression
+centrée code approximativement les deux groupes par ±0,5), délai
+réfractaire de 200 ms, sans recherche de maximum futur. Évaluer les
+alertes entre 2 et 39,95 s. Apparier chaque alerte à un seul hit
+antérieur de 150 ms au plus. Toute autre alerte est comptée comme
+non appariée, y compris les contacts sans étiquette hit. Hypothèse
+exploratoire, F1 moyen par vidéo du son seul supérieur à 0,70 et
+supérieur de 0,10 au visuel. Mesurer aussi la fusion et son retard.
+
+Diagnostic E7g ajouté après mesure. other_times.json reprend les
+annotations scratch et None entre 1,85 et 39,95 s de la même archive
+Greatest Hits, attribution et licence E7e. Pour chaque alerte non
+appariée, relever la plus récente de ces annotations dans les 150 ms
+précédentes, sans modifier l'apprentissage ni le score.

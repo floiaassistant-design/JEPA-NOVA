@@ -1,0 +1,141 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "sources": {
+    "2015-02-16-16-49-06.mp4": {
+      "sha256": "4ec5fe100eda7820d6b8ffacd59dc630768f894a1312aaea151abb83ba6b4466",
+      "decoded_sha256": "20a3f4ce6aef8a9fab2f1c597cbc3fef4cca9c41e1ab71cca3eee5b1acbadce9",
+      "shape": [
+        2203,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "cf42f96e7952338bb5ee8143f9afb6b3f52fe6782c9c3ee694557c3720b8b961",
+      "first_current": 36,
+      "cue_cpu": 0.7078068400000002
+    },
+    "2015-03-25-00-46-20.mp4": {
+      "sha256": "8dadbc36043b4d02f4ac3b15d567c341ad297a1710e4449e6f11a9094ae1a19c",
+      "decoded_sha256": "87b958943af716b21d60942ca808358a1adf0b3b33513bc766e8915d0764fc94",
+      "shape": [
+        2142,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "83eb74af86ec56cc55056295a0abb4fb79dcf0bb06c1d596f6741c1e19bf8003",
+      "first_current": 36,
+      "cue_cpu": 0.6953215259999999
+    },
+    "2015-03-27-23-30-55.mp4": {
+      "sha256": "e104350f2004a12e5ec61dfb689fb9ef3c9d4eda16fc3a41febe279b0f75bc68",
+      "decoded_sha256": "8ed79dd736b72913f855fdd7639ff433c3b7c0ba42fcc23876f76b630dea0dd0",
+      "shape": [
+        2418,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "0cadbc4165dbd1fd21c2ce1211a5efd2c6c1b5adb5fdb86fd9fcb87249e354e3",
+      "first_current": 36,
+      "cue_cpu": 0.6445858999999996
+    },
+    "2015-03-29-17-49-17.mp4": {
+      "sha256": "70de76ee6efa7c411424cf8c60220fc1c2b125ad24234bace4ee623e42b5a1e6",
+      "decoded_sha256": "6f0a0046a602a76bfadb061886d85f5a0be6254586595aafa55444e856154eed",
+      "shape": [
+        1305,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "95f7fea56fad2a051e9006b7ba36b0081b9442b23f0893b35e9aaf968104bed6",
+      "first_current": 36,
+      "cue_cpu": 0.5540131060000002
+    },
+    "2015-10-03-13-39-43-132.mp4": {
+      "sha256": "62526301b5271c2b68bf6cd90676ad3db5b1007bb34b4e7d18912b3237a34ae8",
+      "decoded_sha256": "989b75c8a33bd0e2dd0a009f360d100641bf344a1007070aae19eea2eb656cc8",
+      "shape": [
+        2249,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "28f0f81c5bbd2f56ef4a493b9d6d0fabc0b615d2d2472ee73721f60bf62ec151",
+      "first_current": 36,
+      "cue_cpu": 0.6684284619999996
+    },
+    "2015-10-03-14-17-02-347.mp4": {
+      "sha256": "5d4818696313ee5f16e2b37700a004045e0da896ec76d364098cb824e8790b10",
+      "decoded_sha256": "4e33cd3da6f4ec5b5664932a759ad639146af4aebbfbc3bd63e2819ab009a3cd",
+      "shape": [
+        1650,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "53bf6165af408a77ec9b9984fbca2f9de0421482b21cb4e5b93a1cd386c9cb51",
+      "first_current": 36,
+      "cue_cpu": 0.5884128869999996
+    }
+  },
+  "results": {
+    "2015-02-16-16-49-06.mp4": {
+      "hits": 15,
+      "intervals": 14,
+      "vision": 0.4000000059604645,
+      "sound": 0.9857142567634583,
+      "fusion": 0.9809523820877075,
+      "delayed": 0.46666666865348816
+    },
+    "2015-03-25-00-46-20.mp4": {
+      "hits": 17,
+      "intervals": 16,
+      "vision": 0.7352941036224365,
+      "sound": 1.0,
+      "fusion": 1.0,
+      "delayed": 0.6360294222831726
+    },
+    "2015-03-27-23-30-55.mp4": {
+      "hits": 31,
+      "intervals": 30,
+      "vision": 0.6096774339675903,
+      "sound": 0.9655913710594177,
+      "fusion": 0.9655913710594177,
+      "delayed": 0.3698924779891968
+    },
+    "2015-03-29-17-49-17.mp4": {
+      "hits": 27,
+      "intervals": 26,
+      "vision": 0.8262107968330383,
+      "sound": 0.94017094373703,
+      "fusion": 0.9358974099159241,
+      "delayed": 0.6766381859779358
+    },
+    "2015-10-03-13-39-43-132.mp4": {
+      "hits": 38,
+      "intervals": 37,
+      "vision": 0.5419630408287048,
+      "sound": 0.954480767250061,
+      "fusion": 0.9523470997810364,
+      "delayed": 0.4431009888648987
+    },
+    "2015-10-03-14-17-02-347.mp4": {
+      "hits": 32,
+      "intervals": 31,
+      "vision": 0.6512096524238586,
+      "sound": 0.9546371102333069,
+      "fusion": 0.9526209831237793,
+      "delayed": 0.5756048560142517
+    }
+  },
+  "cpu": 0.004187254000000529
+}

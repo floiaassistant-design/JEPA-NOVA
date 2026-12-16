@@ -421,3 +421,38 @@ et sans détection de coupe, en présence ou en absence de son.
 
 Pour [E7d](reports/e7d.json), `python sound_manual.py "$d"` injecte
 une alerte manuelle sur NASA à des fins de diagnostic uniquement.
+
+### Les impacts filmés et leur son
+
+[E7e](reports/e7e.json) utilise six extraits débruités de
+[Greatest Hits](https://andrewowens.com/vis/hits.html). Les temps
+d'impact de [hit_times.json](hit_times.json) sont extraits des annotations
+d'A. Owens, P. Isola, J. McDermott, A. Torralba, E. H. Adelson et
+W. T. Freeman, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Voir [protocole et transformations](docs/RESEARCH.md). Utiliser
+PyTorch CPU, scikit-learn et FFmpeg comme pour E6. Le script de mesure
+n'effectue aucun téléchargement.
+
+```bash
+d=$(mktemp -d)
+for id in 2015-02-16-16-49-06 2015-03-25-00-46-20 2015-03-27-23-30-55 2015-03-29-17-49-17 2015-10-03-13-39-43-132 2015-10-03-14-17-02-347
+do
+  curl -fL "https://andrewowens.com/vis/vis-data/${id}_denoised_thumb.mp4" -o "$d/$id.mp4"
+done
+python impacts.py "$d"
+```
+
+Le rapport fournit les empreintes des fichiers. Les rubriques du site
+désignent des exemples, plusieurs matériaux peuvent figurer dans
+une même vidéo. Seuls les temps annotés comme impacts sont évalués
+dans le score par événement.
+
+Avec les mêmes fichiers, lancer `python impact_detection.py "$d"`
+pour [E7f](reports/e7f.json) puis `python impact_stream.py "$d"`
+pour [E7g](reports/e7g.json). E7f compare des fenêtres proposées.
+E7g prend une décision à chaque image sur le film exclu de l'entraînement.
+Les deux classifieurs utilisent les annotations des cinq autres films.
+
+[other_times.json](other_times.json) reprend les temps des annotations
+scratch et None de la même source Greatest Hits, CC BY 4.0, auteurs
+cités ci-dessus. Ces données servent uniquement au diagnostic des alertes.
