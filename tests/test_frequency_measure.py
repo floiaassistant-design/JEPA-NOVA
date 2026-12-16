@@ -1,6 +1,6 @@
 import json
 import unittest
-from frequency_noise import run
+from online_mass import run
 
 
 class Measure(unittest.TestCase):

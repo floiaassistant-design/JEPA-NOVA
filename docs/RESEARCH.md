@@ -3202,3 +3202,28 @@ l'écart poursuite moins interruption d'au moins 0,10 en entraînement
 équilibré à masses égales. Mesurer aussi la distance au candidat
 le plus proche par destination (diagnostic de géométrie uniquement).
 Conserver les coefficients équilibrés sans bruit ajouté pour E10z.
+
+### E10z — changement de fréquence en ligne
+
+Après E10y, recharger ses trois matrices équilibrées sans bruit
+supplémentaire, 192 pixels. Flux inédits +30000 de 2048 scènes
+indépendantes, avec une seule issue quantifiée révélée après la
+prévision. Quatre blocs de 512, taux de poursuite 20/80/20/80 %
+et ordre inverse. Contrôle stationnaire à 50 %. Préfixes et tirages
+uniformes appariés entre flux. Le modèle ne reçoit ni les dates
+de transition, ni les taux, ni les étiquettes. Deux statistiques
+par scène, différence des distances aux deux prédictions et leur
+séparation. Formule E10v sur les 64 observations précédentes
+contre historique complet et poids fixes 50/50. Régularisation
+commune par huit pseudo-observations de séparation unitaire à
+masses égales. Variante secondaire bornée à [0,30, 0,70].
+
+Évaluation par score d'énergie espéré sur les deux futurs aux
+taux locaux, aucun des deux futurs à venir utilisé pour choisir
+les masses. Par graine, dans chacun des deux ordres, viser un gain
+global d'au moins 5 % sur 50/50 et sur historique complet, et
+au plus 3 % de perte face à 50/50 en stationnaire. Rapporter
+séparément les 64 premiers pas après chaque bascule hors démarrage,
+le reste des blocs hors 64 premiers pas, le score rare et le
+score observé. La fréquence évolue entre scènes, pas dans la
+trajectoire d'un même objet.

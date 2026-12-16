@@ -23,3 +23,16 @@ class FrequencyTests(unittest.TestCase):
         report = diagnostic(points, pair)
         self.assertEqual(report['nearest'], [0., 0.])
         self.assertEqual(report, diagnostic(points.flip(-1), pair))
+
+    def test_strictly_past(self):
+        from online_mass import causal_mass
+        points = torch.tensor([[[0., 2.], [0., 0.]]]).repeat(80, 1, 1)
+        y = torch.zeros(80, 2)
+        a = causal_mass(points, y, 64)
+        y[5, 0] = 2.
+        b = causal_mass(points, y, 64)
+        self.assertTrue(torch.equal(a[:6], b[:6]))
+        self.assertLess(b[6], a[6])
+        self.assertTrue(torch.equal(a[70:], b[70:]))
+        self.assertEqual(a[0].item(), .5)
+        torch.testing.assert_close(causal_mass(points.flip(-1), y, 64), 1-b)
