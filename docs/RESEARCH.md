@@ -2381,3 +2381,27 @@ identité sur visibles >=90 %, chemin complet >=85 %,
 identité sur visibles à 3 points au plus sous vitesse constante,
 et au moins 10 points au-dessus de proximité. Pas de suivi vidéo
 réel, détection et contrainte bijective fournies.
+
+### E8t — projection linéaire et limites, avant mesure
+
+E8q rate l'amplitude. Sur la physique rectiligne imposée,
+tester une application 2×2 sans biais, quatre coefficients ajustés
+aux moindres carrés sur exactement le même train que le MLP
+réentraîné, sans fournir le facteur temporel 2. Graines
+10201–10203, protocole E8q, 4096 train et 1024 tests +10000.
+Conserver les témoins MLP et géométrie. Par graine, exactitude
+>=95 %, écart défavorable au plus 2 points face à géométrie,
+double identification >=90 %, NRMSE <=0,15 et réduction de
+RMSE de position >=25 % face au MLP. Rapporter le rang des deux
+sorties sans seuil, pas de couche cachée. Aucun remplacement
+des critères E8q. Mesurer aussi l'association E8s avec exactement
+la même projection, sans réglage, sur les deux lots synthétiques
+de ces nouvelles graines. Les scènes exactes E8s réutilisent
+les trajectoires du test continu, donc comparaisons appariées.
+
+Stress descriptif séparé +30000, même croisement à t2 mais
+changement indépendant de vitesse après t2, bruit uniforme par
+axe dans [-1,1] ajouté à la position finale. Mesurer également
+le Brier des entrées contradictoires face à une prévision
+constante 0,5 (Brier 0,25). Ne pas attribuer à la méthode la
+détection des ambiguïtés impossibles à distinguer.

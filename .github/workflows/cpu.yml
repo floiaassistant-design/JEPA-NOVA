@@ -25,12 +25,5 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
-      - name: E8s
-        run: python pixel_association.py
-      - name: E8r
-        run: |
-          if ! command -v ffmpeg; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          python local_audio_probe.py
+      - name: E8t
+        run: python linear_crossing_probe.py
