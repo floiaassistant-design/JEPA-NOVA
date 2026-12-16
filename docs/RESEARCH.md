@@ -2136,3 +2136,26 @@ face à la persistance et gain strict face aux deux témoins sur
 au moins trois films. Pas de bord circulaire, aucune sélection
 de plans, zéro paramètre, déterministe. Aucun transfert de poids
 E8g. Reprendre aussi E8c selon son protocole si la source répond.
+
+### E8i — moments de déplacement, protocole avant mesure
+
+Le modèle E8g consomme huit cases de corrélation indépendantes.
+Les cases ±2 ne portent jamais le pic à l'entraînement. Hypothèse:
+une projection fixe en moments sur les décalages signés permet à
+la même tête de lire un déplacement intermédiaire. Par canal,
+centrer comme E8g, retirer le minimum des huit corrélations, mettre
+au carré, normaliser par leur somme (plancher 1e-12). Fournir à
+la tête les moments signé et absolu divisés par 3, la racine de
+l'énergie moyenne de la carte centrée et le pool initial. Code 16,
+tanh 16, sortie 5. Le décalage 4 ambigu est codé zéro pour le signe
+et 4 pour la distance. Témoin à paramètres égaux, échanger les
+coordonnées ±1 et ±3 avant projection, laisser ±2 fixes. Ce contrôle
+teste la dépendance au codage, sans exiger une dégradation car
+2 demeure le milieu. Géométrie fournie explicitement, sans argmax.
+
+Même protocole E8g, graines 9501–9503. Succès par graine si MSE
+vitesse 2 au moins 20 % sous centered_sum et audio, MSE connue
+au plus 110 % de centered_sum, rang connu >=2, au moins deux
+coordonnées actives. Rapporter dual et géométrie, sans sélection.
+Exploratoire, vitesse déjà étudiée. Aucune conclusion de transfert
+indépendant ni d'application aux films.
