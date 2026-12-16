@@ -2614,3 +2614,43 @@ E9c avec ses seuils gelés. Sur 4096 nouvelles scènes par graine
 de rejet supplémentaires sans cible, au plus deux points de perte
 de bonnes réponses sans concurrent et au plus 7 % de rejets sur
 scènes intactes. Stress proche sur +100000. Critères par graine.
+
+### E9e — indice persistant et remplacement proche
+
+Hypothèse avant mesure. Trois canaux synthétiques uniformes [0,1]
+indépendants par objet et constants pendant sa vie peuvent distinguer
+deux objets occupant presque la même position. Bruit gaussien
+indépendant σ=0,10 par observation. Mémoire moyenne des trois
+instants passés. Apparence finale indisponible pour toute la scène
+avec probabilité 0,15. Remplacement proche E9c, sans fusion initiale.
+
+Garder la règle partielle E9d. Coût mouvement à vitesse constante
+plus somme des écarts quadratiques d'apparence divisée par
+4σ²/3 (variance théorique de la différence). Comparer au mouvement,
+à l'apparence seule et à la fusion avec permutation aléatoire des
+deux observations finales d'apparence (échange une fois sur deux).
+En absence, coût d'apparence nul. Pour chaque méthode et état de
+disponibilité, calibrer le plafond au 95e centile des coûts vrais
+groupés sur 4096 scènes intactes. Graines 10801–10803, test +10000
+sur 2048 scènes appariées intactes, cible remplacée ou concurrent
+remplacé. Pour chaque graine, exiger au moins 30 points de rejet
+supplémentaires sans cible face au mouvement et à la permutation,
+au plus 7 % de faux rejets intacts et au plus deux points de perte
+d'identité sans concurrent face au mouvement. Stress sans recalibrage
+sur les mêmes scènes, bruit σ=0,30, remplaçant de même apparence
+latente ou indisponibilité complète. Contrôler les faux rejets
+avec chaque niveau de bruit.
+
+### E9f — estimer la fiabilité à partir du passé
+
+Après le taux élevé de faux rejets sous bruit E9e, estimer la
+variance par la somme des carrés centrés par piste et canal sur
+les trois instants passés, divisée par 12 degrés de liberté.
+Plancher 0,01. Remplacer la variance fixe du coût d'apparence
+par cette estimation. Comparer à la fusion fixe et au mouvement.
+Graines 10901–10903, même calibration intacte à σ=0,10 (4096),
+test +10000 (2048). Pour chaque graine, sous bruit constant
+σ=0,30, exiger au plus 10 % de faux rejets et au moins 10 points
+de rejet supplémentaires sans cible face au mouvement. À σ=0,10,
+perdre au plus 3 points de rejet sans cible face à la fusion fixe.
+Stress secondaire si le bruit augmente seulement au dernier instant.
