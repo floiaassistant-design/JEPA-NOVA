@@ -651,12 +651,11 @@ Consulter les [protocoles](docs/RESEARCH.md) et le [journal](docs/EXPERIMENTS.md
 
 Consulter les [protocoles](docs/RESEARCH.md) et le [journal](docs/EXPERIMENTS.md) pour les seuils et limites.
 
-### E10a et E10b — mouvement et couleur sur pixels
+### E10c et E10d — trajectoires accélérées
 
-- `python pixel_memory.py` reproduit [E10a](reports/e10a.json).
-- `python -c "import json,pixel_memory as p; print(json.dumps(p.run(True), indent=2))"` reproduit [E10b](reports/e10b.json).
+- `python curved_memory.py` reproduit [E10c](reports/e10c.json).
+- `python ranked_memory.py` reproduit [E10d](reports/e10d.json).
 
-Le réseau E8s prédit le déplacement. Une règle compare les couleurs
-des chemins possibles. Les indices stables améliorent le suivi,
-les échanges de couleur le dégradent. La vitesse avec couleur reste
-compétitive. Voir le [journal](docs/EXPERIMENTS.md) pour les limites.
+À couleur bornée sur quatre images, la vitesse constante garde
+l'avantage sur le réseau. La supervision des chemins ne suffit
+pas à combler cet écart. Résultats et limites dans le [journal](docs/EXPERIMENTS.md).

@@ -4519,3 +4519,58 @@ non rectilignes pour tester l'apport du mouvement appris avec un
 historique plus long. Garder des contrôles de couleur trompeuse,
 un témoin d'accélération et les fusions au dénominateur. Maintenir
 l'attente désactivée et la piste de localisation audio sur train.
+
+### E10c–d — trajectoires accélérées et huit chemins
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Depuis la racine
+`python curved_memory.py > reports/e10c.json` et
+`python ranked_memory.py > reports/e10d.json`. Une exécution par
+protocole. [E10c](../reports/e10c.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49898301178))
+2,07 s CPU. [E10d](../reports/e10d.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49898603849))
+4,67 s CPU. Entraînement inclus, installation exclue. Les couples
+de scores donnent identité finale et chemin entier sur toutes les
+scènes. Les erreurs standards appariées concernent l'identité avec
+couleur bornée, conditionnellement au réseau. Trois graines de 1024
+scènes, variantes de couleur et chocs appariés dans chaque essai.
+Réseau de 114 paramètres, régression linéaire de 8.
+
+| E10c, identité en % | Vitesse | Accélération | Linéaire | Réseau |
+|---|---:|---:|---:|---:|
+| Sans couleur | 88,05 | 77,88 | 85,58 | 85,90 |
+| Stable brute | 97,01 | 95,38 | 97,01 | 96,74 |
+| Stable bornée | 91,21 | 80,40 | 90,14 | 89,78 |
+| Identique bornée | 87,43 | 77,64 | 85,81 | 85,64 |
+| Échange brut | 25,23 | 27,28 | 20,05 | 19,17 |
+| Échange borné | 84,20 | 74,90 | 81,02 | 80,47 |
+| Choc et stable bornée | 87,21 | 77,73 | 86,20 | 86,30 |
+
+E10c échoue 3/3, écarts de −1,37, −1,27 et −1,66 point au
+meilleur témoin. En revanche la borne récupère 61,33, 61,52
+et 61,04 points pour le réseau en cas d'échange. Elle réduit
+aussi le bénéfice de la couleur stable. 80 fusions sans choc,
+72 avec choc, comptées à zéro. L'accélération calculée par
+différences peut amplifier l'arrondi, à vérifier par ablation.
+
+| E10d, identité en % | Vitesse | Régression neuronale | Classement neuronal |
+|---|---:|---:|---:|
+| Sans couleur | 87,47 | 84,54 | 84,57 |
+| Stable bornée | 90,66 | 88,83 | 88,83 |
+| Échange borné | 83,01 | 79,13 | 80,76 |
+| Choc et stable bornée | 86,82 | 85,51 | 85,77 |
+
+E10d échoue 3/3. Gains du classement sur régression de −0,49,
+−0,10 et +0,59 point en stable bornée. Aucun avantage moyen
+sur ce critère. 95 fusions sans choc. Les graines et l'entraînement
+diffèrent entre E10c et E10d. Pas de preuve de supériorité
+neuronale ni d'apprentissage conjoint de la perception. Le réseau
+reçoit des différences de coordonnées, pas les images brutes.
+
+### Reprise E10e
+
+Garder vitesse constante et borne comme témoins. Isoler l'effet
+de l'arrondi avec des scènes appariées rendues à plusieurs
+résolutions, mêmes unités physiques et protocole distinguant
+fusions, association et erreur de trajectoire sur historique
+correct. Tester si l'avantage de vitesse subsiste quand la mesure
+est plus précise avant d'augmenter le réseau. Conserver la piste
+de localisation audio sur les films train.
