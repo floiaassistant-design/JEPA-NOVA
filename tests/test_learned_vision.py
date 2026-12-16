@@ -24,7 +24,7 @@ class LearnedVisionTests(unittest.TestCase):
         self.assertGreater(a["target"].var(0).mean().item(),.5)
 
     def test_causal(self):
-        frames=torch.arange(10.).reshape(10,1,1,1).expand(-1,1,24,32)
+        frames=torch.arange(10.).reshape(10,1,1,1).expand(-1,1,24,32).clone()
         ends=torch.arange(1,9)*100
         x=temporal_frames(frames,ends,torch.tensor([400]),1000)
         self.assertEqual(x.reshape(3,48)[:,0].tolist(),[4.,3.,2.])
