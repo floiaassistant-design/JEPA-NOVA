@@ -4777,3 +4777,67 @@ inconnue du modèle. Comparer à vitesse, quatre et six poids et
 projection E10l. Isoler la contribution d'une estimation d'angle
 sur deux déplacements et contrôler la dégradation en ligne droite.
 Conserver une amplitude de virage inédite et la piste audio sur films.
+
+### E10n–p — virages à freinage individuel
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Depuis la racine
+`python turn_memory.py > reports/e10no.json` puis
+`python soft_turn.py > reports/e10p.json`. Une exécution par protocole.
+[E10n–o](../reports/e10no.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49906205683))
+10,79 s CPU, [E10p](../reports/e10p.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49906571253))
+10,48 s CPU. Trois graines de 1024 scènes appariées entre conditions,
+nouvelles graines pour E10p. Les triplets donnent RMSE de position
+sur historique correct, identité totale sans puis avec couleur
+bornée (fusions comptées à zéro). Erreurs standards appariées sur
+différences de MSE conditionnelles aux modèles. Comparer les temps
+au sein d'une même exécution. Le calcul de variance a été mutualisé
+après E10n et le prédicteur sans seuil le calcule aussi dans E10p.
+
+#### E10n–o — 192 pixels, moyennes par graine
+
+| Méthode | RMSE droite | RMSE 25° | Identité 25° sans couleur | Avec couleur |
+|---|---:|---:|---:|---:|
+| Vitesse constante | 0,804 | 1,912 | 67,79 % | 72,36 % |
+| Réseau direct | 0,653 | 0,612 | 90,79 % | 97,75 % |
+| Réseau corrigé | 0,695 | 0,612 | 92,35 % | 97,98 % |
+| Quatre poids | 0,702 | 0,571 | 92,35 % | 98,37 % |
+| Six poids | 0,702 | 0,504 | 92,97 % | 98,96 % |
+| Projection sans rotation | 0,224 | 2,182 | 44,24 % | 48,83 % |
+| Rotation estimée | 0,421 | 0,405 | 96,22 % | 99,38 % |
+| Rotation avec seuil | 0,278 | 0,429 | 95,80 % | 99,19 % |
+
+E10n passe 3/3, RMSE en virage 0,399, 0,414 et 0,403. Le modèle
+connaît la forme de la loi physique. Angle et coefficient individuels
+sont estimés. E10o échoue 3/3. Le seuil réduit l'erreur en ligne
+droite, mais reste 24 % au-dessus de la projection sans rotation.
+À 192, activation dans 3,65 % des lignes droites et 95,67 % des
+virages. À 48, seuls 47,43 % des virages déclenchent la rotation,
+RMSE 1,588 avec seuil, 1,095 sans seuil et 1,026 pour six poids.
+
+#### E10p — pondération continue, RMSE sur un nouveau lot à 192
+
+| Méthode | Droite | 10° | 25° | µs / 1024 prédictions |
+|---|---:|---:|---:|---:|
+| Six poids | 0,695 | 0,609 | 0,504 | 34,0 |
+| Projection sans rotation | 0,227 | 0,931 | 2,169 | 172,3 |
+| Rotation estimée | 0,416 | 0,412 | 0,402 | 305,3 |
+| Seuil fixe et bruit | 0,275 | 0,578 | 0,426 | 315,0 |
+| Pondération continue | 0,295 | 0,462 | 0,407 | 331,5 |
+
+E10p échoue 3/3. En ligne droite, hausse de 7,53 %, 7,54 % et
+7,25 % face au seuil. À 10°, la pondération réduit l'erreur de
+20 % face au seuil mais reste derrière la rotation sans seuil.
+Les temps excluent détection, construction des chemins et rendu.
+La pondération coûte près de dix fois le modèle à six poids. Aucun
+choix universel parmi ces variantes. Croisements synthétiques avec
+rotation et freinage constants, couleur stable. Aucun résultat sur
+un changement imprévu de direction ni sur des vidéos réelles.
+
+### Reprise E10q
+
+Comparer une correction angulaire économique du modèle à six poids
+à la rotation explicite, à budget mesuré. Tester sur une distribution
+continue d'angles avec un lot séparé de lignes droites. Réserver les
+virages qui s'interrompent après la dernière observation pour le stress.
+Mesurer séparément la RMSE, l'identité et le coût. Garder la piste
+de localisation audio sur les films train.
