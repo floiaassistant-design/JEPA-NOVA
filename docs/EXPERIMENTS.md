@@ -3532,3 +3532,8 @@ vérifier la difficulté intrinsèque. Préfixer les critères et
 mesurer coûts/erreurs par facteur, sans réutiliser les graines de
 test E8e pour sélectionner les réglages. Le réel E8c reste à
 reprendre; aucune architecture JEPA jointe n'est validée.
+
+
+## E8f — protocole et implémentation initiale
+
+Corrélation spatiale partagée, ablation et témoin géométrique. Critères dans RESEARCH.md. Mesures non exécutées à ce stade. Prochaine action: tests et exécution CPU, puis archivage des résultats avant fusion.
