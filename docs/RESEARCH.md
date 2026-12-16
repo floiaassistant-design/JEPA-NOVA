@@ -1434,3 +1434,62 @@ uniformes, corrélation indéfinie remplacée par zéro. Hypothèse, au
 moins 16/17 coupes, au plus une alerte en trop sur les extraits annotés
 et moins de trois alertes au pas 4. Mesurer le coût sur un fil et
 la détection seule sans entraînement ni réajustement des seuils.
+
+## E6 — apprentissage continu autosupervisé, 16 décembre 2026
+
+### E6a — prédire avant d'apprendre
+
+Graines 500–504. Encodeur E1e gelé après entraînement sur chiffres.
+Vidéos E1v-c à E1v-f, mêmes sources, licences et précautions, aucune
+redistribution. Ordre cyclique vtest, cockatoo, tree, david, dudek,
+faceocc2. Gris 32×24, 224 premières images par film. Les 120 premières
+servent à l'apprentissage en ligne. Prévoir le changement du code
+suivant à chaque position avec une convolution linéaire 3×3 sur la
+dernière différence et un poids pour la banque E1m. Régression ridge
+par sommes cumulées des produits, pénalité 0,001 fois la trace,
+sans étiquettes, mise à jour seulement après mesure. Comparer à copie,
+E1v-c (deux coefficients déjà adaptatifs), noyau seul et poids
+figés après 16 transitions. Erreur quadratique sur les 102 prévisions
+suivantes. Hypothèse, gagner au moins 5 % en moyenne des ratios par
+film face à E1v-c et battre le gel sur au moins quatre films sur six.
+Mesurer temps CPU, état persistant et dispersion des codes.
+
+### E6b — retour à un film après apprentissage du suivant
+
+Chaque film A est apparié au suivant B, le dernier au premier. Évaluer
+sans adaptation les images 128 à 223 (base zéro) de A et B. Comparer
+les états après A seul, B seul et A puis B avec maintien des sommes.
+Aucun triplet ne traverse les séparations. Hypothèse, limiter à 2 %
+la hausse moyenne d'erreur sur A par rapport à A seul et sur B par
+rapport à B seul. Mesurer aussi la copie. Les fenêtres sont disjointes
+dans cette expérience, les films ont déjà servi aux études précédentes.
+
+Amendement avant la première mesure E6. Le décodeur ne livre que 68
+images pour tree.avi malgré les 444 annoncées par le conteneur. Arrêt
+avant entraînement. Remplacer tree par Bikes (E1v, 250 images), sans
+retirer les coupes, conserver l'ordre et toutes les fenêtres.
+
+### E6c — deux mémoires accessibles sans identifiant de film
+
+Diagnostic après E6b, mêmes six vidéos déjà vues, graines 505–509.
+Conserver les dix coefficients et la matrice de Gram de chaque film
+A et B. Pour chaque prédiction réservée, calculer une matrice de Gram
+des entrées seules depuis le début de l'extrait. Choisir la mémoire
+dont la matrice est la plus proche en distance de Frobenius après
+normalisation par la trace. Égalité en faveur du premier emplacement.
+Ne fournir ni nom, ni résultat futur, ni étiquette de contexte.
+Comparer au mélange brut, au mélange de statistiques normalisées par
+trace, à la moyenne des deux prédictions et au modèle du film connu.
+Hypothèse, ramener à moins de 2 % le surcroît d'erreur sur A et B et
+faire mieux que le mélange brut sur les deux groupes. Conserver les
+94 prédictions, même les premières. Mesurer aussi la fréquence de
+sélection de la mémoire d'origine et le coût mémoire.
+
+### E6d — six mémoires en concurrence
+
+Même sélection sans ajustement, mêmes fenêtres, graines 510–514.
+Placer les six films dans une seule banque. Hypothèse exploratoire,
+retrouver la bonne origine sur au moins 75 % des prédictions et rester
+sous 2 % d'erreur excédentaire moyenne face au modèle associé au film.
+Comparer au mélange brut des six et à la moyenne des coefficients.
+Les films ont déjà servi, aucune affirmation de transfert indépendant.
