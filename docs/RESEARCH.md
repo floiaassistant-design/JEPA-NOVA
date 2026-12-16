@@ -3157,3 +3157,22 @@ plus proches distinctes (égalité = échec). Ce diagnostic utilise
 les vérités après coup, jamais pour la décision. Les poids calibrés
 sont des masses des points prédits, pas des probabilités identifiées
 des événements physiques.
+
+### E10x — apprendre simultanément destinations et masse
+
+Après E10v–w, tester un entraînement conjoint sans préentraînement
+équilibré. Graines 13401–13403, 4096 scènes train, test +20000,
+1024 préfixes par régime, même simulation, grilles et taux E10v.
+Référence E10t réentraînée sur le régime déséquilibré. Même
+initialisation, mêmes minibatchs et 500 pas Adam à 0,01. Ajouter
+un seul logit global initialement nul, sigmoïde donnant p, et
+optimiser le score pondéré. Aucune calibration ultérieure ni
+étiquette de futur. Comparer à l'apprentissage à p=1/2 sans
+calibration pour isoler l'effet du paramètre supplémentaire.
+
+À 192, demander par graine dans les deux régimes un score rare
+au moins 10 % inférieur au témoin, score global au plus 105 %
+du témoin et au moins 90 % de préférences distinctes sur paires
+distantes. Enregistrer les 16 coefficients et le poids de la
+première sortie. La permutation complète des deux branches
+accompagnée de p vers 1−p ne change pas la prévision.

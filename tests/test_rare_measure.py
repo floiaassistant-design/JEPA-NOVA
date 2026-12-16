@@ -1,6 +1,6 @@
 import json
 import unittest
-from rare_future import run
+from joint_future import run
 
 
 class Measure(unittest.TestCase):

@@ -31,3 +31,10 @@ class RareTests(unittest.TestCase):
         a, b = paired(64, 77)
         w = torch.randn(8, 2)
         self.assertTrue(torch.equal(predict(a, 192, w), predict(b, 192, w)))
+
+    def test_logit_gradient(self):
+        points = torch.tensor([[[0., 2.], [0., 0.]]])
+        logit = torch.zeros((), requires_grad=True)
+        loss = weighted(points, points[:, :, 0], logit.sigmoid()).mean()
+        loss.backward()
+        self.assertLess(logit.grad.item(), 0)
