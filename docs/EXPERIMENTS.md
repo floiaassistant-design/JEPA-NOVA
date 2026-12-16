@@ -3103,3 +3103,10 @@ Ce sera une expérience de prédiction distincte du classement E7,
 sans hypothèse de compréhension physique déjà acquise. Réserver
 des sessions réellement inédites et vérifier que les identifiants
 de capture et les empreintes n'indiquent pas de recouvrement.
+
+
+## E8a — protocole prédictif sans étiquettes
+
+Reprise PR 45. Cible spectrale fixe, prévision à 100/300 ms,
+témoins unimodaux et retardés, séparation par dates de capture.
+Protocole avant mesure dans RESEARCH.md. Aucun résultat à ce stade.
