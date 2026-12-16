@@ -12,10 +12,25 @@ from pixel_memory import bound
 
 def train(seed):
     xy = quantize(scenes(4096, seed, False)[0])[0]
+    return fit_motion(xy, seed)
+
+
+class VelocityResidual(nn.Module):
+    def __init__(self, correction):
+        super().__init__()
+        self.correction = correction
+
+    def forward(self, x):
+        return 2*x[..., -2:]+self.correction(x)
+
+
+def fit_motion(xy, seed, residual=False):
     x = design(xy[:, 0, :3])
     y = xy[:, 0, 3]-xy[:, 0, 2]
     torch.manual_seed(seed)
     net = nn.Sequential(nn.Linear(4, 16), nn.Tanh(), nn.Linear(16, 2))
+    if residual:
+        net = VelocityResidual(net)
     opt = torch.optim.Adam(net.parameters(), lr=.003)
     g = torch.Generator().manual_seed(seed+50000)
     for _ in range(350):
@@ -59,7 +74,8 @@ def infer(models, frames, rgb):
     net, linear = models
     values, idx = frames.flatten(2).topk(2)
     visible = (values[:, :, 1] > .5).all(1)
-    points = paths(torch.stack((idx//48, idx % 48), -1).float()/2)
+    side = frames.shape[-1]
+    points = paths(torch.stack((idx//side, idx % side), -1).float()/(side/24))
     colors = paths(rgb.gather(2, idx[..., None].expand(-1, -1, -1, 3)))
     cue = 30*(colors-colors.mean(3, keepdim=True)).square().sum((2, 3, 4))
     h = points[..., :3, :]
