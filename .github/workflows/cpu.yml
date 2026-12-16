@@ -25,27 +25,3 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
-
-      - name: E7m bounded residual on unseen recordings
-        if: github.event_name == 'push' && github.ref == 'refs/heads/research/e7m-bounded-residual'
-        timeout-minutes: 7
-        run: |
-          set -euo pipefail
-          if ! command -v ffmpeg || ! command -v ffprobe; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          d=$(mktemp -d)
-          trap 'rm -rf "$d"' EXIT
-          python residual_samples.py "$d"
-          python residual_fusion.py "$d" "$d/annotations.json" > results-e7m.json
-          python - "$d" <<'PY'
-          import json, pathlib, sys
-          root = pathlib.Path(sys.argv[1])
-          q = json.load(open("results-e7m.json"))
-          q["annotations"] = json.loads((root / "annotations.json").read_text())
-          q["provenance"] = json.loads((root / "provenance.json").read_text())
-          print("E7M_REPORT_BEGIN")
-          print(json.dumps(q, separators=(",",":")))
-          print("E7M_REPORT_END")
-          PY
