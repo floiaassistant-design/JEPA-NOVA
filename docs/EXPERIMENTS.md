@@ -2951,3 +2951,74 @@ des témoins sur mouvement de caméra, frottement et contact hors champ.
 Utiliser les films E7k seulement pour diagnostic ou développement,
 réserver de nouveaux films pour toute revendication de transfert.
 Ne pas supprimer les méthodes audio ni retoucher E7k après coup.
+
+
+## E7l — protocole de mouvement local
+
+Reprise PR 43. Descripteurs de blocs sur support commun, compensation
+de translation et intervention visuelle retardée à poids fixes.
+Protocole avant mesure dans RESEARCH.md. Tests synthétiques du
+mécanisme, pas de preuve de perception réelle. Aucune mesure E7l
+à ce stade. Le diagnostic utilise les films E7k connus.
+
+
+### E7l — résultat du diagnostic spatial et temporel
+
+[Rapport](../reports/e7l.json),
+[exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49767113827).
+Mêmes douze enregistrements E7k, empreintes SHA-256 vérifiées,
+six films d'entraînement et six films de diagnostic déjà connus,
+166 frappes évaluables. Les trois témoins E7k (initial,
+profil borné, fusion bornée) reproduisent exactement les appariements,
+extras et F1 de chaque film. Aucune recalibration. Python 3.11.18,
+PyTorch 2.7.1+cpu. Les modèles ont 6, 16 ou 20 coefficients
+(son initial, profil, fusions). Aucun encodeur JEPA entraîné.
+
+| Méthode | Frappes / 166 | Extras | Frottements | Rappel | F1 moyen ± écart type | AUC frappe/frottement |
+|---|---:|---:|---:|---:|---:|---:|
+| Initial | 127 | 186 | 37 | 76,5 % | 0,524 ± 0,143 | 0,341 |
+| Profil borné | 111 | 107 | 11 | 66,9 % | 0,545 ± 0,197 | 0,755 |
+| Fusion historique | 80 | 81 | 9 | 48,2 % | 0,449 ± 0,199 | 0,735 |
+| Fusion historique, image retardée | 82 | 75 | 7 | 49,4 % | 0,460 ± 0,192 | 0,683 |
+| Blocs bruts | 89 | 86 | 9 | 53,6 % | 0,476 ± 0,233 | 0,703 |
+| Blocs compensés | 89 | 86 | 9 | 53,6 % | 0,476 ± 0,233 | 0,703 |
+| Blocs bruts/compensés, image retardée | 86 | 77 | 8 | 51,8 % | 0,468 ± 0,211 | 0,686 |
+
+Le descripteur par blocs gagne 0,0265 de F1 face à la fusion
+historique mais perd 0,0696 face au profil sonore. Rappel sous 75 %.
+La compensation sélectionne exclusivement (0,0) sur les douze
+films aux instants retenus par le masque audio; les scores des
+blocs bruts et compensés sont identiques. Impossible de conclure
+à l'utilité de la compensation sur des mouvements de caméra réels;
+cela ne prouve pas l'absence de tels mouvements dans les films.
+Les tests synthétiques montrent que les translations entières
+de faible amplitude sont compensées et qu'une modification locale
+reste visible. Sur les films, le choix nul peut refléter la faible
+résolution, les mouvements subpixel, le coût de déplacement ou
+les propriétés des scènes. Ces causes ne sont pas isolées.
+
+La synchronie des blocs gagne 0,0078 de F1 face au retard
+d'une seconde, en deçà des 0,02 exigés. La fusion historique
+retardée obtient même un meilleur F1 (+0,0107). Les AUC
+synchronisées sont supérieures aux versions retardées, mais
+cela ne suffit pas à démontrer l'utilité de la vision en flux.
+Tous les critères conjoints échouent. Conserver les témoins.
+Les alertes de frottement sont des appariements aux annotations,
+pas une mesure exhaustive des contacts réels.
+
+Coût CPU du classement et des métriques 15,0 ms; extraction
+visuelle cumulée 0,530 s sur douze films (incluse dans
+3,573 s de CPU Python d'extraction totale, hors FFmpeg et réseau).
+230 tests CI réussis, huit nouveaux. Une seule exécution
+E7l, sans reproduction indépendante. Aucun média inclus;
+workflow temporaire restauré après mesure.
+
+E7m proposé: séparer les voies audio et visuelle au lieu de
+laisser une fusion linéaire rejeter systématiquement des frappes.
+Tester une correction résiduelle bornée du score audio, avec
+poids appris uniquement sur entraînement, éventuellement nul,
+et comparer au score audio inchangé et à un visuel retardé.
+Préfixer seuils et critère de sélection sur validation E7h,
+puis tester sur un lot de films inédit. Le déplacement global
+devra être évalué séparément sur des clips de caméra mobile
+et des perturbations synthétiques de translation fractionnaire.

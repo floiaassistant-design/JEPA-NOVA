@@ -1770,3 +1770,40 @@ et coût. Contrôle du transfert à de nouveaux enregistrements
 du même corpus, pas à une nouvelle collection. Aucun entraînement
 aléatoire; modèle déterministe. Une future étude E7l isolera
 la localisation visuelle et le visuel désynchronisé.
+
+
+### E7l — compenser la translation globale et tester la synchronie
+
+Base PR 43, cbf0ba13f37696fcb1ad0f1649eb1cb236e908fa.
+Diagnostic sur six films E7k déjà évalués, mêmes six films
+d'entraînement, empreintes vérifiées. Aucune validation indépendante.
+Conserver le détecteur initial, le profil sonore et la fusion E7k.
+Comparer deux nouveaux descripteurs de quatre indices visuels, même
+dimension que la fusion initiale: maximum des moyennes de différence
+absolue de 35 blocs 4x4 et fraction de l'énergie du bloc maximal,
+puis moyenne et maximum des trois derniers instants. Support
+central commun 20x28 dans les images 24x32. Variante brute et variante
+compensée: choisir la translation du plan précédent sur ±2 pixels
+par axe minimisant la moyenne de la différence absolue tronquée à 0,1
+plus 0,001 par pixel de déplacement Manhattan, égalités en faveur
+du déplacement nul ou plus petit. Même zone et mêmes descripteurs.
+Un indice de concentration n'est pas une localisation annotée.
+Ne pas confondre mouvement de caméra, mouvement global d'objet ou
+changements de lumière; aucune segmentation ni rotation compensée.
+
+Pour chaque fusion, contrôle à coefficients identiques: retarder
+uniquement les quatre indices visuels du test de 1 s, sans bouclage,
+avec préfixe disponible. Son et détecteur initial inchangés.
+Entraînement supervisé ridge E7h sur les six films historiques,
+seuil 0,20 et attente 50 ms pour toutes les confirmations, pas de
+calibrage. Comparer F1 moyen par film et dispersion, rappel/précision
+agrégés, AUC frappe/frottement, latences et coût CPU de l'extraction
+visuelle. Hypothèse exploratoire: compensation gagne 0,02 de F1
+face aux blocs bruts et à la fusion historique, et 0,02 face au
+profil audio avec rappel >= 75 %. Pour un bénéfice temporel,
+F1 synchronisé supérieur d'au moins 0,02 au contrôle retardé.
+Contrôles unitaires synthétiques: translation pure, changement local,
+changement local avec translation, préfixes, concentration et causalité.
+Aucune revendication de localisation physique ni de JEPA entraîné.
+Si succès, réserver de nouveaux films pour validation; sinon isoler
+les causes par ablation sans régler sur E7k.
