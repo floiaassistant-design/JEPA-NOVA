@@ -24,3 +24,12 @@ class GridTests(unittest.TestCase):
         self.assertFalse(visibility(ids).item())
         self.assertEqual(frames[0, 0].argmax().item(), 7)
         self.assertEqual(rgb[0, 2, 8].tolist(), [2.]*3)
+
+    def test_velocity_residual(self):
+        from curved_memory import VelocityResidual
+        base = torch.nn.Sequential(torch.nn.Linear(4, 16), torch.nn.Tanh(),
+                                   torch.nn.Linear(16, 2))
+        model = VelocityResidual(base)
+        self.assertEqual(sum(p.numel() for p in model.parameters()), 114)
+        x = torch.randn(4, 8, 2, 4)
+        torch.testing.assert_close(model(x), base(x)+2*x[..., -2:])

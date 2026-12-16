@@ -38,7 +38,7 @@ def visibility(index):
 
 
 @torch.no_grad()
-def measure(models, frozen, xy, colors, side, common):
+def measure(models, frozen, xy, colors, side, common, names=('net', 'frozen')):
     observed, index = grid(xy, side)
     visible = visibility(index)
     h = observed[:, 0, :3]
@@ -66,17 +66,24 @@ def measure(models, frozen, xy, colors, side, common):
     scores = {k: dict(total=v.mean(0).tolist(), common=v[common].mean(0).tolist(),
                       rmse=rmse[k]) for k, v in values.items()}
     delta = (values['acceleration']-values['velocity'])[common, 1]
-    return dict(scores=scores, fused=int((~visible).sum()), errors=errors,
+    net_delta = (values['net']-values['frozen'])[:, 1]
+    scores[names[0]], scores[names[1]] = scores.pop('net'), scores.pop('frozen')
+    return dict(net_delta_se=net_delta.std().item()/len(xy)**.5, scores=scores, fused=int((~visible).sum()), errors=errors,
                 delta=delta.mean().item(), se=delta.std().item()/len(delta)**.5)
+
+
+def dataset(seed, offset, sides):
+    train = scenes(4096, seed, False)[0]
+    xy = scenes(1024, seed+offset)[0]
+    g = torch.Generator().manual_seed(seed+60000)
+    colors = torch.rand(len(xy), 1, 2, 3, generator=g)+.1*torch.randn(len(xy), 4, 2, 3, generator=g)
+    common = torch.stack([visibility(grid(xy, s)[1]) for s in sides]).all(0)
+    return train, xy, colors, common
 
 
 def trial(seed):
     start = time.process_time()
-    train = scenes(4096, seed, False)[0]
-    xy = scenes(1024, seed+10000)[0]
-    g = torch.Generator().manual_seed(seed+60000)
-    colors = torch.rand(len(xy), 1, 2, 3, generator=g)+.1*torch.randn(len(xy), 4, 2, 3, generator=g)
-    common = torch.stack([visibility(grid(xy, s)[1]) for s in SIDES]).all(0)
+    train, xy, colors, common = dataset(seed, 10000, SIDES)
     rows = {}
     for side in SIDES:
         models = fit_motion(grid(train, side)[0], seed)

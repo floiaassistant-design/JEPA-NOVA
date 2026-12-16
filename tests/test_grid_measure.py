@@ -1,6 +1,6 @@
 import json
 import unittest
-from grid_precision import run
+from velocity_residual import run
 
 
 class Measure(unittest.TestCase):

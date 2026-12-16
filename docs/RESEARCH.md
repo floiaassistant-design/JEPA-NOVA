@@ -2836,3 +2836,18 @@ Rapporter fusions, erreurs du détecteur, identité totale et sur
 intersection visible, erreur euclidienne quadratique moyenne sous
 racine vers la position finale continue bruitée de la cible avec
 historique arrondi correctement associé sur les 1024 scènes.
+
+### E10f — apprendre une correction de vitesse
+
+Après E10e, tester si le réseau utilise mieux les deux déplacements
+quand une voie fixe fournit déjà deux fois le dernier déplacement.
+Même réseau initialisé à l'identique, mêmes minibatchs, 114 paramètres
+entraînables. Apprentissage sur le résidu par ajout de la vitesse
+à la sortie avant calcul de la perte. Comparer à prédiction directe,
+régression linéaire et vitesse. Graines 12401–12403, même générateur
+et effectifs E10e, test +20000, grilles 48 et 192. Sans choc. Par
+graine à 192, exiger au moins deux points sur le réseau direct en
+identité totale avec couleur bornée, au plus un point de retard sur
+la régression linéaire et baisse de RMSE d'au moins 15 % face au
+réseau direct. À 48, perte maximale d'un point sur réseau direct.
+Pas de modification du nombre d'itérations ni de réglage par grille.

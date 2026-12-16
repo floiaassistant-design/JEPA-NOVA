@@ -15,11 +15,22 @@ def train(seed):
     return fit_motion(xy, seed)
 
 
-def fit_motion(xy, seed):
+class VelocityResidual(nn.Module):
+    def __init__(self, correction):
+        super().__init__()
+        self.correction = correction
+
+    def forward(self, x):
+        return 2*x[..., -2:]+self.correction(x)
+
+
+def fit_motion(xy, seed, residual=False):
     x = design(xy[:, 0, :3])
     y = xy[:, 0, 3]-xy[:, 0, 2]
     torch.manual_seed(seed)
     net = nn.Sequential(nn.Linear(4, 16), nn.Tanh(), nn.Linear(16, 2))
+    if residual:
+        net = VelocityResidual(net)
     opt = torch.optim.Adam(net.parameters(), lr=.003)
     g = torch.Generator().manual_seed(seed+50000)
     for _ in range(350):
