@@ -2573,3 +2573,44 @@ le classement global quand tous deux utilisent les deux préfixes ?
 2048 scènes par rayon, même protocole apparié. Stress avec chocs
 sans réajustement. Les deux préfixes sont déjà associés et chaque
 objet fournit exactement une détection finale hors fusion.
+
+### E9c — rejet après disparition
+
+Poids E9a gelés (10701–10703), rayons équiprobables 0,1,2,3.
+Par graine, 2048 scènes propres pour le plafond (+40000), 2048
+autres pour le rejet (+50000), 4096 pour le test (+60000).
+Conserver les scènes initialement sans fusion. Comparer les mêmes
+scènes intactes, sans cible et sans concurrent. Remplacer la détection
+manquante par un point indépendant uniforme sur la grille de −5,75
+à 5,75 par demi-unité, distinct des deux positions finales.
+
+Comparer attribution conjointe à vitesse constante et classement
+global E9a, avec ou sans plafonnement du coût du concurrent.
+Transformer les poids (a,b,c) en prédiction par les déplacements
+successifs pondérés par −b/(2a), −c/(2a). Plafonner le carré de
+distance du concurrent au quantile 95 % de son erreur vraie.
+Après attribution, rejeter si la distance cible dépasse son quantile
+95 % sur la deuxième calibration propre (rang supérieur, égalités
+acceptées, ex æquo d'attribution répartis également).
+
+Par graine, vitesse plafonnée contre vitesse conjointe avec même
+procédure de rejet. Gagner au moins cinq points d'identifications
+correctes sur toutes les scènes sans concurrent, rejeter au moins
+60 % des cas sans cible et au plus 7 % des scènes intactes.
+Comparer aussi au choix forcé. Stress secondaire sur nouvelles
+scènes (+70000), remplacement à 0,5 unité de la position disparue
+sur un axe aléatoire, sans recalibration. Aucune information sur
+le remplacement fournie à la décision.
+
+### E9d — autoriser les deux historiques à rester sans détection
+
+Après E9c, tester une attribution partielle symétrique à vitesse
+constante. Minimiser la somme de deux coûts tous deux plafonnés
+au même quantile 95 % des résidus vrais groupés des deux pistes
+sur 2048 scènes propres (+80000). Rejeter une piste si son coût
+brut attribué dépasse ce plafond. Comparer à vitesse plafonnée
+E9c avec ses seuils gelés. Sur 4096 nouvelles scènes par graine
+(+90000, remplacement uniforme), exiger simultanément cinq points
+de rejet supplémentaires sans cible, au plus deux points de perte
+de bonnes réponses sans concurrent et au plus 7 % de rejets sur
+scènes intactes. Stress proche sur +100000. Critères par graine.
