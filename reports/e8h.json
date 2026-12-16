@@ -1,0 +1,96 @@
+{
+  "films": {
+    "bikes.mp4": {
+      "mse": {
+        "persistence": 0.0044475095346570015,
+        "motion": 0.004919722210615873,
+        "reverse": 0.005224277731031179
+      },
+      "count": 248,
+      "nonzero": 13,
+      "gain": -0.10617462925693077,
+      "source": {
+        "sha256": "91028f9d6c72cc8137d8bd05678bdfcf5ab7c8fd9d7b77de70ce7a3ade257bb5",
+        "decoded_sha256": "442a4bd536146ae3e3f3b7d401695ef6f76af22f5b92430b7d415b7e2f090f73",
+        "shape": [
+          250,
+          1,
+          24,
+          56
+        ]
+      },
+      "cpu": 0.011853168000000025
+    },
+    "carphone_pristine.mp4": {
+      "mse": {
+        "persistence": 0.00017981317068915814,
+        "motion": 0.00017981317068915814,
+        "reverse": 0.00017981317068915814
+      },
+      "count": 118,
+      "nonzero": 0,
+      "gain": 0.0,
+      "source": {
+        "sha256": "1c4add7838b07b4d65ad9d66e9491758c7dbb6c717490db4b79ecf9ff82bab28",
+        "decoded_sha256": "f70dba3245014d0bf59ab982d6d5d37b4e7081b3ea04ad494cdc1bdaa69d571e",
+        "shape": [
+          120,
+          1,
+          24,
+          30
+        ]
+      },
+      "cpu": 0.002989475000000019
+    },
+    "vtest.avi": {
+      "mse": {
+        "persistence": 0.00039123755414038897,
+        "motion": 0.00039123755414038897,
+        "reverse": 0.00039123755414038897
+      },
+      "count": 598,
+      "nonzero": 0,
+      "gain": 0.0,
+      "source": {
+        "sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+        "decoded_sha256": "e9c184be467b95cc0f7d46efdb6915ca56bb3d39006b58e86460cf9a7839de06",
+        "shape": [
+          795,
+          1,
+          24,
+          32
+        ]
+      },
+      "cpu": 0.026518869999999972
+    },
+    "cockatoo.mp4": {
+      "mse": {
+        "persistence": 0.0035562668927013874,
+        "motion": 0.003733606543391943,
+        "reverse": 0.005057259928435087
+      },
+      "count": 278,
+      "nonzero": 27,
+      "gain": -0.049866800226527896,
+      "source": {
+        "sha256": "5fde35f5a288ca86e216d2dc28188ab64b4560d3021f273faefdf0de80f38aa5",
+        "decoded_sha256": "50ce72aa9cf4b0e6478dca0406bcfe1eb178f5cbdd7fd826869b28c497bd9e2c",
+        "shape": [
+          280,
+          1,
+          24,
+          42
+        ]
+      },
+      "cpu": 0.005523936999999979
+    }
+  },
+  "gain": -0.03901035737086467,
+  "wins": 0,
+  "gate": false,
+  "cpu": 0.07693300000000003,
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu",
+  "parameters": 0,
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers"
+}

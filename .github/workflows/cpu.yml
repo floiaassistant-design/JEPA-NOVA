@@ -25,5 +25,3 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
-      - name: E8i
-        run: python displacement_moments.py

@@ -1,0 +1,2172 @@
+{
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu",
+  "seeds": {
+    "9501": {
+      "splits": {
+        "known": {
+          "scores": {
+            "audio": {
+              "mse": 0.9087645411491394,
+              "factors": {
+                "direction": 0.8148429989814758,
+                "signed_speed": 0.9702006578445435,
+                "speed": 1.0292540788650513,
+                "intensity": 0.8188757300376892,
+                "speed_intensity": 0.9106490612030029
+              }
+            },
+            "geometry": {
+              "mse": 0.19878548383712769,
+              "factors": {
+                "direction": 0.12614242732524872,
+                "signed_speed": 0.020623035728931427,
+                "speed": 0.11406867951154709,
+                "intensity": 0.5819221138954163,
+                "speed_intensity": 0.15117114782333374
+              }
+            },
+            "mlp": {
+              "mse": 0.8330704569816589,
+              "factors": {
+                "direction": 0.8121991753578186,
+                "signed_speed": 0.9702920913696289,
+                "speed": 1.0219786167144775,
+                "intensity": 0.6221306324005127,
+                "speed_intensity": 0.7387517094612122
+              }
+            },
+            "dual": {
+              "mse": 0.3142419457435608,
+              "factors": {
+                "direction": 0.24922500550746918,
+                "signed_speed": 0.23625428974628448,
+                "speed": 0.29155588150024414,
+                "intensity": 0.6184637546539307,
+                "speed_intensity": 0.17571085691452026
+              }
+            },
+            "odd": {
+              "mse": 0.6509262919425964,
+              "factors": {
+                "direction": 0.27738597989082336,
+                "signed_speed": 0.2151833027601242,
+                "speed": 1.0300213098526,
+                "intensity": 0.8197882175445557,
+                "speed_intensity": 0.9122528433799744
+              }
+            },
+            "static_1": {
+              "mse": 0.8426752686500549,
+              "factors": {
+                "direction": 0.8115255832672119,
+                "signed_speed": 0.9705873131752014,
+                "speed": 1.0220580101013184,
+                "intensity": 0.6450340747833252,
+                "speed_intensity": 0.7641711831092834
+              }
+            },
+            "corr": {
+              "mse": 0.7106305360794067,
+              "factors": {
+                "direction": 0.6640087366104126,
+                "signed_speed": 0.7640969157218933,
+                "speed": 0.8182826638221741,
+                "intensity": 0.6942405700683594,
+                "speed_intensity": 0.6125237345695496
+              }
+            },
+            "no_corr": {
+              "mse": 0.9054605960845947,
+              "factors": {
+                "direction": 0.8044010996818542,
+                "signed_speed": 0.9707391262054443,
+                "speed": 1.0272783041000366,
+                "intensity": 0.8036016225814819,
+                "speed_intensity": 0.9212834239006042
+              }
+            },
+            "centered_sum": {
+              "mse": 0.20662494003772736,
+              "factors": {
+                "direction": 0.12495949864387512,
+                "signed_speed": 0.0271303728222847,
+                "speed": 0.14880141615867615,
+                "intensity": 0.5822568535804749,
+                "speed_intensity": 0.14997650682926178
+              }
+            },
+            "moment": {
+              "mse": 0.19516418874263763,
+              "factors": {
+                "direction": 0.11652839183807373,
+                "signed_speed": 0.00874536857008934,
+                "speed": 0.10390499234199524,
+                "intensity": 0.5837711095809937,
+                "speed_intensity": 0.1628710925579071
+              }
+            },
+            "swap": {
+              "mse": 0.19311609864234924,
+              "factors": {
+                "direction": 0.11421476304531097,
+                "signed_speed": 0.008116276934742928,
+                "speed": 0.10754451155662537,
+                "intensity": 0.5860735177993774,
+                "speed_intensity": 0.14963150024414062
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.00952001754194498,
+              "effective_rank": 1.4753950834274292,
+              "active": 8
+            },
+            "dual": {
+              "dispersion": 0.16924887895584106,
+              "effective_rank": 3.0771052837371826,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.17461007833480835,
+              "effective_rank": 1.35029935836792,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.009524720720946789,
+              "effective_rank": 1.319389820098877,
+              "active": 8
+            },
+            "corr": {
+              "dispersion": 0.0005745472153648734,
+              "effective_rank": 2.6261560916900635,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 7.813162028469378e-07,
+              "effective_rank": 1.0355327129364014,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.25847047567367554,
+              "effective_rank": 3.0943260192871094,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.1664678156375885,
+              "effective_rank": 2.6373257637023926,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.19685016572475433,
+              "effective_rank": 2.7028582096099854,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.006016944535076618,
+            "dual": 0.00809097196906805,
+            "odd": 0.007491580210626125,
+            "static_1": 0.004496746696531773,
+            "corr": 6.538640766659944e-15,
+            "no_corr": 4.997509608923643e-17,
+            "centered_sum": 4.1728387814631094e-15,
+            "moment": 5.419622998943446e-15,
+            "swap": 4.2786183734985946e-15
+          },
+          "rows": 2304
+        },
+        "interpolation": {
+          "scores": {
+            "audio": {
+              "mse": 0.5066291689872742,
+              "factors": {
+                "direction": 0.8348878622055054,
+                "signed_speed": 0.822812020778656,
+                "speed": 0.10644655674695969,
+                "intensity": 0.3521328270435333,
+                "speed_intensity": 0.4168665111064911
+              }
+            },
+            "geometry": {
+              "mse": 0.12123150378465652,
+              "factors": {
+                "direction": 0.1395319104194641,
+                "signed_speed": 0.05213935300707817,
+                "speed": 0.10660819709300995,
+                "intensity": 0.11294564604759216,
+                "speed_intensity": 0.19493240118026733
+              }
+            },
+            "mlp": {
+              "mse": 0.435018926858902,
+              "factors": {
+                "direction": 0.8326953053474426,
+                "signed_speed": 0.8201490640640259,
+                "speed": 0.1107284352183342,
+                "intensity": 0.15263836085796356,
+                "speed_intensity": 0.25888359546661377
+              }
+            },
+            "dual": {
+              "mse": 0.2849558889865875,
+              "factors": {
+                "direction": 0.36758482456207275,
+                "signed_speed": 0.5417653322219849,
+                "speed": 0.17142227292060852,
+                "intensity": 0.12264177203178406,
+                "speed_intensity": 0.2213653177022934
+              }
+            },
+            "odd": {
+              "mse": 1.0489760637283325,
+              "factors": {
+                "direction": 2.1817538738250732,
+                "signed_speed": 2.1825666427612305,
+                "speed": 0.10706343501806259,
+                "intensity": 0.3540249168872833,
+                "speed_intensity": 0.41947126388549805
+              }
+            },
+            "static_1": {
+              "mse": 0.43871477246284485,
+              "factors": {
+                "direction": 0.832154393196106,
+                "signed_speed": 0.8204801082611084,
+                "speed": 0.11082245409488678,
+                "intensity": 0.16283084452152252,
+                "speed_intensity": 0.2672860324382782
+              }
+            },
+            "corr": {
+              "mse": 0.47726741433143616,
+              "factors": {
+                "direction": 0.8405091762542725,
+                "signed_speed": 0.8253150582313538,
+                "speed": 0.10190954804420471,
+                "intensity": 0.28375473618507385,
+                "speed_intensity": 0.33484846353530884
+              }
+            },
+            "no_corr": {
+              "mse": 0.5042386651039124,
+              "factors": {
+                "direction": 0.8260650634765625,
+                "signed_speed": 0.8159138560295105,
+                "speed": 0.10740421712398529,
+                "intensity": 0.34548506140708923,
+                "speed_intensity": 0.4263252317905426
+              }
+            },
+            "centered_sum": {
+              "mse": 1.2453351020812988,
+              "factors": {
+                "direction": 0.8366619944572449,
+                "signed_speed": 0.9084649682044983,
+                "speed": 0.11656386405229568,
+                "intensity": 2.335747718811035,
+                "speed_intensity": 2.0292367935180664
+              }
+            },
+            "moment": {
+              "mse": 0.148692324757576,
+              "factors": {
+                "direction": 0.17392778396606445,
+                "signed_speed": 0.05228718742728233,
+                "speed": 0.14998643100261688,
+                "intensity": 0.1033068373799324,
+                "speed_intensity": 0.2639533579349518
+              }
+            },
+            "swap": {
+              "mse": 0.1167309433221817,
+              "factors": {
+                "direction": 0.14549177885055542,
+                "signed_speed": 0.09157200902700424,
+                "speed": 0.10029978305101395,
+                "intensity": 0.11452668160200119,
+                "speed_intensity": 0.13176444172859192
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.01014152355492115,
+              "effective_rank": 1.417257308959961,
+              "active": 8
+            },
+            "dual": {
+              "dispersion": 0.09229859709739685,
+              "effective_rank": 2.848379611968994,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.231405571103096,
+              "effective_rank": 1.0963613986968994,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.009553035721182823,
+              "effective_rank": 1.3214164972305298,
+              "active": 8
+            },
+            "corr": {
+              "dispersion": 5.9944588429061696e-05,
+              "effective_rank": 1.6537505388259888,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 7.935865369290696e-07,
+              "effective_rank": 1.0388120412826538,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.013185749761760235,
+              "effective_rank": 2.9625437259674072,
+              "active": 15
+            },
+            "moment": {
+              "dispersion": 0.1280820220708847,
+              "effective_rank": 1.4721527099609375,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.16064201295375824,
+              "effective_rank": 1.397169828414917,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.026907268911600113,
+            "dual": 0.18526728451251984,
+            "odd": 0.022615237161517143,
+            "static_1": 0.004589773714542389,
+            "corr": 6.719762245287805e-15,
+            "no_corr": 4.45040904305862e-17,
+            "centered_sum": 4.185894947312087e-15,
+            "moment": 4.9076483335356875e-15,
+            "swap": 4.196488788383397e-15
+          },
+          "rows": 1152
+        },
+        "intensity": {
+          "scores": {
+            "audio": {
+              "mse": 0.9447680711746216,
+              "factors": {
+                "direction": 0.9159042835235596,
+                "signed_speed": 1.0038105249404907,
+                "speed": 1.0463675260543823,
+                "intensity": 0.5656816959381104,
+                "speed_intensity": 1.1920766830444336
+              }
+            },
+            "geometry": {
+              "mse": 0.14927136898040771,
+              "factors": {
+                "direction": 0.22720368206501007,
+                "signed_speed": 0.05422390252351761,
+                "speed": 0.1349722295999527,
+                "intensity": 0.21934735774993896,
+                "speed_intensity": 0.11060965061187744
+              }
+            },
+            "mlp": {
+              "mse": 0.8311284184455872,
+              "factors": {
+                "direction": 0.9161762595176697,
+                "signed_speed": 1.001629114151001,
+                "speed": 1.0610097646713257,
+                "intensity": 0.2397269904613495,
+                "speed_intensity": 0.9371001124382019
+              }
+            },
+            "dual": {
+              "mse": 0.25235968828201294,
+              "factors": {
+                "direction": 0.32466983795166016,
+                "signed_speed": 0.30112993717193604,
+                "speed": 0.2817424535751343,
+                "intensity": 0.2341599464416504,
+                "speed_intensity": 0.1200963631272316
+              }
+            },
+            "odd": {
+              "mse": 0.6844648718833923,
+              "factors": {
+                "direction": 0.3851563632488251,
+                "signed_speed": 0.22745554149150848,
+                "speed": 1.048242211341858,
+                "intensity": 0.5667340159416199,
+                "speed_intensity": 1.194736123085022
+              }
+            },
+            "static_1": {
+              "mse": 0.8370305299758911,
+              "factors": {
+                "direction": 0.9172728657722473,
+                "signed_speed": 1.0015993118286133,
+                "speed": 1.0621848106384277,
+                "intensity": 0.25493764877319336,
+                "speed_intensity": 0.9491580128669739
+              }
+            },
+            "corr": {
+              "mse": 0.7359074354171753,
+              "factors": {
+                "direction": 0.7459705471992493,
+                "signed_speed": 0.7661373615264893,
+                "speed": 0.7788482308387756,
+                "intensity": 0.5414687395095825,
+                "speed_intensity": 0.8471124172210693
+              }
+            },
+            "no_corr": {
+              "mse": 0.9443125128746033,
+              "factors": {
+                "direction": 0.9215781688690186,
+                "signed_speed": 0.9974456429481506,
+                "speed": 1.049113392829895,
+                "intensity": 0.5655680298805237,
+                "speed_intensity": 1.187857747077942
+              }
+            },
+            "centered_sum": {
+              "mse": 0.14985239505767822,
+              "factors": {
+                "direction": 0.22641748189926147,
+                "signed_speed": 0.05053621158003807,
+                "speed": 0.14803452789783478,
+                "intensity": 0.22374942898750305,
+                "speed_intensity": 0.10052430629730225
+              }
+            },
+            "moment": {
+              "mse": 0.14422675967216492,
+              "factors": {
+                "direction": 0.21778662502765656,
+                "signed_speed": 0.03939688205718994,
+                "speed": 0.12421829253435135,
+                "intensity": 0.2147570103406906,
+                "speed_intensity": 0.12497495114803314
+              }
+            },
+            "swap": {
+              "mse": 0.14037065207958221,
+              "factors": {
+                "direction": 0.21858619153499603,
+                "signed_speed": 0.04174163192510605,
+                "speed": 0.11940898001194,
+                "intensity": 0.21833406388759613,
+                "speed_intensity": 0.10378240048885345
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.012782005593180656,
+              "effective_rank": 1.4895423650741577,
+              "active": 8
+            },
+            "dual": {
+              "dispersion": 0.2575525641441345,
+              "effective_rank": 3.058309555053711,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.277540385723114,
+              "effective_rank": 1.378696084022522,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.012101652100682259,
+              "effective_rank": 1.3512370586395264,
+              "active": 8
+            },
+            "corr": {
+              "dispersion": 0.000699302414432168,
+              "effective_rank": 2.5194129943847656,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 7.62789909458661e-07,
+              "effective_rank": 1.041586995124817,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.31011515855789185,
+              "effective_rank": 3.0412864685058594,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.16950510442256927,
+              "effective_rank": 2.7016382217407227,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.20341156423091888,
+              "effective_rank": 2.8323566913604736,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.007870620116591454,
+            "dual": 0.011142081581056118,
+            "odd": 0.008894775062799454,
+            "static_1": 0.00590912252664566,
+            "corr": 6.332030372583307e-15,
+            "no_corr": 4.729741649345122e-17,
+            "centered_sum": 4.990086238643686e-15,
+            "moment": 5.347805616444596e-15,
+            "swap": 4.504961247114468e-15
+          },
+          "rows": 2304
+        },
+        "intensity_1.1": {
+          "scores": {
+            "audio": {
+              "mse": 1.0919015407562256,
+              "factors": {
+                "direction": 0.9159042835235596,
+                "signed_speed": 1.0038105249404907,
+                "speed": 1.0463675260543823,
+                "intensity": 0.7284753322601318,
+                "speed_intensity": 1.7649497985839844
+              }
+            },
+            "geometry": {
+              "mse": 0.14963647723197937,
+              "factors": {
+                "direction": 0.22720374166965485,
+                "signed_speed": 0.054207466542720795,
+                "speed": 0.14146338403224945,
+                "intensity": 0.20482400059700012,
+                "speed_intensity": 0.12048377096652985
+              }
+            },
+            "mlp": {
+              "mse": 0.9184892177581787,
+              "factors": {
+                "direction": 0.914595365524292,
+                "signed_speed": 1.0027186870574951,
+                "speed": 1.066470980644226,
+                "intensity": 0.21641357243061066,
+                "speed_intensity": 1.3922476768493652
+              }
+            },
+            "dual": {
+              "mse": 0.25065407156944275,
+              "factors": {
+                "direction": 0.32378992438316345,
+                "signed_speed": 0.337249219417572,
+                "speed": 0.26962465047836304,
+                "intensity": 0.21724914014339447,
+                "speed_intensity": 0.10535737872123718
+              }
+            },
+            "odd": {
+              "mse": 0.8359919786453247,
+              "factors": {
+                "direction": 0.4008477032184601,
+                "signed_speed": 0.22979126870632172,
+                "speed": 1.0498155355453491,
+                "intensity": 0.7299132347106934,
+                "speed_intensity": 1.7695919275283813
+              }
+            },
+            "static_1": {
+              "mse": 0.9188661575317383,
+              "factors": {
+                "direction": 0.9168022871017456,
+                "signed_speed": 1.0013476610183716,
+                "speed": 1.0691536664962769,
+                "intensity": 0.21959486603736877,
+                "speed_intensity": 1.3874322175979614
+              }
+            },
+            "corr": {
+              "mse": 0.8368556499481201,
+              "factors": {
+                "direction": 0.7107419371604919,
+                "signed_speed": 0.7033450603485107,
+                "speed": 0.7352904081344604,
+                "intensity": 0.7523748874664307,
+                "speed_intensity": 1.2825260162353516
+              }
+            },
+            "no_corr": {
+              "mse": 1.0889062881469727,
+              "factors": {
+                "direction": 0.9215589165687561,
+                "signed_speed": 0.9975817799568176,
+                "speed": 1.0489521026611328,
+                "intensity": 0.7394928336143494,
+                "speed_intensity": 1.7369461059570312
+              }
+            },
+            "centered_sum": {
+              "mse": 0.14572589099407196,
+              "factors": {
+                "direction": 0.22996780276298523,
+                "signed_speed": 0.06117216870188713,
+                "speed": 0.17821212112903595,
+                "intensity": 0.1938006430864334,
+                "speed_intensity": 0.06547671556472778
+              }
+            },
+            "moment": {
+              "mse": 0.14429548382759094,
+              "factors": {
+                "direction": 0.21694721281528473,
+                "signed_speed": 0.03484603762626648,
+                "speed": 0.13028383255004883,
+                "intensity": 0.19609016180038452,
+                "speed_intensity": 0.14331020414829254
+              }
+            },
+            "swap": {
+              "mse": 0.14045178890228271,
+              "factors": {
+                "direction": 0.22003163397312164,
+                "signed_speed": 0.04272124171257019,
+                "speed": 0.11893624812364578,
+                "intensity": 0.2085653841495514,
+                "speed_intensity": 0.11200445145368576
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.002639730228111148,
+              "effective_rank": 5.037046432495117,
+              "active": 7
+            },
+            "dual": {
+              "dispersion": 0.4251805543899536,
+              "effective_rank": 2.653934955596924,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.4841950833797455,
+              "effective_rank": 1.3627251386642456,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.002626866800710559,
+              "effective_rank": 3.507228374481201,
+              "active": 7
+            },
+            "corr": {
+              "dispersion": 0.0009735102648846805,
+              "effective_rank": 2.333869695663452,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 7.100420873484836e-08,
+              "effective_rank": 1.0020363330841064,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.39861661195755005,
+              "effective_rank": 2.7646865844726562,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.15288731455802917,
+              "effective_rank": 2.0320632457733154,
+              "active": 15
+            },
+            "swap": {
+              "dispersion": 0.19100192189216614,
+              "effective_rank": 2.1981844902038574,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.011326105333864689,
+            "dual": 0.01520085334777832,
+            "odd": 0.012230778113007545,
+            "static_1": 0.008671942166984081,
+            "corr": 6.0900703290024324e-15,
+            "no_corr": 4.503173570844398e-17,
+            "centered_sum": 6.396079615922888e-15,
+            "moment": 5.73121804463457e-15,
+            "swap": 5.3031652860583995e-15
+          },
+          "rows": 1152
+        }
+      },
+      "parameters": {
+        "mlp": 1520,
+        "dual": 1523,
+        "odd": 936,
+        "static_1": 1520,
+        "corr": 685,
+        "no_corr": 685,
+        "centered_sum": 685,
+        "moment": 365,
+        "swap": 365
+      },
+      "training_cpu": {
+        "mlp": 1.056080883,
+        "dual": 0.4246096479999997,
+        "odd": 0.29707128900000024,
+        "static_1": 0.2499326209999997,
+        "corr": 1.3770222300000001,
+        "no_corr": 0.44600685000000073,
+        "centered_sum": 1.4905658810000002,
+        "moment": 1.8158061539999988,
+        "swap": 1.8239230440000007
+      },
+      "train_rows": 4608,
+      "raw_gate": false,
+      "gate": true,
+      "cpu": 9.68738555
+    },
+    "9502": {
+      "splits": {
+        "known": {
+          "scores": {
+            "audio": {
+              "mse": 0.8621543049812317,
+              "factors": {
+                "direction": 0.8269177079200745,
+                "signed_speed": 0.9299491047859192,
+                "speed": 0.7013150453567505,
+                "intensity": 1.0588676929473877,
+                "speed_intensity": 0.793721616268158
+              }
+            },
+            "geometry": {
+              "mse": 0.2058364897966385,
+              "factors": {
+                "direction": 0.05077125132083893,
+                "signed_speed": 0.017954599112272263,
+                "speed": 0.02737160213291645,
+                "intensity": 0.8363519310951233,
+                "speed_intensity": 0.09673306345939636
+              }
+            },
+            "mlp": {
+              "mse": 0.7812744975090027,
+              "factors": {
+                "direction": 0.8270872831344604,
+                "signed_speed": 0.9305218458175659,
+                "speed": 0.7064113020896912,
+                "intensity": 0.8299793601036072,
+                "speed_intensity": 0.6123726963996887
+              }
+            },
+            "dual": {
+              "mse": 0.3321532905101776,
+              "factors": {
+                "direction": 0.24720175564289093,
+                "signed_speed": 0.24668937921524048,
+                "speed": 0.1870545595884323,
+                "intensity": 0.85094153881073,
+                "speed_intensity": 0.12887920439243317
+              }
+            },
+            "odd": {
+              "mse": 0.5717782974243164,
+              "factors": {
+                "direction": 0.17880220711231232,
+                "signed_speed": 0.12479089200496674,
+                "speed": 0.7014648914337158,
+                "intensity": 1.05915367603302,
+                "speed_intensity": 0.7946798801422119
+              }
+            },
+            "static_1": {
+              "mse": 0.7917658686637878,
+              "factors": {
+                "direction": 0.8271830081939697,
+                "signed_speed": 0.9304513931274414,
+                "speed": 0.7065662145614624,
+                "intensity": 0.8569856882095337,
+                "speed_intensity": 0.6376430988311768
+              }
+            },
+            "corr": {
+              "mse": 0.6564467549324036,
+              "factors": {
+                "direction": 0.49917852878570557,
+                "signed_speed": 0.592214822769165,
+                "speed": 0.5020689964294434,
+                "intensity": 1.0694578886032104,
+                "speed_intensity": 0.6193134784698486
+              }
+            },
+            "no_corr": {
+              "mse": 0.868211030960083,
+              "factors": {
+                "direction": 0.827173113822937,
+                "signed_speed": 0.9309511184692383,
+                "speed": 0.7034973502159119,
+                "intensity": 1.065205693244934,
+                "speed_intensity": 0.8142276406288147
+              }
+            },
+            "centered_sum": {
+              "mse": 0.21646198630332947,
+              "factors": {
+                "direction": 0.06425949186086655,
+                "signed_speed": 0.0330897718667984,
+                "speed": 0.06370185315608978,
+                "intensity": 0.826246976852417,
+                "speed_intensity": 0.09501191973686218
+              }
+            },
+            "moment": {
+              "mse": 0.20826305449008942,
+              "factors": {
+                "direction": 0.045727476477622986,
+                "signed_speed": 0.010483951307833195,
+                "speed": 0.019628897309303284,
+                "intensity": 0.8468995690345764,
+                "speed_intensity": 0.11857549101114273
+              }
+            },
+            "swap": {
+              "mse": 0.20049706101417542,
+              "factors": {
+                "direction": 0.039253395050764084,
+                "signed_speed": 0.005798334255814552,
+                "speed": 0.02008419670164585,
+                "intensity": 0.8457801342010498,
+                "speed_intensity": 0.0915692150592804
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.010098402388393879,
+              "effective_rank": 1.4791755676269531,
+              "active": 12
+            },
+            "dual": {
+              "dispersion": 0.14118823409080505,
+              "effective_rank": 2.746971845626831,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.3247625231742859,
+              "effective_rank": 1.2338528633117676,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.009520982392132282,
+              "effective_rank": 1.4226133823394775,
+              "active": 12
+            },
+            "corr": {
+              "dispersion": 0.0010384437628090382,
+              "effective_rank": 2.3817458152770996,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 5.081855647404154e-07,
+              "effective_rank": 1.017519474029541,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.12120749056339264,
+              "effective_rank": 3.1666698455810547,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.13992950320243835,
+              "effective_rank": 2.750375986099243,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.2035217434167862,
+              "effective_rank": 2.6039845943450928,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.00816433783620596,
+            "dual": 0.009736963547766209,
+            "odd": 0.006470599211752415,
+            "static_1": 0.008280247449874878,
+            "corr": 2.8980066772970464e-14,
+            "no_corr": 3.514682150931689e-17,
+            "centered_sum": 4.702815861615337e-15,
+            "moment": 4.6344679260684404e-15,
+            "swap": 4.120191025110045e-15
+          },
+          "rows": 2304
+        },
+        "interpolation": {
+          "scores": {
+            "audio": {
+              "mse": 0.5632868409156799,
+              "factors": {
+                "direction": 0.8307159543037415,
+                "signed_speed": 0.7528542876243591,
+                "speed": 0.1251252442598343,
+                "intensity": 0.844745397567749,
+                "speed_intensity": 0.26299339532852173
+              }
+            },
+            "geometry": {
+              "mse": 0.17486178874969482,
+              "factors": {
+                "direction": 0.04706732556223869,
+                "signed_speed": 0.012682805769145489,
+                "speed": 0.12525136768817902,
+                "intensity": 0.6264435648918152,
+                "speed_intensity": 0.06286395341157913
+              }
+            },
+            "mlp": {
+              "mse": 0.490972638130188,
+              "factors": {
+                "direction": 0.8330214023590088,
+                "signed_speed": 0.7531329393386841,
+                "speed": 0.13047419488430023,
+                "intensity": 0.6553289294242859,
+                "speed_intensity": 0.08290591835975647
+              }
+            },
+            "dual": {
+              "mse": 0.814117968082428,
+              "factors": {
+                "direction": 1.4830759763717651,
+                "signed_speed": 1.5331594944000244,
+                "speed": 0.2255554497241974,
+                "intensity": 0.6690323352813721,
+                "speed_intensity": 0.15976649522781372
+              }
+            },
+            "odd": {
+              "mse": 1.0668103694915771,
+              "factors": {
+                "direction": 2.0856070518493652,
+                "signed_speed": 2.0137877464294434,
+                "speed": 0.12521567940711975,
+                "intensity": 0.8450711965560913,
+                "speed_intensity": 0.2643696367740631
+              }
+            },
+            "static_1": {
+              "mse": 0.5000357031822205,
+              "factors": {
+                "direction": 0.8332708477973938,
+                "signed_speed": 0.7530598640441895,
+                "speed": 0.1304807811975479,
+                "intensity": 0.6775734424591064,
+                "speed_intensity": 0.10579358041286469
+              }
+            },
+            "corr": {
+              "mse": 0.5528647303581238,
+              "factors": {
+                "direction": 0.8210895657539368,
+                "signed_speed": 0.745957612991333,
+                "speed": 0.12232780456542969,
+                "intensity": 0.8305920958518982,
+                "speed_intensity": 0.24435657262802124
+              }
+            },
+            "no_corr": {
+              "mse": 0.5660111904144287,
+              "factors": {
+                "direction": 0.8333094120025635,
+                "signed_speed": 0.753327488899231,
+                "speed": 0.12760485708713531,
+                "intensity": 0.8440319299697876,
+                "speed_intensity": 0.27178266644477844
+              }
+            },
+            "centered_sum": {
+              "mse": 1.4650602340698242,
+              "factors": {
+                "direction": 0.5347263216972351,
+                "signed_speed": 0.4937821626663208,
+                "speed": 0.12743619084358215,
+                "intensity": 3.0385632514953613,
+                "speed_intensity": 3.130794048309326
+              }
+            },
+            "moment": {
+              "mse": 0.19209983944892883,
+              "factors": {
+                "direction": 0.06366053223609924,
+                "signed_speed": 0.025340354070067406,
+                "speed": 0.15867801010608673,
+                "intensity": 0.6249411702156067,
+                "speed_intensity": 0.08787909895181656
+              }
+            },
+            "swap": {
+              "mse": 0.1872439682483673,
+              "factors": {
+                "direction": 0.06342965364456177,
+                "signed_speed": 0.058277957141399384,
+                "speed": 0.12828798592090607,
+                "intensity": 0.627839982509613,
+                "speed_intensity": 0.058384254574775696
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.01041361503303051,
+              "effective_rank": 1.4857909679412842,
+              "active": 12
+            },
+            "dual": {
+              "dispersion": 0.07764779031276703,
+              "effective_rank": 2.571531057357788,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.3744072914123535,
+              "effective_rank": 1.0898045301437378,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.009937812574207783,
+              "effective_rank": 1.4070900678634644,
+              "active": 12
+            },
+            "corr": {
+              "dispersion": 3.6541961890179664e-05,
+              "effective_rank": 2.160405397415161,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 5.223423613642808e-07,
+              "effective_rank": 1.0198965072631836,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.015240522101521492,
+              "effective_rank": 2.2189486026763916,
+              "active": 15
+            },
+            "moment": {
+              "dispersion": 0.10519668459892273,
+              "effective_rank": 1.484159231185913,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.162090003490448,
+              "effective_rank": 1.3482236862182617,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.012453929521143436,
+            "dual": 0.22858990728855133,
+            "odd": 0.032794855535030365,
+            "static_1": 0.008166708052158356,
+            "corr": 3.11002444500566e-14,
+            "no_corr": 3.641895249952954e-17,
+            "centered_sum": 5.462836925846466e-15,
+            "moment": 3.982154300860748e-15,
+            "swap": 4.5664859087547575e-15
+          },
+          "rows": 1152
+        },
+        "intensity": {
+          "scores": {
+            "audio": {
+              "mse": 0.88938969373703,
+              "factors": {
+                "direction": 0.8074291944503784,
+                "signed_speed": 0.9276964664459229,
+                "speed": 0.7410744428634644,
+                "intensity": 0.7358578443527222,
+                "speed_intensity": 1.2348905801773071
+              }
+            },
+            "geometry": {
+              "mse": 0.13305823504924774,
+              "factors": {
+                "direction": 0.031282663345336914,
+                "signed_speed": 0.015701500698924065,
+                "speed": 0.0652582049369812,
+                "intensity": 0.41700685024261475,
+                "speed_intensity": 0.1360420286655426
+              }
+            },
+            "mlp": {
+              "mse": 0.753322184085846,
+              "factors": {
+                "direction": 0.8076506853103638,
+                "signed_speed": 0.9279702305793762,
+                "speed": 0.7382934093475342,
+                "intensity": 0.40683868527412415,
+                "speed_intensity": 0.885857880115509
+              }
+            },
+            "dual": {
+              "mse": 0.26275697350502014,
+              "factors": {
+                "direction": 0.2237655371427536,
+                "signed_speed": 0.2706385552883148,
+                "speed": 0.24153679609298706,
+                "intensity": 0.4122453033924103,
+                "speed_intensity": 0.16559870541095734
+              }
+            },
+            "odd": {
+              "mse": 0.590297281742096,
+              "factors": {
+                "direction": 0.15359185636043549,
+                "signed_speed": 0.08340159058570862,
+                "speed": 0.741290807723999,
+                "intensity": 0.7361816167831421,
+                "speed_intensity": 1.2370206117630005
+              }
+            },
+            "static_1": {
+              "mse": 0.7660690546035767,
+              "factors": {
+                "direction": 0.807961642742157,
+                "signed_speed": 0.9280135631561279,
+                "speed": 0.7383440136909485,
+                "intensity": 0.43872520327568054,
+                "speed_intensity": 0.9173010587692261
+              }
+            },
+            "corr": {
+              "mse": 0.6349184513092041,
+              "factors": {
+                "direction": 0.4343149662017822,
+                "signed_speed": 0.5404605865478516,
+                "speed": 0.5179839730262756,
+                "intensity": 0.7034451961517334,
+                "speed_intensity": 0.978387713432312
+              }
+            },
+            "no_corr": {
+              "mse": 0.8836709856987,
+              "factors": {
+                "direction": 0.8077544569969177,
+                "signed_speed": 0.9283661246299744,
+                "speed": 0.7394154071807861,
+                "intensity": 0.7313706874847412,
+                "speed_intensity": 1.211448073387146
+              }
+            },
+            "centered_sum": {
+              "mse": 0.13712072372436523,
+              "factors": {
+                "direction": 0.02841242216527462,
+                "signed_speed": 0.013202778063714504,
+                "speed": 0.09168291836977005,
+                "intensity": 0.42049017548561096,
+                "speed_intensity": 0.13181526958942413
+              }
+            },
+            "moment": {
+              "mse": 0.14009034633636475,
+              "factors": {
+                "direction": 0.026370573788881302,
+                "signed_speed": 0.008600372821092606,
+                "speed": 0.0603581927716732,
+                "intensity": 0.41837844252586365,
+                "speed_intensity": 0.18674415349960327
+              }
+            },
+            "swap": {
+              "mse": 0.12972182035446167,
+              "factors": {
+                "direction": 0.01989448070526123,
+                "signed_speed": 0.004000304266810417,
+                "speed": 0.06075213477015495,
+                "intensity": 0.4214498996734619,
+                "speed_intensity": 0.14251229166984558
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.014089250937104225,
+              "effective_rank": 1.479546070098877,
+              "active": 12
+            },
+            "dual": {
+              "dispersion": 0.23731425404548645,
+              "effective_rank": 2.646045684814453,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.4346453547477722,
+              "effective_rank": 1.2862387895584106,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.01315986830741167,
+              "effective_rank": 1.4347457885742188,
+              "active": 12
+            },
+            "corr": {
+              "dispersion": 0.0012807174352928996,
+              "effective_rank": 2.298710823059082,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 5.497791448760836e-07,
+              "effective_rank": 1.0366768836975098,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.149613618850708,
+              "effective_rank": 3.2718491554260254,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.14378118515014648,
+              "effective_rank": 2.844764471054077,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.20871762931346893,
+              "effective_rank": 2.7230706214904785,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.010862649418413639,
+            "dual": 0.013065159320831299,
+            "odd": 0.006409286987036467,
+            "static_1": 0.010978578589856625,
+            "corr": 3.059489781746111e-14,
+            "no_corr": 3.6735481432729084e-17,
+            "centered_sum": 5.385574392046191e-15,
+            "moment": 5.0629255663933986e-15,
+            "swap": 4.561551941837001e-15
+          },
+          "rows": 2304
+        },
+        "intensity_1.1": {
+          "scores": {
+            "audio": {
+              "mse": 1.0627415180206299,
+              "factors": {
+                "direction": 0.8074290752410889,
+                "signed_speed": 0.9276964664459229,
+                "speed": 0.7410743236541748,
+                "intensity": 0.8744966983795166,
+                "speed_intensity": 1.9630097150802612
+              }
+            },
+            "geometry": {
+              "mse": 0.1325187236070633,
+              "factors": {
+                "direction": 0.031282659620046616,
+                "signed_speed": 0.015700649470090866,
+                "speed": 0.06143113598227501,
+                "intensity": 0.40196797251701355,
+                "speed_intensity": 0.15221121907234192
+              }
+            },
+            "mlp": {
+              "mse": 0.8423734903335571,
+              "factors": {
+                "direction": 0.8076193332672119,
+                "signed_speed": 0.927764356136322,
+                "speed": 0.7376747131347656,
+                "intensity": 0.3993729054927826,
+                "speed_intensity": 1.3394365310668945
+              }
+            },
+            "dual": {
+              "mse": 0.2655011713504791,
+              "factors": {
+                "direction": 0.19751815497875214,
+                "signed_speed": 0.3073189854621887,
+                "speed": 0.25040361285209656,
+                "intensity": 0.4016319215297699,
+                "speed_intensity": 0.1706332117319107
+              }
+            },
+            "odd": {
+              "mse": 0.7658687829971313,
+              "factors": {
+                "direction": 0.1653863936662674,
+                "signed_speed": 0.08092060685157776,
+                "speed": 0.7413815259933472,
+                "intensity": 0.8747856020927429,
+                "speed_intensity": 1.9668701887130737
+              }
+            },
+            "static_1": {
+              "mse": 0.8549443483352661,
+              "factors": {
+                "direction": 0.808175265789032,
+                "signed_speed": 0.9279932379722595,
+                "speed": 0.7379047870635986,
+                "intensity": 0.42379751801490784,
+                "speed_intensity": 1.3768503665924072
+              }
+            },
+            "corr": {
+              "mse": 0.7248496413230896,
+              "factors": {
+                "direction": 0.3638037145137787,
+                "signed_speed": 0.465072363615036,
+                "speed": 0.4710141718387604,
+                "intensity": 0.7765035629272461,
+                "speed_intensity": 1.547853946685791
+              }
+            },
+            "no_corr": {
+              "mse": 1.043431043624878,
+              "factors": {
+                "direction": 0.8077234625816345,
+                "signed_speed": 0.9283660054206848,
+                "speed": 0.7394681572914124,
+                "intensity": 0.8559348583221436,
+                "speed_intensity": 1.8856629133224487
+              }
+            },
+            "centered_sum": {
+              "mse": 0.13867725431919098,
+              "factors": {
+                "direction": 0.031247301027178764,
+                "signed_speed": 0.015096657909452915,
+                "speed": 0.10458137094974518,
+                "intensity": 0.4046486020088196,
+                "speed_intensity": 0.1378123015165329
+              }
+            },
+            "moment": {
+              "mse": 0.14778703451156616,
+              "factors": {
+                "direction": 0.027059437707066536,
+                "signed_speed": 0.009332872927188873,
+                "speed": 0.05910046771168709,
+                "intensity": 0.4009546637535095,
+                "speed_intensity": 0.2424878031015396
+              }
+            },
+            "swap": {
+              "mse": 0.13275305926799774,
+              "factors": {
+                "direction": 0.01991336978971958,
+                "signed_speed": 0.004970788024365902,
+                "speed": 0.06269775331020355,
+                "intensity": 0.41316378116607666,
+                "speed_intensity": 0.163019597530365
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.0030390785541385412,
+              "effective_rank": 4.733667850494385,
+              "active": 10
+            },
+            "dual": {
+              "dispersion": 0.41105401515960693,
+              "effective_rank": 2.3429677486419678,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.6882307529449463,
+              "effective_rank": 1.2882318496704102,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.003798562567681074,
+              "effective_rank": 3.368086338043213,
+              "active": 10
+            },
+            "corr": {
+              "dispersion": 0.00179521762765944,
+              "effective_rank": 2.1785290241241455,
+              "active": 1
+            },
+            "no_corr": {
+              "dispersion": 7.314650218859242e-08,
+              "effective_rank": 1.003835678100586,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.19118070602416992,
+              "effective_rank": 2.765406608581543,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.12786060571670532,
+              "effective_rank": 2.149867057800293,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.19619148969650269,
+              "effective_rank": 2.259995937347412,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.016452273353934288,
+            "dual": 0.018806228414177895,
+            "odd": 0.005475886166095734,
+            "static_1": 0.016468076035380363,
+            "corr": 3.089153553185314e-14,
+            "no_corr": 3.6621337125641667e-17,
+            "centered_sum": 7.26259347393109e-15,
+            "moment": 6.216516677917975e-15,
+            "swap": 5.2840447878235546e-15
+          },
+          "rows": 1152
+        }
+      },
+      "parameters": {
+        "mlp": 1520,
+        "dual": 1523,
+        "odd": 936,
+        "static_1": 1520,
+        "corr": 685,
+        "no_corr": 685,
+        "centered_sum": 685,
+        "moment": 365,
+        "swap": 365
+      },
+      "training_cpu": {
+        "mlp": 0.2496567669999994,
+        "dual": 0.43230699499999936,
+        "odd": 0.3061038480000011,
+        "static_1": 0.2491457920000002,
+        "corr": 1.3759224459999988,
+        "no_corr": 0.44633933899999967,
+        "centered_sum": 1.4788399000000005,
+        "moment": 1.8116429489999977,
+        "swap": 1.8274586289999988
+      },
+      "train_rows": 4608,
+      "raw_gate": false,
+      "gate": true,
+      "cpu": 8.877017074
+    },
+    "9503": {
+      "splits": {
+        "known": {
+          "scores": {
+            "audio": {
+              "mse": 0.7878391742706299,
+              "factors": {
+                "direction": 0.721569836139679,
+                "signed_speed": 0.974503755569458,
+                "speed": 0.9701282978057861,
+                "intensity": 0.47072798013687134,
+                "speed_intensity": 0.8022658824920654
+              }
+            },
+            "geometry": {
+              "mse": 0.10345016419887543,
+              "factors": {
+                "direction": 0.028254028409719467,
+                "signed_speed": 0.035811468958854675,
+                "speed": 0.0695236325263977,
+                "intensity": 0.333106130361557,
+                "speed_intensity": 0.05055558308959007
+              }
+            },
+            "mlp": {
+              "mse": 0.7179422974586487,
+              "factors": {
+                "direction": 0.7194243669509888,
+                "signed_speed": 0.9740056991577148,
+                "speed": 0.949461817741394,
+                "intensity": 0.32973790168762207,
+                "speed_intensity": 0.6170816421508789
+              }
+            },
+            "dual": {
+              "mse": 0.18159621953964233,
+              "factors": {
+                "direction": 0.13436995446681976,
+                "signed_speed": 0.19146651029586792,
+                "speed": 0.17759519815444946,
+                "intensity": 0.34444892406463623,
+                "speed_intensity": 0.060100555419921875
+              }
+            },
+            "odd": {
+              "mse": 0.5330630540847778,
+              "factors": {
+                "direction": 0.17539292573928833,
+                "signed_speed": 0.24395759403705597,
+                "speed": 0.9712671637535095,
+                "intensity": 0.4715786576271057,
+                "speed_intensity": 0.8031186461448669
+              }
+            },
+            "static_1": {
+              "mse": 0.7300845384597778,
+              "factors": {
+                "direction": 0.7193244099617004,
+                "signed_speed": 0.9742874503135681,
+                "speed": 0.9504815340042114,
+                "intensity": 0.35915932059288025,
+                "speed_intensity": 0.6471700072288513
+              }
+            },
+            "corr": {
+              "mse": 0.7949801087379456,
+              "factors": {
+                "direction": 0.7159006595611572,
+                "signed_speed": 0.960892915725708,
+                "speed": 0.9724203944206238,
+                "intensity": 0.5298604369163513,
+                "speed_intensity": 0.7958261966705322
+              }
+            },
+            "no_corr": {
+              "mse": 0.7861233353614807,
+              "factors": {
+                "direction": 0.7188727259635925,
+                "signed_speed": 0.9735535383224487,
+                "speed": 0.9517807364463806,
+                "intensity": 0.48181214928627014,
+                "speed_intensity": 0.8045973181724548
+              }
+            },
+            "centered_sum": {
+              "mse": 0.10838669538497925,
+              "factors": {
+                "direction": 0.02950100786983967,
+                "signed_speed": 0.035608626902103424,
+                "speed": 0.09392904490232468,
+                "intensity": 0.3370054066181183,
+                "speed_intensity": 0.045889388769865036
+              }
+            },
+            "moment": {
+              "mse": 0.10051058977842331,
+              "factors": {
+                "direction": 0.024718694388866425,
+                "signed_speed": 0.021976415067911148,
+                "speed": 0.05825674533843994,
+                "intensity": 0.3297465741634369,
+                "speed_intensity": 0.06785455346107483
+              }
+            },
+            "swap": {
+              "mse": 0.0984027236700058,
+              "factors": {
+                "direction": 0.019229987636208534,
+                "signed_speed": 0.02414863184094429,
+                "speed": 0.055430665612220764,
+                "intensity": 0.3368333578109741,
+                "speed_intensity": 0.05637100711464882
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.007896707393229008,
+              "effective_rank": 1.6717342138290405,
+              "active": 9
+            },
+            "dual": {
+              "dispersion": 0.3327111601829529,
+              "effective_rank": 2.6012418270111084,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.17823882400989532,
+              "effective_rank": 1.3094500303268433,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.007735091727226973,
+              "effective_rank": 1.5647183656692505,
+              "active": 9
+            },
+            "corr": {
+              "dispersion": 2.8206981369294226e-05,
+              "effective_rank": 2.852856159210205,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 1.7993581735709085e-08,
+              "effective_rank": 1.1179616451263428,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.2150973379611969,
+              "effective_rank": 3.1065046787261963,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.19157952070236206,
+              "effective_rank": 2.3637659549713135,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.25026214122772217,
+              "effective_rank": 2.335358142852783,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.008109400048851967,
+            "dual": 0.012959660030901432,
+            "odd": 0.004772854037582874,
+            "static_1": 0.01071754191070795,
+            "corr": 4.565888750526943e-16,
+            "no_corr": 7.414496948090108e-17,
+            "centered_sum": 4.381545158567727e-15,
+            "moment": 4.3490673742711556e-15,
+            "swap": 3.6355755238986e-15
+          },
+          "rows": 2304
+        },
+        "interpolation": {
+          "scores": {
+            "audio": {
+              "mse": 0.5099483728408813,
+              "factors": {
+                "direction": 0.8360974788665771,
+                "signed_speed": 0.7659376859664917,
+                "speed": 0.04745950922369957,
+                "intensity": 0.6643303632736206,
+                "speed_intensity": 0.2359166443347931
+              }
+            },
+            "geometry": {
+              "mse": 0.14651015400886536,
+              "factors": {
+                "direction": 0.13608196377754211,
+                "signed_speed": 0.004098501056432724,
+                "speed": 0.04766589403152466,
+                "intensity": 0.5259120464324951,
+                "speed_intensity": 0.01879234053194523
+              }
+            },
+            "mlp": {
+              "mse": 0.4487993121147156,
+              "factors": {
+                "direction": 0.8308066129684448,
+                "signed_speed": 0.7660825848579407,
+                "speed": 0.03656616806983948,
+                "intensity": 0.567887008190155,
+                "speed_intensity": 0.04265415668487549
+              }
+            },
+            "dual": {
+              "mse": 0.4326501488685608,
+              "factors": {
+                "direction": 0.31337815523147583,
+                "signed_speed": 0.2987091839313507,
+                "speed": 0.12440244108438492,
+                "intensity": 0.8821837902069092,
+                "speed_intensity": 0.5445770621299744
+              }
+            },
+            "odd": {
+              "mse": 0.6196081042289734,
+              "factors": {
+                "direction": 1.1616594791412354,
+                "signed_speed": 0.9854114055633545,
+                "speed": 0.04882112890481949,
+                "intensity": 0.6649212837219238,
+                "speed_intensity": 0.23722723126411438
+              }
+            },
+            "static_1": {
+              "mse": 0.4535374939441681,
+              "factors": {
+                "direction": 0.8304381370544434,
+                "signed_speed": 0.766066312789917,
+                "speed": 0.03682222217321396,
+                "intensity": 0.5738147497177124,
+                "speed_intensity": 0.06054593622684479
+              }
+            },
+            "corr": {
+              "mse": 0.5079944729804993,
+              "factors": {
+                "direction": 0.8421185612678528,
+                "signed_speed": 0.7672748565673828,
+                "speed": 0.05185201019048691,
+                "intensity": 0.6538363099098206,
+                "speed_intensity": 0.22489041090011597
+              }
+            },
+            "no_corr": {
+              "mse": 0.5041627287864685,
+              "factors": {
+                "direction": 0.8296326994895935,
+                "signed_speed": 0.7659386992454529,
+                "speed": 0.03705722093582153,
+                "intensity": 0.6622554063796997,
+                "speed_intensity": 0.22592966258525848
+              }
+            },
+            "centered_sum": {
+              "mse": 1.648558497428894,
+              "factors": {
+                "direction": 1.088857650756836,
+                "signed_speed": 1.0513197183609009,
+                "speed": 0.14077092707157135,
+                "intensity": 1.9291365146636963,
+                "speed_intensity": 4.032708168029785
+              }
+            },
+            "moment": {
+              "mse": 0.14529475569725037,
+              "factors": {
+                "direction": 0.14821666479110718,
+                "signed_speed": 0.010071266442537308,
+                "speed": 0.03170015662908554,
+                "intensity": 0.5285536646842957,
+                "speed_intensity": 0.007932052947580814
+              }
+            },
+            "swap": {
+              "mse": 0.18237745761871338,
+              "factors": {
+                "direction": 0.16651159524917603,
+                "signed_speed": 0.02465478517115116,
+                "speed": 0.10644151270389557,
+                "intensity": 0.5303410291671753,
+                "speed_intensity": 0.08393830806016922
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.007940842770040035,
+              "effective_rank": 1.6581412553787231,
+              "active": 9
+            },
+            "dual": {
+              "dispersion": 0.18338322639465332,
+              "effective_rank": 2.075479745864868,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.22477751970291138,
+              "effective_rank": 1.0815763473510742,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.007601938676089048,
+              "effective_rank": 1.5694907903671265,
+              "active": 9
+            },
+            "corr": {
+              "dispersion": 1.4769466361030936e-05,
+              "effective_rank": 1.8387233018875122,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 1.7734684831793857e-08,
+              "effective_rank": 1.1048072576522827,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.022834764793515205,
+              "effective_rank": 2.079000234603882,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.15604139864444733,
+              "effective_rank": 1.3230046033859253,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.21777190268039703,
+              "effective_rank": 1.2815797328948975,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.015240202657878399,
+            "dual": 0.19006949663162231,
+            "odd": 0.0194680318236351,
+            "static_1": 0.01083175465464592,
+            "corr": 4.685199164499224e-16,
+            "no_corr": 7.281983937448093e-17,
+            "centered_sum": 3.371006265131377e-15,
+            "moment": 3.962840679113929e-15,
+            "swap": 3.6130050604695884e-15
+          },
+          "rows": 1152
+        },
+        "intensity": {
+          "scores": {
+            "audio": {
+              "mse": 0.8976816534996033,
+              "factors": {
+                "direction": 0.8011627793312073,
+                "signed_speed": 0.9671257734298706,
+                "speed": 0.965125322341919,
+                "intensity": 0.5197451114654541,
+                "speed_intensity": 1.2352489233016968
+              }
+            },
+            "geometry": {
+              "mse": 0.10864516347646713,
+              "factors": {
+                "direction": 0.10786525160074234,
+                "signed_speed": 0.028435638174414635,
+                "speed": 0.05959782376885414,
+                "intensity": 0.31160369515419006,
+                "speed_intensity": 0.03572339192032814
+              }
+            },
+            "mlp": {
+              "mse": 0.7798821330070496,
+              "factors": {
+                "direction": 0.7992328405380249,
+                "signed_speed": 0.9674330949783325,
+                "speed": 0.9424203038215637,
+                "intensity": 0.3362988233566284,
+                "speed_intensity": 0.8540255427360535
+              }
+            },
+            "dual": {
+              "mse": 0.1728159338235855,
+              "factors": {
+                "direction": 0.17757564783096313,
+                "signed_speed": 0.1476994752883911,
+                "speed": 0.10818107426166534,
+                "intensity": 0.32859742641448975,
+                "speed_intensity": 0.10202603042125702
+              }
+            },
+            "odd": {
+              "mse": 0.6461343765258789,
+              "factors": {
+                "direction": 0.24999748170375824,
+                "signed_speed": 0.2557762861251831,
+                "speed": 0.966789960861206,
+                "intensity": 0.5204554796218872,
+                "speed_intensity": 1.23765230178833
+              }
+            },
+            "static_1": {
+              "mse": 0.7911145687103271,
+              "factors": {
+                "direction": 0.7989602088928223,
+                "signed_speed": 0.9676554203033447,
+                "speed": 0.9440531134605408,
+                "intensity": 0.35323575139045715,
+                "speed_intensity": 0.8916682004928589
+              }
+            },
+            "corr": {
+              "mse": 0.8860653638839722,
+              "factors": {
+                "direction": 0.7944300770759583,
+                "signed_speed": 0.9535261988639832,
+                "speed": 0.9664053320884705,
+                "intensity": 0.5069496631622314,
+                "speed_intensity": 1.2090154886245728
+              }
+            },
+            "no_corr": {
+              "mse": 0.8873611688613892,
+              "factors": {
+                "direction": 0.7979846000671387,
+                "signed_speed": 0.966482400894165,
+                "speed": 0.9478371739387512,
+                "intensity": 0.5172710418701172,
+                "speed_intensity": 1.2072304487228394
+              }
+            },
+            "centered_sum": {
+              "mse": 0.10792898386716843,
+              "factors": {
+                "direction": 0.10261758416891098,
+                "signed_speed": 0.02178727462887764,
+                "speed": 0.07543184608221054,
+                "intensity": 0.3093816936016083,
+                "speed_intensity": 0.030426552519202232
+              }
+            },
+            "moment": {
+              "mse": 0.11098147183656693,
+              "factors": {
+                "direction": 0.10385740548372269,
+                "signed_speed": 0.014738960191607475,
+                "speed": 0.04843873903155327,
+                "intensity": 0.30894169211387634,
+                "speed_intensity": 0.07893060147762299
+              }
+            },
+            "swap": {
+              "mse": 0.10609554499387741,
+              "factors": {
+                "direction": 0.10052941739559174,
+                "signed_speed": 0.018155718222260475,
+                "speed": 0.04948367178440094,
+                "intensity": 0.31268924474716187,
+                "speed_intensity": 0.049619659781455994
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.010864249430596828,
+              "effective_rank": 1.6890950202941895,
+              "active": 10
+            },
+            "dual": {
+              "dispersion": 0.4529324769973755,
+              "effective_rank": 2.611949920654297,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.2896775007247925,
+              "effective_rank": 1.358041763305664,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.010382004082202911,
+              "effective_rank": 1.5976598262786865,
+              "active": 9
+            },
+            "corr": {
+              "dispersion": 3.192086660419591e-05,
+              "effective_rank": 2.956451892852783,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 2.468161675039937e-08,
+              "effective_rank": 1.1279624700546265,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.25908511877059937,
+              "effective_rank": 3.1439576148986816,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.19791634380817413,
+              "effective_rank": 2.4603073596954346,
+              "active": 16
+            },
+            "swap": {
+              "dispersion": 0.2549021244049072,
+              "effective_rank": 2.4673540592193604,
+              "active": 16
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.010698899626731873,
+            "dual": 0.021144798025488853,
+            "odd": 0.005114296916872263,
+            "static_1": 0.01452396810054779,
+            "corr": 4.594945156991318e-16,
+            "no_corr": 7.294391646636388e-17,
+            "centered_sum": 4.70760117425085e-15,
+            "moment": 4.744030367246363e-15,
+            "swap": 3.7162016255324216e-15
+          },
+          "rows": 2304
+        },
+        "intensity_1.1": {
+          "scores": {
+            "audio": {
+              "mse": 1.081779956817627,
+              "factors": {
+                "direction": 0.801162838935852,
+                "signed_speed": 0.9671257734298706,
+                "speed": 0.965125322341919,
+                "intensity": 0.6270572543144226,
+                "speed_intensity": 2.048428773880005
+              }
+            },
+            "geometry": {
+              "mse": 0.10886605829000473,
+              "factors": {
+                "direction": 0.10789854824542999,
+                "signed_speed": 0.028439514338970184,
+                "speed": 0.050075072795152664,
+                "intensity": 0.3039540648460388,
+                "speed_intensity": 0.05396312475204468
+              }
+            },
+            "mlp": {
+              "mse": 0.8760861158370972,
+              "factors": {
+                "direction": 0.8005580306053162,
+                "signed_speed": 0.9686397910118103,
+                "speed": 0.9356017708778381,
+                "intensity": 0.33056187629699707,
+                "speed_intensity": 1.3450686931610107
+              }
+            },
+            "dual": {
+              "mse": 0.18368791043758392,
+              "factors": {
+                "direction": 0.18301071226596832,
+                "signed_speed": 0.15510226786136627,
+                "speed": 0.10132402181625366,
+                "intensity": 0.3188798129558563,
+                "speed_intensity": 0.16012273728847504
+              }
+            },
+            "odd": {
+              "mse": 0.8375981450080872,
+              "factors": {
+                "direction": 0.25869134068489075,
+                "signed_speed": 0.28060996532440186,
+                "speed": 0.967982828617096,
+                "intensity": 0.6276319622993469,
+                "speed_intensity": 2.053074836730957
+              }
+            },
+            "static_1": {
+              "mse": 0.888366162776947,
+              "factors": {
+                "direction": 0.8001058101654053,
+                "signed_speed": 0.9688735604286194,
+                "speed": 0.9386577606201172,
+                "intensity": 0.34420299530029297,
+                "speed_intensity": 1.3899911642074585
+              }
+            },
+            "corr": {
+              "mse": 1.0490942001342773,
+              "factors": {
+                "direction": 0.7916129231452942,
+                "signed_speed": 0.9497277736663818,
+                "speed": 0.9650918245315552,
+                "intensity": 0.559212327003479,
+                "speed_intensity": 1.979825735092163
+              }
+            },
+            "no_corr": {
+              "mse": 1.057043433189392,
+              "factors": {
+                "direction": 0.7980011701583862,
+                "signed_speed": 0.9664834141731262,
+                "speed": 0.9478480219841003,
+                "intensity": 0.6145046353340149,
+                "speed_intensity": 1.9583799839019775
+              }
+            },
+            "centered_sum": {
+              "mse": 0.1119275912642479,
+              "factors": {
+                "direction": 0.10577041655778885,
+                "signed_speed": 0.0240950807929039,
+                "speed": 0.08983873575925827,
+                "intensity": 0.30102941393852234,
+                "speed_intensity": 0.03890431672334671
+              }
+            },
+            "moment": {
+              "mse": 0.11866673082113266,
+              "factors": {
+                "direction": 0.10321243852376938,
+                "signed_speed": 0.014882441610097885,
+                "speed": 0.03862873464822769,
+                "intensity": 0.3039093613624573,
+                "speed_intensity": 0.13270074129104614
+              }
+            },
+            "swap": {
+              "mse": 0.11248139292001724,
+              "factors": {
+                "direction": 0.10439636558294296,
+                "signed_speed": 0.020706020295619965,
+                "speed": 0.05066562443971634,
+                "intensity": 0.30976396799087524,
+                "speed_intensity": 0.07687493413686752
+              }
+            }
+          },
+          "latents": {
+            "mlp": {
+              "dispersion": 0.0031306445598602295,
+              "effective_rank": 5.008070945739746,
+              "active": 9
+            },
+            "dual": {
+              "dispersion": 0.6980621814727783,
+              "effective_rank": 2.3999335765838623,
+              "active": 16
+            },
+            "odd": {
+              "dispersion": 0.5100715756416321,
+              "effective_rank": 1.36259925365448,
+              "active": 8
+            },
+            "static_1": {
+              "dispersion": 0.003795176511630416,
+              "effective_rank": 3.661041736602783,
+              "active": 7
+            },
+            "corr": {
+              "dispersion": 4.01134166168049e-05,
+              "effective_rank": 2.5159926414489746,
+              "active": 0
+            },
+            "no_corr": {
+              "dispersion": 2.3116371039577643e-09,
+              "effective_rank": 1.0256353616714478,
+              "active": 0
+            },
+            "centered_sum": {
+              "dispersion": 0.3187132775783539,
+              "effective_rank": 2.659083366394043,
+              "active": 16
+            },
+            "moment": {
+              "dispersion": 0.1869572252035141,
+              "effective_rank": 1.946356177330017,
+              "active": 15
+            },
+            "swap": {
+              "dispersion": 0.2389410436153412,
+              "effective_rank": 2.1012589931488037,
+              "active": 15
+            }
+          },
+          "translation_mse": {
+            "mlp": 0.016104836016893387,
+            "dual": 0.025416500866413116,
+            "odd": 0.00596521096304059,
+            "static_1": 0.02199587970972061,
+            "corr": 4.700426169912896e-16,
+            "no_corr": 7.092368994760317e-17,
+            "centered_sum": 5.99424040948187e-15,
+            "moment": 5.3559104512003984e-15,
+            "swap": 4.411594499404521e-15
+          },
+          "rows": 1152
+        }
+      },
+      "parameters": {
+        "mlp": 1520,
+        "dual": 1523,
+        "odd": 936,
+        "static_1": 1520,
+        "corr": 685,
+        "no_corr": 685,
+        "centered_sum": 685,
+        "moment": 365,
+        "swap": 365
+      },
+      "training_cpu": {
+        "mlp": 0.2482020140000003,
+        "dual": 0.43375534799999826,
+        "odd": 0.3067182750000015,
+        "static_1": 0.25252524700000123,
+        "corr": 1.3757144490000002,
+        "no_corr": 0.44940570800000046,
+        "centered_sum": 1.4989705089999994,
+        "moment": 1.809971609999998,
+        "swap": 1.740931660000001
+      },
+      "train_rows": 4608,
+      "raw_gate": false,
+      "gate": true,
+      "cpu": 8.769261578000002
+    }
+  }
+}

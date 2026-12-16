@@ -1,0 +1,649 @@
+{
+  "real": {
+    "seeds": {
+      "801": {
+        "test": {
+          "2015-03-24-23-56-19.mp4": {
+            "mse": {
+              "mean": 0.852100133895874,
+              "audio_ridge": 0.6035074591636658,
+              "audio_neural": 0.5970185399055481,
+              "vision_linear": 1.2656997442245483,
+              "vision_neural": 0.6548963785171509,
+              "vision_delayed": 0.6620813608169556
+            },
+            "count": 1160,
+            "latent_dispersion": 0.028357945382595062,
+            "latent_active": 7,
+            "target_dispersion": 0.818206787109375,
+            "prediction_dispersion": 0.2244676798582077
+          },
+          "2015-02-23-20-56-07.mp4": {
+            "mse": {
+              "mean": 0.7771618366241455,
+              "audio_ridge": 0.6375914812088013,
+              "audio_neural": 0.6637813448905945,
+              "vision_linear": 0.7545435428619385,
+              "vision_neural": 0.8228826522827148,
+              "vision_delayed": 0.8298945426940918
+            },
+            "count": 1160,
+            "latent_dispersion": 0.005921841133385897,
+            "latent_active": 6,
+            "target_dispersion": 0.7271544337272644,
+            "prediction_dispersion": 0.17439638078212738
+          },
+          "2015-10-06-20-10-46-105.mp4": {
+            "mse": {
+              "mean": 0.7964451313018799,
+              "audio_ridge": 0.7405726909637451,
+              "audio_neural": 0.8195958137512207,
+              "vision_linear": 0.7572627067565918,
+              "vision_neural": 0.6543978452682495,
+              "vision_delayed": 0.6657481789588928
+            },
+            "count": 1160,
+            "latent_dispersion": 0.049721378833055496,
+            "latent_active": 7,
+            "target_dispersion": 0.5666152238845825,
+            "prediction_dispersion": 0.16648539900779724
+          },
+          "2015-10-02-11-26-31-1.mp4": {
+            "mse": {
+              "mean": 1.1504353284835815,
+              "audio_ridge": 0.9110609889030457,
+              "audio_neural": 0.8983764052391052,
+              "vision_linear": 1.024329423904419,
+              "vision_neural": 0.9401518702507019,
+              "vision_delayed": 0.9231674075126648
+            },
+            "count": 1160,
+            "latent_dispersion": 0.019200541079044342,
+            "latent_active": 8,
+            "target_dispersion": 1.1350454092025757,
+            "prediction_dispersion": 0.31254860758781433
+          },
+          "2015-03-28-18-06-57.mp4": {
+            "mse": {
+              "mean": 0.8196333050727844,
+              "audio_ridge": 0.7027828097343445,
+              "audio_neural": 0.7460923790931702,
+              "vision_linear": 1.0533334016799927,
+              "vision_neural": 1.5471014976501465,
+              "vision_delayed": 1.5549966096878052
+            },
+            "count": 1160,
+            "latent_dispersion": 0.005685338284820318,
+            "latent_active": 5,
+            "target_dispersion": 0.7323845624923706,
+            "prediction_dispersion": 0.16877976059913635
+          },
+          "2015-09-23-16-13-51-1.mp4": {
+            "mse": {
+              "mean": 1.0083307027816772,
+              "audio_ridge": 1.172236680984497,
+              "audio_neural": 1.1684297323226929,
+              "vision_linear": 1.1169782876968384,
+              "vision_neural": 1.2327936887741089,
+              "vision_delayed": 1.2430449724197388
+            },
+            "count": 1128,
+            "latent_dispersion": 0.0022798965219408274,
+            "latent_active": 4,
+            "target_dispersion": 0.8756734728813171,
+            "prediction_dispersion": 0.23121269047260284
+          }
+        },
+        "means": {
+          "mean": 0.9006844063599905,
+          "audio_ridge": 0.7946253518263499,
+          "audio_neural": 0.8155490358670553,
+          "vision_linear": 0.9953578511873881,
+          "vision_neural": 0.9753706554571787,
+          "vision_delayed": 0.9798221786816915
+        },
+        "gains": {
+          "audio_ridge": {
+            "mean": -0.2573971215517217,
+            "wins": 1
+          },
+          "audio_neural": {
+            "mean": -0.21837776418777283,
+            "wins": 1
+          },
+          "vision_linear": {
+            "mean": 0.006262314802955212,
+            "wins": 3
+          },
+          "vision_delayed": {
+            "mean": 0.005212728809433631,
+            "wins": 5
+          }
+        },
+        "cpu": 0.7884712629999999
+      },
+      "802": {
+        "test": {
+          "2015-03-24-23-56-19.mp4": {
+            "mse": {
+              "mean": 0.852100133895874,
+              "audio_ridge": 0.6035074591636658,
+              "audio_neural": 0.650955080986023,
+              "vision_linear": 1.2656997442245483,
+              "vision_neural": 0.6610727310180664,
+              "vision_delayed": 0.6645153760910034
+            },
+            "count": 1160,
+            "latent_dispersion": 0.007556248921900988,
+            "latent_active": 5,
+            "target_dispersion": 0.818206787109375,
+            "prediction_dispersion": 0.1989557445049286
+          },
+          "2015-02-23-20-56-07.mp4": {
+            "mse": {
+              "mean": 0.7771618366241455,
+              "audio_ridge": 0.6375914812088013,
+              "audio_neural": 0.6424725651741028,
+              "vision_linear": 0.7545435428619385,
+              "vision_neural": 0.9926602244377136,
+              "vision_delayed": 0.9967235326766968
+            },
+            "count": 1160,
+            "latent_dispersion": 0.007908831350505352,
+            "latent_active": 6,
+            "target_dispersion": 0.7271544337272644,
+            "prediction_dispersion": 0.1807185709476471
+          },
+          "2015-10-06-20-10-46-105.mp4": {
+            "mse": {
+              "mean": 0.7964451313018799,
+              "audio_ridge": 0.7405726909637451,
+              "audio_neural": 0.7519229650497437,
+              "vision_linear": 0.7572627067565918,
+              "vision_neural": 0.6766515374183655,
+              "vision_delayed": 0.6837912797927856
+            },
+            "count": 1160,
+            "latent_dispersion": 0.08354915678501129,
+            "latent_active": 8,
+            "target_dispersion": 0.5666152238845825,
+            "prediction_dispersion": 0.19536909461021423
+          },
+          "2015-10-02-11-26-31-1.mp4": {
+            "mse": {
+              "mean": 1.1504353284835815,
+              "audio_ridge": 0.9110609889030457,
+              "audio_neural": 0.8698486089706421,
+              "vision_linear": 1.024329423904419,
+              "vision_neural": 0.9906846880912781,
+              "vision_delayed": 0.9800918698310852
+            },
+            "count": 1160,
+            "latent_dispersion": 0.008237064816057682,
+            "latent_active": 6,
+            "target_dispersion": 1.1350454092025757,
+            "prediction_dispersion": 0.30747127532958984
+          },
+          "2015-03-28-18-06-57.mp4": {
+            "mse": {
+              "mean": 0.8196333050727844,
+              "audio_ridge": 0.7027828097343445,
+              "audio_neural": 0.8773991465568542,
+              "vision_linear": 1.0533334016799927,
+              "vision_neural": 1.603687047958374,
+              "vision_delayed": 1.610857367515564
+            },
+            "count": 1160,
+            "latent_dispersion": 0.004710571840405464,
+            "latent_active": 5,
+            "target_dispersion": 0.7323845624923706,
+            "prediction_dispersion": 0.16767346858978271
+          },
+          "2015-09-23-16-13-51-1.mp4": {
+            "mse": {
+              "mean": 1.0083307027816772,
+              "audio_ridge": 1.172236680984497,
+              "audio_neural": 1.0903522968292236,
+              "vision_linear": 1.1169782876968384,
+              "vision_neural": 1.1082819700241089,
+              "vision_delayed": 1.1259586811065674
+            },
+            "count": 1128,
+            "latent_dispersion": 0.0071602254174649715,
+            "latent_active": 8,
+            "target_dispersion": 0.8756734728813171,
+            "prediction_dispersion": 0.238475039601326
+          }
+        },
+        "means": {
+          "mean": 0.9006844063599905,
+          "audio_ridge": 0.7946253518263499,
+          "audio_neural": 0.8138251105944315,
+          "vision_linear": 0.9953578511873881,
+          "vision_neural": 1.0055063664913177,
+          "vision_delayed": 1.010323017835617
+        },
+        "gains": {
+          "audio_ridge": {
+            "mean": -0.31345179488247765,
+            "wins": 2
+          },
+          "audio_neural": {
+            "mean": -0.24060562917060152,
+            "wins": 1
+          },
+          "vision_linear": {
+            "mean": -0.035546838053123773,
+            "wins": 4
+          },
+          "vision_delayed": {
+            "mean": 0.0048402116046492765,
+            "wins": 5
+          }
+        },
+        "cpu": 0.1845876930000001
+      },
+      "803": {
+        "test": {
+          "2015-03-24-23-56-19.mp4": {
+            "mse": {
+              "mean": 0.852100133895874,
+              "audio_ridge": 0.6035074591636658,
+              "audio_neural": 0.6556365489959717,
+              "vision_linear": 1.2656997442245483,
+              "vision_neural": 0.5978793501853943,
+              "vision_delayed": 0.6059485673904419
+            },
+            "count": 1160,
+            "latent_dispersion": 0.011620654724538326,
+            "latent_active": 7,
+            "target_dispersion": 0.818206787109375,
+            "prediction_dispersion": 0.2034320831298828
+          },
+          "2015-02-23-20-56-07.mp4": {
+            "mse": {
+              "mean": 0.7771618366241455,
+              "audio_ridge": 0.6375914812088013,
+              "audio_neural": 0.6445903778076172,
+              "vision_linear": 0.7545435428619385,
+              "vision_neural": 0.9672961235046387,
+              "vision_delayed": 0.9719952344894409
+            },
+            "count": 1160,
+            "latent_dispersion": 0.0051422761753201485,
+            "latent_active": 6,
+            "target_dispersion": 0.7271544337272644,
+            "prediction_dispersion": 0.1752701699733734
+          },
+          "2015-10-06-20-10-46-105.mp4": {
+            "mse": {
+              "mean": 0.7964451313018799,
+              "audio_ridge": 0.7405726909637451,
+              "audio_neural": 0.791761577129364,
+              "vision_linear": 0.7572627067565918,
+              "vision_neural": 0.6544588208198547,
+              "vision_delayed": 0.64555424451828
+            },
+            "count": 1160,
+            "latent_dispersion": 0.032786812633275986,
+            "latent_active": 8,
+            "target_dispersion": 0.5666152238845825,
+            "prediction_dispersion": 0.1329137682914734
+          },
+          "2015-10-02-11-26-31-1.mp4": {
+            "mse": {
+              "mean": 1.1504353284835815,
+              "audio_ridge": 0.9110609889030457,
+              "audio_neural": 0.8965537548065186,
+              "vision_linear": 1.024329423904419,
+              "vision_neural": 0.9125629663467407,
+              "vision_delayed": 0.902886688709259
+            },
+            "count": 1160,
+            "latent_dispersion": 0.004473123233765364,
+            "latent_active": 5,
+            "target_dispersion": 1.1350454092025757,
+            "prediction_dispersion": 0.2982327342033386
+          },
+          "2015-03-28-18-06-57.mp4": {
+            "mse": {
+              "mean": 0.8196333050727844,
+              "audio_ridge": 0.7027828097343445,
+              "audio_neural": 0.849002480506897,
+              "vision_linear": 1.0533334016799927,
+              "vision_neural": 1.2077453136444092,
+              "vision_delayed": 1.2154642343521118
+            },
+            "count": 1160,
+            "latent_dispersion": 0.006866258103400469,
+            "latent_active": 5,
+            "target_dispersion": 0.7323845624923706,
+            "prediction_dispersion": 0.16800692677497864
+          },
+          "2015-09-23-16-13-51-1.mp4": {
+            "mse": {
+              "mean": 1.0083307027816772,
+              "audio_ridge": 1.172236680984497,
+              "audio_neural": 1.1341679096221924,
+              "vision_linear": 1.1169782876968384,
+              "vision_neural": 1.1222658157348633,
+              "vision_delayed": 1.1261214017868042
+            },
+            "count": 1128,
+            "latent_dispersion": 0.0022833654657006264,
+            "latent_active": 2,
+            "target_dispersion": 0.8756734728813171,
+            "prediction_dispersion": 0.23386231064796448
+          }
+        },
+        "means": {
+          "mean": 0.9006844063599905,
+          "audio_ridge": 0.7946253518263499,
+          "audio_neural": 0.8286187748114268,
+          "vision_linear": 0.9953578511873881,
+          "vision_neural": 0.9103680650393168,
+          "vision_delayed": 0.911328395207723
+        },
+        "gains": {
+          "audio_ridge": {
+            "mean": -0.1781737178527359,
+            "wins": 3
+          },
+          "audio_neural": {
+            "mean": -0.11150631309660984,
+            "wins": 3
+          },
+          "vision_linear": {
+            "mean": 0.05653485553859353,
+            "wins": 3
+          },
+          "vision_delayed": {
+            "mean": 0.0005691337372178418,
+            "wins": 4
+          }
+        },
+        "cpu": 0.1847231470000006
+      }
+    },
+    "train_rows": 6960,
+    "parameters": {
+      "audio_ridge": 80,
+      "vision_linear": 725,
+      "audio_neural": 2501,
+      "vision_neural": 2501
+    }
+  },
+  "sources": {
+    "2015-02-16-16-49-06.mp4": {
+      "sha256": "4ec5fe100eda7820d6b8ffacd59dc630768f894a1312aaea151abb83ba6b4466",
+      "decoded_sha256": "a4fd7d30f53839b2522f76e4c3a4137e01601f2e2de30731f15325bb52957865",
+      "shape": [
+        2203,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "cf42f96e7952338bb5ee8143f9afb6b3f52fe6782c9c3ee694557c3720b8b961",
+      "first_current": 36,
+      "cpu": 0.35951799400000006
+    },
+    "2015-03-25-00-46-20.mp4": {
+      "sha256": "8dadbc36043b4d02f4ac3b15d567c341ad297a1710e4449e6f11a9094ae1a19c",
+      "decoded_sha256": "8ee4ff6504c6e5455b9e414599e827ae6989468b520f2405639fe2aab38a7ba9",
+      "shape": [
+        2142,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "83eb74af86ec56cc55056295a0abb4fb79dcf0bb06c1d596f6741c1e19bf8003",
+      "first_current": 36,
+      "cpu": 0.3060178090000001
+    },
+    "2015-03-27-23-30-55.mp4": {
+      "sha256": "e104350f2004a12e5ec61dfb689fb9ef3c9d4eda16fc3a41febe279b0f75bc68",
+      "decoded_sha256": "1a49c998c3e76d866ff94384efdc53e4bde7a05764d6bec2bef66de24a54d06d",
+      "shape": [
+        2418,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "0cadbc4165dbd1fd21c2ce1211a5efd2c6c1b5adb5fdb86fd9fcb87249e354e3",
+      "first_current": 36,
+      "cpu": 0.352335552
+    },
+    "2015-03-29-17-49-17.mp4": {
+      "sha256": "70de76ee6efa7c411424cf8c60220fc1c2b125ad24234bace4ee623e42b5a1e6",
+      "decoded_sha256": "6df1b4a29b21b7855174c5325ce9dac180205738f6e64df8ec80251a696ac1a6",
+      "shape": [
+        1305,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "95f7fea56fad2a051e9006b7ba36b0081b9442b23f0893b35e9aaf968104bed6",
+      "first_current": 36,
+      "cpu": 0.252288125
+    },
+    "2015-10-03-13-39-43-132.mp4": {
+      "sha256": "62526301b5271c2b68bf6cd90676ad3db5b1007bb34b4e7d18912b3237a34ae8",
+      "decoded_sha256": "622c16f51d80dc780e831635db9e7589dbd6fd77b2e129a899264e095539fbdc",
+      "shape": [
+        2249,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "28f0f81c5bbd2f56ef4a493b9d6d0fabc0b615d2d2472ee73721f60bf62ec151",
+      "first_current": 36,
+      "cpu": 0.2937701460000002
+    },
+    "2015-10-03-14-17-02-347.mp4": {
+      "sha256": "5d4818696313ee5f16e2b37700a004045e0da896ec76d364098cb824e8790b10",
+      "decoded_sha256": "04bb0a7934cfdffd46f7d50277cc363380a80ede55e99a50cb47c9489f773f3b",
+      "shape": [
+        1650,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "53bf6165af408a77ec9b9984fbca2f9de0421482b21cb4e5b93a1cd386c9cb51",
+      "first_current": 36,
+      "cpu": 0.2677632969999997
+    },
+    "2015-03-24-23-56-19.mp4": {
+      "sha256": "f461e8a501ca09a0321fe40b69a79a46476d2b8a69abbd070bf6c094ace85fdc",
+      "decoded_sha256": "f5427bd9853bbc6c9717255c65fb8a2321b433d549a2ebf5e5e3adf24d33d828",
+      "shape": [
+        1393,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "57bcf15fb06278229c22a936748baba63b1d35b731445dacb986184688149b70",
+      "first_current": 36,
+      "cpu": 0.30287013399999996
+    },
+    "2015-02-23-20-56-07.mp4": {
+      "sha256": "989978a3dd08fb8d69ac1b0fe6c1ab80247cf0d94f3566fcf01c3651f667293d",
+      "decoded_sha256": "44ce2cad0659ebe034075e4e3b61d2debab191afbf782a8c5add1ce6ba9c7089",
+      "shape": [
+        1670,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "7f6face382b5d3e2ef79efc13fc04d6fb30663405f6c5717ebc1b6a8cd3e74a3",
+      "first_current": 36,
+      "cpu": 0.27313756799999966
+    },
+    "2015-10-06-20-10-46-105.mp4": {
+      "sha256": "ea2592f01b32b62c647392c0b756e234e8d9f408829d22265179abe9976b4039",
+      "decoded_sha256": "0b0fbd86e64df66e8d7539867de4aced2d04402414994d6d58d972aeccb4e68a",
+      "shape": [
+        1500,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "09e3fa2963b97a115018f90d496ca2b783522d289d32bc6e035d0cd6b766f4df",
+      "first_current": 36,
+      "cpu": 0.272177106
+    },
+    "2015-10-02-11-26-31-1.mp4": {
+      "sha256": "71e8446ce36e90ab9ac4ab5c3ee5edbbe0a47b822f16dd7fabcfba292134d2dc",
+      "decoded_sha256": "3dda19a9560d1d21937913aa4a613e7194e1acf4ba672d3e3455e547ef8ea828",
+      "shape": [
+        1680,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "68bfde299d3f36de1d49e891205f487eb372f1789c0fb9a5edeecebd0adc9d46",
+      "first_current": 36,
+      "cpu": 0.2622232950000001
+    },
+    "2015-03-28-18-06-57.mp4": {
+      "sha256": "6bc720acbc26b6391dd941f6c05b82f5c6818aec3becef4ec27c8c92de14695c",
+      "decoded_sha256": "9aa56047efa9209da6384f551c65af61432498628e835ece99778875e9cb2c3a",
+      "shape": [
+        1643,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "0c33bfeb1ff415b64845b8f15cff311687843ff5936f7d1ba7ad13b8478168be",
+      "first_current": 36,
+      "cpu": 0.2666556189999998
+    },
+    "2015-09-23-16-13-51-1.mp4": {
+      "sha256": "91500f165bd52edc5d9c0821c8cae6c83e585601b36f06c86372a4231353ba3b",
+      "decoded_sha256": "cb0a8e3960f3f2f21143c4a20977e05517b2c988349f827c6afed61ce6bff188",
+      "shape": [
+        1170,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "9b54659c1729038c4d34cb84e8fa303cc181895224d648e1ae31cb89f1ecfeb2",
+      "first_current": 36,
+      "cpu": 0.24522436899999978
+    }
+  },
+  "manifest": {
+    "train": {
+      "2015-02-16-16-49-06.mp4": "4ec5fe100eda7820d6b8ffacd59dc630768f894a1312aaea151abb83ba6b4466",
+      "2015-03-25-00-46-20.mp4": "8dadbc36043b4d02f4ac3b15d567c341ad297a1710e4449e6f11a9094ae1a19c",
+      "2015-03-27-23-30-55.mp4": "e104350f2004a12e5ec61dfb689fb9ef3c9d4eda16fc3a41febe279b0f75bc68",
+      "2015-03-29-17-49-17.mp4": "70de76ee6efa7c411424cf8c60220fc1c2b125ad24234bace4ee623e42b5a1e6",
+      "2015-10-03-13-39-43-132.mp4": "62526301b5271c2b68bf6cd90676ad3db5b1007bb34b4e7d18912b3237a34ae8",
+      "2015-10-03-14-17-02-347.mp4": "5d4818696313ee5f16e2b37700a004045e0da896ec76d364098cb824e8790b10"
+    },
+    "test": [
+      "2015-03-24-23-56-19.mp4",
+      "2015-02-23-20-56-07.mp4",
+      "2015-10-06-20-10-46-105.mp4",
+      "2015-10-02-11-26-31-1.mp4",
+      "2015-03-28-18-06-57.mp4",
+      "2015-09-23-16-13-51-1.mp4"
+    ],
+    "page": "https://andrewowens.com/vis/hits.html",
+    "page_sha256": "06680b7d44115f7fc6eca8bc5ec23d54862de204fb7ad3355ab6e1df5e5ac377",
+    "historical_hashes": [
+      "0607d48d22778875503314effb21541a9a9d7919192e2fa05c6fa252488d4940",
+      "12ce9b723fba7e1d5fd83907c0f4785875bd446cad12d2a00f085905940a0831",
+      "1cfa38e01609d906bc175d82e874cb2ed4d34c4f28227a56c5e1917e79029671",
+      "1ff6ddaaab5b4a25977691f5aa0d1524fdb1f880511e4e124a31ca4134566000",
+      "25509da02b36236c3dee7bcfa1eb907623aa0056b45fb502a861f980f1a91a9f",
+      "2d3de163bc1fba0b495eca8a6b48e05f4b14b2985b813a50423c4fb77d8c396d",
+      "2e250415559d70137f97e48447bc262a550b729b611e6d3c60b3c3f782b3f3a1",
+      "32142d9b6dc28ac9386cbaacb1ca21c2430407984e881084b374808150ae0cd6",
+      "38cb96d9de60bb1acee8c655bf1db912acd198501c20df38b819d62ec80fcd48",
+      "3f47afb4e5401aeaf4cbd20942f79bd8614df9f9b7720ec849e11d669da728b6",
+      "485c886cbe44e074bfda92dbbab33e78989aa76f26345d9dc33e3f3292e6e1bd",
+      "4ec5fe100eda7820d6b8ffacd59dc630768f894a1312aaea151abb83ba6b4466",
+      "4eddf753da772b7ec7b5e96065be9e625c2751d488a706d6fa6ff05423ce85f5",
+      "55f0c9ba0b9a32f31076221c82de70fcc4d14fbbd2462319a34aeb6122c27924",
+      "5b59ab9ddefa33854f8f23d39f04776f85005542e67ecdde692ca793fc1747bb",
+      "5d4818696313ee5f16e2b37700a004045e0da896ec76d364098cb824e8790b10",
+      "5eff72233ede6d37ce4c2e2d5ebbc1ccb40f82ad8111ddad4a22d27cdb1fd438",
+      "62526301b5271c2b68bf6cd90676ad3db5b1007bb34b4e7d18912b3237a34ae8",
+      "6c565e91a0d77ef06d40a72c7d02392ab56c6dd1a1c0b659abbd1f635cb3dbaa",
+      "6dbf9b2fd06269fc61dae44ee8ef00c2ff64387ce4a577f76a50cca092f3153d",
+      "6deab86a064b89a1beceb0eef845f51416d421bc5655d6bd0c49d4f0275075d6",
+      "70de76ee6efa7c411424cf8c60220fc1c2b125ad24234bace4ee623e42b5a1e6",
+      "736cd0b421d5a2ccb6ac010f9ddf98413f0656a66184d8a70a054d6da4d87e3b",
+      "74f970c849f6fb59218b901b40a6c58392394b2f2f6b642ee47b425a7b8d7f4c",
+      "86bf48c988c00398e89fe26fa63c19a94ab8aa1b6199070e3fea0ac78246d325",
+      "88a30b6f1f0ece1bad2df1bbd36906a1507a227667565fa7fd60dd3f361007f8",
+      "8bf6023a957cf7de1ed07f2bc8e91291ef1c78184def50f718c92f81a7fab786",
+      "8d8ddc6a1de8d1a43321ea5830ae07896b92534210b11c62ac9c0e8fc15b3579",
+      "8dadbc36043b4d02f4ac3b15d567c341ad297a1710e4449e6f11a9094ae1a19c",
+      "8e986dd59e100f178251ecc0cc76193b7bfc623e746bd470b0013fabd7a4eba9",
+      "9787429e85fc38c4df1ab14ac7111d13d8376d1a967bf94d2e5fd0294898dcb0",
+      "a4f899aa937a3fb847ff5eca9d87745797d3794c685002e58eac5bf074534021",
+      "ac9c6c506d908847967e326953dac63ef389985066278b77a064a0ed34edf2b4",
+      "b92be0a690db9ca44792cca2b364e7f16b93a0af25fa6340ac2e9a58313594cd",
+      "caddeda4a878ab8ddb68554ebf35ec6e1f5ec01b88fe5097f7f88d168a53f6d1",
+      "e0fa2debf739b85306224ae61a880b76c4ccfe667a632be27dd0657b98337d03",
+      "e104350f2004a12e5ec61dfb689fb9ef3c9d4eda16fc3a41febe279b0f75bc68",
+      "e1f2cc0a633b7589837367a39888af573c0186da38c1440c24bb5263b15937c6",
+      "e792350176594c146143dbc10c3722012fe97db9110eabd3ed6ebbd2fc1ae12c",
+      "eb4c009efcc35007e7767f849c81f5a209e72c3b6900764d6ce4ba7cea1be914",
+      "fa4ba51daaa927662511a5cc3b0c2a278347720439134f39671f406dfab35eb7",
+      "fb7ffab3ce820dd7bce2c5c02298a12ec275922e270b6746d5526406f0b54fca",
+      "fd90f68219303927da470f704dd59f5b8e1fcf12e7fcf6d6e75448ccbfec223f"
+    ],
+    "previously_seen_days": [
+      "2015-02-16",
+      "2015-02-21",
+      "2015-02-22",
+      "2015-03-12",
+      "2015-03-13",
+      "2015-03-15",
+      "2015-03-20",
+      "2015-03-25",
+      "2015-03-27",
+      "2015-03-28",
+      "2015-03-29",
+      "2015-03-30",
+      "2015-03-31",
+      "2015-09-12",
+      "2015-09-18",
+      "2015-09-23",
+      "2015-09-24",
+      "2015-09-27",
+      "2015-09-28",
+      "2015-09-29",
+      "2015-09-30",
+      "2015-10-02",
+      "2015-10-03",
+      "2015-10-04",
+      "2015-10-06"
+    ],
+    "test_days": [
+      "2015-02-23",
+      "2015-03-24",
+      "2015-03-28",
+      "2015-09-23",
+      "2015-10-02",
+      "2015-10-06"
+    ]
+  },
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu",
+  "cpu": 4.627596958
+}

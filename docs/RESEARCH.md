@@ -2159,3 +2159,12 @@ au plus 110 % de centered_sum, rang connu >=2, au moins deux
 coordonnées actives. Rapporter dual et géométrie, sans sélection.
 Exploratoire, vitesse déjà étudiée. Aucune conclusion de transfert
 indépendant ni d'application aux films.
+
+### Décision après E8i
+
+E8g et E8i passent leurs critères synthétiques. E8h et E8c réel
+échouent. Conserver les moments comme référence synthétique
+géométriquement guidée et le ridge audio pour le réel. Voir
+EXPERIMENTS.md pour les mesures, limites et hypothèses E8j.
+Inclure reports/e8c-real.json dans l'historique des exclusions
+pour les futures évaluations indépendantes.
