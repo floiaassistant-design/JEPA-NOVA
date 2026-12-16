@@ -4708,3 +4708,72 @@ du freinage à partir de deux déplacements passés, avec stabilisation
 et au réseau direct sur intensités continues, grilles appariées
 et objets ayant des k différents. Garder un lot de trajectoires
 changeant de direction en réserve et la piste audio sur films train.
+
+### E10k–m — freinage individuel et correction de position
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Depuis la racine
+`python individual_drag.py > reports/e10kl.json` puis
+`python cross_speed.py > reports/e10m.json`. Une exécution par
+protocole. [E10k–l](../reports/e10kl.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49904383372))
+6,45 s CPU. [E10m](../reports/e10m.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49904733564))
+5,99 s CPU. Trois graines de 1024 scènes appariées entre méthodes
+et résolutions, nouvelles graines pour E10m. Dans les triplets
+figurent RMSE de position sur historique correct puis identités
+totales sans et avec couleur, fusions comprises. Les temps
+d'inférence sont des moyennes de trois médianes de lots préparés
+selon E10h, hors rendu et recherche des chemins.
+
+#### E10k — RMSE du coefficient de freinage
+
+| Observations | Constante | Inversion écrêtée | Stabilisée |
+|---|---:|---:|---:|
+| 48 pixels | 0,0574 | 0,0826 | 0,0527 |
+| 192 pixels | 0,0574 | 0,0501 | 0,0368 |
+| Continues bruitées | 0,0574 | 0,0409 | 0,0301 |
+| Faible vitesse à 192 | 0,0578 | 0,1012 | 0,0570 |
+
+Succès 3/3 à 192, RMSE stabilisée 0,0381, 0,0366 et 0,0358.
+À faible vitesse le repli vers la moyenne évite les erreurs
+extrêmes mais apporte peu face à la constante. Le support de k,
+la loi de freinage et le niveau de bruit sont connus. Seul le
+coefficient individuel est estimé. Les grandeurs physiques sont
+mesurées avec les associations passées correctes.
+
+#### E10l — RMSE de position à 192
+
+Projection 0,2296 contre 0,2594 pour la même estimation de k
+sans correction des mesures et 0,2516 pour quatre poids. Le témoin
+projeté à k connu donne 0,1181, celui à k fixe 0,4497. Succès
+1/3, la baisse face aux quatre poids atteint 7,9 %, 10,0 % et
+8,3 % environ. Identité couleur de 99,71 % pour les deux méthodes.
+La projection exige 253,9 µs contre 44,8 µs par lot de 1024.
+À 48, le gain de position est faible (0,4943 contre 0,4963).
+
+#### E10m — deux termes croisés sur de nouvelles scènes
+
+| Méthode | RMSE 48 | RMSE 192 | Identité couleur 192 | µs / lot à 192 |
+|---|---:|---:|---:|---:|
+| Linéaire | 0,5370 | 0,2955 | 99,58 % | 12,0 |
+| Réseau direct | 0,5424 | 0,4155 | 99,19 % | 78,8 |
+| Réseau corrigé | 0,5329 | 0,3023 | 99,58 % | 92,6 |
+| Quatre poids regroupés | 0,5020 | 0,2523 | 99,54 % | 46,8 |
+| Six poids regroupés | 0,4992 | 0,2395 | 99,54 % | 55,8 |
+| Projection physique | 0,4964 | 0,2314 | 99,58 % | 285,6 |
+
+Succès 1/3. Les baisses de RMSE face aux quatre poids sont de
+4,66 %, 5,69 % et 4,89 %. Le rapport inclut l'erreur standard
+de la différence de MSE appariée conditionnelle aux poids. Les
+six poids coûtent environ un cinquième du temps de la projection
+mais davantage que les quatre. Pas de gain moyen en identité avec
+couleur. Les termes croisés prédisent un déplacement sans expliciter k.
+On ne peut déduire de ces croisements rectilignes synthétiques une
+capacité à reconnaître des propriétés physiques sur film.
+
+### Reprise E10n
+
+Ouvrir un lot de virages avec rotation progressive du déplacement
+et freinage individuel, signes de rotation opposés et direction
+inconnue du modèle. Comparer à vitesse, quatre et six poids et
+projection E10l. Isoler la contribution d'une estimation d'angle
+sur deux déplacements et contrôler la dégradation en ligne droite.
+Conserver une amplitude de virage inédite et la piste audio sur films.

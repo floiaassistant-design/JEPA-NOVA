@@ -2909,3 +2909,61 @@ radial au moins 10 % sous le linéaire et sous le réseau corrigé,
 avec au plus un point de perte d'identité sans couleur face à
 ce dernier. Mesurer aussi la RMSE du réseau direct et celle du
 témoin informé. Aucun réajustement après lecture des résultats.
+
+### E10k — identifier le freinage individuel
+
+Avant calcul. Loi E10h, k uniforme indépendant par objet entre
+0,04 et 0,24, train 4096 scènes hors croisement, test 1024
+croisements +10000 par graine 12601–12603. Réserver +20000 et
+les changements de direction. Grilles appariées 48 et 192, couleurs
+stables E10h. Comparer aux modèles E10h réentraînés sur ce train
+continu. Historique correctement associé pour les erreurs physiques.
+Les huit chemins concurrents sont évalués sans identités fournies.
+Le vrai k est limité aux diagnostics sur historique correct.
+
+Noter a et b les normes des déplacements successifs. En l'absence
+de bruit, k=1/b−1/a. Écrêter dans le support connu, repli à 0,14
+si une norme est nulle. Estimation stabilisée par interpolation entre
+cette valeur et 0,14, poids de la mesure τ²/(τ²+V), τ²=0,20²/12.
+Approximation au premier ordre V=2σ²(a⁻⁴+b⁻⁴+a⁻²b⁻²) tenant
+compte du point commun. σ²=0,03²+(24/côté)²/12. Comparer à k
+fixe, inversion écrêtée et k vrai. Diagnostic sans arrondi avec
+le bruit de position seul. Faible vitesse si premier déplacement
+continu observé inférieur à 1 en norme, même masque entre grilles.
+Par graine à 192, viser une RMSE de k au moins 10 % sous inversion
+et 10 % sous constante, sans hausse face à inversion à faible vitesse.
+
+### E10l — corriger les mesures avant extrapolation
+
+Sur les mêmes scènes, utiliser k stabilisé puis projeter les deux
+déplacements sur la loi estimée. Si d et e sont les déplacements,
+f(d)=d/(1+k‖d‖), r=e−f(d). Dans chaque direction propre de la
+jacobienne de f, corriger d par (1+2j)r/[2(1+j+j²)] où j vaut
+(1+ka)⁻² le long de d et (1+ka)⁻¹ transversalement. Ce coefficient
+minimise localement l'erreur quadratique après linéarisation pour
+un k fixé, avec covariance −σ² des erreurs de déplacements.
+Reconstruire la dernière position par moyenne des trois positions
+propagées et extrapoler deux pas. Approximation car k est estimé
+sur les mêmes mesures. Témoins projetés à k fixe et à k vrai
+(ce dernier uniquement pour le diagnostic). Succès par graine à
+192 si RMSE de position au moins 10 % sous le modèle à quatre
+poids et sous extrapolation stabilisée non projetée, sans perte
+de plus d'un point d'identité avec couleur face aux quatre poids.
+Rapporter aussi le coût E10h et les résultats à 48.
+
+### E10m — coupler les deux normes à faible coût
+
+Après E10l, ajouter au modèle à quatre coefficients les termes
+‖d₁‖d₂ et ‖d₂‖d₁. Ils permettent à la vitesse mesurée sur un pas
+de pondérer l'autre déplacement. Apprentissage direct du déplacement
+futur par moindres carrés, mêmes données et cibles que le modèle
+à quatre poids. Regrouper les facteurs en deux scalaires avant
+multiplication en inférence. Graines 12701–12703, train 4096,
+test 1024 à +20000 par graine, mêmes lois individuelles E10k.
+Exiger par graine à 192 une baisse de RMSE d'au moins 5 % face
+aux quatre poids, une RMSE au plus 105 % de la projection E10l,
+un temps médian par lot inférieur à la moitié de celui de la
+projection et au plus un point de perte d'identité avec couleur
+face aux quatre poids. Contrôle secondaire à 48 et mesure du
+coût des quatre poids avec le même regroupement. Aucune sélection
+de degré sur le test. Réserver les virages pour la suite.
