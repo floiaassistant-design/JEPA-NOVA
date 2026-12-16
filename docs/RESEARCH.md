@@ -2033,3 +2033,50 @@ rang effectif entropique et CPU. Le rang faible peut être approprié
 à cette cible à un facteur directionnel. Pas de réglage sur test.
 Aucun média externe nécessaire; E8c réel reste ouvert, aucun
 nouveau résultat vidéo réelle n'est revendiqué ici.
+
+
+### E8e — deux voies temporelles à parité distincte
+
+Base PR 49, 1e7e678217895869d00c36bf92c9c1be30352dfc.
+Hypothèse: la voie antisymétrique E8d est insuffisante pour
+des cibles qui ne changent pas toutes de signe par inversion.
+Ajouter une voie symétrique sans perdre la précision du sens.
+Grille périodique 6x8, trois images, vitesse entière 1 ou 2,
+directions ±1, intensité 0,45/0,9. Banque de bruit par groupe,
+audio et nuisance cible communs au groupe. Cinq facteurs
+générés automatiquement: direction, vitesse signée, vitesse
+absolue, intensité, produit vitesse-intensité. Cible = facteur
++ 0,5 audio + bruit 0,05, normalisation entraînement seule.
+Les paires inversées ont exactement les mêmes images et audio,
+les facteurs pairs sont identiques, les impairs opposés.
+Positions centrales x paires pour entraînement, impaires
+pour tests (pas de garantie de pixels jamais vus dans les
+autres images). Les marges de direction sont équilibrées
+par instant pour chaque vitesse/intensité; la vitesse peut
+partiellement se lire via parité de position aux extrémités.
+Témoin image unique à chaque instant et moyenne non ordonnée.
+16 groupes d'entraînement, 8 groupes test à vitesses connues,
+8 groupes test à vitesse 3 jamais entraînée, graines 9201–9203
+avec jeux de test +10000 et +20000. Vitesse 3 secondaire,
+extrapolation difficile sans loi géométrique explicite.
+
+Ridge audio E8a gelé (80 coefficients). Apprentissage du
+résidu par Adam 350 pas, lots 128, lr 0,003, un fil CPU.
+Voie partagée 48→8 sans biais, produit extérieur successif
+moyenné; partie antisymétrique 64→8 tanh sans biais →2,
+partie symétrique concaténée à moyenne des trois codes
+72→8 tanh →3 avec biais. La parité est imposée, non apprise.
+MLP témoin 144→9→14→5 à paramètres comparables (1520
+contre 1523 pour dual), relation antisymétrique seule E8d
+(936), MLP statiques et moyenne avec même budget que MLP
+ordonné. Normalisation visuelle commune aux trois instants.
+MSE normalisée, par facteur, rang effectif latent, temps CPU
+ajustement et inférence par architecture (mesure unique,
+inclut bruit de chronométrage), paramètres et cohérence
+de parité. Critère principal sur chacune des trois graines
+et positions centrales réservées, vitesses connues: dual
+réduit MSE de 30 % face au meilleur statique, de 20 % face
+à odd-only, MSE <= 105 % du MLP ordonné, rang effectif >=2,
+erreur de parité <1e-10. Rapporter séparément vitesse 3,
+sans critère post hoc ni adaptation. Pas de vidéo réelle,
+pas de prétention à une JEPA conjointe ni à une physique apprise.

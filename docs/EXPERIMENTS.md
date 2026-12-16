@@ -3431,3 +3431,104 @@ le rang, les erreurs par facteur et l'efficacité réelle.
 Reprendre E8c réel lorsque la source est accessible, en
 gardant les dates et critères réservés. Aucun ajustement
 des réglages E8d sur ces résultats.
+
+
+## E8e — protocole de double parité temporelle
+
+Reprise PR 49. Cible à cinq facteurs pairs/impairs,
+positions centrales et vitesse réservées, réseau à deux voies
+et témoin MLP presque identique en nombre de paramètres.
+Protocole avant mesure. Aucun résultat à ce stade.
+
+
+### E8e — résultats : double parité, transfert insuffisant
+
+[Rapport par graine](../reports/e8e.json),
+[exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49797746596).
+Trois graines 9201–9203, chacune 3072 trajectoires d'entraînement,
+1536 de test à centres impairs et vitesses connues, 768 de test
+à centres impairs et vitesse 3 inconnue. Nuisances disjointes.
+Le groupe est la source indépendante de nuisances; les trajectoires
+appariées ne sont pas indépendantes. Les pixels des centres réservés
+peuvent figurer dans les images extrêmes d'entraînement.
+
+| Méthode | MSE centres réservés | MSE vitesse 3 |
+|---|---:|---:|
+| audio | 0.720015 | 2.638355 |
+| static_0 | 1.132414 | 1.612488 |
+| static_1 | 0.902473 | 3.159247 |
+| static_2 | 1.131932 | 1.607190 |
+| unordered | 0.957523 | 2.434849 |
+| mlp | 1.418998 | 2.288978 |
+| odd_only | 0.478904 | 2.147805 |
+| dual | 0.657025 | 3.080560 |
+
+Le critère conjoint échoue sur les trois graines. Sur centres
+réservés, le réseau dual améliore le MLP à paramètres quasi égaux
+de 53.70 % (rapport des moyennes), mais accroît la MSE face à
+odd-only de 37.19 %.
+Gains par graine face au meilleur statique:
+25.32 %, 30.24 %, 22.52 %.
+Gains face à odd-only:
+-29.01 %, -39.35 %, -45.17 %.
+La vitesse 3 est un échec d'extrapolation: dual fait moins bien
+que l'audio seul et que le témoin odd-only. Ne pas choisir le
+modèle dual sur ces résultats.
+
+MSE par facteur sur centres réservés, moyenne des trois graines:
+
+| Facteur | Audio | Odd-only | Dual | MLP |
+|---|---:|---:|---:|---:|
+| direction | 0.869395 | 0.146578 | 0.276881 | 1.316564 |
+| signed_speed | 0.930983 | 0.436212 | 0.596301 | 1.399588 |
+| speed | 0.610677 | 0.613088 | 0.540910 | 2.209383 |
+| intensity | 0.551570 | 0.554357 | 0.856225 | 0.784084 |
+| speed_intensity | 0.637452 | 0.644285 | 1.014807 | 1.385373 |
+
+La vitesse absolue bénéficie modestement de la voie paire sur
+centres réservés, mais l'intensité et l'interaction vitesse-intensité
+se dégradent. L'augmentation du rang effectif ne suffit pas à
+améliorer la prédiction. Rang effectif dual:
+4.930, 5.705, 5.185.
+Les 16 coordonnées actives ne sont pas 16 facteurs indépendants.
+Erreur de parité maximale sur les deux lots:
+6.553e-16.
+La parité est garantie par architecture et ne démontre ni
+compréhension physique ni apprentissage autonome des symétries.
+
+Coût: 1523 paramètres dual, 1520 MLP, 936 odd-only, plus 80
+coefficients ridge communs. CPU total des trois essais 3.705 s.
+CPU moyen d'entraînement par modèle: dual 0.258 s,
+MLP 0.120 s, odd-only 0.175 s.
+Inférence moyenne sur 1536 exemples: dual
+0.746 ms, MLP
+0.184 ms,
+odd-only 0.654 ms.
+Mesures uniques par graine, sans échauffement séparé ni mesure de
+mémoire; ratios de latence à considérer comme indicatifs.
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. 268 tests CI réussis.
+Une exécution, aucune reproduction indépendante, aucun média réel.
+Workflow temporaire restauré.
+
+Limites du protocole: la parité des positions centrales permet
+un raccourci de vitesse aux extrémités, qui change de relation
+entre entraînement et test. Ce biais est signalé avant mesure;
+il interdit d'attribuer l'échec uniquement à la capacité du réseau.
+La cible est artificielle, la géométrie périodique commune,
+l'architecture E8d est contrainte à une correction impaire et ne
+peut pas améliorer systématiquement les facteurs pairs équilibrés.
+Le protocole n'isole pas le partage du projecteur de la voie paire
+ni une éventuelle insuffisance d'optimisation.
+
+Décision E8f: garder E8d comme référence pour la direction, ne
+pas adopter dual comme architecture générale. Prévoir un encodeur
+équivariant à la translation par convolution partagée ou par
+corrélation circulaire entre codes spatiaux, avec ablations
+de partage des voies et du mécanisme relationnel. Équilibrer
+la distribution de position pour chaque vitesse et tester
+des amplitudes et vitesses réservées, séparer interpolation et
+extrapolation. Ajouter un témoin géométrique explicite pour
+vérifier la difficulté intrinsèque. Préfixer les critères et
+mesurer coûts/erreurs par facteur, sans réutiliser les graines de
+test E8e pour sélectionner les réglages. Le réel E8c reste à
+reprendre; aucune architecture JEPA jointe n'est validée.
