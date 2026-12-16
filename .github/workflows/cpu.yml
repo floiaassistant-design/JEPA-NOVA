@@ -25,7 +25,5 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
-      - name: E8u
-        run: python acceleration_crossing.py
-      - name: E8w
-        run: python crossing_sets.py
+      - name: E8x
+        run: python quantized_crossing.py

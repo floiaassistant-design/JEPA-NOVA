@@ -2479,3 +2479,30 @@ appariés séparés (+30000, 2048 scènes sans et avec choc) et
 étiquettes contradictoires pour les mêmes observations. Aucun
 seuil spécifique choisi selon le régime test. La couverture sur
 un mélange ne garantit pas la couverture dans chaque régime.
+
+### E8x — apprentissage adapté à la quantification
+
+E8u suggère une amplification du bruit des positions arrondies.
+Nouvelles graines 10501–10503, même générateur et effectifs
+qu'E8u, mêmes observations arrondies à 0,5 unité pour tous les
+tests. Préfixes associés fournis. Entraîner sur 4096 trajectoires
+continues puis comparer (a) ajustement continu brut, (b) mêmes
+trajectoires arrondies, (c) correction analytique sans nouvel
+échantillon, (d) vitesse constante. Conserver les lignes train
+même si fusion, car seule la trajectoire cible est utilisée.
+Test +10000 apparié avec et sans choc. Cible de régression et
+détections au test arrondies. Par graine, succès principal pour
+(c) sans choc si RMSE visible au moins 20 % sous (a), au plus
+105 % de (b), identité totale au moins 5 points au-dessus de (a)
+et au plus 2 points sous vitesse constante. Test avec choc et
+association conjointe secondaires sans sélection.
+
+Approximer l'arrondi par des erreurs indépendantes de variance
+q = 0,5²/12 par observation et par axe. Pour les deux différences
+de position successives X et le déplacement futur Y depuis la
+dernière position, ajouter à XᵀX/n les blocs q[[2I,−I],[−I,2I]]
+et à XᵀY/n les blocs q[0;−I]. Le terme croisé vient de la
+dernière observation commune, avec signes opposés. Comparer à
+l'ablation sans ce terme. Huit coefficients, aucun paramètre
+de bruit choisi sur les tests. Approximation à tester, pas de
+prétention de nouveauté théorique.
