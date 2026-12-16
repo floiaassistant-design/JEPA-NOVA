@@ -3227,3 +3227,29 @@ séparément les 64 premiers pas après chaque bascule hors démarrage,
 le reste des blocs hors 64 premiers pas, le score rare et le
 score observé. La fréquence évolue entre scènes, pas dans la
 trajectoire d'un même objet.
+
+## E11a et E11b — adaptation sous contrainte
+
+Hypothèse exploratoire pour chaque méthode et chaque graine E10y
+gelée (16 coefficients) : gagner au moins 2 % sur le score d'énergie
+espéré face à 50/50 avec au plus 10 % de dégradation moyenne sur le
+futur localement rare dans **chaque** flux variable et au plus 1 %
+en stationnaire. Seuils de recherche choisis avant mesure. Comparer
+aussi à E10z (64 derniers résultats mesurés sur grille 192).
+
+E11a ramène la masse E10z vers 0,5 par un facteur dans {0, 0,05, …, 1}.
+Par graine, minimiser le score moyen variable sous les deux plafonds
+pour tous les flux de calibration (20/80 et inverse, blocs 256 et
+512, témoin 50/50). E11b borne directement l'écart à 0,5 par
+(sqrt(1,10) − 1)/2. En effet, pour les distances a,b au résultat et
+D entre prédictions, S(0,5) = (a+b)/2 − D/4 ≥ D/4 et
+S(0,5+δ) − S(0,5) = δ(a−b) + δ²D ≤ (|δ|+δ²)D.
+La borne protège donc chaque résultat, même hors distribution, pour
+ce score et ces mêmes positions. Elle ne garantit aucun gain moyen.
+
+Flux synthétiques de 4096 scènes appariées, mêmes tirages uniformes
+entre variantes et ordres. Calibration graine +40000, test +80000,
+uniformes respectivement +140000 et +180000. Test sur blocs 128 et
+1024, fréquences minoritaires 15 % et 30 %, deux ordres, plus 50/50.
+Rapporter aussi le score réalisé et les 64 premiers pas après bascule
+hors démarrage. Aucun réajustement sur ces flux de test.

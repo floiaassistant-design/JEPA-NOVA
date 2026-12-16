@@ -731,3 +731,10 @@ peuvent masquer une dégradation sur ce scénario. Voir le [journal](docs/EXPERI
 
 Une mise à jour causale sur 64 observations réduit le score global
 en régime variable mais pénalise le scénario rare. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E11a et E11b — protéger le futur rare
+
+`python risk_mass.py` reproduit les [mesures](reports/e11ab.json).
+La calibration dépasse parfois le budget de risque et la borne
+ponctuelle réduit le gain moyen. Les deux restent expérimentales.
+Voir le [journal](docs/EXPERIMENTS.md).

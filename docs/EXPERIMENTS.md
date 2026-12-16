@@ -5095,3 +5095,54 @@ calibrer sur des flux séparés, vérifier sur durées de blocs et
 taux inédits. Comparer à 50/50 et à E10z. Distinguer une meilleure
 prévision d'une préférence pour un risque plus faible. Garder la
 piste de localisation audio sur vidéos réelles.
+
+## E11a–b — protection du futur rare, 16 décembre 2026
+
+[Protocole](RESEARCH.md) · [Mesures par graine](../reports/e11ab.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49918382872).
+Reproduction depuis la racine avec `python risk_mass.py`. Python 3.11.18,
+PyTorch 2.7.1+cpu, un fil, 0,586–0,595 s CPU par graine avec calibration
+(hors imports et chargement). Graines 13501–13503. Les 16 coefficients
+de chaque modèle E10y et les deux positions restent gelés. E11a sélectionne
+un seul facteur par graine, 0,30 dans les trois cas. E11b limite la masse
+à environ [0,4756, 0,5244] sans ajustement.
+
+Moyenne des variations relatives en % face à 50/50 sur 24 combinaisons
+appariées (3 graines × 2 ordres × 2 durées × 2 fréquences). Un signe
+négatif indique une amélioration. Colonne stable sur les trois témoins
+séparés. La colonne bascule concerne les 64 observations suivantes.
+
+| Méthode | Espéré | Réalisé | Rare | Bascule | Stable | Flux variables conformes |
+|---|---:|---:|---:|---:|---:|---:|
+| E10z | −5,74 | −5,90 | +28,14 | +3,11 | +0,66 | 0/24 |
+| E11a | −3,16 | −3,21 | +7,01 | +0,30 | +0,06 | 11/24 |
+| E11b | −1,50 | −1,52 | +3,10 | +0,12 | +0,09 | 6/24 |
+
+**Échec sur le critère complet pour les trois graines** dans chaque méthode.
+Tous les témoins respectent le plafond de 1 %. Détail des moyennes
+par régime, variation du score espéré puis du score rare en %.
+
+| Durée, minorité | E11a | E11b |
+|---|---:|---:|
+| 128, 15 % | −3,17 / +6,34 | −1,31 / +2,20 |
+| 128, 30 % | −1,00 / +3,51 | −0,68 / +2,16 |
+| 1024, 15 % | −6,40 / +11,70 | −2,60 / +4,06 |
+| 1024, 30 % | −2,05 / +6,48 | −1,40 / +3,98 |
+
+Avec 1024 scènes et 15 % de minorité, E11a dépasse systématiquement
+le budget rare (+11,05 à +12,32 %). Le facteur calibré laisse encore
+trop de poids au scénario dominant dans ces blocs longs. E11b atteint
+les 2 % de gain uniquement dans ce régime (2,55 à 2,65 %). Sa garantie
+ponctuelle porte exclusivement sur le score d'énergie à positions fixes.
+Les flux réutilisent des scènes et tirages entre conditions, donc les 24
+combinaisons ne sont pas 24 réplications indépendantes. Trois graines
+seulement, aucune validation vidéo ni mesure de latence. Conserver 50/50
+par défaut.
+
+### Reprise E11c proposée
+
+Estimer sur flux indépendants le meilleur gain accessible sous contrainte
+avec un oracle connaissant la fréquence du bloc et une masse constante par
+régime. Comparer à un oracle limité par la borne ponctuelle. Distinguer
+la perte liée au délai d'estimation de celle imposée par le budget avant
+de complexifier le détecteur de changements. Garder la piste audio réelle.
