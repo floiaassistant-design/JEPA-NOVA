@@ -2301,3 +2301,10 @@ graine sur films normaux, rang >=2, dispersion >=0,01, MSE <=110 %
 du témoin non régularisé, détection des inversions >=95 %. Même
 initialisation et ordre de lots. Le rang peut augmenter sans
 information supplémentaire. E8p ne modifie pas le critère E8o.
+
+### Bilan E8m–p
+
+E8m, E8o et E8p échouent au seuil de rang malgré les gains de
+précision. E8n échoue sur les films d'apprentissage et ne justifie
+pas de nouveaux films. Voir EXPERIMENTS.md pour les limites et
+la proposition E8q. Aucun changement de référence audiovisuelle.

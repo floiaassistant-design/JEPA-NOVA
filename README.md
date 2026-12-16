@@ -623,3 +623,12 @@ moyenne sur chaque graine. Aucune validation d'une JEPA jointe.
 - `python paired_motion.py` mesure [les interventions et le cache](reports/e8l.json). Gains CPU limités à l'entraînement synthétique à encodeur gelé.
 
 Protocoles dans docs/RESEARCH.md, résultats et limites dans docs/EXPERIMENTS.md.
+
+### E8m à E8p
+
+Depuis la racine, avec PyTorch CPU, consulter les [protocoles](docs/RESEARCH.md)
+et le [journal des résultats](docs/EXPERIMENTS.md).
+
+- `python distractor_probe.py` reproduit le test [E8m](reports/e8m.json) avec deux objets mobiles sur des lignes distinctes.
+- `python conditional_vision.py` évalue [E8n](reports/e8n.json) par date sur les six vidéos d'apprentissage E8c. Prévoir FFmpeg, ffprobe et le réseau pour les médias temporaires (120 Mo maximum).
+- `python anchor_stress.py` reproduit [E8o et E8p](reports/e8op.json) sur l'inversion de luminosité et la concentration du latent.

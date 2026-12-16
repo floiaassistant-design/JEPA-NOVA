@@ -1,0 +1,430 @@
+{
+  "experiment": "E8op",
+  "seeds": {
+    "9901": {
+      "base": {
+        "normal": {
+          "mse": 0.03349284082651138,
+          "factors": {
+            "direction": 0.06279365718364716,
+            "signed_speed": 0.01900952123105526,
+            "speed": 0.018742965534329414,
+            "intensity": 0.040476974099874496,
+            "speed_intensity": 0.026441095396876335
+          },
+          "latent": {
+            "dispersion": 0.07807140052318573,
+            "effective_rank": 1.5828580856323242,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "bright": {
+          "mse": 0.7763020396232605,
+          "factors": {
+            "direction": 1.197039246559143,
+            "signed_speed": 1.2425440549850464,
+            "speed": 0.45022448897361755,
+            "intensity": 0.32802698016166687,
+            "speed_intensity": 0.6636753082275391
+          },
+          "latent": {
+            "dispersion": 0.0783863291144371,
+            "effective_rank": 2.4042279720306396,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "initial": {
+          "mse": 0.03181399777531624,
+          "factors": {
+            "direction": 0.06698188930749893,
+            "signed_speed": 0.02114938385784626,
+            "speed": 0.01753242127597332,
+            "intensity": 0.03918953612446785,
+            "speed_intensity": 0.014216745272278786
+          },
+          "latent": {
+            "dispersion": 0.08005844056606293,
+            "effective_rank": 1.6277762651443481,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "final": {
+          "mse": 1.0172202587127686,
+          "factors": {
+            "direction": 1.8079063892364502,
+            "signed_speed": 1.8942254781723022,
+            "speed": 0.6008371114730835,
+            "intensity": 0.1359073370695114,
+            "speed_intensity": 0.647225022315979
+          },
+          "latent": {
+            "dispersion": 0.10221880674362183,
+            "effective_rank": 2.1568145751953125,
+            "active": 16
+          },
+          "correct": 0.0
+        },
+        "anchor_delta": 0.0,
+        "train_cpu": 0.696972447
+      },
+      "regularized": {
+        "normal": {
+          "mse": 0.027918001636862755,
+          "factors": {
+            "direction": 0.0472833476960659,
+            "signed_speed": 0.009301717393100262,
+            "speed": 0.01580766588449478,
+            "intensity": 0.04083665460348129,
+            "speed_intensity": 0.026360630989074707
+          },
+          "latent": {
+            "dispersion": 0.0679212287068367,
+            "effective_rank": 1.694886565208435,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "bright": {
+          "mse": 0.7702602744102478,
+          "factors": {
+            "direction": 1.1560277938842773,
+            "signed_speed": 1.209959864616394,
+            "speed": 0.4366829991340637,
+            "intensity": 0.33667296171188354,
+            "speed_intensity": 0.7119582891464233
+          },
+          "latent": {
+            "dispersion": 0.06874416768550873,
+            "effective_rank": 2.610868215560913,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "initial": {
+          "mse": 0.026162568479776382,
+          "factors": {
+            "direction": 0.050962839275598526,
+            "signed_speed": 0.010853308252990246,
+            "speed": 0.01479099690914154,
+            "intensity": 0.04035108536481857,
+            "speed_intensity": 0.013854602351784706
+          },
+          "latent": {
+            "dispersion": 0.07007227838039398,
+            "effective_rank": 1.7538392543792725,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "final": {
+          "mse": 1.0001742839813232,
+          "factors": {
+            "direction": 1.7653284072875977,
+            "signed_speed": 1.8478244543075562,
+            "speed": 0.5951436161994934,
+            "intensity": 0.13758845627307892,
+            "speed_intensity": 0.6549864411354065
+          },
+          "latent": {
+            "dispersion": 0.0906999334692955,
+            "effective_rank": 2.2689826488494873,
+            "active": 16
+          },
+          "correct": 0.0
+        },
+        "anchor_delta": 0.0,
+        "train_cpu": 0.128995172
+      },
+      "gate_o": false,
+      "gate_p": false,
+      "cpu": 0.89064659
+    },
+    "9902": {
+      "base": {
+        "normal": {
+          "mse": 0.03450549766421318,
+          "factors": {
+            "direction": 0.045844946056604385,
+            "signed_speed": 0.010242856107652187,
+            "speed": 0.01983766071498394,
+            "intensity": 0.05575302243232727,
+            "speed_intensity": 0.040849000215530396
+          },
+          "latent": {
+            "dispersion": 0.1342162936925888,
+            "effective_rank": 1.3349366188049316,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "bright": {
+          "mse": 0.6762310266494751,
+          "factors": {
+            "direction": 1.179922342300415,
+            "signed_speed": 1.1879494190216064,
+            "speed": 0.4375889301300049,
+            "intensity": 0.1006944328546524,
+            "speed_intensity": 0.47500020265579224
+          },
+          "latent": {
+            "dispersion": 0.12848453223705292,
+            "effective_rank": 1.987410545349121,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "initial": {
+          "mse": 0.03449028730392456,
+          "factors": {
+            "direction": 0.04937882721424103,
+            "signed_speed": 0.011454109102487564,
+            "speed": 0.019430192187428474,
+            "intensity": 0.056461066007614136,
+            "speed_intensity": 0.03572724014520645
+          },
+          "latent": {
+            "dispersion": 0.136507049202919,
+            "effective_rank": 1.3426182270050049,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "final": {
+          "mse": 0.9434100389480591,
+          "factors": {
+            "direction": 1.7083780765533447,
+            "signed_speed": 1.685981035232544,
+            "speed": 0.5906171202659607,
+            "intensity": 0.11995202302932739,
+            "speed_intensity": 0.6121218204498291
+          },
+          "latent": {
+            "dispersion": 0.1603596955537796,
+            "effective_rank": 1.8394668102264404,
+            "active": 16
+          },
+          "correct": 0.0
+        },
+        "anchor_delta": 0.0,
+        "train_cpu": 0.0814777550000001
+      },
+      "regularized": {
+        "normal": {
+          "mse": 0.03251279518008232,
+          "factors": {
+            "direction": 0.05367366597056389,
+            "signed_speed": 0.013771673664450645,
+            "speed": 0.015525924041867256,
+            "intensity": 0.04757514223456383,
+            "speed_intensity": 0.03201756626367569
+          },
+          "latent": {
+            "dispersion": 0.0880504697561264,
+            "effective_rank": 1.5611928701400757,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "bright": {
+          "mse": 0.6743160486221313,
+          "factors": {
+            "direction": 1.1773266792297363,
+            "signed_speed": 1.1856077909469604,
+            "speed": 0.4218687415122986,
+            "intensity": 0.11847664415836334,
+            "speed_intensity": 0.4683002829551697
+          },
+          "latent": {
+            "dispersion": 0.09333795309066772,
+            "effective_rank": 2.349637269973755,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "initial": {
+          "mse": 0.03317626938223839,
+          "factors": {
+            "direction": 0.058379121124744415,
+            "signed_speed": 0.01531111728399992,
+            "speed": 0.015474990010261536,
+            "intensity": 0.04960453882813454,
+            "speed_intensity": 0.027111588045954704
+          },
+          "latent": {
+            "dispersion": 0.08978451043367386,
+            "effective_rank": 1.5754541158676147,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "final": {
+          "mse": 0.9446913599967957,
+          "factors": {
+            "direction": 1.7215536832809448,
+            "signed_speed": 1.6808981895446777,
+            "speed": 0.5888290405273438,
+            "intensity": 0.12311053276062012,
+            "speed_intensity": 0.6090654730796814
+          },
+          "latent": {
+            "dispersion": 0.11761362850666046,
+            "effective_rank": 2.1919045448303223,
+            "active": 16
+          },
+          "correct": 0.0
+        },
+        "anchor_delta": 0.0,
+        "train_cpu": 0.13067905200000007
+      },
+      "gate_o": false,
+      "gate_p": false,
+      "cpu": 0.2721120469999998
+    },
+    "9903": {
+      "base": {
+        "normal": {
+          "mse": 0.059620995074510574,
+          "factors": {
+            "direction": 0.08198051899671555,
+            "signed_speed": 0.02018919587135315,
+            "speed": 0.030196314677596092,
+            "intensity": 0.058312978595495224,
+            "speed_intensity": 0.10742595791816711
+          },
+          "latent": {
+            "dispersion": 0.1262371838092804,
+            "effective_rank": 1.3587170839309692,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "bright": {
+          "mse": 0.6371910572052002,
+          "factors": {
+            "direction": 1.2855947017669678,
+            "signed_speed": 1.0453771352767944,
+            "speed": 0.36164283752441406,
+            "intensity": 0.09220252186059952,
+            "speed_intensity": 0.4011378586292267
+          },
+          "latent": {
+            "dispersion": 0.1129198893904686,
+            "effective_rank": 2.1352670192718506,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "initial": {
+          "mse": 0.06021635979413986,
+          "factors": {
+            "direction": 0.08427496999502182,
+            "signed_speed": 0.022484224289655685,
+            "speed": 0.03522752225399017,
+            "intensity": 0.050770264118909836,
+            "speed_intensity": 0.10832482576370239
+          },
+          "latent": {
+            "dispersion": 0.12834545969963074,
+            "effective_rank": 1.3689652681350708,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "final": {
+          "mse": 0.9478898048400879,
+          "factors": {
+            "direction": 1.933067798614502,
+            "signed_speed": 1.6176847219467163,
+            "speed": 0.5383126139640808,
+            "intensity": 0.08846639841794968,
+            "speed_intensity": 0.5619174838066101
+          },
+          "latent": {
+            "dispersion": 0.1435757875442505,
+            "effective_rank": 1.940528154373169,
+            "active": 16
+          },
+          "correct": 0.0
+        },
+        "anchor_delta": 0.0,
+        "train_cpu": 0.08285209299999985
+      },
+      "regularized": {
+        "normal": {
+          "mse": 0.05583281069993973,
+          "factors": {
+            "direction": 0.0673193708062172,
+            "signed_speed": 0.017138967290520668,
+            "speed": 0.030504848808050156,
+            "intensity": 0.0564376637339592,
+            "speed_intensity": 0.10776321589946747
+          },
+          "latent": {
+            "dispersion": 0.09962476044893265,
+            "effective_rank": 1.4948610067367554,
+            "active": 15
+          },
+          "correct": 1.0
+        },
+        "bright": {
+          "mse": 0.625775933265686,
+          "factors": {
+            "direction": 1.2293980121612549,
+            "signed_speed": 1.038745641708374,
+            "speed": 0.3603197932243347,
+            "intensity": 0.09362886846065521,
+            "speed_intensity": 0.40678730607032776
+          },
+          "latent": {
+            "dispersion": 0.09700968116521835,
+            "effective_rank": 2.363537311553955,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "initial": {
+          "mse": 0.056348830461502075,
+          "factors": {
+            "direction": 0.06961145251989365,
+            "signed_speed": 0.019145958125591278,
+            "speed": 0.03641897812485695,
+            "intensity": 0.04875463247299194,
+            "speed_intensity": 0.10781313478946686
+          },
+          "latent": {
+            "dispersion": 0.10123462975025177,
+            "effective_rank": 1.5083717107772827,
+            "active": 16
+          },
+          "correct": 1.0
+        },
+        "final": {
+          "mse": 0.9373478889465332,
+          "factors": {
+            "direction": 1.8947097063064575,
+            "signed_speed": 1.6036802530288696,
+            "speed": 0.5364627838134766,
+            "intensity": 0.08764825761318207,
+            "speed_intensity": 0.5642387270927429
+          },
+          "latent": {
+            "dispersion": 0.12395867705345154,
+            "effective_rank": 2.1608073711395264,
+            "active": 16
+          },
+          "correct": 0.0
+        },
+        "anchor_delta": 0.0,
+        "train_cpu": 0.13287567700000014
+      },
+      "gate_o": false,
+      "gate_p": false,
+      "cpu": 0.27921724800000014
+    }
+  },
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu"
+}

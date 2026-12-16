@@ -3824,3 +3824,121 @@ causale (mouvement récent et évolution audio passée), avec contrôle
 retardé et possibilité d'abstention. Ne réserver de nouveaux films
 qu'après un gain interne reproductible, exclure tout le manifeste
 E8c et l'historique antérieur. Workflow standard restauré.
+
+### E8m — deux points mobiles, résultat négatif sur le rang
+
+[Mesures par graine](../reports/e8m.json) · [295 tests et calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49833512916).
+Premier lancement arrêté avant mesure par collision de noms avec
+le module et les tests local_motion d'E7l. Fichiers historiques
+restaurés à l'identique, nouvelle expérience dans distractor_probe.
+Corrélations sur recouvrement sans bouclage, train 1024 lignes,
+test 256, un tirage par graine. Les ablations partagent les mêmes
+trajectoires et groupes audio. MSE standardisées, erreur parasite
+sur la direction en unités naturelles.
+
+| Graine | Audio | Géométrie | Brut | Saillance | Rang | RMSE parasite brut / saillance |
+|---|---:|---:|---:|---:|---:|---:|
+| 9801 | 0.39186 | 0.01015 | 0.04869 | 0.02913 | 1.360 | 0.366 / 0.017 |
+| 9802 | 0.39449 | 0.01559 | 0.06210 | 0.02675 | 1.366 | 0.450 / 0.020 |
+| 9803 | 0.38508 | 0.01444 | 0.06522 | 0.03134 | 1.374 | 0.440 / 0.033 |
+
+La MSE moyenne passe de 0,05867 à 0,02907 (−50,45 %), au-dessus
+du témoin géométrique 0,01339. Le sens de la variation est correct
+dans toutes les inversions de cible, y compris sans saillance.
+Critère conjoint rejeté sur 3/3 graines uniquement pour le rang.
+Le traitement suppose que le point utile est le plus lumineux.
+La géométrie connaît cette règle et la correction du bruit pour
+l'intensité. Aucun chevauchement ni mouvement vertical.
+
+Même sortie mesurée avec et sans cache de 64 Kio. Temps CPU de
+l'entraînement saillant 0,199 à 0,201 s avec cache contre 0,962
+à 0,972 s sans cache, une mesure par graine, sans inclure la
+construction des données. Total 5,079 s CPU (initialisation Adam
+dans le premier bras brut). Python 3.11.18, PyTorch 2.7.1+cpu,
+un fil. 365 coefficients visuels dont 357 ajustés, ridge audio 80,
+témoin géométrique 30 coefficients supplémentaires.
+
+### E8n — validation audiovisuelle imbriquée, échec sur trois graines
+
+[Mesures, poids et statistiques internes](../reports/e8n.json) ·
+[exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49833002853).
+Six films train E8c de cinq dates. Chaque date est exclue à tour
+de rôle de l'ajustement du réseau et de la calibration. Les deux
+films du 3 octobre restent ensemble. 25 ajustements par graine.
+Quatre poids ordonnés selon 2 × indicateur audio + indicateur
+visuel (1 si au-dessus de la médiane). Vérification des poids
+depuis les produits et énergies archivés, dates internes disjointes
+de la date externe. Les six films test E8c et tout nouveau film
+sont restés hors de cette expérience. Gains relatifs moyens par
+film de la pondération conditionnelle et victoires sur six.
+
+| Graine | Face à audio | Face au poids unique | Face au retard |
+|---|---:|---:|---:|
+| 801 | -2.581 % (4/6) | -1.402 % (4/6) | -0.088 % (3/6) |
+| 802 | -0.247 % (3/6) | -0.904 % (3/6) | 0.077 % (2/6) |
+| 803 | -3.825 % (4/6) | -1.948 % (3/6) | 0.141 % (4/6) |
+
+Le film du 25 mars perd respectivement 5,52 %, 5,65 % et 29,35 %
+face à audio, celui du 16 février perd 12,57 % sur la première
+graine. Aucun retrait. L'écart au retard reste inférieur à 0,15 %
+en valeur absolue en moyenne par graine. Les variations récentes
+ne suffisent pas à sélectionner une correction fiable sur ce lot.
+Les plis partagent des données et les graines les mêmes six films.
+Comparaison au poids unique réajusté dans chaque pli, pas aux
+scores externes E8k. Garder la référence audio, aucune confirmation
+sur nouveaux films. 80 coefficients ridge, 2501 visuels, quatre
+poids et deux médianes. Python 3.11.18, PyTorch 2.7.1+cpu, un fil,
+8.657 s CPU Python, hors téléchargement et sous-processus FFmpeg.
+
+### E8o et E8p — le distracteur devient dominant
+
+[Rapport par facteur](../reports/e8op.json) · [297 tests et mesures](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49833953392).
+Test synthétique, mêmes trajectoires entre variantes par graine.
+Le distracteur passe de 0,55 à 1,15 après la première image.
+Le générateur repère ses pixels par leur plage d'intensité avant
+perturbation. Le prédicteur ne reçoit que les trois images.
+MSE standardisées sans pénalité, rang sous ancrage initial.
+
+| Graine | Normal | Perturbé | Ligne initiale | Ligne finale | Rang initial |
+|---|---:|---:|---:|---:|---:|
+| 9901 | 0.03349 | 0.77630 | 0.03181 | 1.01722 | 1.628 |
+| 9902 | 0.03451 | 0.67623 | 0.03449 | 0.94341 | 1.343 |
+| 9903 | 0.05962 | 0.63719 | 0.06022 | 0.94789 | 1.369 |
+
+E8o échoue au rang sur 3/3 graines. La perturbation ne change
+aucune sortie avec ligne initiale fixée, ce qui découle du masque
+et des lignes disjointes. Le contrôle final sélectionne le mauvais
+point. Ce n'est pas un suivi appris. Sur la perturbation sans
+ancrage, le sens de variation de la sortie direction est correct
+dans 100 % des paires malgré une forte erreur globale. Un signe
+correct peut correspondre à un changement trop petit. Le rang
+peut aussi augmenter quand la prédiction se dégrade.
+
+E8p, effet de la pénalité sur le test normal.
+
+| Graine | MSE témoin | MSE pénalisée | Rang témoin | Rang pénalisé | Dispersion pénalisée |
+|---|---:|---:|---:|---:|---:|
+| 9901 | 0.03349 | 0.02792 | 1.583 | 1.695 | 0.0679 |
+| 9902 | 0.03451 | 0.03251 | 1.335 | 1.561 | 0.0881 |
+| 9903 | 0.05962 | 0.05583 | 1.359 | 1.495 | 0.0996 |
+
+La MSE baisse et le rang augmente trois fois mais reste inférieur
+à 2. E8p rejeté sur les trois graines. La dispersion baisse, reste
+au-dessus de 0,01. Toutes les inversions normales ont le bon signe.
+Conserver ce résultat exploratoire sans choisir le coefficient sur
+test. Même environnement et paramètres qu'E8m, 1.442 s CPU au total.
+Initialisation Adam incluse dans le premier témoin. Une exécution
+par expérience, aucune réplication indépendante.
+
+### Reprise E8q
+
+Faire varier la position verticale et autoriser les croisements
+pour casser la règle de ligne. Comparer à une association géométrique
+à vitesse constante et à une association apprise. Préfixer l'erreur
+d'amplitude des interventions en plus du signe, le taux de suivi
+de la bonne identité et le rang. Réserver les configurations ambiguës
+pour mesurer séparément l'incertitude. Côté vidéo, avant de chercher
+un autre poids, mesurer sur les seules dates train si les changements
+visuels locaux apportent une information temporelle face à des
+décalages multiples et au passé audio. Ne pas solliciter de nouveaux
+films sur la base de ces essais. Workflow standard restauré.
