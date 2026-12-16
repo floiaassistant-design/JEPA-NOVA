@@ -2573,3 +2573,55 @@ E6e à tester sur un flux sans frontières fournies avec budget de deux
 E1v-k, E1n et E4o restent ouverts.
 
 179 tests locaux réussis. Les trois séries sont reproduites hors temps.
+
+### E6e — gérer deux mémoires sans frontières fournies
+
+[Protocole](RESEARCH.md), [mesures E6e](../reports/e6e.json).
+Base b0ef3d74b405470f8bb68905be88da75440785d2. Six films déjà vus,
+deux ordres, deux passages sur des extraits disjoints de 96 images.
+Le détecteur E1v-j marque 20 des 22 raccords ajoutés dans les deux
+ordres réunis. Les autres alertes coïncident avec les quatre coupes
+internes de Bikes dans chaque ordre. L'évaluation du retour retient les
+94 triplets internes de chaque bloc. Le score global inclut les raccords.
+
+Variation en % de l'erreur quadratique du code futur face à la mémoire
+unique cumulative. Ratios moyennés sur les films et ordres, puis sur
+cinq graines, écart type entre graines. Négatif si amélioration.
+
+| Méthode | Au retour | 12 premiers triplets du retour | Flux entier |
+|---|---:|---:|---:|
+| Copie | +20,47 | +0,27 | +16,38 |
+| Remise à zéro | −6,05 ± 0,89 | −4,56 | −3,56 |
+| Décroissance | −5,29 ± 0,94 | −2,51 | −2,49 |
+| Deux mémoires par proximité | −1,26 ± 1,41 | −0,19 | −0,11 |
+
+Critère principal manqué malgré quatre films sur six en progrès moyen.
+Les 162,2 changements de mémoire en moyenne par flux de 1 152 images
+motivent un contrôle par erreur passée. Coût CPU moyen hors extraction
+pour la sélection et la régression, 169 ms contre 123 ms pour la
+décroissance. Deux états de 880 octets chacun au maximum, hors compteurs,
+entrée et calculs temporaires. Le banc de test charge les films en mémoire.
+
+### E6f — deux rythmes d'apprentissage
+
+[Mesures E6f](../reports/e6f.json). Même flux, cinq autres graines.
+Face à la remise à zéro, variation au retour de −1,65 ± 0,28 %
+pour la moyenne fixe, −1,76 ± 0,27 % pour la pondération inverse des
+erreurs et −1,94 ± 0,14 % pour le choix du meilleur passé.
+Le dernier régresse sur deux films. Le mélange pondéré gagne sur
+les six en moyenne, de 0,16 à 3,99 %. Sur les douze premiers triplets
+du retour, il gagne 3,63 %, puis sur le flux entier raccords compris
+1,03 % face à la remise à zéro. L'écart au retour est de −7,01 %
+face à l'état cumulatif et de seulement −0,11 % face au mélange fixe.
+L'hypothèse exploratoire est satisfaite mais l'apport spécifique de la
+pondération est faible. Garder la moyenne fixe comme référence.
+
+CPU AMD EPYC 9V74, un fil, 20,46 s pour E6e et 18,39 s pour E6f
+hors décodage et initialisation. Les deux états et les trois modes
+de combinaison prennent ensemble 237 ms par flux hors extraction.
+Les ordres et les graines ne sont pas des films indépendants. Les
+raccords assemblés ne représentent pas tous les changements naturels.
+E6g à tester sur de nouveaux films, paramètres gelés, avec mesure du
+coût et ablation du détecteur. L'audio et E1v-k restent ouverts.
+184 tests locaux réussis.
+Les deux séries sont reproduites hors chronométrage.

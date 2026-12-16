@@ -1493,3 +1493,41 @@ retrouver la bonne origine sur au moins 75 % des prédictions et rester
 sous 2 % d'erreur excédentaire moyenne face au modèle associé au film.
 Comparer au mélange brut des six et à la moyenne des coefficients.
 Les films ont déjà servi, aucune affirmation de transfert indépendant.
+
+### E6e — deux mémoires dans un flux continu
+
+Graines 515–519. Mêmes six vidéos, sources et encodeur E6a, apprentissage
+en ligne sans nom ni frontière fournie. Deux ordres (E6a et son inverse),
+deux tours dans chaque ordre. Images 0–95 au premier, 128–223 au retour.
+Concaténation sans remise à zéro imposée. Détecteur causal E1v-j fixé.
+Copier à l'alerte et ignorer pour l'apprentissage les triplets traversant
+une alerte, dans toutes les variantes. Le premier changement vers un
+nouveau plan reste imprévisible et compte dans le score global.
+
+Comparer copie, une mémoire cumulative, une mémoire réinitialisée à
+l'alerte, une mémoire de demi-vie 32 mises à jour et deux mémoires.
+Pour cette dernière, comparer la matrice de Gram courante aux matrices
+stockées, divisées par leur trace, par distance de Frobenius. Créer
+le second état si la distance dépasse 0,20 après huit mises à jour,
+puis mettre à jour le plus proche. Aucun remplacement. Écarter les
+entrées d'énergie nulle de l'allocation. Prédire avant de mettre à jour.
+
+Critère principal, baisse de 3 % de l'erreur quadratique latente face
+à une mémoire cumulative sur les 94 triplets internes de chaque retour
+et gain sur quatre films sur six. Calculer le ratio par film et ordre,
+puis moyenner à poids égal. Contrôler le coût CPU, les changements
+de mémoire, les détections, le début du retour et l'ensemble du flux.
+Les limites connues des blocs servent uniquement au calcul des scores.
+
+### E6f — deux rythmes et choix par erreur observée
+
+Diagnostic sur les mêmes flux, graines 520–524. La sélection instantanée
+E6e change souvent d'état. Comparer à un état remis à zéro à l'alerte
+et un second à demi-vie 32 conservé. Lors d'une alerte copier et oublier
+le bilan des deux prévisions. Sur les triplets valides, mettre à jour
+les deux états et suivre leurs erreurs quadratiques à demi-vie 8.
+Avant la cible suivante, pondérer les deux prédictions par l'inverse
+de leurs erreurs cumulées (moitié chacune au départ). Comparer au choix
+du meilleur passé et à la moyenne fixe, même budget de deux états.
+Hypothèse sur les retours, gagner 1 % face à la remise à zéro et battre
+la moyenne fixe. Examiner aussi les douze premiers triplets et le coût.
