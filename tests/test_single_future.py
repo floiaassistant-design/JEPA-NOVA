@@ -28,3 +28,14 @@ class SingleFutureTests(unittest.TestCase):
     def test_no_branch_order(self):
         points, y = torch.randn(32, 2, 2), torch.randn(32, 2)
         torch.testing.assert_close(energy(points, y), energy(points.flip(-1), y))
+
+    def test_direction_control(self):
+        from forecast_axis import aligned, match, orthogonal
+        from single_future import spread
+        p = torch.tensor([[[1., 3.], [1., 1.]], [[0., 0.], [1., 1.]]])
+        rotated = orthogonal(p)
+        torch.testing.assert_close(spread(rotated), spread(p))
+        torch.testing.assert_close(rotated.mean(-1), p.mean(-1))
+        self.assertEqual(aligned(p.flip(-1), p).tolist(), [True, False])
+        self.assertFalse(aligned(rotated, p).any())
+        self.assertEqual(match(p.flip(-1), p).sum().item(), 0.)

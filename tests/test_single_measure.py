@@ -1,6 +1,6 @@
 import json
 import unittest
-from single_future import run
+from forecast_axis import run
 
 
 class Measure(unittest.TestCase):

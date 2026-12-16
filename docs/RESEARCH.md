@@ -3100,3 +3100,20 @@ baisse d'au moins 15 % face à la moyenne apprise, reste au plus
 restent confondues. Les deux futurs du simulateur servent à la
 sélection de la cible, au témoin et à la mesure, jamais ensemble
 à l'optimisation du candidat. Sauvegarder ses coefficients.
+
+### E10u — direction des deux hypothèses
+
+Après E10t, geler et recharger les poids JSON sans entraînement.
+Nouveau test +20000 sur 1024 préfixes par graine, mêmes grilles.
+Contrôle par rotation à 90° autour du milieu prédit, qui conserve
+la distance entre prédictions. Séparer les paires distantes d'au
+moins une unité physique et les lignes droites, sans utiliser ces
+étiquettes à l'inférence. Sur toutes les courbes, exiger à 192 une
+baisse du score d'énergie d'au moins 15 % face au contrôle tourné.
+Sur les paires distantes exiger au moins 80 % des axes à moins de
+20° de l'axe réel (modulo 180°, sortie confondue = échec) et une
+erreur moyenne d'appariement bijectif au moins 25 % sous le contrôle.
+Cette erreur diagnostique compare les deux affectations complètes
+après coup, sans sélectionner la destination la plus proche seule.
+Sur les droites, mesurer les écarts prédits supérieurs ou égaux
+à une unité. Les identités de branche ne sont pas imposées.
