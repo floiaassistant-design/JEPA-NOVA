@@ -2814,3 +2814,25 @@ isole la perte. Critère par graine en couleur stable bornée sans
 choc, gagner au moins un point sur le réseau de régression et
 au moins égaler la vitesse constante. Contrôles de couleur et
 choc identiques à E10c. Ne pas modifier le poids couleur.
+
+### E10e — effet de la résolution à champ constant
+
+Hypothèse avant mesure. L'arrondi pénalise les différences secondes.
+Sur chaque graine, de 48 à 192 pixels de côté, exiger une baisse
+d'au moins 40 % de la RMSE d'accélération sur historique correct
+et un renversement du classement d'identité avec couleur bornée
+sur scènes visibles aux trois résolutions (accélération derrière
+vitesse à 48, devant à 192). Secondaire, comparer le réseau 48 gelé
+et le réseau adapté à chaque résolution à la vitesse et à la
+régression linéaire adaptée. Ne pas modifier le nombre de paramètres.
+
+Graines 12301–12303, 4096 trajectoires train E10c par graine,
+1024 croisements sans choc à +10000. Réserver +20000. Même champ
+de 24 unités, grilles 48/96/192, observations continues, couleurs
+stables et bruit couleur appariés. Fond d'intensité nul, deux
+intensités finales égales, marquage seulement au départ. Huit
+chemins E10c avec et sans borne de couleur (témoin sans couleur).
+Rapporter fusions, erreurs du détecteur, identité totale et sur
+intersection visible, erreur euclidienne quadratique moyenne sous
+racine vers la position finale continue bruitée de la cible avec
+historique arrondi correctement associé sur les 1024 scènes.

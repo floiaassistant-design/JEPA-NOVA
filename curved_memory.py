@@ -12,6 +12,10 @@ from pixel_memory import bound
 
 def train(seed):
     xy = quantize(scenes(4096, seed, False)[0])[0]
+    return fit_motion(xy, seed)
+
+
+def fit_motion(xy, seed):
     x = design(xy[:, 0, :3])
     y = xy[:, 0, 3]-xy[:, 0, 2]
     torch.manual_seed(seed)
@@ -59,7 +63,8 @@ def infer(models, frames, rgb):
     net, linear = models
     values, idx = frames.flatten(2).topk(2)
     visible = (values[:, :, 1] > .5).all(1)
-    points = paths(torch.stack((idx//48, idx % 48), -1).float()/2)
+    side = frames.shape[-1]
+    points = paths(torch.stack((idx//side, idx % side), -1).float()/(side/24))
     colors = paths(rgb.gather(2, idx[..., None].expand(-1, -1, -1, 3)))
     cue = 30*(colors-colors.mean(3, keepdim=True)).square().sum((2, 3, 4))
     h = points[..., :3, :]
