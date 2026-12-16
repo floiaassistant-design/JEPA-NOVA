@@ -2654,3 +2654,37 @@ test +10000 (2048). Pour chaque graine, sous bruit constant
 de rejet supplémentaires sans cible face au mouvement. À σ=0,10,
 perdre au plus 3 points de rejet sans cible face à la fusion fixe.
 Stress secondaire si le bruit augmente seulement au dernier instant.
+
+### E9g — dispersion de quatre lectures simultanées
+
+Hypothèse avant mesure. Quatre lectures finales par candidat, à
+budget égal, permettent de pondérer l'apparence sous hausse de bruit.
+Générateur E9e, passé σ=0,10, absence 15 %, remplacement proche.
+Par canal et candidat, erreur σ(√ρ Z + √(1−ρ) ε), Z commun aux quatre
+lectures, ε indépendants. Moyenne seule avec variance de différence
+0,01/3 + 0,01/4 contre moyenne adaptative remplaçant le dernier
+0,01 par la variance intra-candidat groupée sur deux objets et
+trois canaux (18 degrés de liberté, plancher 0,01). Témoin mouvement.
+
+Graines 11001–11003, seuils E9e sur 4096 scènes intactes à σ=0,10
+et ρ=0, test +10000 sur 2048 scènes par condition appariée.
+Pour chaque graine à σ=0,30 et ρ=0, au plus 10 % de faux rejets,
+au moins 15 points de baisse face à la moyenne seule et au moins
+20 points de rejet utile au-dessus du mouvement si cible remplacée.
+À σ=0,10 et ρ=0, perte de rejet utile au plus 3 points face à la
+moyenne seule. Stress secondaire σ=0,30 et ρ=0,75 sans recalibration.
+
+### E9h — deux paires indépendantes à budget constant
+
+Après E9g, conserver quatre lectures et ρ=0,75 au sein de chaque
+paire, avec biais indépendant entre paires. Pour chaque candidat
+et canal, estimer la variance de la moyenne finale par le carré
+de la différence des moyennes des deux paires divisé par quatre.
+Moyenner ces six estimations, plancher 0,01/4. Comparer à E9g
+sur les mêmes lectures. Graines 11101–11103, calibration intacte
+4096 à σ=0,10 avec les deux paires corrélées en interne, test
+2048 à +10000. À σ=0,30, par graine, au plus 15 % de faux rejets,
+au moins 10 points de baisse sur E9g et au moins 20 points de rejet
+utile de plus que mouvement. Stress si les deux paires partagent
+le même biais, sans recalibrer. La séparation des sources est une
+hypothèse du simulateur, aucune indépendance réelle n'est acquise.

@@ -10,7 +10,7 @@ from missing_pairs import choices, costs, quantile, replace, sample
 from partial_pairs import VELOCITY
 
 
-def observations(n, seed, kind='clean', noise=.1, clone=False, missing=.15):
+def observations(n, seed, kind='clean', noise=.1, clone=False, missing=.15, final_reader=None):
     rng = random.Random(seed+3000000)
     positions = random.Random(seed+4000000)
     for scene in sample(n, seed):
@@ -27,6 +27,8 @@ def observations(n, seed, kind='clean', noise=.1, clone=False, missing=.15):
             if not clone:
                 final[0 if kind == 'target' else 1] = bases[2]
         opts = [read(final[y]), read(final[1-y])]
+        if final_reader is not None:
+            opts = [final_reader(final[y]), final_reader(final[1-y])]
         absent = rng.random() < missing
         swap = rng.random() < .5
         yield scene, past, None if absent else opts, swap
@@ -106,3 +108,4 @@ def run(name, experiment, first):
 
 if __name__ == '__main__':
     run('E9e', trial, 10801)
+

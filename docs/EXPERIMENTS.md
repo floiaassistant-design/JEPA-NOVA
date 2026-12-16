@@ -4377,3 +4377,49 @@ l'identité mémorisée. À budget égal, ablation moyenne seule et
 contrôle de bruit corrélé entre observations. Séparer rejet utile
 et perte sur scènes intactes. Conserver la localisation temporelle
 audio sur train comme piste réelle.
+
+### E9g–h — lectures multiples et bruit soudain
+
+Python 3.12.16 standard, un fil. Depuis la racine lancer
+`python repeated_pairs.py > reports/e9g.json` puis
+`python grouped_pairs.py > reports/e9h.json`. CPU processus
+6,65 et 7,69 s. Reproduction exacte hors temps, E9e inclus.
+[Rapport E9g](../reports/e9g.json) et [rapport E9h](../reports/e9h.json)
+avec effectifs, seuils et erreurs standards appariées conditionnelles
+à la calibration. Aucun poids entraîné, deux seuils par méthode
+(selon disponibilité). Trois graines par expérience. Moyennes des
+taux en %, hors fusions initiales, y compris les 15 % d'absence
+en espérance. Une seule mesure par canal dans le passé à chaque
+instant, quatre au dernier instant. Les lectures sont simulées.
+
+| Condition et méthode | Faux rejet intact | Rejet si cible remplacée |
+|---|---:|---:|
+| E9g mouvement | 4,99 | 7,76 |
+| E9g bruit initial, adaptatif | 5,08 | 83,96 |
+| E9g hausse indépendante, moyenne seule | 51,51 | 83,95 |
+| E9g hausse indépendante, adaptatif | 7,61 | 69,64 |
+| E9g hausse corrélée, adaptatif | 69,54 | 83,06 |
+| E9h bruit initial, deux groupes | 4,94 | 81,49 |
+| E9h hausse, dispersion sur quatre | 19,76 | 69,18 |
+| E9h hausse, deux groupes | 9,79 | 56,15 |
+| E9h biais partagé entre groupes, deux groupes | 67,75 | 81,99 |
+
+E9g passe 3/3. Baisses des faux rejets de 43,38, 44,25 et 44,06
+points au prix d'une baisse du rejet utile. Un biais commun disparaît
+du calcul de dispersion autour de la moyenne mais reste dans la
+moyenne. La méthode sous-estime alors l'erreur.
+
+E9h passe 1/3. Sur les mêmes lectures, baisses de 10,82, 9,47
+et 9,61 points pour un seuil de 10. Perte moyenne de 13,03 points
+de rejet utile. Aucun choix de méthode sur les tests. Les conditions
+de calibration et graines diffèrent entre E9g et E9h. Aucune
+validation sur pixels réels ou architecture jointe.
+
+### Reprise E9i
+
+Tester la valeur d'une nouvelle observation temporelle après une
+décision incertaine. Comparer à coût égal quatre lectures immédiates
+à deux maintenant et deux une étape plus tard. Mesurer délai,
+faux rejets et remplacements manqués selon la persistance du biais,
+avec un témoin sans future information. Ne pas fournir l'association
+future. Conserver la localisation temporelle audio sur train.
