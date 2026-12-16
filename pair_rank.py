@@ -14,14 +14,17 @@ def dot(a, b):
     return sum(x*y for x, y in zip(a, b))
 
 
-def scenes(n, seed, shock=False, offset=0):
+def scenes(n, seed, shock=False, offset=0, shifts=None):
     rng = random.Random(seed)
     for _ in range(n):
         center = [rng.uniform(-3, 3) for _ in range(2)]
+        dx, dy = next(shifts) if shifts is not None else (0., 0.)
         tracks = []
         for _ in range(2):
             axes = []
-            for c in center:
+            for axis, c in enumerate(center):
+                if tracks:
+                    c += (dx, dy)[axis]
                 v, a = rng.uniform(-2, 2), rng.uniform(-.4, .4)
                 impulse = rng.uniform(-1, 1)
                 axes.append([c+v*t+.5*a*t*t+rng.gauss(0, .03)
