@@ -4642,3 +4642,69 @@ vitesse) sur grilles appariées, avec et sans correction neuronale
 et un témoin analytique adapté. Réserver une intensité de traînée
 inédite et mesurer le coût d'inférence séparément de la génération
 des images. Conserver la localisation audio sur train.
+
+### E10h–j — freinage non linéaire et coût du prédicteur
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Depuis la racine
+`python drag_memory.py > reports/e10hi.json` puis
+`python drag_transfer.py > reports/e10j.json`. Une exécution par
+protocole. [E10h–i](../reports/e10hi.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49902241496))
+9,25 s CPU, [E10j](../reports/e10j.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49902559314))
+6,86 s CPU, entraînement et rendu inclus. Les triplets de scores
+donnent RMSE de position sur historique correctement associé,
+identité totale sans couleur puis avec couleur bornée. Fusions
+à zéro pour l'identité. Les erreurs standards appariées concernent
+les différences de MSE, conditionnellement aux modèles. Chaque
+moyenne utilise trois graines de 1024 scènes appariées par intensité.
+Les graines d'entraînement sont réutilisées entre protocoles.
+
+#### E10h–i — intensité réservée 0,14
+
+| Méthode | RMSE 48 | RMSE 192 | Identité couleur 192 (%) | µs / 1024 prédictions à 192 |
+|---|---:|---:|---:|---:|
+| Vitesse constante | 1,1029 | 0,8350 | 99,48 | 7,4 |
+| Linéaire, 8 coefficients | 0,5462 | 0,3346 | 99,48 | 10,7 |
+| Réseau direct | 0,4567 | 0,2672 | 99,45 | 76,4 |
+| Réseau corrigé | 0,5428 | 0,3355 | 99,48 | 87,7 |
+| Deux poids communs aux axes | 0,5459 | 0,3345 | 99,48 | 13,4 |
+| Quatre poids avec norme | 0,5144 | 0,2631 | 99,45 | 44,8 |
+| Formule avec vrai k | 0,5779 | 0,1898 | 99,45 | 39,6 |
+
+Temps indicatifs, médiane des trois médianes de lots préparés.
+Les appels comprennent les calculs des normes mais excluent
+génération, détection et association. Le modèle radial est plus
+lent que le linéaire malgré ses quatre poids. Le témoin informé
+connaît la traînée, mais extrapole une vitesse mesurée bruitée.
+
+E10h échoue 3/3. Le bénéfice de la correction E10f sur le réseau
+direct ne se retrouve pas au freinage intermédiaire. E10i passe
+3/3. RMSE radiales 0,2601, 0,2654 et 0,2638 contre 0,3307,
+0,3357 et 0,3372 sans termes de norme. La RMSE moyenne baisse
+de 21,6 % face au réseau corrigé. Les identités avec couleur
+sont proches du plafond, sans gain démontré. Les directions
+rectilignes rendent ce test d'association particulièrement facile.
+
+#### E10j — nouvelles scènes et autres intensités, 192 pixels
+
+| k | Linéaire | Réseau direct | Réseau corrigé | Quatre poids | Formule k fixé à 0,14 | Vrai k |
+|---|---:|---:|---:|---:|---:|---:|
+| 0,09 | 0,3084 | 0,2384 | 0,3086 | 0,2574 | 0,3160 | 0,1984 |
+| 0,19 | 0,3394 | 0,4148 | 0,3393 | 0,2759 | 0,2507 | 0,1802 |
+| 0,34 | 0,3165 | 0,6961 | 0,3139 | 0,3065 | 0,4458 | 0,1626 |
+
+RMSE moyenne. E10j passe 3/3. Baisse face au meilleur des deux
+témoins prescrits (linéaire et réseau corrigé) de 14,5 à 16,9 %
+à 0,09 et de 17,4 à 19,4 % à 0,19. À 0,34, hors intervalle,
+le gain moyen s'amenuise et s'inverse sur 12502. Le réseau direct
+gagne à 0,09 parmi les modèles appris. Aucun vainqueur universel.
+Les points synthétiques suivent une loi commune, ce qui ne valide
+ni le transfert vidéo ni une représentation multimodale apprise.
+
+### Reprise E10k
+
+Distinguer erreur sur la loi et bruit de mesure. Tester l'estimation
+du freinage à partir de deux déplacements passés, avec stabilisation
+à basse vitesse et référence à k connu. Comparer à quatre poids
+et au réseau direct sur intensités continues, grilles appariées
+et objets ayant des k différents. Garder un lot de trajectoires
+changeant de direction en réserve et la piste audio sur films train.

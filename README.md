@@ -669,3 +669,12 @@ pas à combler cet écart. Résultats et limites dans le [journal](docs/EXPERIME
 Sur les points synthétiques à 192 pixels de côté, apprendre une
 correction de vitesse améliore le réseau direct. La régression
 linéaire atteint le même taux moyen sur E10g. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E10h à E10j — freinage non linéaire
+
+- `python drag_memory.py` reproduit [E10h–i](reports/e10hi.json).
+- `python drag_transfer.py` reproduit [E10j](reports/e10j.json).
+
+Sur freinage synthétique, quatre coefficients avec normes des
+déplacements améliorent l'interpolation face au réseau corrigé.
+Le gain diminue en extrapolation. Coûts et limites dans le [journal](docs/EXPERIMENTS.md).
