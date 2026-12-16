@@ -3431,3 +3431,11 @@ le rang, les erreurs par facteur et l'efficacité réelle.
 Reprendre E8c réel lorsque la source est accessible, en
 gardant les dates et critères réservés. Aucun ajustement
 des réglages E8d sur ces résultats.
+
+
+## E8e — protocole de double parité temporelle
+
+Reprise PR 49. Cible à cinq facteurs pairs/impairs,
+positions centrales et vitesse réservées, réseau à deux voies
+et témoin MLP presque identique en nombre de paramètres.
+Protocole avant mesure. Aucun résultat à ce stade.

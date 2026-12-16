@@ -25,3 +25,10 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
+
+      - name: E8e dual parity controlled experiment
+        if: github.event_name == 'push' && github.ref == 'refs/heads/research/e8e-dual-parity'
+        timeout-minutes: 2
+        run: |
+          python dual_parity.py > results-e8e.json
+          python -c 'import json; q=json.load(open("results-e8e.json")); print("E8E_REPORT_BEGIN"); print(json.dumps(q,separators=(",",":"))); print("E8E_REPORT_END")'
