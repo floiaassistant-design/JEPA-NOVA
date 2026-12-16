@@ -4328,3 +4328,52 @@ permutée avec taux de faux rejet calibrés sur scènes propres distinctes.
 Réserver des niveaux de bruit et des objets d'apparence identique
 au stress. Ne pas sélectionner sur les tests E9c–d. Garder la piste
 de localisation temporelle audio sur train pour les films.
+
+### E9e–f — mémoire d'apparence et fiabilité
+
+Python 3.12.16 standard, un fil. Depuis la racine exécuter
+`python appearance_pairs.py > reports/e9e.json` puis
+`python reliable_pairs.py > reports/e9f.json`. CPU processus
+6,88 et 8,44 s. [E9e](../reports/e9e.json) et [E9f](../reports/e9f.json)
+contiennent seuils, effectifs et écarts de rejet avec erreurs standards
+appariées conditionnelles à la calibration. Aucun poids entraîné,
+deux seuils par méthode (avec et sans indice). Moyennes de trois
+graines, hors fusions initiales. Conditions appariées dans chaque
+essai, graines distinctes entre essais.
+
+| E9e, en % | Mouvement | Apparence | Fusion | Fusion permutée |
+|---|---:|---:|---:|---:|
+| Rejet de la cible remplacée | 7,11 | 75,93 | 78,08 | 7,39 |
+| Faux rejet intact | 4,05 | 4,00 | 4,35 | 0,44 |
+| Bonne identité si concurrent remplacé | 87,76 | 85,40 | 93,10 | 67,14 |
+| Rejet si remplaçant identique | 7,11 | 4,00 | 5,63 | 0,92 |
+| Rejet sans indice disponible | 6,47 | 0,00 | 6,47 | 6,47 |
+
+E9e passe 3/3 (+71,57, +70,02, +71,29 points de rejet sur mouvement).
+L'essentiel vient de l'indice fourni. Sans indice, l'apparence seule
+partage les choix et la fusion reproduit le mouvement avec le même
+plafond. La permutation élargit aussi le seuil de calibration, donc
+les faux rejets ne sont pas exactement égalisés. Avec bruit triplé,
+la fusion rejette 80,45 % des remplacements mais aussi 68,31 % des
+scènes intactes. Aucun encodage de pixels ni apprentissage JEPA ici.
+
+| E9f, rejet en % | Fixe intact | Adaptatif intact | Fixe remplacé | Adaptatif remplacé |
+|---|---:|---:|---:|---:|
+| Bruit initial | 4,98 | 5,20 | 77,67 | 76,92 |
+| Bruit fort constant | 69,44 | 10,68 | 79,89 | 34,70 |
+| Hausse au dernier instant | 64,51 | 62,68 | 79,40 | 78,94 |
+
+E9f passe 1/3. Faux rejets sous bruit fort constant de 10,49,
+11,96 et 9,60 %. Le passé estime mal une rupture au dernier instant.
+Une correction fondée sur le désaccord de la cible seule risquerait
+de masquer une vraie disparition. Les canaux indépendants facilitent
+artificiellement la séparation et ne garantissent rien sur films.
+
+### Reprise E9g
+
+Tester si plusieurs observations indépendantes de la même apparence
+au dernier instant permettent d'estimer le bruit sans comparer à
+l'identité mémorisée. À budget égal, ablation moyenne seule et
+contrôle de bruit corrélé entre observations. Séparer rejet utile
+et perte sur scènes intactes. Conserver la localisation temporelle
+audio sur train comme piste réelle.
