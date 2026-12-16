@@ -738,3 +738,9 @@ en régime variable mais pénalise le scénario rare. Voir le [journal](docs/EXP
 La calibration dépasse parfois le budget de risque et la borne
 ponctuelle réduit le gain moyen. Les deux restent expérimentales.
 Voir le [journal](docs/EXPERIMENTS.md).
+
+### E11c — fréquence connue
+
+`python oracle_mass.py` reproduit le [diagnostic](reports/e11c.json).
+La marge moyenne de 9 % fonctionne sur ces flux avec fréquence fournie.
+Le test causal reste à faire. Voir le [journal](docs/EXPERIMENTS.md).
