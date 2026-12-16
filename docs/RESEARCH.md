@@ -2864,3 +2864,34 @@ point sur le direct et perte au plus un point sur le linéaire.
 Critère conjoint par graine. Les gains sont aussi rapportés sans
 couleur. Ce test ne change pas la résolution, il ne mesure pas
 l'anticipation d'un choc indépendant du passé.
+
+### E10h–i — freinage dépendant de la vitesse
+
+Protocole avant mesure. Déplacement discret d, puis d/(1+k‖d‖)
+au pas suivant. Deux objets de vitesses initiales indépendantes
+uniformes par axe dans [−2,5, 2,5], observations aux instants
+0, 1, 2 et 4, intersection au temps 3 pour le test, centres
+uniformes dans [−3,3]², bruit de position σ=0,03. Train hors
+croisement, 4096 scènes, k équiprobable 0,04 ou 0,24, aucun
+exemple à 0,14. Graines 12501–12503. 1024 scènes par graine à
++10000 appariées entre k, grilles 48 et 192, couleur E10e et
+même pénalité de chemin. Réserver +20000. Les directions restent
+rectilignes, la vitesse décroît non linéairement.
+
+E10h. Comparer réseau direct et correction neuronale E10f (114
+paramètres), régression linéaire (8), vitesse constante et formule
+analytique itérée depuis le dernier déplacement mesuré. Seule
+cette dernière reçoit le vrai k, à titre de référence informée.
+Par graine à k=0,14 et 192, succès si la correction réduit la RMSE
+de position avec historique correct d'au moins 10 % face au
+linéaire et au direct, sans perdre plus d'un point d'identité
+totale face au linéaire avec couleur bornée.
+
+E10i. Sur les mêmes scènes, ajuster par moindres carrés quatre
+poids scalaires communs aux deux axes sur d₁, d₂, ‖d₁‖d₁, ‖d₂‖d₂.
+Ablation à deux poids sans termes de norme. Succès à 192 et 0,14
+si RMSE au moins 5 % sous l'ablation, au plus 105 % du réseau
+corrigé et identité bornée à un point au plus sous ce réseau.
+Cas 48 et intensités vues secondaires. Mesurer le CPU de prédiction
+sur 1024 historiques préparés, hors rendu et association, un fil,
+cinq échauffements puis médiane de sept séries de 50 appels.

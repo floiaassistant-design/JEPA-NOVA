@@ -70,14 +70,19 @@ def paths(items):
         for i in range(8)], 1)
 
 
-def infer(models, frames, rgb):
-    net, linear = models
+def path_inputs(frames, rgb):
     values, idx = frames.flatten(2).topk(2)
     visible = (values[:, :, 1] > .5).all(1)
     side = frames.shape[-1]
     points = paths(torch.stack((idx//side, idx % side), -1).float()/(side/24))
     colors = paths(rgb.gather(2, idx[..., None].expand(-1, -1, -1, 3)))
     cue = 30*(colors-colors.mean(3, keepdim=True)).square().sum((2, 3, 4))
+    return idx, visible, points, cue
+
+
+def infer(models, frames, rgb):
+    net, linear = models
+    idx, visible, points, cue = path_inputs(frames, rgb)
     h = points[..., :3, :]
     pred = predict(h, linear)
     del pred['still']
