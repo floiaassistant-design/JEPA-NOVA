@@ -2308,3 +2308,48 @@ E8m, E8o et E8p échouent au seuil de rang malgré les gains de
 précision. E8n échoue sur les films d'apprentissage et ne justifie
 pas de nouveaux films. Voir EXPERIMENTS.md pour les limites et
 la proposition E8q. Aucun changement de référence audiovisuelle.
+
+### E8q — association après croisement 2D
+
+Avant mesure. Test synthétique sur coordonnées, sans pixels.
+La cible est suivie à t0 et t1, t2 masqué, deux détections sans
+identité à t3 dans un ordre aléatoire. Mouvement rectiligne 2D,
+vitesses des deux points tirées indépendamment dans [-2,2]²,
+bruit d'observation gaussien 0,03 par axe. Entraînement sur
+4096 trajectoires, centres à t2 indépendants dans [-5,5]².
+Test sur 1024 croisements exacts à t2 (centre commun +10000).
+Aucun réglage sur test. Graines 10001–10003. Réseau 2→16 tanh→2
+prédit le déplacement t1→t3 depuis la différence t1−t0. MSE
+sur déplacement observé, Adam 350 pas, lr 0,003, lots de 128.
+Comparer à persistance et vitesse constante, choisir le candidat
+le plus proche de la prédiction. Mesurer exactitude, RMSE
+euclidienne avant association, rang du latent. Intervention
+appariée, changer le préfixe suivi pour celui de l'autre objet
+sans modifier les détections. Mesurer RMSE du changement prédit
+divisée par RMS du changement réel sans bruit, et taux de double
+identification correcte. Succès par graine si exactitude >=95 %,
+écart à vitesse constante <=2 points en défaveur du réseau, double
+succès >=90 %, erreur relative <=0,15 et rang >=2.
+
+Ambiguïté séparée, dupliquer les entrées de croisement avec
+identités finales opposées (échange ou traversée). Probabilités
+softmax des distances carrées négatives divisées par 0,25,
+température fixe sans calibration. Rapporter confiance, Brier
+binaire et exactitude. Aucun gain possible au-delà de 50 % sur
+ces paires. Expérience de diagnostic, pas de suivi vidéo appris.
+
+### E8r — mouvement local et prévision sonore
+
+Avant mesure. Utiliser uniquement les six vidéos train E8c,
+empreintes obligatoires, cinq plis par date, prévision spectrale
+à +100 ms et ridge audio E8a. Sur grille grise 6×8, extraire
+pour les deux variations absolues successives à 100 ms le maximum,
+la moyenne des quatre plus fortes variations et leur part de la
+somme, soit six entrées. Ridge sur le résidu audio, mêmes poids
+pour les interventions visuelles retardées de 250, 500 et 1000 ms,
+sans bouclage, mêmes fenêtres. Témoin additionnel à deux moyennes
+spatiales globales. Normalisations et ajustements par pli uniquement
+sur entraînement. Déterministe, un fil CPU. Succès si gain relatif
+moyen par film >=2 % et au moins 4 victoires sur 6 face à l'audio
+et à chacun des trois retards, et gain moyen strict sur le témoin
+global. Pas de nouveau film. Exécuter E8r en premier.
