@@ -5,7 +5,21 @@ import json
 from pathlib import Path
 
 from forecast_samples import choose
-from transfer_samples import PAGE, download
+from transfer_samples import PAGE, LIMIT, download
+
+
+def fetch_media(root, names):
+    """Keep the original aggregate budget; permit uneven file sizes."""
+    remaining = LIMIT * len(names)
+    for k in names:
+        print("download", k, flush=True)
+        if remaining <= 0:
+            raise ValueError("media budget exhausted")
+        data = download(
+            "https://andrewowens.com/vis/vis-data/"+Path(k).stem+"_denoised_thumb.mp4",
+            limit=min(3 * LIMIT, remaining))
+        (root/k).write_bytes(data)
+        remaining -= len(data)
 
 
 def main():
@@ -25,10 +39,7 @@ def main():
                   previously_seen_days=sorted({k[:10] for k in historical}),
                   test_days=sorted({k[:10] for k in selected}))
     (root/"manifest.json").write_text(json.dumps(manifest,indent=2))
-    for k in list(train)+selected:
-        print("download",k,flush=True)
-        (root/k).write_bytes(download(
-            "https://andrewowens.com/vis/vis-data/"+Path(k).stem+"_denoised_thumb.mp4"))
+    fetch_media(root, list(train)+selected)
 
 
 if __name__=="__main__":
