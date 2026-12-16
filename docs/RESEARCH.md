@@ -2950,3 +2950,20 @@ sur les mêmes mesures. Témoins projetés à k fixe et à k vrai
 poids et sous extrapolation stabilisée non projetée, sans perte
 de plus d'un point d'identité avec couleur face aux quatre poids.
 Rapporter aussi le coût E10h et les résultats à 48.
+
+### E10m — coupler les deux normes à faible coût
+
+Après E10l, ajouter au modèle à quatre coefficients les termes
+‖d₁‖d₂ et ‖d₂‖d₁. Ils permettent à la vitesse mesurée sur un pas
+de pondérer l'autre déplacement. Apprentissage direct du déplacement
+futur par moindres carrés, mêmes données et cibles que le modèle
+à quatre poids. Regrouper les facteurs en deux scalaires avant
+multiplication en inférence. Graines 12701–12703, train 4096,
+test 1024 à +20000 par graine, mêmes lois individuelles E10k.
+Exiger par graine à 192 une baisse de RMSE d'au moins 5 % face
+aux quatre poids, une RMSE au plus 105 % de la projection E10l,
+un temps médian par lot inférieur à la moitié de celui de la
+projection et au plus un point de perte d'identité avec couleur
+face aux quatre poids. Contrôle secondaire à 48 et mesure du
+coût des quatre poids avec le même regroupement. Aucune sélection
+de degré sur le test. Réserver les virages pour la suite.

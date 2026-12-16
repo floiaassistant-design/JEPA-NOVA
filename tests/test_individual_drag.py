@@ -26,3 +26,11 @@ class IndividualTests(unittest.TestCase):
         self.assertEqual(list(xy.shape), [128, 2, 4, 2])
         self.assertFalse(torch.equal(k[:, 0], k[:, 1]))
         self.assertTrue(((k >= .04) & (k <= .24)).all())
+
+    def test_compact_predictions(self):
+        from cross_speed import compact, compact_four, expanded
+        from drag_memory import basis
+        x = torch.randn(4, 8, 2, 4)
+        w = torch.tensor([.1, -.5, .2, .4, -.1, .3])
+        torch.testing.assert_close(compact(w)(x), expanded(x)@w)
+        torch.testing.assert_close(compact_four(w[:4].tolist())(x), basis(x, True)@w[:4])

@@ -1,6 +1,6 @@
 import json
 import unittest
-from individual_drag import run
+from cross_speed import run
 
 
 class Measure(unittest.TestCase):
