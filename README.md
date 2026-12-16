@@ -592,3 +592,9 @@ Le modèle respecte la parité temporelle mais échoue aux critères
 de transfert sur positions centrales réservées, et à vitesse
 inconnue. La relation antisymétrique E8d reste la référence
 directionnelle. Résultat synthétique, voir journal et limites.
+
+### Corrélation circulaire E8f
+
+`python spatial_correlation.py` reproduit le [bilan CPU](reports/e8f.json).
+La translation est bien neutralisée mais le critère prédictif échoue
+sur les trois graines. Voir les limites dans docs/EXPERIMENTS.md.

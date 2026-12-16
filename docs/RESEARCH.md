@@ -2104,3 +2104,7 @@ facteur, paramètres, CPU et invariance par translation circulaire.
 Pas de validation réelle ni de JEPA jointe. Le support de
 corrélation contient les décalages possibles: biais inductif
 explicite, pas découverte autonome de la géométrie.
+
+Bilan E8f dans EXPERIMENTS.md. Critère rejeté trois fois. Ne pas adopter
+la corrélation brute. Conserver dual et la géométrie comme références.
+Le sous-lot d'intensité 1,1 est isolé dans le test +30000.

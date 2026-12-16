@@ -3537,3 +3537,41 @@ reprendre; aucune architecture JEPA jointe n'est validée.
 ## E8f — protocole et implémentation initiale
 
 Corrélation spatiale partagée, ablation et témoin géométrique. Critères dans RESEARCH.md. Mesures non exécutées à ce stade. Prochaine action: tests et exécution CPU, puis archivage des résultats avant fusion.
+
+### E8f — bilan CPU, critère rejeté sur 3/3 graines
+
+[Rapport par graine et facteur](../reports/e8f.json) · [CI, 273 tests](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49810889961) · code ef8fcc72e6814740df7a77f7095e9f596080869d.
+Commande `python spatial_correlation.py`. Python 3.11.18, torch 2.7.1+cpu,
+un fil, 5,256 s CPU cumulées (initialisation Adam incluse). Une exécution.
+Avant mesure, suppression du calcul inutile dans no_corr et ajout du
+sous-ensemble 1,1 du mélange initial 0,55/1,1 (+30000). Les deux
+évaluations sont dépendantes. MSE standardisées, moyennes simples.
+
+| Modèle | Connues | Vitesse 2 | Mélange | 1,1 seule |
+|---|---:|---:|---:|---:|
+| audio | 0.93010 | 0.62421 | 1.06883 | 1.27936 |
+| geometry | 0.21295 | 0.19774 | 0.23153 | 0.23295 |
+| mlp | 0.83989 | 0.52813 | 0.91255 | 1.00584 |
+| dual | 0.35540 | 0.64444 | 0.39280 | 0.40074 |
+| odd | 0.62751 | 0.67654 | 0.77054 | 0.98648 |
+| static_1 | 0.84436 | 0.53294 | 0.92616 | 1.01842 |
+| corr | 0.82945 | 0.61660 | 0.94910 | 1.12560 |
+| no_corr | 0.93646 | 0.62775 | 1.07187 | 1.28623 |
+
+| Graine | corr | dual | rang corr | dimensions actives |
+|---|---:|---:|---:|---:|
+| 9301 | 0.83699 | 0.31883 | 3.271 | 0 |
+| 9302 | 0.80465 | 0.23644 | 1.681 | 0 |
+| 9303 | 0.84671 | 0.51092 | 2.052 | 3 |
+
+Translation horizontale d'une case, erreur corr maximale < 6,1e-14
+sur vitesses connues. Invariance insuffisante. 685 paramètres corr
+contre 1523 dual, plus 80 pour le ridge audio commun. Le témoin
+géométrique dispose explicitement de la règle de déplacement.
+Chaque moitié de parité réutilise la même banque par construction.
+4608 lignes train mais seulement 12 groupes audio indépendants
+pour 15 entrées, six au test par lot. Les scores entre graines sont
+donc sensibles au ridge. Le test connu conserve toutes les trajectoires,
+seules les nuisances changent. La vitesse 2 active des décalages jamais
+associés au signal en apprentissage. Aucune généralisation réelle établie.
+Hypothèse suivante, tester l'amplitude et le centrage des corrélations.
