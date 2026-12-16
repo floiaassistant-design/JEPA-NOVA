@@ -514,3 +514,13 @@ identifiants du rapport selon la même URL de médias E7e. Exécuter
 `python frozen_transfer.py "$d" e7k_times.json > results-e7k.json`.
 Aucune recalibration. Le gain d'E7j ne se confirme pas sur les six
 nouveaux films; la fusion audiovisuelle est inférieure au son seul.
+
+
+### Mouvement local et synchronie (E7l)
+
+[Rapport E7l](reports/e7l.json). Avec les douze films du rapport E7k,
+exécuter `python local_motion.py "$d" > results-e7l.json`.
+Le traitement compare blocs bruts et compensés, et retarde le
+visuel de 1 s à poids constants. Diagnostic sur les mêmes films
+E7k: la fusion ne surpasse pas le profil sonore; aucun déplacement
+global non nul choisi. Voir le journal et le protocole.
