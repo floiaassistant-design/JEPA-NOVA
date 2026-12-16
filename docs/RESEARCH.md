@@ -2080,3 +2080,31 @@ réduit MSE de 30 % face au meilleur statique, de 20 % face
 erreur de parité <1e-10. Rapporter séparément vitesse 3,
 sans critère post hoc ni adaptation. Pas de vidéo réelle,
 pas de prétention à une JEPA conjointe ni à une physique apprise.
+
+
+### E8f — corrélation spatiale et transfert de vitesse
+
+Hypothèse: une corrélation circulaire partagée réduit la dépendance
+à la position absolue. Grille 6x8, toutes les positions centrales,
+directions ±1, vitesses 1 et 3 à l'entraînement, 2 en interpolation,
+4 exclue (ambiguïté circulaire), extrapolation d'intensité 1,1.
+Nuisances indépendantes, graines 9301–9303, test +10000 et +20000.
+Cibles E8e, ridge audio commun, normalisation cible entraînement.
+Comparer MLP, dual E8e, relation E8d, image centrale répétée,
+corrélation circulaire apprise avec encodeur ponctuel partagé,
+ablation sans corrélation (moyenne spatiale), et témoin géométrique
+argmax avec déplacement circulaire signé. Ce dernier est un
+algorithme explicite, non une représentation apprise.
+Critère primaire sur vitesse connue et nuisances nouvelles:
+MSE corrélation au moins 20 % sous dual et meilleur statique
+sur chaque graine, rang effectif >=2. Interpolation et intensité
+hors distribution rapportées séparément sans réglage.
+350 pas Adam, lot 128, lr .003, un fil CPU. Rapporter MSE par
+facteur, paramètres, CPU et invariance par translation circulaire.
+Pas de validation réelle ni de JEPA jointe. Le support de
+corrélation contient les décalages possibles: biais inductif
+explicite, pas découverte autonome de la géométrie.
+
+Bilan E8f dans EXPERIMENTS.md. Critère rejeté trois fois. Ne pas adopter
+la corrélation brute. Conserver dual et la géométrie comme références.
+Le sous-lot d'intensité 1,1 est isolé dans le test +30000.
