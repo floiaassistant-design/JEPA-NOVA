@@ -25,3 +25,10 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
+
+      - name: E8d strict temporal order diagnostic
+        if: github.event_name == 'push' && github.ref == 'refs/heads/research/e8d-temporal-order'
+        timeout-minutes: 2
+        run: |
+          python temporal_order.py > results-e8d.json
+          python -c 'import json; q=json.load(open("results-e8d.json")); print("E8D_REPORT_BEGIN"); print(json.dumps(q,separators=(",",":"))); print("E8D_REPORT_END")'

@@ -3337,3 +3337,11 @@ avant toute mesure. Conserver E8c comme contrôle positif
 limité. Reprendre le test réel à dates réservées lorsque la
 source répond, sans changer l'échantillonnage selon les scores.
 Aucun encodeur joint JEPA validé ni bénéfice visuel réel établi.
+
+
+## E8d — protocole de contrôle temporel strict
+
+Reprise PR 48. Paires temporelles inversées et marges statiques
+exactement équilibrées; témoins image unique et moyenne; comparaison
+MLP historique et relation antisymétrique apprise. Protocole avant
+mesure dans RESEARCH.md. Aucun résultat à ce stade.
