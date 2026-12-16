@@ -1,0 +1,165 @@
+{
+  "synthetic": {
+    "seeds": {
+      "801": {
+        "test": {
+          "synthetic": {
+            "mse": {
+              "mean": 0.9984320402145386,
+              "audio_ridge": 0.7889611124992371,
+              "audio_neural": 0.8040400743484497,
+              "vision_linear": 0.020602723583579063,
+              "vision_neural": 0.009371967054903507,
+              "vision_delayed": 1.5958400964736938
+            },
+            "count": 1024,
+            "latent_dispersion": 0.5687426924705505,
+            "latent_active": 8,
+            "target_dispersion": 0.9972306489944458,
+            "prediction_dispersion": 0.9416056871414185
+          }
+        },
+        "means": {
+          "mean": 0.9984320402145386,
+          "audio_ridge": 0.7889611124992371,
+          "audio_neural": 0.8040400743484497,
+          "vision_linear": 0.020602723583579063,
+          "vision_neural": 0.009371967054903507,
+          "vision_delayed": 1.5958400964736938
+        },
+        "gains": {
+          "audio_ridge": {
+            "mean": 0.9881211292845405,
+            "wins": 1
+          },
+          "audio_neural": {
+            "mean": 0.988343905541651,
+            "wins": 1
+          },
+          "vision_linear": {
+            "mean": 0.5451102852065044,
+            "wins": 1
+          },
+          "vision_delayed": {
+            "mean": 0.9941272517994675,
+            "wins": 1
+          }
+        },
+        "cpu": 0.775173723
+      },
+      "802": {
+        "test": {
+          "synthetic": {
+            "mse": {
+              "mean": 0.9984320402145386,
+              "audio_ridge": 0.7889611124992371,
+              "audio_neural": 0.7973476052284241,
+              "vision_linear": 0.020602723583579063,
+              "vision_neural": 0.010282711125910282,
+              "vision_delayed": 1.5979269742965698
+            },
+            "count": 1024,
+            "latent_dispersion": 0.5372388362884521,
+            "latent_active": 8,
+            "target_dispersion": 0.9972306489944458,
+            "prediction_dispersion": 0.9435180425643921
+          }
+        },
+        "means": {
+          "mean": 0.9984320402145386,
+          "audio_ridge": 0.7889611124992371,
+          "audio_neural": 0.7973476052284241,
+          "vision_linear": 0.020602723583579063,
+          "vision_neural": 0.010282711125910282,
+          "vision_delayed": 1.5979269742965698
+        },
+        "gains": {
+          "audio_ridge": {
+            "mean": 0.986966770651931,
+            "wins": 1
+          },
+          "audio_neural": {
+            "mean": 0.9871038540048483,
+            "wins": 1
+          },
+          "vision_linear": {
+            "mean": 0.5009052524441048,
+            "wins": 1
+          },
+          "vision_delayed": {
+            "mean": 0.9935649680546654,
+            "wins": 1
+          }
+        },
+        "cpu": 0.20866094400000001
+      },
+      "803": {
+        "test": {
+          "synthetic": {
+            "mse": {
+              "mean": 0.9984320402145386,
+              "audio_ridge": 0.7889611124992371,
+              "audio_neural": 0.7910739779472351,
+              "vision_linear": 0.020602723583579063,
+              "vision_neural": 0.010010465048253536,
+              "vision_delayed": 1.6000763177871704
+            },
+            "count": 1024,
+            "latent_dispersion": 0.649907648563385,
+            "latent_active": 8,
+            "target_dispersion": 0.9972306489944458,
+            "prediction_dispersion": 0.9456168413162231
+          }
+        },
+        "means": {
+          "mean": 0.9984320402145386,
+          "audio_ridge": 0.7889611124992371,
+          "audio_neural": 0.7910739779472351,
+          "vision_linear": 0.020602723583579063,
+          "vision_neural": 0.010010465048253536,
+          "vision_delayed": 1.6000763177871704
+        },
+        "gains": {
+          "audio_ridge": {
+            "mean": 0.9873118397223117,
+            "wins": 1
+          },
+          "audio_neural": {
+            "mean": 0.9873457283044125,
+            "wins": 1
+          },
+          "vision_linear": {
+            "mean": 0.5141193343858599,
+            "wins": 1
+          },
+          "vision_delayed": {
+            "mean": 0.993743757758944,
+            "wins": 1
+          }
+        },
+        "cpu": 0.20637606399999986
+      }
+    },
+    "train_rows": 2048,
+    "parameters": {
+      "audio_ridge": 80,
+      "vision_linear": 725,
+      "audio_neural": 2501,
+      "vision_neural": 2501
+    }
+  },
+  "gate": true,
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu",
+  "cpu": 1.202906563,
+  "execution": {
+    "run_id": 49776275217,
+    "job_id": 153347591550,
+    "commit": "1e9c95de2805126078a199a0c40f35a2f8a2a542",
+    "tests": 256,
+    "real_status": "not_run_network_timeout",
+    "first_ci_run": 49776104417,
+    "first_ci_failure": "test fixture expanded tensor write; fixed before any measurement",
+    "synthetic_shortcut": "last frame position perfectly reveals direction; no temporal-order claim"
+  }
+}

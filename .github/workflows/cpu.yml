@@ -25,24 +25,3 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
-
-      - name: E8c learned vision controlled and real diagnostic
-        if: github.event_name == 'push' && github.ref == 'refs/heads/research/e8c-learned-vision'
-        timeout-minutes: 7
-        run: |
-          set -euo pipefail
-          python learned_vision.py > synthetic-e8c.json
-          python -c 'import json; q=json.load(open("synthetic-e8c.json")); print("E8C_SYNTH_BEGIN"); print(json.dumps(q,separators=(",",":"))); print("E8C_SYNTH_END")'
-          if ! python -c 'import json,sys; sys.exit(not json.load(open("synthetic-e8c.json"))["gate"])'; then
-            echo "Synthetic gate failed; no real media evaluated"
-            exit 0
-          fi
-          if ! command -v ffmpeg || ! command -v ffprobe; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          d=$(mktemp -d)
-          trap 'rm -rf "$d"' EXIT
-          python learned_samples.py "$d"
-          python learned_vision.py --directory "$d" --manifest "$d/manifest.json" > results-e8c.json
-          python -c 'import json; q=json.load(open("results-e8c.json")); print("E8C_REAL_BEGIN"); print(json.dumps(q,separators=(",",":"))); print("E8C_REAL_END")'
