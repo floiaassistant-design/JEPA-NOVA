@@ -3022,3 +3022,11 @@ Préfixer seuils et critère de sélection sur validation E7h,
 puis tester sur un lot de films inédit. Le déplacement global
 devra être évalué séparément sur des clips de caméra mobile
 et des perturbations synthétiques de translation fractionnaire.
+
+
+## E7m — correction résiduelle du score sonore
+
+Reprise PR 44. Protocole avant mesure dans RESEARCH.md. Correction
+visuelle à quatre coefficients, résidus audio hors film, borne choisie
+sur validation avec repli exact sur audio. Nouveau lot sélectionné
+sans scores et contrôlé par empreintes. Aucune mesure E7m à ce stade.
