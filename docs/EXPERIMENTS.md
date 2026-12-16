@@ -2698,3 +2698,67 @@ et E7d 11,80 s, hors décodage et initialisation. Chaque série inclut
 cinq entraînements E1e sur chiffres. Les mêmes graines E7c/d sont
 appariées. 189 tests locaux réussis.
 Cinq séries reproduites hors chronométrage.
+
+## 16 décembre 2026 — contacts filmés et son réel
+
+[Protocole, transformations et attribution](RESEARCH.md). Base
+1f389e57f946659b4f45c43289b05861fb9e39f2. Six extraits débruités de
+Greatest Hits, 160 impacts retenus. À chaque tour, le film évalué est
+exclu de l'ajustement. Même corpus et même dispositif d'enregistrement
+possibles, aucune preuve de transfert à d'autres environnements.
+
+### E7e — prédiction visuelle après un contact
+
+[Mesures](../reports/e7e.json). L'encodeur E1e est gelé. Les 10, 12
+ou 16 coefficients de prédiction sont ajustés sans étiquette de frappe
+sur les changements observés des autres vidéos. Les chiffres ci-dessous
+sont des variations de l'erreur quadratique latente avec les trois bandes
+sonores, moyennées par film puis par graine. Négatif si amélioration.
+
+| Témoin | Trois prévisions après impact | Toutes les prévisions |
+|---|---:|---:|
+| Image seule | +0,47 ± 0,12 % | +0,22 % |
+| Trois bandes retardées | +0,34 ± 0,21 % | +0,14 % |
+| Volume seul avec image | +0,46 ± 0,05 % | +0,17 % |
+| Copie | −24,27 ± 0,83 % | −32,64 % |
+
+Hypothèse rejetée. Le gain sur la copie provient déjà de la vision.
+Seuls deux films sur six battent à la fois la vision et le son retardé
+après impact. Selon la graine, 52 à 99 impacts sur 160 progressent face
+à la vision. Dispersion minimale des codes 0,0072, échelle variable
+entre films. Temps CPU E7e 34,84 s sur un fil pour les cinq graines,
+hors décodage et extraction des indices sonores (3,45 s pour ces derniers).
+
+### E7f — reconnaître un contact dans une fenêtre
+
+[Mesures](../reports/e7f.json). Diagnostic supervisé séparé du prédicteur
+JEPA. Les six régressions par modalité comparent 160 fenêtres positives
+et 154 intervalles. AUC moyenne ± écart type entre films, son seul
+0,967 ± 0,022, fusion 0,965 ± 0,023, vision 0,627 ± 0,149, fusion
+retardée 0,528 ± 0,120. Critères atteints mais la fusion ne surpasse
+pas le son seul. Temps CPU 4,2 ms hors extraction et décodage.
+
+### E7g — alerter pendant la lecture
+
+[Mesures](../reports/e7g.json). Les fenêtres du film évalué ne sont plus
+fournies au classifieur. Seuil et durée réfractaire identiques entre
+méthodes, sans calibrage par méthode. Son seul, 141/160 frappes
+appariées, 19 manquées et 159 autres alertes. Rappel global 88,1 %,
+précision globale 47,0 %, F1 moyen par film 0,604 ± 0,090. Délai
+médian des alertes appariées 54,5 ms sur la chronologie décodée.
+Fusion, 132 frappes appariées et 144 autres alertes, F1 moyen
+0,586 ± 0,107. Au même seuil, vision et fusion retardée n'émettent
+aucune alerte. Ces scores dépendent du seuil. Critère F1 de 0,70 manqué.
+La lecture est simulée par lots. Aucune mesure de latence matérielle.
+
+Diagnostic des 159 autres alertes sonores, 52 proches d'un frottement,
+93 proches d'une annotation sans type et 14 sans correspondance.
+Aucune requalification en frappe. Pour la fusion, respectivement
+48, 82 et 14. Les annotations peuvent provenir du son lui-même.
+Le score ne démontre ni localisation visuelle ni causalité physique.
+Coût CPU du classement et de l'audit hors extraction et décodage,
+environ 6 ms. Les trois séries sont reproduites hors chronométrage.
+199 tests locaux réussis. E7h à tester, apprendre à distinguer
+frappes et frottements avec des exemples négatifs de même intensité,
+choisir le seuil sur des films de validation séparés, puis évaluer
+sur des enregistrements inédits. Conserver la vision seule pour E7e.
