@@ -715,3 +715,11 @@ restent fixes. Voir le [journal](docs/EXPERIMENTS.md).
 Deux sorties apprises sans étiquette de branche se séparent sur
 les virages. La qualité de leur orientation dépend de la résolution.
 Les probabilités restent fixées. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E10v à E10x — scénarios rares
+
+- `python rare_future.py` reproduit [E10v–w](reports/e10vw.json) avec les coefficients E10t.
+- `python joint_future.py` reproduit [E10x](reports/e10x.json).
+
+L'effet de la fréquence dépend du scénario rare. Les scores globaux
+peuvent masquer une dégradation sur ce scénario. Voir le [journal](docs/EXPERIMENTS.md).

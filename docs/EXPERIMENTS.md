@@ -4969,3 +4969,63 @@ confondent ou ignorent le futur rare. Comparer à une probabilité
 apprise sur calibration distincte sans étiquette de branche.
 Préserver l'invariance à la permutation et mesurer le coût des
 erreurs sur le futur rare. Conserver la piste audio sur films train.
+
+### E10v–x — que devient le scénario rare ?
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. Depuis la racine
+`python rare_future.py > reports/e10vw.json` (lit les poids E10t),
+puis `python joint_future.py > reports/e10x.json`. Une exécution par
+protocole. [E10v–w](../reports/e10vw.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49914860930))
+1,88 s CPU et [E10x](../reports/e10x.json) ([calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49915228404))
+7,13 s CPU. Moyennes de trois graines de 1024 préfixes de test,
+appariés entre régimes mais nouveaux pour E10x. Score d'énergie
+plus faible préférable. Pondération exacte des deux pertes de test
+par les fréquences du simulateur. Les erreurs standards des rapports
+sont conditionnelles aux ajustements. Les trois graines ne suffisent
+pas pour conclure à une généralisation large.
+
+#### E10v–w — calibration séparée, grille 192
+
+| Scénario rare | Entraînement initial | Global 50/50 | Global calibré | Rare 50/50 | Rare calibré | Séparation |
+|---|---|---:|---:|---:|---:|---:|
+| Poursuite | Déséquilibré | 0,3405 | 0,3397 | 0,8975 | 0,9057 | 66,23 % |
+| Poursuite | Équilibré E10t | 0,3846 | 0,3393 | 0,4977 | 0,6966 | 98,58 % |
+| Interruption | Déséquilibré | 0,4175 | 0,4075 | 0,5722 | 0,6566 | 92,06 % |
+| Interruption | Équilibré E10t | 0,4694 | 0,4223 | 0,3564 | 0,5598 | 98,58 % |
+
+50/50 désigne les poids prédits avant calibration. La séparation
+mesure les préférences distinctes sur les paires éloignées, pas
+la reconnaissance du futur réalisé. E10v échoue 3/3, le gain
+global reste sous 5 %. E10w passe 2/3. Sur 13302 avec interruption
+rare, le score global dépasse de 5,41 % le témoin calibré au lieu
+des 5 % autorisés. La géométrie équilibrée conserve mieux les deux
+destinations, mais sa calibration dégrade le score rare par rapport
+à ses propres poids égaux.
+
+#### E10x — optimisation conjointe, grille 192
+
+| Rare | Poids | Global | Rare | Fréquent | Séparation |
+|---|---|---:|---:|---:|---:|
+| Poursuite | Fixes | 0,3398 | 0,8790 | 0,2049 | 67,80 % |
+| Poursuite | Appris | 0,3348 | 0,7286 | 0,2364 | 96,57 % |
+| Interruption | Fixes | 0,4170 | 0,5883 | 0,3742 | 89,43 % |
+| Interruption | Appris | 0,4122 | 0,5674 | 0,3734 | 94,52 % |
+
+E10x échoue au critère conjoint 3/3. En poursuite rare, baisses
+du score rare de 17,54, 16,48 et 17,32 %, au prix d'une hausse
+sur le cas fréquent. En interruption rare, seulement 4,01, 2,38
+et 4,28 %. À 48, les scores globaux changent de moins de 0,001.
+La plus petite masse moyenne à 192 vaut 0,323 ou 0,413 selon
+le régime. Ce ne sont pas des fréquences d'événements identifiées.
+Le modèle ajuste à la fois ses destinations et leur poids. Les
+coefficients sauvegardés permettent l'inférence, pas la reprise
+de l'optimiseur. Historiques simulés déjà associés.
+
+### Reprise E10y
+
+Distinguer déséquilibre et difficulté intrinsèque de chaque branche.
+Comparer sur mêmes préfixes un train équilibré et déséquilibré,
+avec une branche de poursuite plus incertaine ou de bruit égalisé.
+Mesurer l'erreur par destination avant et après calibration. Réserver
+les changements de régime temporels à un test inédit. Garder la
+localisation temporelle audio comme piste sur films réels.
