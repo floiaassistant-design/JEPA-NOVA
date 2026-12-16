@@ -2506,3 +2506,10 @@ dernière observation commune, avec signes opposés. Comparer à
 l'ablation sans ce terme. Huit coefficients, aucun paramètre
 de bruit choisi sur les tests. Approximation à tester, pas de
 prétention de nouveauté théorique.
+
+### Bilan E8u–x
+
+E8u réussit en coordonnées, E8w sur son mélange de calibration
+et test, E8v et E8x échouent aux critères conjoints. Garder la
+vitesse constante comme témoin en pixels et le ridge audio en
+vidéo réelle. Résultats, limites et suite E8y dans EXPERIMENTS.md.

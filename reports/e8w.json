@@ -1,0 +1,236 @@
+{
+  "experiment": "E8w",
+  "seeds": {
+    "10401": {
+      "splits": {
+        "mixed": {
+          "raw": {
+            "coverage": 0.943603515625,
+            "unique": 0.95703125,
+            "top": 0.929443359375,
+            "risk": 0.05892857164144516,
+            "random_coverage": 0.9324750900268555,
+            "paired_coverage": 0.521484375,
+            "both": 176,
+            "misses": 231
+          },
+          "normalized": {
+            "coverage": 0.946044921875,
+            "unique": 0.95556640625,
+            "top": 0.929443359375,
+            "risk": 0.056463975459337234,
+            "random_coverage": 0.932578444480896,
+            "paired_coverage": 0.522216796875,
+            "both": 182,
+            "misses": 221
+          }
+        },
+        "normal": {
+          "raw": {
+            "coverage": 0.9892578125,
+            "unique": 0.95361328125,
+            "top": 0.97265625,
+            "risk": 0.011264720931649208,
+            "random_coverage": 0.9739246368408203,
+            "paired_coverage": 0.523193359375,
+            "both": 95,
+            "misses": 22
+          },
+          "normalized": {
+            "coverage": 0.9833984375,
+            "unique": 0.9697265625,
+            "top": 0.97265625,
+            "risk": 0.017119839787483215,
+            "random_coverage": 0.9734840393066406,
+            "paired_coverage": 0.51513671875,
+            "both": 62,
+            "misses": 34
+          }
+        },
+        "shock": {
+          "raw": {
+            "coverage": 0.9140625,
+            "unique": 0.9541015625,
+            "top": 0.89404296875,
+            "risk": 0.0900716483592987,
+            "random_coverage": 0.8989062309265137,
+            "paired_coverage": 0.52294921875,
+            "both": 94,
+            "misses": 176
+          },
+          "normalized": {
+            "coverage": 0.92041015625,
+            "unique": 0.9384765625,
+            "top": 0.89404296875,
+            "risk": 0.08480749279260635,
+            "random_coverage": 0.9005618095397949,
+            "paired_coverage": 0.53076171875,
+            "both": 126,
+            "misses": 163
+          }
+        }
+      },
+      "thresholds": {
+        "raw": 0.17145347595214844,
+        "normalized": 0.21603886783123016
+      },
+      "gate": true,
+      "cpu": 0.012598468999999946
+    },
+    "10402": {
+      "splits": {
+        "mixed": {
+          "raw": {
+            "coverage": 0.957275390625,
+            "unique": 0.920166015625,
+            "top": 0.928466796875,
+            "risk": 0.046431414783000946,
+            "random_coverage": 0.934177577495575,
+            "paired_coverage": 0.5399169921875,
+            "both": 327,
+            "misses": 175
+          },
+          "normalized": {
+            "coverage": 0.95751953125,
+            "unique": 0.925048828125,
+            "top": 0.928466796875,
+            "risk": 0.045922406017780304,
+            "random_coverage": 0.9338282942771912,
+            "paired_coverage": 0.5374755859375,
+            "both": 307,
+            "misses": 174
+          }
+        },
+        "normal": {
+          "raw": {
+            "coverage": 0.9931640625,
+            "unique": 0.921875,
+            "top": 0.96337890625,
+            "risk": 0.007415254134684801,
+            "random_coverage": 0.9662399291992188,
+            "paired_coverage": 0.5390625,
+            "both": 160,
+            "misses": 14
+          },
+          "normalized": {
+            "coverage": 0.986328125,
+            "unique": 0.94189453125,
+            "top": 0.96337890625,
+            "risk": 0.014515292830765247,
+            "random_coverage": 0.9655067920684814,
+            "paired_coverage": 0.529052734375,
+            "both": 119,
+            "misses": 28
+          }
+        },
+        "shock": {
+          "raw": {
+            "coverage": 0.92333984375,
+            "unique": 0.9326171875,
+            "top": 0.88916015625,
+            "risk": 0.08219895511865616,
+            "random_coverage": 0.8966288566589355,
+            "paired_coverage": 0.53369140625,
+            "both": 138,
+            "misses": 157
+          },
+          "normalized": {
+            "coverage": 0.93017578125,
+            "unique": 0.908203125,
+            "top": 0.88916015625,
+            "risk": 0.07688172161579132,
+            "random_coverage": 0.8993349075317383,
+            "paired_coverage": 0.5458984375,
+            "both": 188,
+            "misses": 143
+          }
+        }
+      },
+      "thresholds": {
+        "raw": 0.3199063539505005,
+        "normalized": 0.3573429584503174
+      },
+      "gate": true,
+      "cpu": 0.01133773799999993
+    },
+    "10403": {
+      "splits": {
+        "mixed": {
+          "raw": {
+            "coverage": 0.951416015625,
+            "unique": 0.953857421875,
+            "top": 0.93115234375,
+            "risk": 0.05093422159552574,
+            "random_coverage": 0.9343291521072388,
+            "paired_coverage": 0.5230712890625,
+            "both": 189,
+            "misses": 199
+          },
+          "normalized": {
+            "coverage": 0.9501953125,
+            "unique": 0.958984375,
+            "top": 0.93115234375,
+            "risk": 0.051934827119112015,
+            "random_coverage": 0.9339761734008789,
+            "paired_coverage": 0.5205078125,
+            "both": 168,
+            "misses": 204
+          }
+        },
+        "normal": {
+          "raw": {
+            "coverage": 0.98876953125,
+            "unique": 0.9443359375,
+            "top": 0.96875,
+            "risk": 0.011892450973391533,
+            "random_coverage": 0.970489501953125,
+            "paired_coverage": 0.52783203125,
+            "both": 114,
+            "misses": 23
+          },
+          "normalized": {
+            "coverage": 0.982421875,
+            "unique": 0.966796875,
+            "top": 0.96875,
+            "risk": 0.0181818176060915,
+            "random_coverage": 0.96978759765625,
+            "paired_coverage": 0.5166015625,
+            "both": 68,
+            "misses": 36
+          }
+        },
+        "shock": {
+          "raw": {
+            "coverage": 0.9111328125,
+            "unique": 0.94140625,
+            "top": 0.88134765625,
+            "risk": 0.09439834207296371,
+            "random_coverage": 0.8882999420166016,
+            "paired_coverage": 0.529296875,
+            "both": 120,
+            "misses": 182
+          },
+          "normalized": {
+            "coverage": 0.90771484375,
+            "unique": 0.94189453125,
+            "top": 0.88134765625,
+            "risk": 0.09797822684049606,
+            "random_coverage": 0.8882420063018799,
+            "paired_coverage": 0.529052734375,
+            "both": 119,
+            "misses": 189
+          }
+        }
+      },
+      "thresholds": {
+        "raw": 0.1807042360305786,
+        "normalized": 0.19078344106674194
+      },
+      "gate": true,
+      "cpu": 0.011214495000000047
+    }
+  },
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu",
+  "coefficients": 8
+}
