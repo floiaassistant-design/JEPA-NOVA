@@ -4574,3 +4574,71 @@ fusions, association et erreur de trajectoire sur historique
 correct. Tester si l'avantage de vitesse subsiste quand la mesure
 est plus précise avant d'augmenter le réseau. Conserver la piste
 de localisation audio sur les films train.
+
+### E10e–g — résolution et correction de vitesse
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil sur GitHub Actions.
+Depuis la racine lancer `python grid_precision.py > reports/e10e.json`,
+`python velocity_residual.py > reports/e10f.json`, puis
+`python residual_shock.py > reports/e10g.json`. Une exécution par
+protocole. Trois graines de 1024 scènes appariées entre conditions.
+Dans les rapports, chaque paire donne sans couleur puis couleur
+bornée. Les fusions valent zéro dans total. Les erreurs standards
+sont conditionnelles aux modèles. delta et se comparent accélération
+et vitesse sur scènes communes, net_delta_se compare les réseaux
+sur le total E10f–g. Les trois tailles utilisent le même champ,
+mais le coût des images augmente avec la surface. Les pixels
+sont traités par lots de 16 scènes.
+
+#### E10e — [rapport](../reports/e10e.json) et [calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49900316786)
+
+6,76 s CPU, entraînement inclus. Identité avec couleur bornée sur
+les 2986 scènes visibles aux trois résolutions, moyenne des taux
+par graine. RMSE d'accélération sur historique correct, en unités
+physiques et sur toutes les scènes.
+
+| Côté | Fusions | Vitesse | Accélération | Réseau gelé | Réseau adapté | RMSE accélération |
+|---|---:|---:|---:|---:|---:|---:|
+| 48 | 86 | 93,95 % | 83,79 % | 91,59 % | 91,59 % | 2,178 |
+| 96 | 26 | 96,45 % | 94,98 % | 93,20 % | 94,64 % | 1,155 |
+| 192 | 4 | 96,95 % | 99,40 % | 93,74 % | 95,91 % | 0,691 |
+
+Succès 3/3. Les écarts accélération moins vitesse passent de
+−11,19, −9,51 et −9,79 points à +2,61, +2,40 et +2,32.
+Le renversement subsiste hors fusions. La précision des positions
+explique une partie du problème mais le réseau direct reste derrière.
+
+#### E10f — [rapport](../reports/e10f.json) et [calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49900707523)
+
+4,68 s CPU. Identité totale avec couleur bornée. Succès 3/3.
+À 192, la correction gagne 4,59, 2,83 et 3,03 points sur le réseau
+direct, à 114 paramètres identiques. La RMSE passe de 0,943 à 0,614.
+À 48, le gain moyen se limite à 0,33 point. Une seule identification
+nette sépare le réseau corrigé du linéaire à 192.
+
+| Lot | Vitesse | Réseau direct | Réseau corrigé | Linéaire (8 coefficients) |
+|---|---:|---:|---:|---:|
+| E10f 48 | 90,69 % | 89,23 % | 89,55 % | 89,29 % |
+| E10f 192 | 96,03 % | 95,87 % | 99,35 % | 99,32 % |
+| E10g 192 | 95,88 % | 95,67 % | 99,09 % | 99,09 % |
+| E10g 192 avec choc | 92,77 % | 92,35 % | 95,35 % | 95,35 % |
+
+#### E10g — [rapport](../reports/e10g.json) et [calcul](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49901004387)
+
+8,15 s CPU. Succès 3/3 sur nouvelles scènes, mêmes graines
+d'entraînement. Sous choc, gains de 2,93, 2,64 et 3,42 points
+sur le réseau direct. Sans couleur, le réseau corrigé et le
+linéaire atteignent tous deux 91,93 % sous choc. Égalité en
+moyenne, pas nécessairement les mêmes décisions. Pas de preuve
+de supériorité neuronale. Les scènes sont des points synthétiques
+à accélération constante avant choc, avec couleur stable et
+détection explicite. Aucun transfert démontré sur vidéo réelle.
+
+### Reprise E10h
+
+Conserver le linéaire comme référence économique. Tester des
+mouvements non linéaires prévisibles (traînée dépendant de la
+vitesse) sur grilles appariées, avec et sans correction neuronale
+et un témoin analytique adapté. Réserver une intensité de traînée
+inédite et mesurer le coût d'inférence séparément de la génération
+des images. Conserver la localisation audio sur train.

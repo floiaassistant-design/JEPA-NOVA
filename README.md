@@ -659,3 +659,13 @@ Consulter les [protocoles](docs/RESEARCH.md) et le [journal](docs/EXPERIMENTS.md
 À couleur bornée sur quatre images, la vitesse constante garde
 l'avantage sur le réseau. La supervision des chemins ne suffit
 pas à combler cet écart. Résultats et limites dans le [journal](docs/EXPERIMENTS.md).
+
+### E10e à E10g — précision et prédiction résiduelle
+
+- `python grid_precision.py` reproduit [E10e](reports/e10e.json).
+- `python velocity_residual.py` reproduit [E10f](reports/e10f.json).
+- `python residual_shock.py` reproduit [E10g](reports/e10g.json).
+
+Sur les points synthétiques à 192 pixels de côté, apprendre une
+correction de vitesse améliore le réseau direct. La régression
+linéaire atteint le même taux moyen sur E10g. Voir le [journal](docs/EXPERIMENTS.md).

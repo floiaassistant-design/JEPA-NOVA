@@ -66,10 +66,14 @@ def measure(models, frozen, xy, colors, side, common, names=('net', 'frozen')):
     scores = {k: dict(total=v.mean(0).tolist(), common=v[common].mean(0).tolist(),
                       rmse=rmse[k]) for k, v in values.items()}
     delta = (values['acceleration']-values['velocity'])[common, 1]
-    net_delta = (values['net']-values['frozen'])[:, 1]
-    scores[names[0]], scores[names[1]] = scores.pop('net'), scores.pop('frozen')
-    return dict(net_delta_se=net_delta.std().item()/len(xy)**.5, scores=scores, fused=int((~visible).sum()), errors=errors,
-                delta=delta.mean().item(), se=delta.std().item()/len(delta)**.5)
+    row = dict(scores=scores, fused=int((~visible).sum()), errors=errors,
+               delta=delta.mean().item(), se=delta.std().item()/len(delta)**.5)
+    if names != ('net', 'frozen'):
+        net_delta = (values['net']-values['frozen'])[:, 1]
+        row['net_delta_se'] = net_delta.std().item()/len(xy)**.5
+        scores[names[0]] = scores.pop('net')
+        scores[names[1]] = scores.pop('frozen')
+    return row
 
 
 def dataset(seed, offset, sides):
