@@ -1,6 +1,6 @@
 import json
 import unittest
-from velocity_residual import run
+from residual_shock import run
 
 
 class Measure(unittest.TestCase):

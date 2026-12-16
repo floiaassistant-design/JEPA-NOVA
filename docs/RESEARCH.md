@@ -2851,3 +2851,16 @@ identité totale avec couleur bornée, au plus un point de retard sur
 la régression linéaire et baisse de RMSE d'au moins 15 % face au
 réseau direct. À 48, perte maximale d'un point sur réseau direct.
 Pas de modification du nombre d'itérations ni de réglage par grille.
+
+### E10g — réplication et choc sur un nouveau lot
+
+Après E10f, conserver les trois paires de réseaux à 192 (mêmes
+graines et réentraînement déterministe, aucune mise à jour sur test).
+Nouveau test +30000 de 1024 scènes par graine, sans et avec choc
+E8u à l'instant final, même historique, mêmes couleurs. Réplication
+sans choc si gain d'identité totale bornée d'au moins deux points
+sur le réseau direct. Transfert sous choc si gain d'au moins un
+point sur le direct et perte au plus un point sur le linéaire.
+Critère conjoint par graine. Les gains sont aussi rapportés sans
+couleur. Ce test ne change pas la résolution, il ne mesure pas
+l'anticipation d'un choc indépendant du passé.
