@@ -696,3 +696,13 @@ pas tous leurs seuils. Voir le [journal](docs/EXPERIMENTS.md).
 La rotation estimée améliore le suivi des virages synthétiques à
 25° et 192 pixels. Le seuil et la pondération continue restent
 insuffisants en ligne droite. Coûts et limites dans le [journal](docs/EXPERIMENTS.md).
+
+### E10q à E10s — courbure et futurs ambigus
+
+- `python compact_turn.py` reproduit [E10q–r](reports/e10qr.json).
+- `python dual_turn.py` reproduit [E10s](reports/e10s.json).
+
+Huit coefficients réduisent l'erreur en virage continu. Pour une
+interruption imprévisible, deux destinations améliorent le score
+d'énergie sur les paires simulées. Les poids des deux hypothèses
+restent fixes. Voir le [journal](docs/EXPERIMENTS.md).
