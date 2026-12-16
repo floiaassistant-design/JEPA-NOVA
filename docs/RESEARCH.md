@@ -1851,3 +1851,52 @@ Les annotations dérivées sont CC BY 4.0, auteurs et provenance E7e/k.
 Ne redistribuer aucun média. Même corpus, pas de preuve de transfert
 hors collection ni de compréhension causale. Réserver les résultats
 E7m à l'évaluation, pas au réglage de la borne.
+
+
+### E8a — prévision intermodale autosupervisée à cible fixe
+
+Base PR 45, 5bb24f8761dc422332137b639e1c391209f4a850.
+Quitter la classification d'impacts: aucune annotation d'événement
+utilisée pour apprendre ou mesurer. Cible fixe: log-énergie de
+cinq bandes FFT (0–100–300–1000–3000–8000 Hz) sur fenêtre Hann
+de 100 ms; plancher 1e-10. Prévoir la fenêtre se terminant à
+t+100 ou t+300 ms, sans chevauchement avec le contexte audio.
+Entrées audio: trois fenêtres disjointes de 100 ms jusqu'à t
+(15 valeurs). Vision: 48 moyennes de blocs 4x4 de l'image
+courante 24x32 et 48 de différences absolues au plan précédent.
+Retard visuel d'une seconde avec dernière image disponible, sans
+bouclage. Décodage des horodatages natifs via E7; pas de causalité
+matérielle mesurée. Standardiser entrées et cibles sur entraînement
+seul, ridge 0,1 avec intercept, ajustement déterministe. Aucun
+encodeur latent appris: première référence prédictive à code fixe,
+pas encore une JEPA multimodale complète.
+
+Six films historiques E7e pour ajustement (identifiants de
+hit_times.json, valeurs annotées ignorées). Test jusqu'à six MP4
+débruités publics Greatest Hits, un par date de capture et aucune
+date commune avec entraînement. Exclure tous les identifiants
+E7h/i/k/m; ordre SHA-256 du sel JEPA-NOVA-E8a: et identifiant.
+Privilégier dates jamais étudiées, puis dates historiques hors
+entraînement si moins de six; minimum trois dates de test.
+Aucune sélection selon l'audio ou les scores. Contrôler empreintes
+et doublons exacts. La date est un proxy de session, pas une preuve
+d'indépendance du lieu ou de l'objet. Source Owens et al.,
+Visually Indicated Sounds, CVPR 2016, arXiv:1512.08512, page E7e.
+Aucun média redistribué.
+
+Témoins moyenne cible d'entraînement, copie du code audio actuel,
+audio seul, vision seule, fusion, fusion entraînée avec vision
+retardée, et intervention retardée à poids fixes pour vision
+et fusion. Tous mêmes fenêtres, normalisation cible et métriques.
+Mesurer MSE normalisée, moyenne et écart type par film, dispersion
+des cibles et prédictions, gains relatifs par film, coefficients
+et coût CPU. Hypothèse principale à 100 ms: fusion réduit MSE
+de 5 % en moyenne relative face à audio seul et aux deux témoins
+fusion retardée, gagne sur au moins deux tiers des films pour
+chacun et bat copie et moyenne; dispersion de prédiction au
+moins 5 % de la dispersion cible. Horizon 300 ms secondaire
+sans choix post hoc. Si échec, conserver audio seul et évaluer
+un code cible relatif aux changements; ne pas modifier ces tests.
+Pas de graines pour ridge déterministe. Tests synthétiques
+de fenêtre demi-ouverte, non-effondrement du code, préfixes,
+absence de fuite future et séparation par date.

@@ -3103,3 +3103,84 @@ Ce sera une expérience de prédiction distincte du classement E7,
 sans hypothèse de compréhension physique déjà acquise. Réserver
 des sessions réellement inédites et vérifier que les identifiants
 de capture et les empreintes n'indiquent pas de recouvrement.
+
+
+## E8a — protocole prédictif sans étiquettes
+
+Reprise PR 45. Cible spectrale fixe, prévision à 100/300 ms,
+témoins unimodaux et retardés, séparation par dates de capture.
+Protocole avant mesure dans RESEARCH.md. Aucun résultat à ce stade.
+
+
+### E8a — résultats de prévision sans annotations sur six dates inédites
+
+[Rapport complet](../reports/e8a.json), [manifeste](../e8a_manifest.json),
+[exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49769574124).
+Six films historiques d'entraînement (cinq dates), six films de test
+de six dates distinctes jamais utilisées par E7h/i/k/m. Aucune
+date commune entre entraînement et test, empreintes des six fichiers
+d'entraînement identiques, aucun doublon SHA-256 des douze films
+ni des tests avec les médias E7h/i/k/m. Les dates ne prouvent pas
+l'indépendance des objets, lieux ou appareils. Même collection
+Greatest Hits, aucun média redistribué. 6960 fenêtres d'apprentissage
+par horizon; 6328 fenêtres de test à 100 ms et 6316 à 300 ms.
+Les fenêtres consécutives sont corrélées; le film est l'unité
+de comparaison, pas chaque fenêtre. Aucune annotation d'événement
+utilisée pour apprendre ou mesurer.
+
+MSE sur les cinq dimensions spectrales standardisées exclusivement
+sur entraînement, moyenne ± écart type entre les six films.
+
+| Méthode | +100 ms | +300 ms |
+|---|---:|---:|
+| Moyenne d'entraînement | 0,910 ± 0,202 | 0,911 ± 0,203 |
+| Copie du code courant | 1,061 ± 0,164 | 1,907 ± 0,555 |
+| Audio seul | 0,722 ± 0,130 | 0,842 ± 0,150 |
+| Vision seule | 1,022 ± 0,249 | 1,035 ± 0,313 |
+| Fusion synchronisée | 0,828 ± 0,185 | 1,058 ± 0,372 |
+| Fusion entraînée avec vision retardée | 0,819 ± 0,185 | 1,065 ± 0,292 |
+| Fusion, intervention retardée à poids fixes | 0,831 ± 0,172 | 1,061 ± 0,381 |
+| Vision, intervention retardée à poids fixes | 1,014 ± 0,223 | 1,048 ± 0,302 |
+
+À 100 ms, l'audio seul réduit la MSE moyenne de 31,9 % face à
+la copie et de 20,6 % face à la moyenne d'entraînement (rapports
+des moyennes). À 300 ms, réductions respectives de 55,9 % et
+7,6 %. La fusion accroît l'erreur relative moyenne par film de
+13,96 % face à l'audio à 100 ms (un seul film gagnant sur six)
+et de 23,17 % à 300 ms (aucun film gagnant). Face au contrôle
+à poids fixes retardé, gains relatifs de 0,60 % et 0,13 %;
+face au modèle entraîné avec retard, pertes de 1,51 % et
+1,80 %. L'hypothèse principale de gain multimodal est rejetée.
+La fusion bat la copie sur six films à 100 ms, mais pas le
+meilleur témoin. Les comparaisons entre moyennes et moyennes
+de ratios ne sont pas interchangeables.
+
+Dispersion intra-film moyenne des cibles 0,7855 et 0,7869,
+des prédictions audio 0,1937 et 0,0755, des prédictions de
+fusion 0,2117 et 0,1504, pour les deux horizons. La fusion
+atteint le seuil préfixé de dispersion de 5 % de la cible
+(26,95 % et 19,11 %); cela ne prouve pas une bonne représentation
+ni une absence de collapse d'un encodeur appris, car la cible
+est fixe. La vision seule est moins dispersée (0,0620/0,0330)
+et ne bat pas la moyenne. Paramètres ajustés par horizon:
+80 audio, 485 vision, 560 fusion, intercepts inclus; les
+statistiques de normalisation sont stockées séparément.
+Ridge déterministe, pas de graines; aucun encodeur JEPA appris.
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil. CPU d'ajustement
+et métriques 76,9 ms; somme CPU Python d'extraction 9,30 s,
+hors FFmpeg et réseau. 244 tests CI réussis, six nouveaux.
+Une exécution expérimentale, sans reproduction indépendante.
+Workflow temporaire restauré après mesure.
+
+Décision E8b: conserver E8a comme référence de prévision et
+ne pas optimiser sur ces six films. Tester une cible relative
+au code sonore courant plutôt que son niveau absolu, avec
+un témoin de variation nulle et un témoin audio seul de même
+capacité. Attention: une simple soustraction inversible
+suivie d'une régression linéaire peut être équivalente à
+la prédiction absolue; prévoir une ablation mathématique
+et des caractéristiques visuelles temporelles, plutôt qu'une
+simple reformulation du problème. Réserver de nouvelles dates
+pour la validation finale; mesurer dispersion et coût. Ce
+résultat ne démontre ni représentation commune ni causalité.
