@@ -559,3 +559,15 @@ Six dates de test inédites. Les caractéristiques relatives et
 la fusion dynamique ne surpassent pas le prédicteur audio
 absolu sur la même cible de variation. L'ablation confirme
 l'équivalence affine sans régularisation. Voir le journal.
+
+
+### Encodeur visuel appris (E8c)
+
+[Rapport E8c](reports/e8c.json). Lancer `python learned_vision.py`
+pour reproduire le contrôle synthétique à trois graines.
+Le contrôle positif passe, mais la position finale permet
+un raccourci statique; aucune preuve d'apprentissage de l'ordre.
+L'évaluation réelle a été bloquée par un délai réseau. Pour la
+reprendre, utiliser `python learned_samples.py "$d"` puis
+`python learned_vision.py --directory "$d" --manifest "$d/manifest.json"`.
+Voir le journal pour les limites et le protocole.

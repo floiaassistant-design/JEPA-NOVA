@@ -3268,3 +3268,72 @@ contrôlées où elle est nécessaire, puis sur films réels avec
 dates réservées et plusieurs graines. Ne pas optimiser sur
 E8a/E8b; mesurer dispersion latente, coût et gains par film.
 Cette proposition reste à implémenter et tester.
+
+
+## E8c — protocole d'encodeur temporel appris
+
+Reprise PR 47. Correction neuronale du résidu audio à cible fixe,
+témoin de même nombre de paramètres, trois graines et contrôle
+positif synthétique préalable. Protocole avant mesure dans
+RESEARCH.md. Aucun résultat à ce stade.
+
+
+### E8c — résultat synthétique, évaluation réelle bloquée
+
+[Rapport synthétique](../reports/e8c.json),
+[exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49776275217).
+2048 trajectoires d'apprentissage (graine 100), 1024 de test (200);
+trois initialisations 801, 802, 803 sur le même lot de test.
+MSE standardisée sur entraînement, moyenne sur les trois graines:
+
+| Méthode | MSE |
+|---|---:|
+| Moyenne | 0.998432 |
+| Audio ridge | 0.788961 |
+| Audio résiduel neuronal | 0.797487 |
+| Vision résiduelle ridge | 0.020603 |
+| Vision résiduelle neuronale | 0.009888 |
+| Vision permutée à poids fixes | 1.597948 |
+
+MSE vision neuronale par graine: 0.009372, 0.010283, 0.010010.
+Gains relatifs face à audio ridge: 98.81 %, 98.70 %, 98.73 %.
+Dispersion moyenne du latent par graine: 0.5687, 0.5372, 0.6499.
+Huit dimensions actives sur huit pour chaque graine (écart type >0,05);
+cela ne mesure pas leur indépendance ni le rang effectif.
+Le contrôle positif préfixé passe. 2501 paramètres neuronaux
+dans chaque résidu, plus les 80 du témoin audio gelé.
+CPU total synthétique 1,203 s, Python 3.11.18, PyTorch 2.7.1+cpu,
+un fil; les temps individuels incluent l'initialisation d'Adam.
+Une seule exécution sur ce lot, pas une reproduction indépendante.
+
+Limite majeure identifiée après écriture du protocole et avant
+lecture des résultats: la position initiale horizontale est
+dans [2,5]; après deux déplacements unitaires, la position finale
+est dans [0,3] ou [4,7] selon la direction. Une seule image finale
+suffit donc à déterminer le signe. Le contrôle démontre l'usage
+d'un signal visuel, pas l'apprentissage nécessaire de l'ordre
+temporel. Ne pas revendiquer une compréhension de la dynamique
+sur cette base. Les graines modifient l'initialisation, pas le
+lot de trajectoires de test. La permutation est un contrôle
+de dépendance visuelle, pas un contrôle spécifique de l'ordre.
+
+Premier essai CI arrêté avant toute mesure par une erreur de
+fixture: écriture dans une vue expand de tenseur; corrigée par
+clone sans modifier modèle, données ni critères. Second essai:
+256 tests unitaires réussis et expérience de référence réussie,
+contrôle synthétique réussi; téléchargement de la page source
+Greatest Hits interrompu par URLError timeout de 20 s.
+Aucun média réel chargé, aucun score réel E8c. Rapport synthétique
+archivé; workflow temporaire restauré. Pas de relance répétée
+sur une source indisponible. Le code réel reste disponible pour
+une reprise ultérieure selon le protocole enregistré.
+
+Prochaine étape E8d: contrôle temporel strict à positions
+marginales uniformes (translation sur grille périodique ou
+trajectoires appariées inversées), témoin image unique, témoin
+ordre inversé et permutation, plusieurs graines de données.
+Fixer un critère de gain sur le meilleur témoin d'image unique
+avant toute mesure. Conserver E8c comme contrôle positif
+limité. Reprendre le test réel à dates réservées lorsque la
+source répond, sans changer l'échantillonnage selon les scores.
+Aucun encodeur joint JEPA validé ni bénéfice visuel réel établi.
