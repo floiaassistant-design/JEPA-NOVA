@@ -366,3 +366,21 @@ Les deux tests utilisent uniquement la luminance.
 Pour [E1v-j](reports/e1vj.json), exécuter `python cut_similarity.py "$d"`.
 Les indices sont comparables aux annotations du rapport E1v-i.
 Ce diagnostic de détection ne nécessite aucun entraînement.
+
+### Apprentissage continu sur vidéo
+
+Les [expériences E6a et E6b](reports/e6ab.json) entraînent un prédicteur
+en ligne et mesurent l'effet d'un second film sur le premier.
+[E6c](reports/e6c.json) et [E6d](reports/e6d.json) comparent la sélection
+de deux puis six mémoires. Utiliser les six vidéos des sections précédentes
+bikes.mp4, vtest.avi, cockatoo.mp4, david.webm, dudek.webm et faceocc2.webm
+dans le même dossier temporaire. Prévoir PyTorch, scikit-learn et FFmpeg.
+
+```bash
+python continual.py "$d"
+python recall_video.py "$d"
+python six_memories.py "$d"
+```
+
+Le prédicteur adapte dix coefficients à partir des images successives.
+Les essais ont une durée limitée et ne lancent aucun service en arrière-plan.

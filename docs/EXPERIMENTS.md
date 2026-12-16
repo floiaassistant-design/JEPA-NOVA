@@ -2506,3 +2506,70 @@ avec seuils gelés et contrôle à cadrage égal, mesurer l'effet sur la
 prédiction et les fausses alertes en cas de panoramique. E1n et E4o
 restent ouverts. 173 tests locaux réussis, trois séries reproduites
 hors chronométrage.
+
+## 16 décembre 2026 — E6, apprentissage continu sur vidéo
+
+[Protocole](RESEARCH.md), [E6a/b](../reports/e6ab.json),
+[E6c](../reports/e6c.json), [E6d](../reports/e6d.json). Base Git
+8d9ecf3398e7d5891eeaf1a95bdc13057e04c3b9, AMD EPYC 9V74, un fil
+PyTorch CPU. Sources identiques par SHA-256 aux vidéos antérieures.
+Tree a été exclu avant entraînement faute d'images décodables.
+Chaque série utilise cinq graines. Moyenne des variations relatives
+d'erreur quadratique du code futur à poids égal par film, puis moyenne
+et écart type entre graines. Une baisse traduit une amélioration.
+
+**E6a.** Sur 102 prévisions évaluées par film après 16 mises à jour,
+la régression en ligne réduit l'erreur de 28,04 ± 1,50 % face à la
+copie, 16,34 ± 0,86 % face au gel (six films sur six en moyenne)
+et 14,65 ± 1,06 % face au noyau seul. Face au mélange adaptatif E1v-c,
+gain de 3,96 ± 0,48 %, sous la cible de 5 %. Dudek concentre le gain
+(22,78 %), faceocc2 régresse de 1,38 %. La dispersion minimale observée
+des codes est 0,049 environ. Seuls les dix coefficients changent pendant
+la lecture. Le modèle spatial de 240 paramètres est gelé et la banque
+de translations est programmée. L'état de régression comprend 110
+nombres double précision, soit 880 octets hors tenseurs temporaires,
+encodeur et données chargées en lots.
+
+**E6b.** 94 prévisions par extrait réservé, sans mise à jour. Ajouter
+les statistiques du second film dégrade le premier de 4,35 ± 2,27 %
+contre 29,78 % si on le remplace entièrement. Sur le second film,
+la fusion coûte 8,90 ± 1,63 % face à un apprentissage isolé. Les deux
+seuils de 2 % échouent. Les sommes sont commutatives, on mesure ici
+l'interférence entre sources. Les résultats après fusion restent
+16,12 % meilleurs que la copie sur les extraits du premier film.
+
+**E6c.** Deux mémoires distinctes, sélection par les entrées observées
+sans consulter les cibles ni le nom du film. Erreur relative au
+prédicteur associé à la source connue sur la même série.
+
+| Position | Fusion brute | Sélection | Origine retrouvée |
+|---|---:|---:|---:|
+| Premier film | +3,66 % | +0,20 ± 0,32 % | 90,25 % |
+| Second film | +7,88 % | +1,57 ± 2,83 % | 90,14 % |
+
+Critères atteints en moyenne avec une variabilité importante sur le
+second film. L'essai conserve deux états séparés, sans effacement
+ni limite de capacité imposée, et démarre la sélection au début de
+chaque extrait donné par le protocole.
+
+**E6d.** Six mémoires. L'origine est retrouvée dans 74,18 ± 7,91 %
+des prévisions, sous la cible de 75 %. De 35,53 % pour le cacatoès
+à 100 % pour vtest et faceocc2. L'écart d'erreur est de +0,06 ± 1,87 %
+face à l'origine connue, contre +10,25 % pour la fusion, +3,96 % pour
+la fusion normalisée et +3,94 % pour la moyenne des coefficients.
+Sur Dudek, d'autres mémoires aident même quand l'origine est mal
+retrouvée. Le modèle du film connu ne minimise donc pas toujours l'erreur.
+
+Les six états occupent 5 280 octets de données numériques, hors espace
+de travail. Temps CPU des trois séries hors décodage et initialisation,
+12,39 s, 11,37 s et 11,65 s. Coût moyen du flux E6a, 18,8 ms par film
+pour la régression et ses deux scores, hors extraction des entrées.
+
+Ces films sont connus et une seule fenêtre par film est réservée.
+Les entrées peuvent refléter l'apparence du film autant que sa dynamique.
+E6e à tester sur un flux sans frontières fournies avec budget de deux
+états, choix de mise à jour causal et contrôle des interférences. Puis
+évaluer le transfert sur de nouvelles vidéos et l'apport de l'audio.
+E1v-k, E1n et E4o restent ouverts.
+
+179 tests locaux réussis. Les trois séries sont reproduites hors temps.
