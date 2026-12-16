@@ -583,3 +583,12 @@ passent les critères. Le réseau relationnel antisymétrique de
 contre 0.0128 pour le MLP à 2501 paramètres.
 Résultat synthétique uniquement, géométrie partagée, cible fixe.
 Voir le journal pour les limites.
+
+
+### Double parité temporelle (E8e)
+
+[Rapport E8e](reports/e8e.json). Lancer `python dual_parity.py`.
+Le modèle respecte la parité temporelle mais échoue aux critères
+de transfert sur positions centrales réservées, et à vitesse
+inconnue. La relation antisymétrique E8d reste la référence
+directionnelle. Résultat synthétique, voir journal et limites.
