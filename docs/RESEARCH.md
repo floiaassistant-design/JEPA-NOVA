@@ -3117,3 +3117,43 @@ Cette erreur diagnostique compare les deux affectations complètes
 après coup, sans sélectionner la destination la plus proche seule.
 Sur les droites, mesurer les écarts prédits supérieurs ou égaux
 à une unité. Les identités de branche ne sont pas imposées.
+
+### E10v — un futur rare et deux sorties à poids fixes
+
+Avant mesure. Graines 13301–13303, simulateur E10t, 4096 scènes
+train par graine. Deux régimes appariés, poursuite à 20 ou 80 %,
+une seule suite observée sans étiquette. Réentraîner E10t à
+poids égaux dans chaque régime. Calibration sur 2048 autres
+historiques +10000 et une suite quantifiée par historique au même
+taux, test +20000 sur 1024 paires inédites pondérées selon le
+régime. Réserver +30000. Grilles 48 et 192. Même tirage de choix
+entre grilles. Aucune mise à jour sur test.
+
+Pour p masse de la sortie 0, d₀ et d₁ distances à la cible et D
+distance entre sorties, minimiser la moyenne de
+p d₀ + (1−p) d₁ − p(1−p)D. Solution globale bornée dans [0,1],
+p = 1/2 + moyenne(d₁−d₀)/(2 moyenne(D)), repli à 1/2 si D nul.
+Une permutation globale des sorties transforme p en 1−p.
+Succès E10v par graine à 192 si, dans les deux régimes, baisse
+du score d'énergie d'au moins 5 % face au même modèle à poids
+égaux et hausse du score conditionnel rare de 25 % au plus.
+
+### E10w — réutiliser les deux destinations apprises à parts égales
+
+Recharger les matrices E10t des graines 13201–13203 dans l'ordre,
+geler la géométrie et calibrer la seule masse p sur les mêmes
+scènes de calibration E10v. Comparer à ces mêmes matrices à 50/50.
+Par graine et pour les deux régimes à 192, demander au moins 5 %
+de baisse du score global face à la version gelée à poids égaux
+et un score rare au moins 10 % sous E10v calibré, sans dépasser
+105 % du score global E10v calibré. Les jeux d'entraînement des
+deux géométries diffèrent. Comparaison de stratégies de transfert,
+sans isolation stricte de l'effet de fréquence au train.
+
+Rapporter séparément les scores rares et fréquents, la séparation
+relative et, sur paires réelles distantes d'au moins une unité,
+la fraction des cas où les deux futurs ont des prédictions les
+plus proches distinctes (égalité = échec). Ce diagnostic utilise
+les vérités après coup, jamais pour la décision. Les poids calibrés
+sont des masses des points prédits, pas des probabilités identifiées
+des événements physiques.
