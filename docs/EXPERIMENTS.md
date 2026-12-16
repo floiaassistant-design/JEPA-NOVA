@@ -2762,3 +2762,59 @@ environ 6 ms. Les trois séries sont reproduites hors chronométrage.
 frappes et frottements avec des exemples négatifs de même intensité,
 choisir le seuil sur des films de validation séparés, puis évaluer
 sur des enregistrements inédits. Conserver la vision seule pour E7e.
+
+## 16 décembre 2026 — frappes et frottements
+
+[Protocole](RESEARCH.md), [E7h](../reports/e7h.json). Base
+566a031fd42616162cc90c66a7b62762f0de0c9c. Même collection Greatest
+Hits, six films d'entraînement, trois de validation et six nouveaux
+films de test. Classifieur supervisé distinct de JEPA. Le profil de
+100 ms est normalisé pour comparer des formes d'enveloppe indépendantes
+du gain sonore global. Le niveau acoustique physique est inconnu.
+
+| Modèle | Seuil | Frappes sur 167 | Alertes en trop | Dont frottements | F1 moyen | AUC frappe/frottement |
+|---|---:|---:|---:|---:|---:|---:|
+| Initial recalibré | 0,200 | 147 | 181 | 36 | 0,572 | 0,513 |
+| Négatifs supplémentaires | 0,125 | 152 | 174 | 34 | 0,592 | 0,564 |
+| Profil normalisé | 0,225 | 137 | 161 | 21 | 0,549 | 0,686 |
+| Profil et image | 0,175 | 141 | 219 | 27 | 0,506 | 0,644 |
+
+AUC mesurée à 100 ms sur les deux types annotés. F1 calculé en lecture
+continue, moyenne par vidéo. Écarts types du F1 entre les six films
+respectivement 0,122, 0,114, 0,112 et 0,120. Au seuil historique
+0,25, le témoin initial obtient 0,565. Ajouter les frottements sans
+recalibrage donne seulement 0,297. Le profil réduit les alertes sur
+frottement de 41,7 % et conserve 82,0 % de rappel mais manque le seuil
+de gain F1. La fusion visuelle augmente les alertes sans annotation.
+Aucune assimilation des événements sans type à des frappes.
+CPU du classement, du réglage et des métriques E7h, 47 ms, hors
+chargement et extraction. Un seul fil PyTorch.
+
+### E7i — confirmation simultanée
+
+[Mesures](../reports/e7i.json). Quatre films supplémentaires à l'écart
+du développement E7h. Seuil de confirmation 0,20, choisi sur les
+trois films de validation (F1 0,668 et rappel 83,1 %).
+
+| Méthode | Frappes sur 130 | Alertes en trop | Dont frottements | Précision | Rappel | F1 moyen |
+|---|---:|---:|---:|---:|---:|---:|
+| Initial recalibré | 114 | 143 | 52 | 44,4 % | 87,7 % | 0,565 |
+| Négatifs supplémentaires | 117 | 144 | 51 | 44,8 % | 90,0 % | 0,574 |
+| Profil normalisé | 102 | 100 | 21 | 50,5 % | 78,5 % | 0,582 |
+| Confirmation | 87 | 68 | 16 | 56,1 % | 66,9 % | 0,574 |
+
+Précision et rappel agrégés, F1 moyen par vidéo. Écarts types du F1
+entre films respectivement 0,181, 0,177, 0,162 et 0,129. La confirmation
+réduit les alertes sur frottement de 69,2 % mais perd 27 frappes,
+manque le rappel visé et ne gagne que 0,009 de F1. Parmi les 68 alertes
+supplémentaires, 47 coïncident avec une annotation sans type, 16 avec
+un frottement et 5 restent inexpliquées. Les annotations ne garantissent
+pas l'absence de contact physique. CPU E7i hors extraction 15 ms.
+
+Le classement des variantes change selon le lot. Garder les témoins
+et écarter un remplacement systématique par le filtre. Pour E7j,
+tester une confirmation avec un délai borné sur des enregistrements
+séparés, en mesurant la latence et les frappes perdues. Comparer
+également une confirmation par mouvement visuel localisé. Ces mesures
+sur un seul corpus ne prouvent pas de généralisation hors collection.
+204 tests locaux réussis. E7h et E7i reproduits hors chronométrage.

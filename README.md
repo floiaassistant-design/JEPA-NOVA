@@ -456,3 +456,35 @@ Les deux classifieurs utilisent les annotations des cinq autres films.
 [other_times.json](other_times.json) reprend les temps des annotations
 scratch et None de la même source Greatest Hits, CC BY 4.0, auteurs
 cités ci-dessus. Ces données servent uniquement au diagnostic des alertes.
+
+### Différencier frappes et frottements
+
+Pour [E7h](reports/e7h.json), conserver les six extraits E7e dans
+le dossier temporaire et ajouter les neuf films de validation et de test.
+[contact_times.json](contact_times.json) reprend les temps et types
+d'événements extraits des annotations de Greatest Hits, CC BY 4.0,
+auteurs et transformations détaillés dans le [protocole](docs/RESEARCH.md).
+
+```bash
+for id in 2015-09-28-00-28-26-247 2015-03-13-22-11-58 2015-10-02-11-36-15-310 2015-10-02-11-46-40-541 2015-03-20-02-27-12 2015-03-20-02-51-49 2015-03-13-22-50-13 2015-02-16-17-03-55 2015-09-24-15-32-09-569
+do
+  curl -fL "https://andrewowens.com/vis/vis-data/${id}_denoised_thumb.mp4" -o "$d/$id.mp4"
+done
+python contacts.py "$d"
+```
+
+Le choix du seuil repose uniquement sur les trois vidéos de validation.
+Les six autres vidéos restent à l'écart de l'entraînement et du réglage.
+
+Pour [E7i](reports/e7i.json), ajouter les quatre extraits ci-dessous au
+même dossier. [confirmation_times.json](confirmation_times.json) reprend
+les annotations de ces extraits, source Greatest Hits, CC BY 4.0,
+selon la même transformation que pour E7h.
+
+```bash
+for id in 2015-09-29-15-02-39-1 2015-09-23-16-13-51-446 2015-03-29-17-06-18 2015-09-24-14-41-06-79
+do
+  curl -fL "https://andrewowens.com/vis/vis-data/${id}_denoised_thumb.mp4" -o "$d/$id.mp4"
+done
+python confirmation.py "$d"
+```

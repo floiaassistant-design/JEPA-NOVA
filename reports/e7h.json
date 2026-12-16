@@ -1,0 +1,962 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "sources": {
+    "2015-09-28-00-28-26-247.mp4": {
+      "sha256": "fd90f68219303927da470f704dd59f5b8e1fcf12e7fcf6d6e75448ccbfec223f",
+      "decoded_sha256": "75545543537b38ff1cf52a7c14981f6e508f7584be2fb578ec77c69feb198b63",
+      "shape": [
+        1140,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "83bf803a540514120c9f55cf7a0816de14e70546d0a0b4d5209ab44b1ad41223",
+      "first_current": 36,
+      "cpu": 0.7360484490000001
+    },
+    "2015-03-13-22-11-58.mp4": {
+      "sha256": "8bf6023a957cf7de1ed07f2bc8e91291ef1c78184def50f718c92f81a7fab786",
+      "decoded_sha256": "e47942858ee5985d24d5c1e7a85b0282729cb8dac00a39eb2a94f49159223d23",
+      "shape": [
+        839,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "e929d0e17e38b0f9826ca0b0f3ccdb94ef4d8dd9fbd189303aaa7efdc43f2c6c",
+      "first_current": 36,
+      "cpu": 0.3324737689999999
+    },
+    "2015-10-02-11-36-15-310.mp4": {
+      "sha256": "4eddf753da772b7ec7b5e96065be9e625c2751d488a706d6fa6ff05423ce85f5",
+      "decoded_sha256": "19ae7e6af718b796a1e4b4d821f3f8c87291abe074db9cb91963b1f78d2a8e2a",
+      "shape": [
+        1080,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "bddd7980e6f5a78e62081bbea8f8619261a62c3d62e66f82a6b42fd99555f522",
+      "first_current": 36,
+      "cpu": 0.4008656620000002
+    },
+    "2015-10-02-11-46-40-541.mp4": {
+      "sha256": "e1f2cc0a633b7589837367a39888af573c0186da38c1440c24bb5263b15937c6",
+      "decoded_sha256": "3b2593b428994cb7fb490249f515c18e8a3f015c56931677e41e79b0d256479a",
+      "shape": [
+        1230,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "a8737b699ae47ae74e38869e2d6f156e6c16364fe513ca2708758a8f3ff52d88",
+      "first_current": 36,
+      "cpu": 0.45081424999999964
+    },
+    "2015-03-20-02-27-12.mp4": {
+      "sha256": "fb7ffab3ce820dd7bce2c5c02298a12ec275922e270b6746d5526406f0b54fca",
+      "decoded_sha256": "45e0dae4052b6bebf36557706f2e03009a08a743bb3b9bf6515b752784b09af0",
+      "shape": [
+        2156,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "91e4ac31c198e2cc666e7cd306c7c3aef40a24079e15b98f742ab87e17bc9059",
+      "first_current": 36,
+      "cpu": 0.6950828079999996
+    },
+    "2015-03-20-02-51-49.mp4": {
+      "sha256": "6dbf9b2fd06269fc61dae44ee8ef00c2ff64387ce4a577f76a50cca092f3153d",
+      "decoded_sha256": "2693bd2d6c428c3546c4894faa234831700fa98f999a48b446c7ad654ca64f34",
+      "shape": [
+        932,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "dd4bc63a58edcac958ea3909e7ddf316faad93255dfd1906875adc24dc18b8a7",
+      "first_current": 36,
+      "cpu": 0.5532845630000001
+    },
+    "2015-03-13-22-50-13.mp4": {
+      "sha256": "8d8ddc6a1de8d1a43321ea5830ae07896b92534210b11c62ac9c0e8fc15b3579",
+      "decoded_sha256": "d08444d21dc25162df215e8ac7c8f9f505b4400b62264af544d638160d6e81f1",
+      "shape": [
+        1318,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "d6276269b2aff18cde612c0a1dbb91ae56c172a27347d0246c78d4c61a9b62d5",
+      "first_current": 36,
+      "cpu": 0.5348490869999996
+    },
+    "2015-02-16-17-03-55.mp4": {
+      "sha256": "2d3de163bc1fba0b495eca8a6b48e05f4b14b2985b813a50423c4fb77d8c396d",
+      "decoded_sha256": "6a39d02b315abf0c23fcc1a123fa4364f958b3ed40e75a7ce9ae8bcd82c4b8ff",
+      "shape": [
+        1388,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "d08dec126d759bcde1e5a42181ddb0c0d3afee0181af5064edfda749c6921a6a",
+      "first_current": 36,
+      "cpu": 0.611958832
+    },
+    "2015-09-24-15-32-09-569.mp4": {
+      "sha256": "5b59ab9ddefa33854f8f23d39f04776f85005542e67ecdde692ca793fc1747bb",
+      "decoded_sha256": "86fc960184b2b1c220f28b49e11a0fa9b8d787c57902a741fb1544a33d355b42",
+      "shape": [
+        1500,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "7e0980e858180829ab23658134569e7df92c082c9752190125942fbf9ed12578",
+      "first_current": 36,
+      "cpu": 0.5235077729999995
+    },
+    "2015-02-16-16-49-06.mp4": {
+      "sha256": "4ec5fe100eda7820d6b8ffacd59dc630768f894a1312aaea151abb83ba6b4466",
+      "decoded_sha256": "20a3f4ce6aef8a9fab2f1c597cbc3fef4cca9c41e1ab71cca3eee5b1acbadce9",
+      "shape": [
+        2203,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "cf42f96e7952338bb5ee8143f9afb6b3f52fe6782c9c3ee694557c3720b8b961",
+      "first_current": 36,
+      "cpu": 0.49035528699999986
+    },
+    "2015-03-25-00-46-20.mp4": {
+      "sha256": "8dadbc36043b4d02f4ac3b15d567c341ad297a1710e4449e6f11a9094ae1a19c",
+      "decoded_sha256": "87b958943af716b21d60942ca808358a1adf0b3b33513bc766e8915d0764fc94",
+      "shape": [
+        2142,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "83eb74af86ec56cc55056295a0abb4fb79dcf0bb06c1d596f6741c1e19bf8003",
+      "first_current": 36,
+      "cpu": 0.4803946879999996
+    },
+    "2015-03-27-23-30-55.mp4": {
+      "sha256": "e104350f2004a12e5ec61dfb689fb9ef3c9d4eda16fc3a41febe279b0f75bc68",
+      "decoded_sha256": "8ed79dd736b72913f855fdd7639ff433c3b7c0ba42fcc23876f76b630dea0dd0",
+      "shape": [
+        2418,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "0cadbc4165dbd1fd21c2ce1211a5efd2c6c1b5adb5fdb86fd9fcb87249e354e3",
+      "first_current": 36,
+      "cpu": 0.7041844890000011
+    },
+    "2015-03-29-17-49-17.mp4": {
+      "sha256": "70de76ee6efa7c411424cf8c60220fc1c2b125ad24234bace4ee623e42b5a1e6",
+      "decoded_sha256": "6f0a0046a602a76bfadb061886d85f5a0be6254586595aafa55444e856154eed",
+      "shape": [
+        1305,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "95f7fea56fad2a051e9006b7ba36b0081b9442b23f0893b35e9aaf968104bed6",
+      "first_current": 36,
+      "cpu": 0.404148953
+    },
+    "2015-10-03-13-39-43-132.mp4": {
+      "sha256": "62526301b5271c2b68bf6cd90676ad3db5b1007bb34b4e7d18912b3237a34ae8",
+      "decoded_sha256": "989b75c8a33bd0e2dd0a009f360d100641bf344a1007070aae19eea2eb656cc8",
+      "shape": [
+        2249,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "28f0f81c5bbd2f56ef4a493b9d6d0fabc0b615d2d2472ee73721f60bf62ec151",
+      "first_current": 36,
+      "cpu": 0.43975344800000116
+    },
+    "2015-10-03-14-17-02-347.mp4": {
+      "sha256": "5d4818696313ee5f16e2b37700a004045e0da896ec76d364098cb824e8790b10",
+      "decoded_sha256": "4e33cd3da6f4ec5b5664932a759ad639146af4aebbfbc3bd63e2819ab009a3cd",
+      "shape": [
+        1650,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "53bf6165af408a77ec9b9984fbca2f9de0421482b21cb4e5b93a1cd386c9cb51",
+      "first_current": 36,
+      "cpu": 0.46504411899999987
+    }
+  },
+  "results": {
+    "original": {
+      "threshold": 0.2,
+      "validation_f1": 0.543093638416977,
+      "test": {
+        "2015-10-02-11-46-40-541.mp4": {
+          "tuned": {
+            "audit": {
+              "None": 24,
+              "unexplained": 17,
+              "scratch": 2
+            },
+            "matched": 31,
+            "extra": 43,
+            "missed": 6,
+            "precision": 0.4189189189189189,
+            "recall": 0.8378378378378378,
+            "f1": 0.5585585585585585,
+            "auc": 0.4864864945411682
+          },
+          "fixed": {
+            "audit": {
+              "None": 22,
+              "unexplained": 15,
+              "scratch": 2
+            },
+            "matched": 27,
+            "extra": 39,
+            "missed": 10,
+            "precision": 0.4090909090909091,
+            "recall": 0.7297297297297297,
+            "f1": 0.5242718446601942,
+            "auc": 0.4864864945411682
+          }
+        },
+        "2015-03-20-02-27-12.mp4": {
+          "tuned": {
+            "audit": {
+              "hit": 1,
+              "None": 13,
+              "scratch": 1,
+              "unexplained": 4
+            },
+            "matched": 25,
+            "extra": 19,
+            "missed": 0,
+            "precision": 0.5681818181818182,
+            "recall": 1.0,
+            "f1": 0.7246376811594203,
+            "auc": 0.6800000071525574
+          },
+          "fixed": {
+            "audit": {
+              "hit": 1,
+              "None": 13,
+              "scratch": 1,
+              "unexplained": 3
+            },
+            "matched": 24,
+            "extra": 18,
+            "missed": 1,
+            "precision": 0.5714285714285714,
+            "recall": 0.96,
+            "f1": 0.7164179104477612,
+            "auc": 0.6800000071525574
+          }
+        },
+        "2015-03-20-02-51-49.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 3,
+              "None": 10,
+              "scratch": 12
+            },
+            "matched": 8,
+            "extra": 25,
+            "missed": 1,
+            "precision": 0.24242424242424243,
+            "recall": 0.8888888888888888,
+            "f1": 0.38095238095238093,
+            "auc": 0.40740740299224854
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 1,
+              "None": 10,
+              "scratch": 12
+            },
+            "matched": 8,
+            "extra": 23,
+            "missed": 1,
+            "precision": 0.25806451612903225,
+            "recall": 0.8888888888888888,
+            "f1": 0.4,
+            "auc": 0.40740740299224854
+          }
+        },
+        "2015-03-13-22-50-13.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 11,
+              "scratch": 12,
+              "None": 14
+            },
+            "matched": 20,
+            "extra": 37,
+            "missed": 0,
+            "precision": 0.3508771929824561,
+            "recall": 1.0,
+            "f1": 0.5194805194805194,
+            "auc": 0.8391304612159729
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 8,
+              "scratch": 10,
+              "None": 15
+            },
+            "matched": 19,
+            "extra": 33,
+            "missed": 1,
+            "precision": 0.36538461538461536,
+            "recall": 0.95,
+            "f1": 0.5277777777777778,
+            "auc": 0.8391304612159729
+          }
+        },
+        "2015-02-16-17-03-55.mp4": {
+          "tuned": {
+            "audit": {
+              "None": 6,
+              "unexplained": 15,
+              "scratch": 6
+            },
+            "matched": 19,
+            "extra": 27,
+            "missed": 2,
+            "precision": 0.41304347826086957,
+            "recall": 0.9047619047619048,
+            "f1": 0.5671641791044776,
+            "auc": 0.64682537317276
+          },
+          "fixed": {
+            "audit": {
+              "None": 6,
+              "scratch": 7,
+              "unexplained": 9
+            },
+            "matched": 15,
+            "extra": 22,
+            "missed": 6,
+            "precision": 0.40540540540540543,
+            "recall": 0.7142857142857143,
+            "f1": 0.5172413793103449,
+            "auc": 0.64682537317276
+          }
+        },
+        "2015-09-24-15-32-09-569.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 8,
+              "None": 19,
+              "scratch": 3
+            },
+            "matched": 44,
+            "extra": 30,
+            "missed": 11,
+            "precision": 0.5945945945945946,
+            "recall": 0.8,
+            "f1": 0.6821705426356589,
+            "auc": 0.0181818176060915
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 4,
+              "None": 17,
+              "scratch": 3
+            },
+            "matched": 43,
+            "extra": 24,
+            "missed": 12,
+            "precision": 0.6417910447761194,
+            "recall": 0.7818181818181819,
+            "f1": 0.7049180327868853,
+            "auc": 0.0181818176060915
+          }
+        }
+      }
+    },
+    "negative": {
+      "threshold": 0.125,
+      "validation_f1": 0.5603504928806133,
+      "test": {
+        "2015-10-02-11-46-40-541.mp4": {
+          "tuned": {
+            "audit": {
+              "None": 24,
+              "unexplained": 17,
+              "scratch": 2
+            },
+            "matched": 34,
+            "extra": 43,
+            "missed": 3,
+            "precision": 0.44155844155844154,
+            "recall": 0.918918918918919,
+            "f1": 0.5964912280701754,
+            "auc": 0.5810810923576355
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 7,
+              "None": 6
+            },
+            "matched": 2,
+            "extra": 13,
+            "missed": 35,
+            "precision": 0.13333333333333333,
+            "recall": 0.05405405405405406,
+            "f1": 0.07692307692307693,
+            "auc": 0.5810810923576355
+          }
+        },
+        "2015-03-20-02-27-12.mp4": {
+          "tuned": {
+            "audit": {
+              "hit": 1,
+              "None": 13,
+              "scratch": 1,
+              "unexplained": 3
+            },
+            "matched": 25,
+            "extra": 18,
+            "missed": 0,
+            "precision": 0.5813953488372093,
+            "recall": 1.0,
+            "f1": 0.7352941176470589,
+            "auc": 0.7599999904632568
+          },
+          "fixed": {
+            "audit": {
+              "None": 2
+            },
+            "matched": 5,
+            "extra": 2,
+            "missed": 20,
+            "precision": 0.7142857142857143,
+            "recall": 0.2,
+            "f1": 0.3125,
+            "auc": 0.7599999904632568
+          }
+        },
+        "2015-03-20-02-51-49.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 2,
+              "None": 10,
+              "scratch": 12
+            },
+            "matched": 9,
+            "extra": 24,
+            "missed": 0,
+            "precision": 0.2727272727272727,
+            "recall": 1.0,
+            "f1": 0.42857142857142855,
+            "auc": 0.45370370149612427
+          },
+          "fixed": {
+            "audit": {
+              "None": 4,
+              "scratch": 4
+            },
+            "matched": 1,
+            "extra": 8,
+            "missed": 8,
+            "precision": 0.1111111111111111,
+            "recall": 0.1111111111111111,
+            "f1": 0.1111111111111111,
+            "auc": 0.45370370149612427
+          }
+        },
+        "2015-03-13-22-50-13.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 9,
+              "scratch": 10,
+              "None": 14
+            },
+            "matched": 20,
+            "extra": 33,
+            "missed": 0,
+            "precision": 0.37735849056603776,
+            "recall": 1.0,
+            "f1": 0.547945205479452,
+            "auc": 0.8586956262588501
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 4,
+              "None": 3,
+              "scratch": 3
+            },
+            "matched": 8,
+            "extra": 10,
+            "missed": 12,
+            "precision": 0.4444444444444444,
+            "recall": 0.4,
+            "f1": 0.42105263157894735,
+            "auc": 0.8586956262588501
+          }
+        },
+        "2015-02-16-17-03-55.mp4": {
+          "tuned": {
+            "audit": {
+              "None": 7,
+              "unexplained": 12,
+              "scratch": 6
+            },
+            "matched": 17,
+            "extra": 25,
+            "missed": 4,
+            "precision": 0.40476190476190477,
+            "recall": 0.8095238095238095,
+            "f1": 0.5396825396825397,
+            "auc": 0.6904761791229248
+          },
+          "fixed": {
+            "audit": {
+              "scratch": 1,
+              "None": 1
+            },
+            "matched": 8,
+            "extra": 2,
+            "missed": 13,
+            "precision": 0.8,
+            "recall": 0.38095238095238093,
+            "f1": 0.5161290322580645,
+            "auc": 0.6904761791229248
+          }
+        },
+        "2015-09-24-15-32-09-569.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 7,
+              "None": 21,
+              "scratch": 3
+            },
+            "matched": 47,
+            "extra": 31,
+            "missed": 8,
+            "precision": 0.6025641025641025,
+            "recall": 0.8545454545454545,
+            "f1": 0.706766917293233,
+            "auc": 0.042424242943525314
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 1,
+              "scratch": 2,
+              "None": 4
+            },
+            "matched": 13,
+            "extra": 7,
+            "missed": 42,
+            "precision": 0.65,
+            "recall": 0.23636363636363636,
+            "f1": 0.3466666666666667,
+            "auc": 0.042424242943525314
+          }
+        }
+      }
+    },
+    "profile": {
+      "threshold": 0.225,
+      "validation_f1": 0.593728135932034,
+      "test": {
+        "2015-10-02-11-46-40-541.mp4": {
+          "tuned": {
+            "audit": {
+              "None": 24,
+              "unexplained": 7
+            },
+            "matched": 33,
+            "extra": 31,
+            "missed": 4,
+            "precision": 0.515625,
+            "recall": 0.8918918918918919,
+            "f1": 0.6534653465346535,
+            "auc": 0.9864864945411682
+          },
+          "fixed": {
+            "audit": {
+              "None": 24,
+              "unexplained": 7
+            },
+            "matched": 33,
+            "extra": 31,
+            "missed": 4,
+            "precision": 0.515625,
+            "recall": 0.8918918918918919,
+            "f1": 0.6534653465346535,
+            "auc": 0.9864864945411682
+          }
+        },
+        "2015-03-20-02-27-12.mp4": {
+          "tuned": {
+            "audit": {
+              "hit": 1,
+              "unexplained": 16,
+              "None": 9,
+              "scratch": 1
+            },
+            "matched": 20,
+            "extra": 27,
+            "missed": 5,
+            "precision": 0.425531914893617,
+            "recall": 0.8,
+            "f1": 0.5555555555555556,
+            "auc": 0.4399999976158142
+          },
+          "fixed": {
+            "audit": {
+              "hit": 1,
+              "unexplained": 14,
+              "None": 8,
+              "scratch": 1
+            },
+            "matched": 18,
+            "extra": 24,
+            "missed": 7,
+            "precision": 0.42857142857142855,
+            "recall": 0.72,
+            "f1": 0.5373134328358209,
+            "auc": 0.4399999976158142
+          }
+        },
+        "2015-03-20-02-51-49.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 8,
+              "None": 8,
+              "scratch": 9
+            },
+            "matched": 8,
+            "extra": 25,
+            "missed": 1,
+            "precision": 0.24242424242424243,
+            "recall": 0.8888888888888888,
+            "f1": 0.38095238095238093,
+            "auc": 0.75
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 6,
+              "None": 6,
+              "scratch": 8
+            },
+            "matched": 7,
+            "extra": 20,
+            "missed": 2,
+            "precision": 0.25925925925925924,
+            "recall": 0.7777777777777778,
+            "f1": 0.3888888888888889,
+            "auc": 0.75
+          }
+        },
+        "2015-03-13-22-50-13.mp4": {
+          "tuned": {
+            "audit": {
+              "None": 9,
+              "scratch": 2,
+              "unexplained": 4
+            },
+            "matched": 12,
+            "extra": 15,
+            "missed": 8,
+            "precision": 0.4444444444444444,
+            "recall": 0.6,
+            "f1": 0.5106382978723404,
+            "auc": 0.8478260636329651
+          },
+          "fixed": {
+            "audit": {
+              "scratch": 2,
+              "None": 5,
+              "unexplained": 2
+            },
+            "matched": 11,
+            "extra": 9,
+            "missed": 9,
+            "precision": 0.55,
+            "recall": 0.55,
+            "f1": 0.55,
+            "auc": 0.8478260636329651
+          }
+        },
+        "2015-02-16-17-03-55.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 14,
+              "None": 6,
+              "scratch": 7
+            },
+            "matched": 16,
+            "extra": 27,
+            "missed": 5,
+            "precision": 0.37209302325581395,
+            "recall": 0.7619047619047619,
+            "f1": 0.5,
+            "auc": 0.591269850730896
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 9,
+              "None": 4,
+              "scratch": 7
+            },
+            "matched": 14,
+            "extra": 20,
+            "missed": 7,
+            "precision": 0.4117647058823529,
+            "recall": 0.6666666666666666,
+            "f1": 0.509090909090909,
+            "auc": 0.591269850730896
+          }
+        },
+        "2015-09-24-15-32-09-569.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 12,
+              "None": 22,
+              "scratch": 2
+            },
+            "matched": 48,
+            "extra": 36,
+            "missed": 7,
+            "precision": 0.5714285714285714,
+            "recall": 0.8727272727272727,
+            "f1": 0.6906474820143885,
+            "auc": 0.5030303001403809
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 11,
+              "None": 22,
+              "scratch": 2
+            },
+            "matched": 44,
+            "extra": 35,
+            "missed": 11,
+            "precision": 0.5569620253164557,
+            "recall": 0.8,
+            "f1": 0.6567164179104478,
+            "auc": 0.5030303001403809
+          }
+        }
+      }
+    },
+    "fusion": {
+      "threshold": 0.175,
+      "validation_f1": 0.6057985257985258,
+      "test": {
+        "2015-10-02-11-46-40-541.mp4": {
+          "tuned": {
+            "audit": {
+              "None": 24,
+              "unexplained": 11,
+              "scratch": 1
+            },
+            "matched": 32,
+            "extra": 36,
+            "missed": 5,
+            "precision": 0.47058823529411764,
+            "recall": 0.8648648648648649,
+            "f1": 0.6095238095238096,
+            "auc": 0.9729729890823364
+          },
+          "fixed": {
+            "audit": {
+              "None": 22,
+              "unexplained": 6
+            },
+            "matched": 31,
+            "extra": 28,
+            "missed": 6,
+            "precision": 0.5254237288135594,
+            "recall": 0.8378378378378378,
+            "f1": 0.6458333333333334,
+            "auc": 0.9729729890823364
+          }
+        },
+        "2015-03-20-02-27-12.mp4": {
+          "tuned": {
+            "audit": {
+              "hit": 1,
+              "unexplained": 26,
+              "None": 12,
+              "scratch": 1
+            },
+            "matched": 22,
+            "extra": 40,
+            "missed": 3,
+            "precision": 0.3548387096774194,
+            "recall": 0.88,
+            "f1": 0.5057471264367817,
+            "auc": 0.3199999928474426
+          },
+          "fixed": {
+            "audit": {
+              "hit": 1,
+              "unexplained": 14,
+              "None": 9,
+              "scratch": 1
+            },
+            "matched": 21,
+            "extra": 25,
+            "missed": 4,
+            "precision": 0.45652173913043476,
+            "recall": 0.84,
+            "f1": 0.5915492957746479,
+            "auc": 0.3199999928474426
+          }
+        },
+        "2015-03-20-02-51-49.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 19,
+              "None": 10,
+              "scratch": 7
+            },
+            "matched": 8,
+            "extra": 36,
+            "missed": 1,
+            "precision": 0.18181818181818182,
+            "recall": 0.8888888888888888,
+            "f1": 0.3018867924528302,
+            "auc": 0.7314814925193787
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 8,
+              "None": 6,
+              "scratch": 8
+            },
+            "matched": 7,
+            "extra": 22,
+            "missed": 2,
+            "precision": 0.2413793103448276,
+            "recall": 0.7777777777777778,
+            "f1": 0.3684210526315789,
+            "auc": 0.7314814925193787
+          }
+        },
+        "2015-03-13-22-50-13.mp4": {
+          "tuned": {
+            "audit": {
+              "None": 12,
+              "scratch": 7,
+              "unexplained": 8
+            },
+            "matched": 17,
+            "extra": 27,
+            "missed": 3,
+            "precision": 0.38636363636363635,
+            "recall": 0.85,
+            "f1": 0.53125,
+            "auc": 0.854347825050354
+          },
+          "fixed": {
+            "audit": {
+              "scratch": 2,
+              "None": 6,
+              "unexplained": 2
+            },
+            "matched": 12,
+            "extra": 10,
+            "missed": 8,
+            "precision": 0.5454545454545454,
+            "recall": 0.6,
+            "f1": 0.5714285714285714,
+            "auc": 0.854347825050354
+          }
+        },
+        "2015-02-16-17-03-55.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 22,
+              "None": 9,
+              "scratch": 9
+            },
+            "matched": 18,
+            "extra": 40,
+            "missed": 3,
+            "precision": 0.3103448275862069,
+            "recall": 0.8571428571428571,
+            "f1": 0.45569620253164556,
+            "auc": 0.5317460298538208
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 12,
+              "None": 6,
+              "scratch": 7
+            },
+            "matched": 16,
+            "extra": 25,
+            "missed": 5,
+            "precision": 0.3902439024390244,
+            "recall": 0.7619047619047619,
+            "f1": 0.5161290322580645,
+            "auc": 0.5317460298538208
+          }
+        },
+        "2015-09-24-15-32-09-569.mp4": {
+          "tuned": {
+            "audit": {
+              "unexplained": 15,
+              "None": 23,
+              "scratch": 2
+            },
+            "matched": 44,
+            "extra": 40,
+            "missed": 11,
+            "precision": 0.5238095238095238,
+            "recall": 0.8,
+            "f1": 0.6330935251798561,
+            "auc": 0.4545454680919647
+          },
+          "fixed": {
+            "audit": {
+              "unexplained": 7,
+              "None": 21,
+              "scratch": 2
+            },
+            "matched": 32,
+            "extra": 30,
+            "missed": 23,
+            "precision": 0.5161290322580645,
+            "recall": 0.5818181818181818,
+            "f1": 0.5470085470085471,
+            "auc": 0.4545454680919647
+          }
+        }
+      }
+    }
+  },
+  "cpu": 0.046912494999999055
+}

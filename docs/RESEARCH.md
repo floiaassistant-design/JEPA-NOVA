@@ -1661,3 +1661,43 @@ annotations scratch et None entre 1,85 et 39,95 s de la même archive
 Greatest Hits, attribution et licence E7e. Pour chaque alerte non
 appariée, relever la plus récente de ces annotations dans les 150 ms
 précédentes, sans modifier l'apprentissage ni le score.
+
+### E7h — discriminer les frottements, seuil fixé hors test
+
+Même source et licence CC BY 4.0 que E7e. contact_times.json extrait
+les temps des trois types entre 1,85 et 39,95 s. Entraînement sur
+les six films E7e, validation sur le deuxième exemple de carpet, glass,
+plastic et test sur le troisième des six rubriques E7e. Ne pas réentraîner
+sur la validation. Même période que E7g, tronquée si le clip finit plus
+tôt. Ne garder que les frappes à partir de 2 s avec 150 ms disponibles.
+Ajuster sur les frappes et intervalles E7f, puis ajouter les frottements
+comme négatifs. Comparer les six indices sonores E7f à une extension
+par le profil énergétique des 100 dernières ms, normalisé à RMS égal
+(dix tranches de 10 ms), puis avec les quatre indices visuels E7f.
+Le niveau absolu n'entre pas dans la régression.
+
+Seuil historique 0,25 et seuil par modèle qui maximise le F1 moyen
+sur validation entre 0 et 0,50 par pas de 0,025 (plus haut si égalité).
+Même appariement causal et période réfractaire E7g. Hypothèse,
+le profil enrichi gagne 0,05 en F1 moyen face à E7f sonore recalibré
+et réduit de 25 % les alertes sur frottements, avec rappel global
+d'au moins 75 %. Mesurer aussi l'AUC frappe contre frottement à 100 ms
+sur les vidéos contenant les deux classes. Déterministe, pas de graines.
+
+### E7i — confirmation des alertes avant émission
+
+Après E7h, conserver les six films d'entraînement et les trois de
+validation. Quatre nouveaux tests, premiers exemples gravel, dirt,
+paper, rock de Greatest Hits. Même source, licence et extraction que
+contact_times.json, annotations dans confirmation_times.json.
+Geler les seuils E7h pour les témoins. Candidats au-dessus du seuil du
+détecteur initial, émission seulement si le score du profil au même
+instant atteint le seuil de confirmation. Délai réfractaire E7g
+appliqué après confirmation. Aucune attente supplémentaire. Choisir
+le deuxième seuil sur validation seule par pas de 0,025 entre 0 et
+0,50, ou aucun filtre. Maximiser le F1 moyen sous rappel global de
+75 % au moins, sinon prendre le meilleur rappel. À égalité garder le
+filtre le moins strict. Objectif sur les nouveaux films, gagner 0,03
+de F1 moyen face au témoin initial, réduire les alertes sur frottement
+de 25 % et conserver 75 % de rappel. Rapporter aussi la variante
+entraînée avec frottements et la décision sur profil seul.

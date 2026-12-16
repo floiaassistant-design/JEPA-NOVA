@@ -1,0 +1,420 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "sources": {
+    "2015-09-28-00-28-26-247.mp4": {
+      "sha256": "fd90f68219303927da470f704dd59f5b8e1fcf12e7fcf6d6e75448ccbfec223f",
+      "decoded_sha256": "75545543537b38ff1cf52a7c14981f6e508f7584be2fb578ec77c69feb198b63",
+      "shape": [
+        1140,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "83bf803a540514120c9f55cf7a0816de14e70546d0a0b4d5209ab44b1ad41223",
+      "first_current": 36,
+      "cpu": 0.7086284850000002
+    },
+    "2015-03-13-22-11-58.mp4": {
+      "sha256": "8bf6023a957cf7de1ed07f2bc8e91291ef1c78184def50f718c92f81a7fab786",
+      "decoded_sha256": "e47942858ee5985d24d5c1e7a85b0282729cb8dac00a39eb2a94f49159223d23",
+      "shape": [
+        839,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "e929d0e17e38b0f9826ca0b0f3ccdb94ef4d8dd9fbd189303aaa7efdc43f2c6c",
+      "first_current": 36,
+      "cpu": 0.29802123400000013
+    },
+    "2015-10-02-11-36-15-310.mp4": {
+      "sha256": "4eddf753da772b7ec7b5e96065be9e625c2751d488a706d6fa6ff05423ce85f5",
+      "decoded_sha256": "19ae7e6af718b796a1e4b4d821f3f8c87291abe074db9cb91963b1f78d2a8e2a",
+      "shape": [
+        1080,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "bddd7980e6f5a78e62081bbea8f8619261a62c3d62e66f82a6b42fd99555f522",
+      "first_current": 36,
+      "cpu": 0.4399064180000001
+    },
+    "2015-09-29-15-02-39-1.mp4": {
+      "sha256": "caddeda4a878ab8ddb68554ebf35ec6e1f5ec01b88fe5097f7f88d168a53f6d1",
+      "decoded_sha256": "19cfba83738c96b749d019ea2b626daf4a5dda3529a063d16a7c14f0cd0d7c48",
+      "shape": [
+        961,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "3fd2142aeda9dee6f5ba206ff23fa45e1d94dae0df867425b977e007dd97f1f9",
+      "first_current": 36,
+      "cpu": 0.333691172
+    },
+    "2015-09-23-16-13-51-446.mp4": {
+      "sha256": "e792350176594c146143dbc10c3722012fe97db9110eabd3ed6ebbd2fc1ae12c",
+      "decoded_sha256": "80f092804986102518b981cf3cfab95483b35af3f111fceeef5f7f2041779369",
+      "shape": [
+        1560,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "eb85206ddbd4e4e428a7f7f6cdaf116af4f7faece89eaa4cd479d10bf5344fe5",
+      "first_current": 36,
+      "cpu": 0.6275853220000003
+    },
+    "2015-03-29-17-06-18.mp4": {
+      "sha256": "0607d48d22778875503314effb21541a9a9d7919192e2fa05c6fa252488d4940",
+      "decoded_sha256": "1d0aa6ddb4466a16d81634143254dd36e7a5c28fdaa60520a152db0164229f1d",
+      "shape": [
+        1290,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "ff78c79a84e4b218e28ff7d8f89a6449ebee840c9e7347664b46167bba2c1709",
+      "first_current": 36,
+      "cpu": 0.40901721399999946
+    },
+    "2015-09-24-14-41-06-79.mp4": {
+      "sha256": "25509da02b36236c3dee7bcfa1eb907623aa0056b45fb502a861f980f1a91a9f",
+      "decoded_sha256": "b198cc250008f640143ccf3163b7fce1627314a9c3cf35792cc4d2ee6dd878c3",
+      "shape": [
+        1680,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "3fbaeef70885df4f641b1c93a0b727957c0c88da52c7f5ff0e9e448966f9634f",
+      "first_current": 36,
+      "cpu": 0.7201515559999994
+    },
+    "2015-02-16-16-49-06.mp4": {
+      "sha256": "4ec5fe100eda7820d6b8ffacd59dc630768f894a1312aaea151abb83ba6b4466",
+      "decoded_sha256": "20a3f4ce6aef8a9fab2f1c597cbc3fef4cca9c41e1ab71cca3eee5b1acbadce9",
+      "shape": [
+        2203,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "cf42f96e7952338bb5ee8143f9afb6b3f52fe6782c9c3ee694557c3720b8b961",
+      "first_current": 36,
+      "cpu": 0.5131786219999999
+    },
+    "2015-03-25-00-46-20.mp4": {
+      "sha256": "8dadbc36043b4d02f4ac3b15d567c341ad297a1710e4449e6f11a9094ae1a19c",
+      "decoded_sha256": "87b958943af716b21d60942ca808358a1adf0b3b33513bc766e8915d0764fc94",
+      "shape": [
+        2142,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "83eb74af86ec56cc55056295a0abb4fb79dcf0bb06c1d596f6741c1e19bf8003",
+      "first_current": 36,
+      "cpu": 0.49850578499999987
+    },
+    "2015-03-27-23-30-55.mp4": {
+      "sha256": "e104350f2004a12e5ec61dfb689fb9ef3c9d4eda16fc3a41febe279b0f75bc68",
+      "decoded_sha256": "8ed79dd736b72913f855fdd7639ff433c3b7c0ba42fcc23876f76b630dea0dd0",
+      "shape": [
+        2418,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "0cadbc4165dbd1fd21c2ce1211a5efd2c6c1b5adb5fdb86fd9fcb87249e354e3",
+      "first_current": 36,
+      "cpu": 0.4907940790000005
+    },
+    "2015-03-29-17-49-17.mp4": {
+      "sha256": "70de76ee6efa7c411424cf8c60220fc1c2b125ad24234bace4ee623e42b5a1e6",
+      "decoded_sha256": "6f0a0046a602a76bfadb061886d85f5a0be6254586595aafa55444e856154eed",
+      "shape": [
+        1305,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "95f7fea56fad2a051e9006b7ba36b0081b9442b23f0893b35e9aaf968104bed6",
+      "first_current": 36,
+      "cpu": 0.4121191170000005
+    },
+    "2015-10-03-13-39-43-132.mp4": {
+      "sha256": "62526301b5271c2b68bf6cd90676ad3db5b1007bb34b4e7d18912b3237a34ae8",
+      "decoded_sha256": "989b75c8a33bd0e2dd0a009f360d100641bf344a1007070aae19eea2eb656cc8",
+      "shape": [
+        2249,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "28f0f81c5bbd2f56ef4a493b9d6d0fabc0b615d2d2472ee73721f60bf62ec151",
+      "first_current": 36,
+      "cpu": 0.5333335549999996
+    },
+    "2015-10-03-14-17-02-347.mp4": {
+      "sha256": "5d4818696313ee5f16e2b37700a004045e0da896ec76d364098cb824e8790b10",
+      "decoded_sha256": "4e33cd3da6f4ec5b5664932a759ad639146af4aebbfbc3bd63e2819ab009a3cd",
+      "shape": [
+        1650,
+        1,
+        24,
+        42
+      ],
+      "rate": 96000,
+      "audio_sha256": "53bf6165af408a77ec9b9984fbca2f9de0421482b21cb4e5b93a1cd386c9cb51",
+      "first_current": 36,
+      "cpu": 0.3996741180000001
+    }
+  },
+  "results": {
+    "threshold": 0.2,
+    "validation_f1": 0.6677646025472113,
+    "validation_recall": 0.8311688311688312,
+    "test": {
+      "2015-09-29-15-02-39-1.mp4": {
+        "original": {
+          "audit": {
+            "scratch": 16,
+            "None": 14,
+            "unexplained": 5
+          },
+          "matched": 12,
+          "extra": 35,
+          "missed": 2,
+          "precision": 0.2553191489361702,
+          "recall": 0.8571428571428571,
+          "f1": 0.39344262295081966,
+          "auc": 0.4342857003211975
+        },
+        "negative": {
+          "audit": {
+            "scratch": 17,
+            "None": 13,
+            "unexplained": 5
+          },
+          "matched": 12,
+          "extra": 35,
+          "missed": 2,
+          "precision": 0.2553191489361702,
+          "recall": 0.8571428571428571,
+          "f1": 0.39344262295081966,
+          "auc": 0.4514285624027252
+        },
+        "profile": {
+          "audit": {
+            "scratch": 10,
+            "None": 7,
+            "unexplained": 7
+          },
+          "matched": 8,
+          "extra": 24,
+          "missed": 6,
+          "precision": 0.25,
+          "recall": 0.5714285714285714,
+          "f1": 0.34782608695652173,
+          "auc": 0.7885714173316956
+        },
+        "confirmed": {
+          "audit": {
+            "scratch": 6,
+            "None": 4,
+            "unexplained": 3
+          },
+          "matched": 7,
+          "extra": 13,
+          "missed": 7,
+          "precision": 0.35,
+          "recall": 0.5,
+          "f1": 0.4117647058823529
+        }
+      },
+      "2015-09-23-16-13-51-446.mp4": {
+        "original": {
+          "audit": {
+            "None": 28,
+            "scratch": 12,
+            "unexplained": 6
+          },
+          "matched": 26,
+          "extra": 46,
+          "missed": 9,
+          "precision": 0.3611111111111111,
+          "recall": 0.7428571428571429,
+          "f1": 0.48598130841121495,
+          "auc": 0.4751879572868347
+        },
+        "negative": {
+          "audit": {
+            "None": 29,
+            "scratch": 10,
+            "unexplained": 7
+          },
+          "matched": 28,
+          "extra": 46,
+          "missed": 7,
+          "precision": 0.3783783783783784,
+          "recall": 0.8,
+          "f1": 0.5137614678899083,
+          "auc": 0.5669173002243042
+        },
+        "profile": {
+          "audit": {
+            "None": 23,
+            "scratch": 5,
+            "unexplained": 6
+          },
+          "matched": 30,
+          "extra": 34,
+          "missed": 5,
+          "precision": 0.46875,
+          "recall": 0.8571428571428571,
+          "f1": 0.6060606060606061,
+          "auc": 0.9578947424888611
+        },
+        "confirmed": {
+          "audit": {
+            "None": 18,
+            "scratch": 4,
+            "unexplained": 2
+          },
+          "matched": 23,
+          "extra": 24,
+          "missed": 12,
+          "precision": 0.48936170212765956,
+          "recall": 0.6571428571428571,
+          "f1": 0.5609756097560976
+        }
+      },
+      "2015-03-29-17-06-18.mp4": {
+        "original": {
+          "audit": {
+            "None": 15,
+            "scratch": 6
+          },
+          "matched": 46,
+          "extra": 21,
+          "missed": 0,
+          "precision": 0.6865671641791045,
+          "recall": 1.0,
+          "f1": 0.8141592920353983,
+          "auc": 0.52173912525177
+        },
+        "negative": {
+          "audit": {
+            "None": 15,
+            "scratch": 6
+          },
+          "matched": 46,
+          "extra": 21,
+          "missed": 0,
+          "precision": 0.6865671641791045,
+          "recall": 1.0,
+          "f1": 0.8141592920353983,
+          "auc": 0.5279502868652344
+        },
+        "profile": {
+          "audit": {
+            "unexplained": 6,
+            "None": 12,
+            "scratch": 5
+          },
+          "matched": 34,
+          "extra": 23,
+          "missed": 12,
+          "precision": 0.5964912280701754,
+          "recall": 0.7391304347826086,
+          "f1": 0.6601941747572816,
+          "auc": 0.5279502868652344
+        },
+        "confirmed": {
+          "audit": {
+            "None": 14,
+            "scratch": 5
+          },
+          "matched": 37,
+          "extra": 19,
+          "missed": 9,
+          "precision": 0.6607142857142857,
+          "recall": 0.8043478260869565,
+          "f1": 0.7254901960784313
+        }
+      },
+      "2015-09-24-14-41-06-79.mp4": {
+        "original": {
+          "audit": {
+            "None": 17,
+            "unexplained": 6,
+            "scratch": 18
+          },
+          "matched": 30,
+          "extra": 41,
+          "missed": 5,
+          "precision": 0.4225352112676056,
+          "recall": 0.8571428571428571,
+          "f1": 0.5660377358490566,
+          "auc": 0.2532467544078827
+        },
+        "negative": {
+          "audit": {
+            "None": 18,
+            "unexplained": 6,
+            "scratch": 18
+          },
+          "matched": 31,
+          "extra": 42,
+          "missed": 4,
+          "precision": 0.4246575342465753,
+          "recall": 0.8857142857142857,
+          "f1": 0.5740740740740741,
+          "auc": 0.31298699975013733
+        },
+        "profile": {
+          "audit": {
+            "None": 12,
+            "unexplained": 6,
+            "scratch": 1
+          },
+          "matched": 30,
+          "extra": 19,
+          "missed": 5,
+          "precision": 0.6122448979591837,
+          "recall": 0.8571428571428571,
+          "f1": 0.7142857142857143,
+          "auc": 0.9779220819473267
+        },
+        "confirmed": {
+          "audit": {
+            "None": 11,
+            "scratch": 1
+          },
+          "matched": 20,
+          "extra": 12,
+          "missed": 15,
+          "precision": 0.625,
+          "recall": 0.5714285714285714,
+          "f1": 0.5970149253731343
+        }
+      }
+    }
+  },
+  "cpu": 0.015040403000000424
+}
