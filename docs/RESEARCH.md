@@ -2168,3 +2168,36 @@ géométriquement guidée et le ridge audio pour le réel. Voir
 EXPERIMENTS.md pour les mesures, limites et hypothèses E8j.
 Inclure reports/e8c-real.json dans l'historique des exclusions
 pour les futures évaluations indépendantes.
+
+### E8j — transfert hors milieu et ablations E8i
+
+Graines 9601–9603. Entraîner sur 6×12, vitesses 1 et 4,
+évaluer séparément 2 et 3 sur 6×12 puis 6×16 sans réajuster.
+Point périodique, 32 groupes audio train, 8 test, 32 configurations
+par groupe (directions et intensités équilibrées, positions tirées
+uniformément). Mêmes nuisances et cibles E8e, ridge audio commun,
+normalisation train, 350 pas Adam, lot 128, lr 0,003, un fil.
+Moments E8i divisés par 4, demi-tour de signe nul. Comparer à
+l'échange des coordonnées 1 et 4 des deux côtés, sans énergie,
+sans moments et encodeur gelé. Même initialisation. Critère sur
+chaque graine et chacun des quatre tests, MSE du modèle complet
+au moins 20 % sous audio et sans moments, 10 % sous échange,
+rang effectif >=2. Les autres ablations sont descriptives.
+Géométrie explicite, test synthétique de développement.
+
+### E8k — pondération visuelle sur les films E8c
+
+Rejouer les douze fichiers figés E8c, SHA-256 obligatoires.
+Exploration sur films connus uniquement. Même architecture et
+graines 801–803. Sur les six films train, retenir à tour de rôle
+chaque date entière (cinq plis). Réajuster normalisation, ridge
+et réseau sur le complément. Minimiser la MSE moyenne par film
+hors pli du résidu audio moins alpha fois la correction visuelle.
+Alpha unique par graine, produit scalaire moyen divisé par énergie
+moyenne, borné à [0,1], zéro si énergie nulle. Réentraîner sur les
+six puis mesurer les six autres avec alpha figé. Comparer audio,
+poids 1, poids appris et retard de 1 s à poids appris. Critère
+sur chaque graine, gain relatif moyen par film >=5 % face à audio
+et retard, au moins quatre victoires sur six face à chacun.
+Un retour à zéro est une abstention. Aucun nouveau film de
+confirmation consommé ici. Ordre d'exécution libre.
