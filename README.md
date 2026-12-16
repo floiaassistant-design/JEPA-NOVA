@@ -571,3 +571,15 @@ L'évaluation réelle a été bloquée par un délai réseau. Pour la
 reprendre, utiliser `python learned_samples.py "$d"` puis
 `python learned_vision.py --directory "$d" --manifest "$d/manifest.json"`.
 Voir le journal pour les limites et le protocole.
+
+
+### Ordre temporel strict (E8d)
+
+[Rapport E8d](reports/e8d.json). Lancer `python temporal_order.py`
+pour reproduire trois essais CPU. Les images isolées et leur
+moyenne ne révèlent pas la direction; les deux réseaux temporels
+passent les critères. Le réseau relationnel antisymétrique de
+936 paramètres obtient une MSE de 0.0100
+contre 0.0128 pour le MLP à 2501 paramètres.
+Résultat synthétique uniquement, géométrie partagée, cible fixe.
+Voir le journal pour les limites.

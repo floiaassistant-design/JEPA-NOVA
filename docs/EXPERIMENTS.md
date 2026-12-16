@@ -3345,3 +3345,89 @@ Reprise PR 48. Paires temporelles inversées et marges statiques
 exactement équilibrées; témoins image unique et moyenne; comparaison
 MLP historique et relation antisymétrique apprise. Protocole avant
 mesure dans RESEARCH.md. Aucun résultat à ce stade.
+
+
+### E8d — résultats du contrôle temporel strict
+
+[Rapport par graine](../reports/e8d.json),
+[exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49789102994).
+Trois jeux indépendamment générés (graines 9101–9103), chacun
+3072 trajectoires d'entraînement et 1152 de test, groupes de
+nuisances disjoints, mêmes 48 positions et deux directions.
+Les contrôles unitaires vérifient les marges statiques exactes
+à chaque instant, les paires inversées, l'audio apparié et la
+moyenne indépendante du sens (à l'arrondi près). Pas d'évaluation
+sur une géométrie ou une loi physique inédite.
+
+| Méthode | MSE moyenne (3 graines) |
+|---|---:|
+| audio_ridge | 0.806134 |
+| vision_linear | 0.806137 |
+| audio_neural | 0.802787 |
+| static_0 | 0.807004 |
+| static_1 | 0.806814 |
+| static_2 | 0.806635 |
+| static_mean | 0.806958 |
+| ordered | 0.012778 |
+| ordered_reversed | 3.189165 |
+| ordered_permuted | 1.564746 |
+| relation | 0.009995 |
+| relation_reversed | 3.198402 |
+| relation_permuted | 1.570118 |
+
+Les deux réseaux ordonnés satisfont tous les critères préfixés
+sur les trois graines. La MSE relationnelle diminue de
+98.76 % face au ridge audio et de
+21.78 % face au MLP temporel E8c
+(rapports des moyennes). Gain minimal face aux cinq témoins
+du protocole, par graine, réseau relationnel:
+98.57 %, 99.10 %, 98.61 %.
+MLP ordonné:
+98.26 %, 98.68 %, 98.29 %.
+Tous les témoins statiques et le ridge visuel restent proches
+de l'audio seul. La relation antisymétrique comporte 936 paramètres
+contre 2501 pour le MLP, réduction de 62,57 % (hors ridge
+commun de 80 coefficients). Avec ce ridge, totaux ajustés
+1016 et 2581, hors statistiques de normalisation. La baisse
+du nombre de paramètres n'établit pas à elle seule une baisse
+de mémoire totale, de FLOPs ou de latence.
+
+Dispersion latente relationnelle par graine:
+0.6219, 0.6071, 0.7630.
+Rang effectif entropique:
+1.1215, 1.1142, 1.0136.
+Huit coordonnées actives, mais rang proche de 1, cohérent
+avec l'unique facteur directionnel de la cible. Ne pas
+interpréter huit coordonnées actives comme huit concepts
+indépendants. La corrélation des corrections après inversion
+est -1 pour la relation, par construction; le MLP non
+contraint apprend une corrélation proche de -1. Les scores
+inversés élevés ne sont pas un test de robustesse à une
+perturbation innocente: inverser l'ordre change ici le sens
+réel. La permutation est un contrôle négatif à poids fixes.
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil, CPU cumulé des trois
+essais 5.167 s (toutes variantes et métriques, pas de
+mesure isolée par architecture). 262 tests CI réussis, six
+nouveaux. Une exécution expérimentale, sans reproduction
+indépendante. Le workflow temporaire est restauré après mesure.
+
+Conclusion: usage de l'ordre temporel démontré sur cette
+tâche synthétique appariée; la relation antisymétrique est
+une hypothèse architecturale utile ici. Aucun résultat sur
+vidéos réelles E8c/d, aucun encodeur JEPA joint validé.
+La direction est un facteur binaire, le monde périodique
+est connu, le modèle est supervisé par une cible fixe
+générée automatiquement, et l'antisymétrie est imposée.
+Ne pas extrapoler à des mouvements naturels, accélérations,
+occlusions ou événements irréversibles.
+
+Suite E8e proposée: éprouver une représentation temporelle
+contenant une voie symétrique (état, vitesse absolue) et une
+voie antisymétrique (sens), à budget contrôlé, avec cibles
+qui ne changent pas toutes de signe par inversion, vitesses
+et positions réservées, et témoins à image unique. Mesurer
+le rang, les erreurs par facteur et l'efficacité réelle.
+Reprendre E8c réel lorsque la source est accessible, en
+gardant les dates et critères réservés. Aucun ajustement
+des réglages E8d sur ces résultats.
