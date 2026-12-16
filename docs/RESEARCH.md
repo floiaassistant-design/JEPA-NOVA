@@ -2967,3 +2967,35 @@ projection et au plus un point de perte d'identité avec couleur
 face aux quatre poids. Contrôle secondaire à 48 et mesure du
 coût des quatre poids avec le même regroupement. Aucune sélection
 de degré sur le test. Réserver les virages pour la suite.
+
+### E10n–o — virages et détection d'un changement de direction
+
+Avant mesure. Reprendre le freinage individuel E10k. À chaque pas,
+après freinage, tourner le vecteur déplacement d'un angle constant.
+Signes opposés par objet, signe cible aléatoire. Croisement au
+temps 3, observations 0,1,2,4. Train hors croisement 4096 scènes
+par graine 12801–12803, amplitudes équiprobables 0, 15, 35 degrés.
+Test +10000, 1024 scènes appariées entre ligne droite et 25 degrés
+inédits, grilles 48 et 192, couleur stable. Réserver +20000.
+Les prédicteurs ne reçoivent ni angle, ni signe, ni k.
+
+E10n. Estimer l'angle signé des deux déplacements par atan2 du
+déterminant et du produit scalaire, zéro si un déplacement est nul.
+Borner à ±45°. Reprendre E10l en tournant le premier déplacement
+dans le repère du second, puis remettre le premier corrigé dans son
+repère pour reconstruire la position. Tourner les déplacements
+prédits d'une puis deux fois l'angle. Comparer à l'ablation sans
+rotation E10l, vitesse, régressions E10h–m et réseaux direct et
+résiduel entraînés sur le mélange. Succès à 192 par graine si
+RMSE en virage au moins 30 % sous E10l, au plus 105 % des six
+poids et identité totale avec couleur au plus un point sous E10l.
+
+E10o. Ignorer la rotation si |angle brut| ne dépasse pas le maximum
+de 7,5° et deux écarts types approchés. Variance au premier ordre
+sous ligne droite 2σ²(1/a²+1/b²+1/(ab)), a et b normes des pas,
+σ² comme E10k. À 192, exiger par graine une RMSE en ligne droite
+au plus 110 % de E10l, une réduction d'au moins 15 % face à E10n
+en ligne droite et une RMSE en virage au plus 110 % de E10n.
+Grille 48 secondaire. Rapporter taux de rotation activée sur vrais
+préfixes et coût E10h. Les associations utilisent les huit chemins
+E10c avec la même pénalité de changement de vitesse pour tous.

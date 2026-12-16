@@ -35,7 +35,7 @@ def estimate(x, step, stabilize=True):
     return .14+(raw-.14)/(1+variance/(.2**2/12))
 
 
-def project(x, k):
+def reconcile(x, k):
     d, e = x.split(2, dim=-1)
     a = d.norm(dim=-1, keepdim=True)
     unit = d/a.clamp_min(1e-6)
@@ -48,6 +48,12 @@ def project(x, k):
 
     first = d+gain(scale**2)*along+gain(scale)*(residual-along)
     second = slow(first, k)
+    return first, second
+
+
+def project(x, k):
+    d, e = x.split(2, dim=-1)
+    first, second = reconcile(x, k)
     # Anchor = mean of the three positions propagated to the last observed time.
     shift = (first-d+2*(second-e))/3
     third = slow(second, k)
