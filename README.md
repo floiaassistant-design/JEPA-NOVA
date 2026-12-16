@@ -392,3 +392,32 @@ Avec le même dossier temporaire de six vidéos que pour E6a, exécuter
 Les [résultats E6e](reports/e6e.json) et [E6f](reports/e6f.json)
 comparent deux mémoires à plusieurs témoins dans un flux assemblé.
 Le protocole donne les frontières au calcul des scores uniquement.
+
+### Transfert et apprentissage audiovisuel
+
+Créer un dossier temporaire avec les quatre extraits sonores et le
+témoin visuel de [E6g](reports/e6g.json). Prérequis identiques à E6a.
+
+```bash
+d=$(mktemp -d)
+for k in R6llTwEh07w SOX5yA1l24A WUzgd7C1pWA
+do
+  curl -fL "https://raw.githubusercontent.com/pytorch/vision/main/test/assets/videos/$k.mp4" -o "$d/$k.mp4"
+done
+curl -fL https://raw.githubusercontent.com/pytorch/vision/main/gallery/assets/basketball.mp4 -o "$d/basketball.mp4"
+curl -fL https://raw.githubusercontent.com/pytorch/audio/main/test/torchaudio_unittest/assets/nasa_13013.mp4 -o "$d/nasa_13013.mp4"
+python transfer_memory.py "$d"
+python sound_motion.py "$d"
+python sound_holdout.py "$d"
+```
+
+Comparer les SHA-256 aux rapports. [E7a](reports/e7a.json) évalue
+l'apport des variations de volume pendant la lecture. [E7b](reports/e7b.json)
+fige les coefficients et évalue la suite de chaque clip.
+
+Pour [E7c](reports/e7c.json), lancer `python sound_rates.py "$d"`
+avec les mêmes extraits. Ce contrôle compare les deux mémoires avec
+et sans détection de coupe, en présence ou en absence de son.
+
+Pour [E7d](reports/e7d.json), `python sound_manual.py "$d"` injecte
+une alerte manuelle sur NASA à des fins de diagnostic uniquement.

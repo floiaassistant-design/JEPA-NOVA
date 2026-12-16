@@ -2625,3 +2625,76 @@ E6g à tester sur de nouveaux films, paramètres gelés, avec mesure du
 coût et ablation du détecteur. L'audio et E1v-k restent ouverts.
 184 tests locaux réussis.
 Les deux séries sont reproduites hors chronométrage.
+
+### E6g — transfert visuel sur cinq autres films
+
+[Protocole](RESEARCH.md), [scores](../reports/e6g.json). Base
+de09bd71fd0e543a415537591e7713d6184b0934. Les cinq extraits sont
+inédits pour ce test, trois concernent des gyropodes. Réglages E6f
+inchangés, deux ordres, cinq graines. Sur les 94 prévisions internes
+de retour par film, la pondération réduit l'erreur quadratique du code
+visuel de 2,20 ± 0,49 % face à la remise à zéro, de 0,91 ± 0,09 %
+face à la moyenne fixe et de 15,46 ± 1,07 % face au cumul. Moyenne
+des ratios à poids égal par film et ordre, puis écart type entre graines.
+Objectif atteint. Sur le flux entier, le gain sur la moyenne fixe tombe
+à 0,10 %. Les 18 raccords ajoutés sont détectés sur les deux ordres.
+Quatre autres alertes, sans annotation des coupes internes. Désactiver
+le détecteur dégrade le résultat, son activation réduit l'erreur de
+8,40 ± 0,73 % au retour. CPU par flux de 960 images, 5,87 ms pour les
+alertes et 197 ms pour les deux rythmes et les trois combinaisons,
+hors extraction des entrées.
+
+### E7a et E7b — premier essai audiovisuel sur ces quatre pistes réelles
+
+[Apprentissage](../reports/e7a.json), [contrôle figé](../reports/e7b.json).
+L'entrée sonore est une variation relative de volume. Elle module deux
+entrées visuelles du prédicteur. L'encodeur spatial demeure figé.
+Le témoin à retard d'une seconde a le même nombre de coefficients.
+Le décodeur vérifie la continuité des dates audio. Les fenêtres sont
+causales dans le média décodé. Aucune mesure de latence de capture.
+
+Variation de l'erreur du code visuel suivant, son synchronisé face à
+l'image seule. Un nombre négatif indique une amélioration.
+
+| Extrait | En ligne E7a | Fin du clip E7b |
+|---|---:|---:|
+| R6llTwEh07w | +0,28 % | +0,24 % |
+| SOX5yA1l24A | +0,48 % | +0,58 % |
+| WUzgd7C1pWA | +0,04 % | +0,10 % |
+| NASA | −13,36 % | +3,61 % |
+
+E7a, 690 prévisions par graine. Gain moyen par film de 3,14 ± 0,39 %
+face au visuel et 3,46 ± 0,53 % face au retard. Échec du critère de
+trois films. Même sur NASA, la copie simple bat le son synchronisé
+(erreur de ce dernier supérieure de 15,39 %). E7b, cinq autres graines.
+Sur le préfixe NASA, retirer du score la seule cible 203 (base zéro)
+réduit le gain de 14,70 à 0,23 %. Inspection des images 200 à 205,
+une coupe est visible entre 201 et 202. Sur les 74 prévisions suivantes
+par film, une fois les coefficients figés, aucun avantage face au visuel.
+Le son synchronisé perd aussi face au retard sur les quatre fins de
+clip. Ces essais ne montrent pas de bénéfice général du volume sonore.
+
+### E7c et E7d — rôle de la coupe dans le gain apparent
+
+[Double mémoire](../reports/e7c.json) et [contrôle manuel](../reports/e7d.json).
+La pondération E6f avec détecteur automatique donne +0,36 %, +0,12 %,
++0,05 % puis −12,43 ± 2,69 % d'erreur pour le son face à la vision
+dans l'ordre du tableau. E7c échoue, aucune alerte n'est émise sur
+NASA. L'activation du détecteur ne modifie donc pas ce résultat.
+
+À graines identiques, en indiquant manuellement le début du plan à
+l'image 202, l'écart sur NASA devient +0,16 ± 0,08 %. Cette intervention
+force la copie à la transition et empêche l'apprentissage des deux
+triplets qui la traversent. Le gain disparaît. Il s'agit d'un diagnostic
+sur le même extrait, sans preuve d'un lien causal son-mouvement.
+Conserver la vision seule comme référence. Prochaine expérience E7e,
+choisir avant mesure des séquences indépendantes avec événements
+audiovisuels identifiables, comparer le niveau sonore à plusieurs
+bandes de fréquences, avec contrôles temporels et métrique par événement.
+Tester séparément les coupes sombres, sans ajuster sur cette seule scène.
+
+Sur un fil CPU, E6g 24,16 s, E7a 12,68 s, E7b 13,44 s, E7c 15,06 s
+et E7d 11,80 s, hors décodage et initialisation. Chaque série inclut
+cinq entraînements E1e sur chiffres. Les mêmes graines E7c/d sont
+appariées. 189 tests locaux réussis.
+Cinq séries reproduites hors chronométrage.

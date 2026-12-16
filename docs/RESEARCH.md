@@ -1531,3 +1531,68 @@ de leurs erreurs cumulées (moitié chacune au départ). Comparer au choix
 du meilleur passé et à la moyenne fixe, même budget de deux états.
 Hypothèse sur les retours, gagner 1 % face à la remise à zéro et battre
 la moyenne fixe. Examiner aussi les douze premiers triplets et le coût.
+
+### E6g — transfert à réglages gelés, 16 décembre 2026
+
+Graines 525–529. Reprendre E6f sur cinq vidéos jamais utilisées jusque-là,
+dans les deux ordres, sans ajustement des hyperparamètres. Trois scènes
+de gyropode issues des [tests torchvision](https://github.com/pytorch/vision/tree/main/test/assets/videos),
+[exemple basketball](https://github.com/pytorch/vision/tree/main/gallery/assets)
+et [extrait NASA de torchaudio](https://github.com/pytorch/audio/tree/main/test/torchaudio_unittest/assets).
+Empreintes et versions dans le rapport. Licence de chaque extrait non
+établie, évaluation locale uniquement, sans redistribution des médias.
+Même découpage, scores et critères E6f (−1 % face au reset au retour,
+battre la moyenne fixe). Rejouer aussi sans détecteur, toutes alertes
+désactivées. Isoler le coût des prédicteurs et des alertes.
+
+## E7 — couplage audiovisuel sur vidéos sonores
+
+### E7a — le son passé aide-t-il à prévoir le code visuel suivant ?
+
+Graines 530–534. Quatre sources sonores E6g, exclure basketball muet.
+Premier flux vidéo et premier flux audio, 224 images à cadence native
+par clip. Utiliser uniquement les échantillons mono décodés précédant
+strictement la date de présentation de l'image courante. Variation
+relative de l'amplitude RMS entre les 40 dernières ms et les 160 ms
+précédentes, comprise entre −1 et 1. Multiplier la différence centrale
+et le changement proposé par la banque E1m par cette variation. Ajouter
+ces deux entrées à E6a, apprentissage en ligne à 12 coefficients.
+Comparer au prédicteur visuel à 10 coefficients et aux mêmes 12 avec
+son retardé d'une seconde, sans bouclage. Démarrer les trois après
+1,2 seconde de contexte, écarter 16 prévisions de chauffe par film.
+Aucune frontière interne fournie. Critère exploratoire, diminuer de
+1 % l'erreur quadratique latente face à chacune des deux références,
+et battre chacune sur au moins trois films. Même poids par film.
+Les films sont ceux d'E6g, résultats visuels non utilisés pour le choix
+de la règle. Pas de reconnaissance de parole ni de sémantique audio.
+
+### E7b — vérifier la concentration du gain
+
+Après E7a, graines 535–539. Garder les modèles entraînés en ligne
+sur le préfixe 0–223 et geler les coefficients pour les images 224–299
+des quatre mêmes sources. Exclure les triplets traversant la séparation.
+Conserver le son causal continu, y compris les échantillons antérieurs
+à la séparation nécessaires au retard d'une seconde. Comparer à la
+copie, à l'image seule et au son retardé. Sur le préfixe E7a, mesurer
+aussi l'effet de retirer du score la seule prévision où l'audio réduit
+le plus l'erreur absolue quadratique par rapport à la vision. Diagnostic
+de sensibilité a posteriori, aucune modification de l'apprentissage.
+Hypothèse exploratoire, le gain sur NASA atteint 1 % face aux trois
+témoins sur la fin du clip. Aucune revendication de transfert indépendant.
+
+### E7c — intégrer les deux mémoires
+
+Diagnostic sur les préfixes E7a déjà examinés, graines 540–544.
+Même son, retard, fenêtre et chauffe. Activer les deux mémoires
+E6f et le détecteur E1v-j, puis désactiver les alertes comme contrôle.
+Prévision pondérée par erreur passée. Tester si l'avantage du son sur
+NASA tombe sous 1 % après filtrage de la coupe observée avant la cible
+203. Conserver les résultats des quatre films et les indices d'alerte.
+
+### E7d — contrôle manuel de la coupe NASA
+
+Après le constat d'absence d'alerte E7c, rejouer uniquement NASA avec
+les mêmes graines et injecter une alerte à l'image 202 (base zéro),
+observée après inspection. Hypothèse, le gain moyen du son passe sous
+1 %. Ce contrôle utilise une annotation manuelle, exclure de toute
+revendication de performance autonome.
