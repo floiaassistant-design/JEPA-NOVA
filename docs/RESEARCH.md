@@ -1744,3 +1744,29 @@ lots E7h/E7i. Vérifier également l'absence de doublons de contenu,
 pas uniquement les identifiants. Ne pas retoucher les réglages sur ces
 films. Si la fusion semble aider, contrôler son apport par décalage
 temporel du visuel et par un véritable détecteur spatial local.
+
+
+### E7k — transfert à paramètres gelés sur de nouveaux enregistrements
+
+Base PR 42, 870d1ff006a75a956e68aa3764b8680397847d57.
+Reprendre exactement les six films d'entraînement et les seuils
+E7j (aucune recalibration, aucun nouveau réglage). Réserver jusqu'à
+six nouveaux exemples Greatest Hits: intersection des MP4 débruités
+publiés sur https://andrewowens.com/vis/hits.html et des annotations
+originales redistribuées sous CC BY 4.0 dans
+https://huggingface.co/datasets/junhob/v2a-onset-audit (archive
+greatest_hits_annotations.tar, révision c4b4208). Exclure tous les
+identifiants E7h/i/j, trier par SHA-256 de JEPA-NOVA-E7k: suivi de
+l'identifiant, prendre les six premiers; minimum trois. Aucun choix
+selon les performances. Vérifier les labels avant mesure, échouer
+si absents ou ambigus; contrôler les SHA-256 des fichiers
+d'entraînement et l'absence de doublons exacts des fichiers de test.
+Cela ne détecte pas les versions réencodées du même contenu.
+Attribution Owens, Isola, McDermott, Torralba, Adelson, Freeman
+(Visually Indicated Sounds, CVPR 2016, arXiv:1512.08512).
+Pas de redistribution des médias. Seuils et métrique E7j inchangés.
+Critères E7j inchangés, rapport par film et dispersion F1, latence
+et coût. Contrôle du transfert à de nouveaux enregistrements
+du même corpus, pas à une nouvelle collection. Aucun entraînement
+aléatoire; modèle déterministe. Une future étude E7l isolera
+la localisation visuelle et le visuel désynchronisé.

@@ -2896,3 +2896,11 @@ gelés sur des enregistrements inédits, puis comparer une
 preuve visuelle localisée et un contrôle à visuel décalé à
 modèle audio constant. Ne pas augmenter le délai ni abaisser
 le seuil en fonction de ces quatre films.
+
+
+## E7k — protocole de transfert gelé
+
+Reprise PR 42. Implémentation de frozen_transfer.py et d'une sélection
+déterministe d'exemples annotés (transfer_samples.py), tests de
+duplication et d'intégrité. Protocole E7k inscrit avant les mesures.
+Aucune mesure E7k à ce stade. Ne pas modifier les seuils E7j.
