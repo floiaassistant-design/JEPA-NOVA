@@ -2951,3 +2951,12 @@ des témoins sur mouvement de caméra, frottement et contact hors champ.
 Utiliser les films E7k seulement pour diagnostic ou développement,
 réserver de nouveaux films pour toute revendication de transfert.
 Ne pas supprimer les méthodes audio ni retoucher E7k après coup.
+
+
+## E7l — protocole de mouvement local
+
+Reprise PR 43. Descripteurs de blocs sur support commun, compensation
+de translation et intervention visuelle retardée à poids fixes.
+Protocole avant mesure dans RESEARCH.md. Tests synthétiques du
+mécanisme, pas de preuve de perception réelle. Aucune mesure E7l
+à ce stade. Le diagnostic utilise les films E7k connus.
