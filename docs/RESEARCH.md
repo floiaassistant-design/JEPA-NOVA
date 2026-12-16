@@ -2688,3 +2688,51 @@ au moins 10 points de baisse sur E9g et au moins 20 points de rejet
 utile de plus que mouvement. Stress si les deux paires partagent
 le même biais, sans recalibrer. La séparation des sources est une
 hypothèse du simulateur, aucune indépendance réelle n'est acquise.
+
+### E9i — payer un pas de délai pour changer de lecture
+
+Hypothèse avant mesure. À quatre lectures par candidat, en cas
+de hausse du bruit, deux lectures maintenant puis deux au pas
+suivant améliorent la décision si le biais se renouvelle. E9e
+avec deux candidats persistants après éventuel remplacement proche.
+Pas de position future. Le second lot est permuté au hasard et
+réassocié par distance quadratique totale des apparences moyennes.
+En cas d'égalité, utiliser la moyenne des deux paires futures.
+Absence commune aux deux instants (15 %), retour au mouvement.
+Même estimateur par groupes E9h pour quatre lectures immédiates et
+pour deux plus deux, avec plafonds calibrés séparément. 75 % de
+variance commune au sein de chaque instant par candidat et canal.
+Corrélation du biais entre instants 0, 0,5 ou 1. À 1, même bruit
+résiduel tiré pour les deux alternatives, ce qui isole la perte
+d'association et l'effet des seuils.
+
+Graines 11201–11203. Calibration sur 4096 scènes intactes à σ=0,10
+et corrélation 0, test +10000 sur 2048 scènes par condition et
+type (intact ou cible remplacée, poids égaux). Succès par graine
+à σ=0,30 et corrélation 0 si le score équilibré (moyenne identité
+correcte intacte et rejet de la cible remplacée) gagne 5 points,
+les faux rejets baissent de 15 points au moins et les remplacements
+manqués augmentent de 35 points au plus. Autres corrélations et
+bruit initial secondaires. Un pas d'attente systématique contre
+zéro. Aucun apprentissage des trajectoires futures.
+
+### E9j — décider quand attendre
+
+Après E9i, apprendre une règle sur les deux premières lectures.
+Quatre cases par niveau d'écart minimal à la cible mémorisée
+(distance au carré, seuils 0,04, 0,16 et 0,49), trois niveaux
+de désaccord entre lectures (somme des carrés sur six composantes,
+seuils 0,06 et 0,18). Par case avec au moins 32 exemples, attendre
+si le gain moyen de décision dépasse 0,05, prix fixé d'un pas.
+Sans indice, décider immédiatement. La règle ignore les étiquettes,
+la persistance et les lectures suivantes lors de la décision.
+
+Graines 11301–11303, calibration E9i. Apprentissage +20000, test
++30000, 1024 scènes par type et condition (mêmes quatre conditions
+E9i pondérées également). Comparer utilité (score équilibré moins
+0,05 × délai moyen) aux décisions toujours immédiates, toujours
+différées et à l'espérance d'une attente aléatoire de même fréquence
+globale. Par graine, dépasser les trois de 1 point avec au plus
+50 % d'attente. Évaluation contrefactuelle des deux choix sur
+les mêmes scènes. Quatre lectures consommées en cas de disponibilité
+pour chaque choix, les deux branches sont calculées pour l'audit.
