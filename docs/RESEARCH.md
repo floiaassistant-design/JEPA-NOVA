@@ -2232,3 +2232,42 @@ E8j échoue au rang, E8k échoue face à audio et retard, E8l passe
 les interventions et le cache. Garder le ridge audio pour le réel.
 Les diagnostics E8l ne remplacent aucun critère précédent.
 Voir EXPERIMENTS.md pour les chiffres et la proposition E8m.
+
+### E8m — mouvement local non périodique, protocole avant mesure
+
+Graines 9801–9803, cible E8e, intensités 0,70/1,00. Deux points
+sur lignes différentes d'une grille de hauteur 6. Le plus lumineux
+est la cible, l'autre (0,55) bouge indépendamment. Fond uniforme
+[0,0,05] indépendant par pixel et image. Centres horizontaux
+uniformes à quatre cases des bords au minimum, aucun bouclage.
+Train largeur 16, vitesses 1/4 équilibrées, 32 groupes de 32
+exemples. Test largeur 20, vitesses 2/3, huit groupes (+10000).
+Distracteur vitesse 1 à 4 et signe aléatoires. Même ridge audio
+et tête E8l gelée côté encodeur, cache, Adam 350 pas, 128, lr
+0,003, normalisation cible train. Corrélations sur décalages
+−4 à 4 avec zéros hors champ. Comparer image brute et masque
+de saillance fixe x fois (x/max image) puissance 4 avant encodage,
+ainsi que géométrie argmax avec ridge résiduel. Cette règle exploite
+explicitement la luminosité. Sur chaque graine, critère conjoint
+pour la saillance, MSE au moins 20 % sous brute et audio, rang
+effectif >=2, inversion du sens cible détectée dans >=95 % des
+paires et RMSE du changement de direction prédit lors de la seule
+inversion du distracteur <=0,20 (unités naturelles). Mesurer aussi
+l'effet du cache face au même entraînement sans cache.
+
+### E8n — pondération conditionnelle interne sur vidéos
+
+Six films train E8c uniquement, SHA-256 figés. Validation imbriquée
+par date, cinq plis externes et quatre plis internes. À chaque
+ajustement, normalisation et seuils médians sur les films ajustés
+uniquement. Architecture E8c à +100 ms, graines 801–803. Quatre
+poids selon les variations absolues moyennes sur les deux transitions
+des trois images et des trois spectres passés, haut/bas par médiane.
+Calibrer chaque poids comme E8k sur les prédictions hors pli interne,
+avec contribution divisée par le nombre total de fenêtres du film.
+Zéro si énergie nulle ou alignement négatif. Appliquer le même
+barème en recalculant mouvement et correction pour le retard 1 s.
+Comparer à audio, poids unique E8k réajusté et retard. Par graine,
+gain relatif moyen par film >=5 % face à audio et retard, >=4/6
+victoires face aux deux, gain strict moyen face au poids unique.
+Pas de nouveau film si échec. Un fil CPU, E8n exécuté en premier.
