@@ -3176,3 +3176,54 @@ du témoin et au moins 90 % de préférences distinctes sur paires
 distantes. Enregistrer les 16 coefficients et le poids de la
 première sortie. La permutation complète des deux branches
 accompagnée de p vers 1−p ne change pas la prévision.
+
+### E10y — isoler fréquence et bruit de destination
+
+Avant mesure. Graines 13501–13503, grille 192. Train 4096 scènes
+E10t, calibration +10000 sur 2048 et test +20000 sur 1024 paires,
+réserver +30000. Même préfixe, initialisation aléatoire relative
+à la moyenne et minibatchs par graine. Comparer un modèle entraîné
+avec taux de poursuite 0,5 à deux modèles entraînés aux taux 0,2
+et 0,8. Une seule suite par exemple au train et en calibration.
+Sélection imbriquée par même tirage uniforme. Calibration E10v
+de chaque géométrie au régime évalué. Trois variantes appariées :
+bruit de base commun, bruit gaussien supplémentaire σ=0,30 sur la
+destination de poursuite ou sur celle d'interruption, même tirage
+appliqué au train, en calibration et au test via flux indépendants
+entre lots. Pas de modification des préfixes.
+
+Hypothèse par graine sans bruit ajouté : même à fréquence équilibrée,
+le score d'énergie de poursuite à masses égales est au moins 10 %
+plus élevé que celui d'interruption. À fréquence 20 % de poursuite,
+entraîner la géométrie à 50/50 doit réduire d'au moins 10 % le score
+rare après calibration face à l'entraînement déséquilibré. Ajouter
+le bruit à l'interruption plutôt qu'à la poursuite doit diminuer
+l'écart poursuite moins interruption d'au moins 0,10 en entraînement
+équilibré à masses égales. Mesurer aussi la distance au candidat
+le plus proche par destination (diagnostic de géométrie uniquement).
+Conserver les coefficients équilibrés sans bruit ajouté pour E10z.
+
+### E10z — changement de fréquence en ligne
+
+Après E10y, recharger ses trois matrices équilibrées sans bruit
+supplémentaire, 192 pixels. Flux inédits +30000 de 2048 scènes
+indépendantes, avec une seule issue quantifiée révélée après la
+prévision. Quatre blocs de 512, taux de poursuite 20/80/20/80 %
+et ordre inverse. Contrôle stationnaire à 50 %. Préfixes et tirages
+uniformes appariés entre flux. Le modèle ne reçoit ni les dates
+de transition, ni les taux, ni les étiquettes. Deux statistiques
+par scène, différence des distances aux deux prédictions et leur
+séparation. Formule E10v sur les 64 observations précédentes
+contre historique complet et poids fixes 50/50. Régularisation
+commune par huit pseudo-observations de séparation unitaire à
+masses égales. Variante secondaire bornée à [0,30, 0,70].
+
+Évaluation par score d'énergie espéré sur les deux futurs aux
+taux locaux, aucun des deux futurs à venir utilisé pour choisir
+les masses. Par graine, dans chacun des deux ordres, viser un gain
+global d'au moins 5 % sur 50/50 et sur historique complet, et
+au plus 3 % de perte face à 50/50 en stationnaire. Rapporter
+séparément les 64 premiers pas après chaque bascule hors démarrage,
+le reste des blocs hors 64 premiers pas, le score rare et le
+score observé. La fréquence évolue entre scènes, pas dans la
+trajectoire d'un même objet.
