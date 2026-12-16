@@ -706,3 +706,12 @@ Huit coefficients réduisent l'erreur en virage continu. Pour une
 interruption imprévisible, deux destinations améliorent le score
 d'énergie sur les paires simulées. Les poids des deux hypothèses
 restent fixes. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E10t et E10u — un seul futur observé
+
+- `python single_future.py` reproduit [E10t](reports/e10t.json) et émet les poids appris.
+- `python forecast_axis.py` recharge les poids archivés et reproduit [E10u](reports/e10u.json).
+
+Deux sorties apprises sans étiquette de branche se séparent sur
+les virages. La qualité de leur orientation dépend de la résolution.
+Les probabilités restent fixées. Voir le [journal](docs/EXPERIMENTS.md).

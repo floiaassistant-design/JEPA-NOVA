@@ -3072,3 +3072,48 @@ changer les poids. Contrôles secondaires à 48, sur droites et sur
 chaque futur pur. Rapporter le coût de projection des caractéristiques
 vers les deux sorties avec construction des caractéristiques incluse.
 Ne pas confondre ce score avec la RMSE ou l'identité après détection.
+
+### E10t — une seule destination observée
+
+Hypothèse avant calcul. Les huit caractéristiques E10q suffisent
+à apprendre deux sorties équiprobables sans étiquette de branche.
+Graines 13201–13203, 4096 scènes train E10q, une seule destination
+choisie avec probabilité 1/2 par préfixe et graine indépendante
++40000. Seul le témoin E10s reçoit les deux futurs ordonnés.
+Test +10000 sur 1024 nouvelles scènes appariées, historique correct,
+grilles 48 et 192. Réserver +20000. Aucune entrée d'apparence.
+
+Ajuster la moyenne par moindres carrés, blanchir les huit colonnes
+par Cholesky sur train uniquement. Initialiser deux copies de la
+moyenne avec perturbations opposées gaussiennes σ=0,02, Adam
+500 pas de 256 exemples, taux 0,01, score d'énergie E10s. Replier
+le changement de base dans les 16 coefficients pour l'inférence.
+Contrôle sans perturbation, mêmes minibatchs. Aucun choix de sortie
+a posteriori pour le score. Mesurer aussi la séparation moyenne
+et son rapport à la séparation réelle, la corrélation des distances
+et le score sur droites. Mesurer le CPU comme E10h.
+
+À 192, succès par graine si le score d'énergie du mélange 50/50
+baisse d'au moins 15 % face à la moyenne apprise, reste au plus
+à 110 % du témoin E10s et si le rapport des séparations est dans
+[0,7, 1,3]. Vérifier que les sorties identiques sans perturbation
+restent confondues. Les deux futurs du simulateur servent à la
+sélection de la cible, au témoin et à la mesure, jamais ensemble
+à l'optimisation du candidat. Sauvegarder ses coefficients.
+
+### E10u — direction des deux hypothèses
+
+Après E10t, geler et recharger les poids JSON sans entraînement.
+Nouveau test +20000 sur 1024 préfixes par graine, mêmes grilles.
+Contrôle par rotation à 90° autour du milieu prédit, qui conserve
+la distance entre prédictions. Séparer les paires distantes d'au
+moins une unité physique et les lignes droites, sans utiliser ces
+étiquettes à l'inférence. Sur toutes les courbes, exiger à 192 une
+baisse du score d'énergie d'au moins 15 % face au contrôle tourné.
+Sur les paires distantes exiger au moins 80 % des axes à moins de
+20° de l'axe réel (modulo 180°, sortie confondue = échec) et une
+erreur moyenne d'appariement bijectif au moins 25 % sous le contrôle.
+Cette erreur diagnostique compare les deux affectations complètes
+après coup, sans sélectionner la destination la plus proche seule.
+Sur les droites, mesurer les écarts prédits supérieurs ou égaux
+à une unité. Les identités de branche ne sont pas imposées.
