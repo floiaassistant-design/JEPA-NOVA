@@ -25,3 +25,25 @@ jobs:
           name: cpu-experiment-results
           path: results.json
           retention-days: 14
+      - name: E8g
+        run: python centered_correlation.py
+      - name: Video decoder
+        run: |
+          if ! command -v ffmpeg; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: E8h
+        run: |
+          d=$(mktemp -d)
+          python -m pip download --only-binary=:all: --no-deps scikit-video==1.1.11 -d "$d"
+          unzip -j "$d"/scikit_video-1.1.11-*.whl '*/data/bikes.mp4' '*/data/carphone_pristine.mp4' -d "$d"
+          curl -fsSL --max-time 40 https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/vtest.avi -o "$d/vtest.avi"
+          curl -fsSL --max-time 40 https://raw.githubusercontent.com/imageio/imageio-binaries/master/images/cockatoo.mp4 -o "$d/cockatoo.mp4"
+          python motion_probe.py "$d"
+      - name: E8c real
+        if: always() && !cancelled()
+        run: |
+          d=$(mktemp -d)
+          python learned_samples.py "$d"
+          python learned_vision.py --directory "$d" --manifest "$d/manifest.json"

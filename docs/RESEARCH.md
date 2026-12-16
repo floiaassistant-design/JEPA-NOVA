@@ -2108,3 +2108,31 @@ explicite, pas découverte autonome de la géométrie.
 Bilan E8f dans EXPERIMENTS.md. Critère rejeté trois fois. Ne pas adopter
 la corrélation brute. Conserver dual et la géométrie comme références.
 Le sous-lot d'intensité 1,1 est isolé dans le test +30000.
+
+### E8g — centrage et amplitude, puis contrôle visuel réel
+
+Avant résultats. Hypothèse E8g: un point occupe 1/48 de l'image.
+Centrer chaque carte encodée par image, puis multiplier la moyenne
+des produits par 48 devrait renforcer le pic sans amplifier le fond
+constant. Plan factoriel 2×2, centrage oui/non et gain 1 ou 48. Pool global inchangé. Même initialisation, lots,
+ridge, splits et optimisation E8f, nouvelles graines 9401–9403.
+Critère conjoint sur chaque graine connue, centered_sum au moins
+20 % sous corr brute et sous le meilleur statique, au plus 105 %
+de la MSE dual, rang effectif >=2 et au moins deux coordonnées
+actives. Vitesse 2 et intensité 1,1 descriptives. Les trajectoires
+sont partagées avec E8f, seuls les tirages de nuisances sont nouveaux.
+
+E8h, diagnostic distinct sans apprentissage. Une translation globale
+estimée sur les deux dernières images réduit-elle l'erreur de
+prédiction de l'image suivante sur des mouvements naturels ?
+Quatre vidéos publiques de développement E1v-c, empreintes imposées,
+ordre natif, 600 premières images au maximum, gris 24×32. Choisir
+le décalage horizontal entier dans 0, ±1, ±2, ±3 maximisant la
+corrélation centrée normalisée sur recouvrement central fixe (26
+colonnes), premier maximum en cas d'égalité. Appliquer ce décalage
+à l'image courante. MSE sur les mêmes colonnes face à la persistance
+et au déplacement inverse. Succès si gain moyen par film >=2 %
+face à la persistance et gain strict face aux deux témoins sur
+au moins trois films. Pas de bord circulaire, aucune sélection
+de plans, zéro paramètre, déterministe. Aucun transfert de poids
+E8g. Reprendre aussi E8c selon son protocole si la source répond.
