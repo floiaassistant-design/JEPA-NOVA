@@ -4423,3 +4423,55 @@ décision incertaine. Comparer à coût égal quatre lectures immédiates
 faux rejets et remplacements manqués selon la persistance du biais,
 avec un témoin sans future information. Ne pas fournir l'association
 future. Conserver la localisation temporelle audio sur train.
+
+### E9i–j — attendre une seconde observation
+
+Python 3.12.16 standard, un fil. Depuis la racine exécuter
+`python temporal_cues.py > reports/e9i.json` puis
+`python wait_policy.py > reports/e9j.json`. CPU processus 11,72
+et 9,90 s, deux exécutions identiques hors durée. [E9i](../reports/e9i.json)
+et [E9j](../reports/e9j.json) donnent mesures par graine, seuils
+et décisions. Quatre plafonds calibrés, E9j ajoute douze décisions
+binaires. Aucune mise à jour neuronale. Les conditions sont appariées
+par graine et les erreurs standards E9i par type sont conditionnelles
+aux plafonds. Moyennes sur trois graines, en %, hors fusions initiales.
+
+| E9i | Faux rejet immédiat | Faux rejet différé | Remplacement manqué immédiat | Remplacement manqué différé |
+|---|---:|---:|---:|---:|
+| Bruit initial | 5,29 | 4,81 | 20,97 | 19,33 |
+| Hausse, biais renouvelé | 51,86 | 12,80 | 23,73 | 41,83 |
+| Hausse, corrélation 0,5 | 51,86 | 30,67 | 23,73 | 30,10 |
+| Hausse, biais persistant | 51,86 | 66,17 | 23,73 | 18,66 |
+
+E9i passe 3/3 sous biais renouvelé. Score équilibré en hausse de
+11,25, 8,70 et 10,49 points. Une baisse des faux rejets peut
+s'accompagner d'une hausse des remplacements manqués. À biais
+persistant le score baisse d'environ 4,19 points. Les mesures
+futures n'ajoutent alors rien par rapport aux lectures immédiates
+appariées, l'association et les plafonds peuvent changer le résultat.
+
+| E9j | Attente | Utilité apprise | Immédiate | Différée | Aléatoire au même taux dans la ligne |
+|---|---:|---:|---:|---:|---:|
+| Ensemble | 32,57 | 68,25 | 67,35 | 65,69 | 66,81 |
+| Bruit initial | 2,13 | 86,32 | 86,41 | 82,39 | 86,32 |
+| Hausse, biais renouvelé | 42,72 | 66,16 | 61,00 | 66,17 | 63,20 |
+| Hausse, corrélation 0,5 | 42,72 | 63,60 | 61,00 | 62,73 | 61,74 |
+| Hausse, biais persistant | 42,72 | 56,93 | 61,00 | 51,47 | 56,93 |
+
+E9j échoue 3/3. Gains nets sur le meilleur témoin de 0,980,
+0,761 et 0,968 point. Le prix de 0,05 par pas est expérimental.
+Score brut 69,88 %. Les mêmes premières lectures impliquent les
+mêmes décisions dans les trois hausses. La règle ne peut savoir
+si le biais va persister. Les deux candidats restent présents après
+l'éventuel remplacement, sans évolution de leur apparence latente.
+Rien ne valide ici le suivi sur film ni une JEPA multimodale jointe.
+
+### Reprise E10a proposée
+
+Relier la prédiction de mouvement sur pixels E8s au suivi E9,
+sur deux objets synthétiques avec un seul marquage initial.
+Extraire l'apparence des pixels, mesurer les erreurs de détection
+et les fusions dans le total, comparer à vitesse constante et à
+l'ablation sans apparence. Garder l'attente expérimentale désactivée
+par défaut. Réserver des scènes inédites avant tout entraînement.
+Conserver la piste de localisation audio sur les films train.
