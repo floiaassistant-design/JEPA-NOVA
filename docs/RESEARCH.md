@@ -2271,3 +2271,33 @@ Comparer à audio, poids unique E8k réajusté et retard. Par graine,
 gain relatif moyen par film >=5 % face à audio et retard, >=4/6
 victoires face aux deux, gain strict moyen face au poids unique.
 Pas de nouveau film si échec. Un fil CPU, E8n exécuté en premier.
+
+### E8o — distracteur devenant dominant
+
+Protocole avant mesure. Même modèle gelé et tête entraînée avec
+saillance E8m, nouvelles graines 9901–9903. Aucun réentraînement
+entre conditions. Sur test uniquement, augmenter le distracteur
+de 0,60 aux instants 2 et 3, cible et fond inchangés. Tester la
+saillance E8m sur le film normal et perturbé. Hypothèse, la ligne
+la plus brillante à la première image permet de conserver la
+cible. Masquer les autres lignes avant saillance, même règle sur
+toutes les images. Contrôle négatif, ligne choisie à la dernière
+image sur la séquence perturbée. Aucun accès aux cibles pour
+former les masques. La règle fournit explicitement l'invariance
+de ligne et ne vaut pas pour des croisements.
+
+Succès par graine si MSE avec ancrage initial sur perturbation
+au moins 30 % sous saillance perturbée et contrôle final, au
+plus 120 % de la MSE saillance normale, inversion de direction
+cible détectée >=95 % et rang >=2. Rapporter le changement sous
+perturbation à ancrage fixe. Contrôle de robustesse construit,
+pas de prétention à un suivi appris.
+
+Bras secondaire E8p sur ces mêmes graines, sans sélectionner entre
+les bras. Ajouter à la MSE 0,10 fois tr(C²)/(tr C)² où C est la
+covariance latente du lot, dénominateur protégé à 1e-12. Mesurer
+sur films synthétiques normaux et perturbés. Critère propre par
+graine sur films normaux, rang >=2, dispersion >=0,01, MSE <=110 %
+du témoin non régularisé, détection des inversions >=95 %. Même
+initialisation et ordre de lots. Le rang peut augmenter sans
+information supplémentaire. E8p ne modifie pas le critère E8o.
