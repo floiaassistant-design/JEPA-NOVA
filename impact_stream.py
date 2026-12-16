@@ -10,10 +10,10 @@ import torch
 from impact_detection import HITS, predict, windows
 
 
-def alerts(scores, times):
+def alerts(scores, times, threshold=.25):
     selected = []
     for score, timestamp in zip(scores.tolist(), times.tolist()):
-        if score >= .25 and (not selected or timestamp-selected[-1] >= .2):
+        if score >= threshold and (not selected or timestamp-selected[-1] >= .2):
             selected.append(timestamp)
     return selected
 
