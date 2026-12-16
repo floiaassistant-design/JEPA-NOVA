@@ -4205,3 +4205,40 @@ l'évaluation. Conserver le ridge audio pour les films. Avant un
 nouveau lot réel, tester la localisation temporelle d'événements
 sur train avec une référence audio et des contrôles de décalage.
 Ne pas généraliser ces résultats à une JEPA jointe.
+
+### E8y et E8z — choisir une identité après croisement
+
+Reproduction depuis la racine avec Python 3.12.16, bibliothèque standard.
+Exécuter `python pair_rank.py > reports/e8y.json` puis
+`python pair_transfer.py > reports/e8z.json`. Temps processus cumulé
+1,22 s et 3,30 s respectivement, un fil. Poids, scores conjoints,
+fusions et mesures par graine dans [E8y](../reports/e8y.json) et
+[E8z](../reports/e8z.json). Protocole dans RESEARCH.md.
+
+| Identité totale (%) | Classement | Régression | Vitesse | Triple |
+|---|---:|---:|---:|---:|
+| E8y sans choc | 85,19 | 79,82 | 82,78 | — |
+| E8y choc | 81,51 | 73,60 | 77,15 | — |
+| E8z centre commun | 85,04 | 78,63 | 81,64 | 84,86 |
+| E8z décalage 1 | 84,10 | 80,68 | 82,75 | 84,07 |
+| E8z décalage 3 | 84,15 | 93,40 | 92,35 | 84,72 |
+
+E8y passe 3/3 avec +2,73, +2,002 et +2,49 points sur vitesse.
+Trois graines seulement. Le ratio du dernier poids à deux fois
+l'opposé du premier donne une extrapolation de 3,14 à 3,34 pas
+pour un horizon réel de deux. Le témoin triple post hoc reproduit
+presque le score sur de nouvelles scènes. E8z échoue 3/3.
+À trois unités, pertes de 8,28, 8,22 et 8,09 points sur vitesse.
+Les erreurs standards du rapport sont conditionnelles aux poids,
+les décalages et chocs sont appariés. Le décalage horizontal change
+aussi les fréquences de fusion. Les deux concurrents géométriques
+profitent de la séparation, le classement stagne. Aucun résultat
+sur l'extraction vidéo ni sur une JEPA jointe.
+
+### Reprise E9a
+
+Entraîner sur des séparations et orientations variées, comparer
+au témoin triple et aux deux références par strate sur graines
+neuves. Tester si l'écart entre préfixes permet de moduler
+l'extrapolation sans connaître le centre futur. Conserver le ridge
+audio sur films et le projet de localisation temporelle sur train.
