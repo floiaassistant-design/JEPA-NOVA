@@ -2513,3 +2513,35 @@ E8u réussit en coordonnées, E8w sur son mélange de calibration
 et test, E8v et E8x échouent aux critères conjoints. Garder la
 vitesse constante comme témoin en pixels et le ridge audio en
 vidéo réelle. Résultats, limites et suite E8y dans EXPERIMENTS.md.
+
+### E8y — apprentissage direct du choix entre deux détections
+
+Hypothèse avant mesure. Un classement logistique par paires entraîné
+sur 4096 croisements sans choc gagnera au moins 2 points d'identité
+totale sur la vitesse constante ET sur la régression de déplacement
+arrondie, sur chacune des graines 10601–10603. Test de 1024 scènes
+par graine (+10000), chocs appariés réservés au stress. Association
+conjointe secondaire. Même loi physique que E8u en croisement,
+tirages Python indépendants. Train en croisement pour les deux
+modèles appris, donc comparaison interne uniquement.
+
+Pour chaque candidat, utiliser le carré de la distance à la dernière
+position et les produits scalaires du déplacement proposé avec les
+deux déplacements passés. Soustraire les caractéristiques des deux
+candidats, sans biais. Ajuster trois poids par Newton régularisé.
+Référence géométrique par moindres carrés isotropes à deux coefficients
+sur les mêmes scènes visibles. Les deux méthodes partagent ainsi
+la même famille de frontières linéaires si le poids de distance est
+négatif. Préfixes associés fournis, ordre final aléatoire, inversion
+vérifiée, égalités à demi-crédit, fusion à toute date comptée zéro.
+
+### E8z — décaler le point de rencontre
+
+Après E8y, tester si le gain dépend du centre partagé. Sans réajuster
+les poids E8y, déplacer la seconde trajectoire de 0, 1 ou 3 unités en
+x avant arrondi (translation entière, équivalente après arrondi).
+4096 scènes appariées sans choc par graine +20000. Ajouter le témoin
+exploratoire à trois fois le dernier déplacement, suggéré par E8y.
+Succès de transfert si le classement conserve au moins deux points
+sur vitesse à 1 et 3 unités pour les trois graines. Mesurer aussi
+l'écart apparié et son erreur standard conditionnelle par graine.
