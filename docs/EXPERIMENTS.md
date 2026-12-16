@@ -5146,3 +5146,51 @@ avec un oracle connaissant la fréquence du bloc et une masse constante par
 régime. Comparer à un oracle limité par la borne ponctuelle. Distinguer
 la perte liée au délai d'estimation de celle imposée par le budget avant
 de complexifier le détecteur de changements. Garder la piste audio réelle.
+
+## E11c — ce que permet la fréquence connue, 16 décembre 2026
+
+[Protocole](RESEARCH.md) · [Rapport](../reports/e11c.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/49923986905).
+Reproduire avec `python oracle_mass.py`. Python 3.11.18, PyTorch
+2.7.1+cpu, un fil, 0,327–0,329 s CPU par graine (13501–13503),
+calibration et évaluation vectorisées, hors imports et chargement.
+16 coefficients gelés par modèle, table de cinq masses par oracle.
+Le sens des sorties varie selon la graine, les distances de calibration
+déterminent l'orientation. Aucun entraînement des positions.
+
+Gain espéré moyen face à 50/50 et surcoût rare moyen en %, pour
+chaque fréquence minoritaire. Douze flux par fréquence (deux ordres,
+deux durées, trois graines). Les trois témoins stables passent pour
+toutes les méthodes. Les flux sont appariés, pas indépendants.
+
+| Information et contrainte | Gain 15 % | Rare 15 % | Gain 30 % | Rare 30 % | Flux conformes |
+|---|---:|---:|---:|---:|---:|
+| E11b causal | 1,97 | 3,15 | 1,06 | 3,12 | 6/24 |
+| Taux connu, même borne | 2,74 | 4,26 | 1,51 | 4,26 | 12/24 |
+| Taux connu, libre | 14,66 | 56,47 | 4,79 | 28,68 | 0/24 |
+| Taux connu, moyenne 10 % | 5,76 | 10,00 | 2,98 | 10,00 | 12/24 |
+| Taux connu, moyenne 9 % | 5,28 | 9,00 | 2,76 | 9,00 | 24/24 |
+
+À 30 %, le majorant analytique sur les flux observés vaut 1,627 à
+1,684 % (arrondi), sous les 2 % requis. Accélérer la détection seule
+ne suffit donc pas pour une masse constante par taux dans l'intervalle
+E11b. Ce calcul ne limite ni les masses dépendant du contenu de chaque
+scène ni d'autres modèles. À 15 %, connaître le régime apporte 0,77
+point en moyenne sous la même borne. L'écart inclut bruit, délai et
+différence d'estimation.
+
+Le réglage moyen à 10 % atteint +10,12 % de perte rare au pire et
+échoue sur la moitié des flux. Avec la marge prévue à 9 %, la perte
+rare varie de 8,91 à 9,11 %, les gains espérés de 5,21 à 5,39 % et
+2,71 à 2,85 % respectivement. Gains réalisés moyens de 5,34 et 2,84 %.
+Cette protection moyenne ne garantit rien par scène. Le taux fourni
+est inaccessible au modèle en usage normal. Maintenir 50/50 par défaut.
+Aucune extrapolation à la vidéo ou au coût énergétique en production.
+
+### Reprise E11d proposée
+
+Tester la marge de 9 % sans taux fourni. Calibrer hors test les deux
+limites de masse selon la branche rare et borner la sortie causale
+E10z. Comparer fenêtres 16 et 64, isoler les erreurs de sens après
+bascule et vérifier le témoin stable. Nouveaux flux, mêmes seuils.
+Mesurer séparément le temps de mise à jour par observation sur CPU.

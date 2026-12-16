@@ -19,8 +19,9 @@ def protect(p, budget=.10):
     return p.clamp(.5-radius, .5+radius)
 
 
-def streams(seed, weights, calibration):
-    offset = 40000 if calibration else 80000
+def streams(seed, weights, calibration, offset=None):
+    if offset is None:
+        offset = 40000 if calibration else 80000
     test = paired(4096, seed+offset)
     points = predict(test[0], 192, weights)
     first, second = [v[:, 0, 3] for v in test]

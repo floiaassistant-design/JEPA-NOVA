@@ -3253,3 +3253,26 @@ uniformes respectivement +140000 et +180000. Test sur blocs 128 et
 1024, fréquences minoritaires 15 % et 30 %, deux ordres, plus 50/50.
 Rapporter aussi le score réalisé et les 64 premiers pas après bascule
 hors démarrage. Aucun réajustement sur ces flux de test.
+
+## E11c — fréquence connue, positions gelées
+
+Hypothèse : même avec la fréquence exacte de chaque bloc, la borne E11b
+empêche 2 % de gain quand la minorité vaut 30 %. Tester aussi si une
+contrainte moyenne permet de satisfaire tout le critère E11a–b. Réutiliser
+les seuils (gain ≥ 2 %, perte rare ≤ 10 % par flux, stable ≤ 1 %),
+les 16 coefficients E10y et les neuf scénarios E11a–b. Nouvelles scènes
+de calibration (16384, graine +220000) et de test (4096, graine +320000,
+uniformes +420000). Comparer 50/50, E11b causal, oracles libre, borné,
+et à budget moyen de 10 % ou 9 % (marge de transfert). Ces oracles
+connaissent le taux, jamais le tirage courant. Aucun réglage sur test.
+
+Pour chaque taux r et cible i, noter L_i la moyenne de la différence
+des distances à la première et seconde position et D leur séparation
+moyenne. Le surcoût à écart δ de 0,5 est L_i δ + D δ².
+Projeter −(r L_1 + (1−r) L_2)/(2D) sur le domaine permis, en résolvant
+pour la variante moyenne L_rare δ + D δ² ≤ budget × score rare initial.
+Calibrer séparément par taux. En test, majorer aussi la réduction possible
+sous borne ponctuelle h de E11b par h × somme sur les régimes des
+valeurs absolues des sommes des termes linéaires espérés, divisée par
+le score total 50/50 (terme quadratique positif ignoré). Ce certificat
+ne concerne que les masses constantes par taux dans cet intervalle.
