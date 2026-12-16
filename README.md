@@ -650,3 +650,13 @@ Consulter les [protocoles](docs/RESEARCH.md) et le [journal](docs/EXPERIMENTS.md
 - `python quantized_crossing.py` compare [E8x](reports/e8x.json) sur les effets de l'arrondi et les erreurs d'association.
 
 Consulter les [protocoles](docs/RESEARCH.md) et le [journal](docs/EXPERIMENTS.md) pour les seuils et limites.
+
+### E10a et E10b — mouvement et couleur sur pixels
+
+- `python pixel_memory.py` reproduit [E10a](reports/e10a.json).
+- `python -c "import json,pixel_memory as p; print(json.dumps(p.run(True), indent=2))"` reproduit [E10b](reports/e10b.json).
+
+Le réseau E8s prédit le déplacement. Une règle compare les couleurs
+des chemins possibles. Les indices stables améliorent le suivi,
+les échanges de couleur le dégradent. La vitesse avec couleur reste
+compétitive. Voir le [journal](docs/EXPERIMENTS.md) pour les limites.

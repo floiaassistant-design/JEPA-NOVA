@@ -1,0 +1,551 @@
+{
+  "experiment": "E10a",
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu",
+  "parameters": 82,
+  "seeds": {
+    "12001": {
+      "rows": {
+        "stable": [
+          {
+            "n": 1024,
+            "fused_pixels": 46,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.87646484375,
+                "path": 0.87353515625
+              },
+              "velocity": {
+                "total": 0.8857421875,
+                "path": 0.88427734375
+              },
+              "cue": {
+                "total": 0.94140625,
+                "path": 0.9306640625
+              },
+              "fused": {
+                "total": 0.9482421875,
+                "path": 0.9482421875
+              },
+              "velocity_cue": {
+                "total": 0.9521484375,
+                "path": 0.9521484375
+              }
+            },
+            "paired_se": 0.00805535726249218
+          },
+          {
+            "n": 1024,
+            "fused_pixels": 33,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.90380859375,
+                "path": 0.90283203125
+              },
+              "velocity": {
+                "total": 0.9049479365348816,
+                "path": 0.9036458134651184
+              },
+              "cue": {
+                "total": 0.9443359375,
+                "path": 0.9375
+              },
+              "fused": {
+                "total": 0.9638671875,
+                "path": 0.9638671875
+              },
+              "velocity_cue": {
+                "total": 0.9638671875,
+                "path": 0.9638671875
+              }
+            },
+            "paired_se": 0.0073477281257510185
+          }
+        ],
+        "same": [
+          {
+            "n": 1024,
+            "fused_pixels": 46,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.87646484375,
+                "path": 0.87353515625
+              },
+              "velocity": {
+                "total": 0.8857421875,
+                "path": 0.88427734375
+              },
+              "cue": {
+                "total": 0.48828125,
+                "path": 0.234375
+              },
+              "fused": {
+                "total": 0.8740234375,
+                "path": 0.8720703125
+              },
+              "velocity_cue": {
+                "total": 0.87890625,
+                "path": 0.8779296875
+              }
+            },
+            "paired_se": 0.004810757003724575
+          },
+          {
+            "n": 1024,
+            "fused_pixels": 33,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.90380859375,
+                "path": 0.90283203125
+              },
+              "velocity": {
+                "total": 0.9049479365348816,
+                "path": 0.9036458134651184
+              },
+              "cue": {
+                "total": 0.4951171875,
+                "path": 0.23046875
+              },
+              "fused": {
+                "total": 0.896484375,
+                "path": 0.8955078125
+              },
+              "velocity_cue": {
+                "total": 0.896484375,
+                "path": 0.8955078125
+              }
+            },
+            "paired_se": 0.0054570152424275875
+          }
+        ],
+        "swap": [
+          {
+            "n": 1024,
+            "fused_pixels": 46,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.87646484375,
+                "path": 0.87353515625
+              },
+              "velocity": {
+                "total": 0.8857421875,
+                "path": 0.88427734375
+              },
+              "cue": {
+                "total": 0.0185546875,
+                "path": 0.009765625
+              },
+              "fused": {
+                "total": 0.2890625,
+                "path": 0.2890625
+              },
+              "velocity_cue": {
+                "total": 0.3017578125,
+                "path": 0.3017578125
+              }
+            },
+            "paired_se": 0.015384186990559101
+          },
+          {
+            "n": 1024,
+            "fused_pixels": 33,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.90380859375,
+                "path": 0.90283203125
+              },
+              "velocity": {
+                "total": 0.9049479365348816,
+                "path": 0.9036458134651184
+              },
+              "cue": {
+                "total": 0.009765625,
+                "path": 0.005859375
+              },
+              "fused": {
+                "total": 0.287109375,
+                "path": 0.287109375
+              },
+              "velocity_cue": {
+                "total": 0.296875,
+                "path": 0.296875
+              }
+            },
+            "paired_se": 0.015255730599164963
+          }
+        ]
+      },
+      "gate": true,
+      "train_cpu": 0.17910376900000013,
+      "cpu": 0.49656461799999985
+    },
+    "12002": {
+      "rows": {
+        "stable": [
+          {
+            "n": 1024,
+            "fused_pixels": 42,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.8876953125,
+                "path": 0.884765625
+              },
+              "velocity": {
+                "total": 0.89794921875,
+                "path": 0.89501953125
+              },
+              "cue": {
+                "total": 0.943359375,
+                "path": 0.931640625
+              },
+              "fused": {
+                "total": 0.955078125,
+                "path": 0.955078125
+              },
+              "velocity_cue": {
+                "total": 0.9580078125,
+                "path": 0.9580078125
+              }
+            },
+            "paired_se": 0.007837696932256222
+          },
+          {
+            "n": 1024,
+            "fused_pixels": 39,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.8935546875,
+                "path": 0.888671875
+              },
+              "velocity": {
+                "total": 0.9000651240348816,
+                "path": 0.8982747197151184
+              },
+              "cue": {
+                "total": 0.943359375,
+                "path": 0.9404296875
+              },
+              "fused": {
+                "total": 0.9609375,
+                "path": 0.9609375
+              },
+              "velocity_cue": {
+                "total": 0.9609375,
+                "path": 0.9609375
+              }
+            },
+            "paired_se": 0.007714938838034868
+          }
+        ],
+        "same": [
+          {
+            "n": 1024,
+            "fused_pixels": 42,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.8876953125,
+                "path": 0.884765625
+              },
+              "velocity": {
+                "total": 0.89794921875,
+                "path": 0.89501953125
+              },
+              "cue": {
+                "total": 0.501953125,
+                "path": 0.255859375
+              },
+              "fused": {
+                "total": 0.873046875,
+                "path": 0.8720703125
+              },
+              "velocity_cue": {
+                "total": 0.8896484375,
+                "path": 0.888671875
+              }
+            },
+            "paired_se": 0.005420613568276167
+          },
+          {
+            "n": 1024,
+            "fused_pixels": 39,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.8935546875,
+                "path": 0.888671875
+              },
+              "velocity": {
+                "total": 0.9000651240348816,
+                "path": 0.8982747197151184
+              },
+              "cue": {
+                "total": 0.49609375,
+                "path": 0.2490234375
+              },
+              "fused": {
+                "total": 0.892578125,
+                "path": 0.88671875
+              },
+              "velocity_cue": {
+                "total": 0.892578125,
+                "path": 0.8896484375
+              }
+            },
+            "paired_se": 0.004885103087872267
+          }
+        ],
+        "swap": [
+          {
+            "n": 1024,
+            "fused_pixels": 42,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.8876953125,
+                "path": 0.884765625
+              },
+              "velocity": {
+                "total": 0.89794921875,
+                "path": 0.89501953125
+              },
+              "cue": {
+                "total": 0.0205078125,
+                "path": 0.01171875
+              },
+              "fused": {
+                "total": 0.2919921875,
+                "path": 0.2919921875
+              },
+              "velocity_cue": {
+                "total": 0.3134765625,
+                "path": 0.3134765625
+              }
+            },
+            "paired_se": 0.015343601815402508
+          },
+          {
+            "n": 1024,
+            "fused_pixels": 39,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.8935546875,
+                "path": 0.888671875
+              },
+              "velocity": {
+                "total": 0.9000651240348816,
+                "path": 0.8982747197151184
+              },
+              "cue": {
+                "total": 0.0185546875,
+                "path": 0.009765625
+              },
+              "fused": {
+                "total": 0.3154296875,
+                "path": 0.3134765625
+              },
+              "velocity_cue": {
+                "total": 0.333984375,
+                "path": 0.3330078125
+              }
+            },
+            "paired_se": 0.015378679148852825
+          }
+        ]
+      },
+      "gate": true,
+      "train_cpu": 0.1776031360000001,
+      "cpu": 0.4953140720000002
+    },
+    "12003": {
+      "rows": {
+        "stable": [
+          {
+            "n": 1024,
+            "fused_pixels": 38,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.88916015625,
+                "path": 0.88916015625
+              },
+              "velocity": {
+                "total": 0.8994140625,
+                "path": 0.8994140625
+              },
+              "cue": {
+                "total": 0.94921875,
+                "path": 0.94140625
+              },
+              "fused": {
+                "total": 0.9580078125,
+                "path": 0.9580078125
+              },
+              "velocity_cue": {
+                "total": 0.9599609375,
+                "path": 0.9599609375
+              }
+            },
+            "paired_se": 0.008021027781069279
+          },
+          {
+            "n": 1024,
+            "fused_pixels": 54,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.87890625,
+                "path": 0.875
+              },
+              "velocity": {
+                "total": 0.8876953125,
+                "path": 0.88525390625
+              },
+              "cue": {
+                "total": 0.9306640625,
+                "path": 0.9228515625
+              },
+              "fused": {
+                "total": 0.947265625,
+                "path": 0.947265625
+              },
+              "velocity_cue": {
+                "total": 0.947265625,
+                "path": 0.947265625
+              }
+            },
+            "paired_se": 0.007859848439693451
+          }
+        ],
+        "same": [
+          {
+            "n": 1024,
+            "fused_pixels": 38,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.88916015625,
+                "path": 0.88916015625
+              },
+              "velocity": {
+                "total": 0.8994140625,
+                "path": 0.8994140625
+              },
+              "cue": {
+                "total": 0.462890625,
+                "path": 0.2138671875
+              },
+              "fused": {
+                "total": 0.880859375,
+                "path": 0.880859375
+              },
+              "velocity_cue": {
+                "total": 0.88671875,
+                "path": 0.88671875
+              }
+            },
+            "paired_se": 0.004902699496597052
+          },
+          {
+            "n": 1024,
+            "fused_pixels": 54,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.87890625,
+                "path": 0.875
+              },
+              "velocity": {
+                "total": 0.8876953125,
+                "path": 0.88525390625
+              },
+              "cue": {
+                "total": 0.451171875,
+                "path": 0.2099609375
+              },
+              "fused": {
+                "total": 0.869140625,
+                "path": 0.865234375
+              },
+              "velocity_cue": {
+                "total": 0.8779296875,
+                "path": 0.8759765625
+              }
+            },
+            "paired_se": 0.0055616083554923534
+          }
+        ],
+        "swap": [
+          {
+            "n": 1024,
+            "fused_pixels": 38,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.88916015625,
+                "path": 0.88916015625
+              },
+              "velocity": {
+                "total": 0.8994140625,
+                "path": 0.8994140625
+              },
+              "cue": {
+                "total": 0.017578125,
+                "path": 0.0068359375
+              },
+              "fused": {
+                "total": 0.2626953125,
+                "path": 0.2626953125
+              },
+              "velocity_cue": {
+                "total": 0.2841796875,
+                "path": 0.2841796875
+              }
+            },
+            "paired_se": 0.015116442926228046
+          },
+          {
+            "n": 1024,
+            "fused_pixels": 54,
+            "detection_errors": 0,
+            "scores": {
+              "net": {
+                "total": 0.87890625,
+                "path": 0.875
+              },
+              "velocity": {
+                "total": 0.8876953125,
+                "path": 0.88525390625
+              },
+              "cue": {
+                "total": 0.013671875,
+                "path": 0.0078125
+              },
+              "fused": {
+                "total": 0.310546875,
+                "path": 0.310546875
+              },
+              "velocity_cue": {
+                "total": 0.3271484375,
+                "path": 0.3271484375
+              }
+            },
+            "paired_se": 0.01547042466700077
+          }
+        ]
+      },
+      "gate": true,
+      "train_cpu": 0.17883499800000013,
+      "cpu": 0.5007732279999999
+    }
+  }
+}
