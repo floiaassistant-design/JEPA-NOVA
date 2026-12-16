@@ -3268,3 +3268,11 @@ contrôlées où elle est nécessaire, puis sur films réels avec
 dates réservées et plusieurs graines. Ne pas optimiser sur
 E8a/E8b; mesurer dispersion latente, coût et gains par film.
 Cette proposition reste à implémenter et tester.
+
+
+## E8c — protocole d'encodeur temporel appris
+
+Reprise PR 47. Correction neuronale du résidu audio à cible fixe,
+témoin de même nombre de paramètres, trois graines et contrôle
+positif synthétique préalable. Protocole avant mesure dans
+RESEARCH.md. Aucun résultat à ce stade.

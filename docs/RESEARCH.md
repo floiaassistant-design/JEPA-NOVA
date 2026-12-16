@@ -1944,3 +1944,49 @@ des films pour chacun, bat variation nulle et moyenne, dispersion
 dispersion, paramètres, écart affine, temps CPU, résultats par film.
 Déterministe; tests de causalité, invariance, capacité et équivalence.
 Cible fixe, pas encore apprentissage d'encodeur JEPA.
+
+
+### E8c — encodeur visuel temporel appris, cible fixe
+
+Base PR 47, a43dbaaec096800992c4f8222b0dd9ca4dbd7e01.
+Conserver la cible spectrale absolue E8a à +100 ms et le ridge
+audio de 80 coefficients, ajusté sur entraînement seulement.
+Apprendre une correction de son résidu, sans modifier ce témoin.
+Vision: trois images grises 6x8, à t, t-100 et t-200 ms (dernière
+image disponible); MLP 144→16→8→5, tanh, 2501 coefficients.
+Le témoin audio résiduel 15→75→16→5 a exactement 2501 coefficients
+également, mais une capacité fonctionnelle différente. Comparer
+aussi ridge visuel résiduel (725 coefficients), audio ridge seul,
+moyenne et intervention visuelle retardée à poids fixes. Le
+modèle audio de base est inclus dans tous les résiduels.
+Normalisation des entrées et cibles sur entraînement uniquement
+(plancher écart type visuel 0,03), Adam 300 pas, lots 128,
+lr 0,003, graines 801–803, un fil CPU, aucune sélection sur test.
+Cible fixe non effondrée; mesurer dispersion et dimensions actives
+du latent appris. Ce n'est pas encore un espace latent joint JEPA.
+
+Contrôle positif synthétique: 2048 trajectoires entraînement
+(graine 100), 1024 test (200), trois images de point lumineux
+se déplaçant à gauche ou droite, bruit indépendant; cible
+5D = 0,5 fois les cinq premières entrées audio + direction
+fois [1,-1,0,8,-0,8,1,2] (cinq valeurs 1,-1,0.8,-0.8,1.2)
++ bruit gaussien 0,05. Le son ne révèle pas la direction.
+Contrôle visuel désaligné par permutation des trajectoires.
+Passer au réel seulement si les trois graines réduisent MSE
+de 30 % face à audio ridge, audio neuronal et permutation,
+dispersion latente >= 0,01 et au moins 2 dimensions d'écart
+type >0,05. Ce test ne prouve pas une compréhension physique.
+
+Si gate réussi, mêmes six vidéos d'entraînement E8a, six nouvelles
+vidéos Greatest Hits au maximum, minimum trois dates distinctes
+hors entraînement, exclusion E7h/i/k/m et E8a/b, sélection E8a
+priorité dates inédites puis dates connues hors entraînement.
+Contrôles SHA-256, aucune annotation utilisée. Visuel retardé
+de 1 s sans bouclage. Critère réel: sur chacune des trois
+graines, gain moyen relatif par film >=5 % face à audio ridge,
+audio neuronal et intervention retardée, au moins deux tiers
+des films gagnants pour chacun, dispersion latente moyenne
+>=0,01. Rapporter aussi ridge visuel sans le choisir après test.
+Comparer par film, pas par fenêtres corrélées. Pas de modification
+du protocole après mesure. Même corpus, date proxy de session,
+aucune preuve d'indépendance des lieux, aucun média redistribué.
