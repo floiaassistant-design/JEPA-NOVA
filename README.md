@@ -384,3 +384,11 @@ python six_memories.py "$d"
 
 Le prédicteur adapte dix coefficients à partir des images successives.
 Les essais ont une durée limitée et ne lancent aucun service en arrière-plan.
+
+### Apprentissage sans indication des changements de film
+
+Avec le même dossier temporaire de six vidéos que pour E6a, exécuter
+`python memory_stream.py "$d"` puis `python memory_rates.py "$d"`.
+Les [résultats E6e](reports/e6e.json) et [E6f](reports/e6f.json)
+comparent deux mémoires à plusieurs témoins dans un flux assemblé.
+Le protocole donne les frontières au calcul des scores uniquement.
