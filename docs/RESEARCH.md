@@ -1990,3 +1990,46 @@ des films gagnants pour chacun, dispersion latente moyenne
 Comparer par film, pas par fenêtres corrélées. Pas de modification
 du protocole après mesure. Même corpus, date proxy de session,
 aucune preuve d'indépendance des lieux, aucun média redistribué.
+
+
+### E8d — contrôle temporel strict et relation antisymétrique
+
+Base PR 48, 681950e53c338254cace0deb84318da9ae81505d.
+Corriger le raccourci E8c par une grille périodique 6x8, toutes
+les 48 positions centrales et les deux directions par groupe.
+Trois images avec un point avançant d'un pixel par pas. Chaque
+groupe contient une banque de 48 images bruitées (bruit uniforme
+0,05, point 0,9), utilisée pour les deux sens et les trois instants.
+Chaque position est visitée exactement une fois par sens à chaque
+instant; les séquences opposées à centre identique sont l'inverse
+exact l'une de l'autre. Le contexte audio (15 valeurs normales)
+et le bruit cible (5 valeurs normales, écart type 0,05) sont
+communs à tout le groupe. Cible fixe 0,5 audio[:5] + direction
+fois [1,-1,0.8,-0.8,1.2] + bruit. Aucune image unique, ni moyenne
+non ordonnée, ni audio ne révèle le signe dans la distribution
+empirique appariée. 32 groupes entraînement (3072 trajectoires),
+12 groupes test (1152); graines de données et modèles 9101–9103,
+test +10000. Grille et loi communes, nuisances inédites, pas de
+transfert géométrique. Normalisation visuelle partagée dans le
+temps, statistiques entraînement seules.
+
+Témoins E8c audio ridge, audio neuronal, vision ridge, MLP
+144→16→8→5 sur séquence ordonnée, même MLP entraîné séparément
+sur chacune des trois images répétées et sur la moyenne répétée.
+Nouvelle hypothèse: encodeur partagé 48→8 sans biais, produit
+extérieur antisymétrique des deux paires successives moyenné,
+projection 64→8 tanh sans biais, tête 8→5 sans biais (936
+paramètres, contre 2501 du MLP). Aucun déplacement ni direction
+explicitement fourni. L'antisymétrie est une propriété imposée,
+pas une découverte apprise. Tous prédisent le résidu du même
+ridge audio, Adam 300 pas, lots 128, lr 0,003, graines identiques.
+Interventions ordre inversé et permutation indépendante des
+séquences à poids fixes. Critère préfixé séparément pour les
+deux réseaux: sur chacune des trois graines, MSE au moins 30 %
+inférieure au meilleur témoin statique, audio ridge, audio neuronal
+et aux deux interventions, dispersion latente >=0,01.
+Rapporter aussi ridge visuel, nombre de paramètres, dispersion,
+rang effectif entropique et CPU. Le rang faible peut être approprié
+à cette cible à un facteur directionnel. Pas de réglage sur test.
+Aucun média externe nécessaire; E8c réel reste ouvert, aucun
+nouveau résultat vidéo réelle n'est revendiqué ici.
