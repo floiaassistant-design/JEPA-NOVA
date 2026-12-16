@@ -687,3 +687,12 @@ Le gain diminue en extrapolation. Coûts et limites dans le [journal](docs/EXPER
 L'estimation stabilisée améliore la mesure du freinage à 192 pixels.
 La correction physique et le modèle à six coefficients ne passent
 pas tous leurs seuils. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E10n à E10p — virages et freinage individuel
+
+- `python turn_memory.py` reproduit [E10n–o](reports/e10no.json).
+- `python soft_turn.py` reproduit [E10p](reports/e10p.json).
+
+La rotation estimée améliore le suivi des virages synthétiques à
+25° et 192 pixels. Le seuil et la pondération continue restent
+insuffisants en ligne droite. Coûts et limites dans le [journal](docs/EXPERIMENTS.md).
