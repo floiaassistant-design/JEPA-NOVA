@@ -44,13 +44,13 @@ jobs:
           name: e12s-report
           path: e12s.json
           retention-days: 14
-      - name: E12u synthetic corruption diagnostic
+      - name: E12v synthetic period voting diagnostic
         if: github.event_name == 'pull_request' && github.head_ref == 'research/e12s-rhythm-ablation'
-        run: python rhythm_stress.py | tee e12u.json
+        run: python robust_rhythm.py | tee e12v.json
         shell: bash
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request' && github.head_ref == 'research/e12s-rhythm-ablation'
         with:
-          name: e12u-report
-          path: e12u.json
+          name: e12v-report
+          path: e12v.json
           retention-days: 14

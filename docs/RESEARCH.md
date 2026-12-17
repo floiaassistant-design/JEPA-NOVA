@@ -3706,3 +3706,21 @@ Le témoin permuté est descriptif. Rapporter graines, coût et
 dégradation face au régime propre. Les pics RMS idéalisés ne simulent
 ni la diversité du son naturel ni la confusion sémantique complète.
 Ne pas assimiler AP à rappel par frappe. Aucun changement de modèle.
+
+## E12v — vote de période sur huit pics
+
+Diagnostic synthétique, sans accès réseau. Avant calcul local, fixer
+la variante suivante et le critère : huit derniers pics détectés
+causalement par les règles E12u, distances entre paires entre 8 et
+150 blocs, vote ±2 blocs, égalités en faveur de la période courte.
+Exiger au moins deux paires, période médiane des distances soutenant
+le vote, ancre au dernier pic soutenu, dispersion = 1 moins support
+divisé par nombre de pics moins un (plancher zéro). Phase modulo
+période. Trois descripteurs remplacés, délai et audio inchangés,
+15 coefficients avec biais. Entraînement propre graines 0–9,
+test 40–59, jamais 20–39. Même corruption et métrique AP que E12u.
+Critère fixé dans le script avant exécution : gain de 0,03 ou plus
+en parasites et combinaison, perte maximale 0,02 en propre et
+omissions. Le témoin permuté est descriptif. Le diagnostic ne
+distingue pas l'effet de la mémoire, du vote et de la phase modulo ;
+aucun résultat général sur sons réels. Pas d'activation par défaut.

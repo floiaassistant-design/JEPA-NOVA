@@ -6040,3 +6040,40 @@ réels. Aucun modèle activé. E12s reste suspendu. Prochaine piste :
 tester un estimateur de période robuste aux pics parasites, avec
 même nombre de coefficients et nouvelles graines réservées, seulement
 après reproduction E12u. Pas de réglage sur les graines 20–39.
+
+### E12u — reproduction CI vérifiée
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50034306705),
+[artefact intégral](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50034306705/artifacts/17105629373).
+Rapport JSON effectivement téléchargé et lu. Agrégats et nombre de
+graines à gain positif exactement identiques au résumé local.
+Python 3.11.18, Torch 2.7.1+cpu, 0,258579 s CPU, pic RSS 292156 Kio.
+Tous les tests réussis. Rapport complet disponible dans l'artefact
+temporaire ; résumé permanent E12u dans Git. Pas de validation réelle.
+
+## E12v — vote de période, résultat local
+
+[Plan](RESEARCH.md) · [Résumé](../reports/e12v_local_summary.json).
+Calcul dans conteneur CPU ChatGPT, fonctions de référence locales
+identiques à celles utilisées pour E12u ; reproduction CI à vérifier.
+Python 3.13.5, Torch 2.10.0+cpu, 0,453601 s CPU hors import,
+pic RSS 268516 Kio. AP macro, 20 nouvelles graines par régime.
+
+| Régime | Délai | Rythme initial | Vote huit pics |
+|---|---:|---:|---:|
+| Propre | 0,4231 | 0,6793 | 0,5639 |
+| Omissions | 0,3400 | 0,5547 | 0,4261 |
+| Parasites | 0,3880 | 0,5448 | 0,5600 |
+| Combiné | 0,3166 | 0,4369 | 0,4132 |
+| Permuté | 0,4127 | 0,4329 | 0,3681 |
+
+Hypothèse rejetée localement. Gain parasites +0,0152 inférieur au
+critère ; perte propre −0,1154, omissions −0,1286, combiné −0,0237.
+Une mémoire plus longue peut conserver une période périmée après
+changement de cadence ; le vote peut aussi sélectionner un multiple
+ou sous-multiple. Ces causes sont des hypothèses non isolées.
+Conserver le rythme initial. Prochaine piste : analyser les erreurs
+en fonction de la distance à une transition et de l'accord entre
+mémoire courte et longue, sans réglage sur 40–59. Aucun modèle activé.
+E12s réel toujours suspendu. Rapport complet par graine à archiver
+après reproduction CI.
