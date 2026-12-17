@@ -844,3 +844,11 @@ sans télécharger le ZIP complet. Avec PyAV 16.1.0 et accès réseau,
 `python archive_horizons.py` reproduit les [scores](reports/e12p.json).
 Le classement rythmique progresse, mais les seuils absolus échouent
 sur les six films de confirmation. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E12q–r — rang du score parmi les cinq dernières secondes
+
+Avec PyAV 16.1.0 et le réseau, `python rank_alerts.py` reproduit le
+[développement](reports/e12q.json). Pour la [confirmation](reports/e12r.json),
+lancer `python -c "from rank_alerts import run; print(run(confirm=True))"`.
+Le rang retrouve des frappes mais génère encore de nombreuses fausses
+alertes. Voir le [journal](docs/EXPERIMENTS.md).
