@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14d (mesure locale) inclus.**
+**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14e (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -36,6 +36,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E14c, [résumé local](../reports/e14c_local_summary.json) | Maximum fixe et agrégation apprise : 100 % sens retard inédit contre indexé 39,26 %, critère 5/5. Maximum fixe 94,79 % sens bruit, 94,09 % destination, 2246 poids. | Préférer le maximum fixe comme référence de test, non activée. Générateur construit pour la corrélation dominante ; tester un distracteur dominant sur nouveau générateur. |
 
 | E14d, [résumé local](../reports/e14d_local_summary.json) | Nouveau générateur à trois fenêtres : médiane 97,89 % avec un distracteur, maximum entraîné 76,04 %, 2246 poids chacun ; 97,25 % en retard inédit ; critère 5/5. Deux distracteurs : 0 %. | Préférer médiane au trié comme témoin, pas d'activation. Majorité correcte imposée, gain/bruit confondus avec distracteur ; pas de gain sur règle. |
+
+| E14e, [rapport local](../reports/e14e_local_summary.json) | Fiabilité historique fixe : 91,97 % en majorité trompeuse contre 24,49 % vote ; couverture 69,87 %, erreur sélective 2,67 %. Ambigu : couverture 1,79 %. Fixe et appris 5/5. | Préférer fixe, aucun paramètre appris ; historiques exacts et fiabilité stable fournis. Diagnostic de décision, pas JEPA entraîné. Pas d'activation. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -82,7 +84,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14d local, 17 décembre 2026 ; médiane et trié 5/5, médiane préférée comme référence expérimentale, deux distracteurs 0 %. Trois tests locaux réussis, scores CI non reproduits. E14c : PR 96 fusionnée après CI verte.
+- Dernier résultat revu : E14e local, 17 décembre 2026 ; fixe et appris 5/5, fixe préféré, trois tests locaux réussis. Rejeu CI des scores non effectué. E14d : PR 97 fusionnée après CI verte.
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E14e, fiabilité des sources et abstention, nouveau générateur découplant bruit/gain et fiabilité ; critères couverture/erreur à fixer avant calcul. Ne pas optimiser sur E14d. Vérifier les PR ouvertes.
+- Prochaine piste : E14f, changement de fiabilité, retour différé ou manquant, diagnostics de corrélation des sources ; comparer mémoires sous budgets préétablis. Ne pas optimiser sur E14e. Vérifier les PR ouvertes.
