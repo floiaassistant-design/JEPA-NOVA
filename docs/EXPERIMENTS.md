@@ -6333,3 +6333,7 @@ réutilisées, AP calculée avant retard. Ne pas activer ce délai.
 Les contacts synthétiques alimentent le proxy de mouvement. Ce test
 ne mesure ni la vision réelle ni l’apprentissage JEPA. Prochaine
 question : peut-on s'abstenir quand les indices divergent ?
+
+### E13e — préparation
+
+Protocole dans RESEARCH.md. Reproduction CPU avec `python agreement.py`.

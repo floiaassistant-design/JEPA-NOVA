@@ -71,14 +71,19 @@ def features(rms, n):
                 rhythm=torch.cat((short, extra), 1))
 
 
-def predict(data, train, names, key):
+def fit_linear(data, train, key):
     x = torch.cat([data[k][0][key] for k in train])
     y = torch.cat([data[k][1] for k in train])
     mu, sd = x.mean(0), x.std(0).clamp_min(1e-8)
     x = (x-mu)/sd
     reg = .1*len(y)*torch.eye(x.size(1), dtype=x.dtype)
     w = torch.linalg.solve(x.T@x+reg, x.T@(y-y.mean()))
-    return {k: ((data[k][0][key]-mu)/sd)@w+y.mean() for k in names}
+    return mu, sd, w, y.mean()
+
+
+def predict(data, train, names, key):
+    mu, sd, w, bias = fit_linear(data, train, key)
+    return {k: ((data[k][0][key]-mu)/sd)@w+bias for k in names}
 
 
 def evaluate(data, train, valid, test, key):

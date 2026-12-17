@@ -1,82 +1,83 @@
-"""E3i: select a supported fundamental among divisors of the strongest peak."""
-import argparse
+"""E13e: veto already scheduled alarms using two signed contributions."""
 import json
 import platform
-from functools import partial
+import resource
+import time
 
 import torch
 
-from acoustic import trial
-from period import half, periodic, probe
+from alarm_normalization import grouped_curve
+from anticipate import ap
+from close_hits import alarms
+from independent_rhythm import REGIMES, aggregate, interval
+from phase_hits import match
+from rhythm_hits import fit_linear
+from synthetic_motion_fusion import TRAIN, prepare
+
+VALID = tuple(range(250, 258))
+TEST = tuple(range(258, 270))
+BUDGET = 10
 
 
-def agreement(raw, size):
-    power = torch.fft.rfft(raw, n=size).abs().square()
-    peak, index = power.max(-1)
-    multiples = torch.arange(1, 4)
-    center = (index[..., None] / multiples).round().long()
-    radius = size // 256
-    offsets = torch.arange(-radius, radius + 1)
-    # Anchor each candidate on observed energy near the divided peak.
-    bins = (center[..., None] + offsets).clamp(0, size // 2)
-    values = power.gather(-1, bins.flatten(-2)).reshape_as(bins)
-    support, where = values.max(-1)
-    anchor = bins.gather(-1, where[..., None]).squeeze(-1)
-    # Count each harmonic band once. Never fold out-of-range multiples.
-    bands = anchor[..., None, None] * multiples[:, None] + offsets
-    valid = (bands >= 0) & (bands <= size // 2)
-    energy = power.gather(-1, bands.clamp(0, size // 2).flatten(-3)).reshape_as(bands)
-    strength = energy.masked_fill(~valid, 0).amax(-1)
-    threshold = 0.16 * peak[..., None]
-    score = strength.masked_fill(strength < threshold[..., None], 0).sum(-1)
-    score = score.masked_fill(support < threshold, -1)
-    choice = score.argmax(-1, keepdim=True)
-    return anchor.gather(-1, choice).squeeze(-1) * (8000 / size)
+def decompose(features, fit):
+    mu, sd, weights, bias = fit
+    z = (features['fusion'] - mu) / sd
+    split = features['rhythm'].size(1)
+    rhythm = z[:, :split] @ weights[:split]
+    motion = z[:, split:] @ weights[split:]
+    return z @ weights + bias, rhythm, motion
 
 
-def compact(raw):
-    return agreement(raw, 256)
+def decide(scores, rhythm, motion, cut):
+    fired = alarms((scores >= cut).tolist())
+    accepted = [i for i in fired if rhythm[i] > 0 and motion[i] > 0]
+    return dict(immediate=fired, agreement=accepted)
 
 
-def full(raw):
-    return agreement(raw, 512)
+def passes(base, gate):
+    return (base['tp'] > 0 and base['false'] > 0
+            and 10 * gate['tp'] >= 9 * base['tp']
+            and 5 * gate['false'] <= 4 * base['false']
+            and gate['false_per_min'] <= BUDGET and gate['silent'] <= 1)
 
 
-def evidence(raw):
-    """E3j: compare local maxima near multiples of the unrounded candidates."""
-    size = 256
-    power = torch.fft.rfft(raw, n=size).abs().square()
-    peak, index = power.max(-1)
-    mult = torch.arange(1, 4)
-    candidates = index[..., None] / mult
-    centers = (candidates[..., None] * mult).round().long()
-    bins = centers[..., None] + torch.arange(-1, 2)
-    valid = (bins > 0) & (bins < size // 2)
-    maxima = torch.zeros_like(power)
-    mid = power[..., 1:-1]
-    supported = (mid > power[..., :-2]) & (mid >= power[..., 2:])
-    maxima[..., 1:-1] = mid * supported
-    gathered = maxima.gather(-1, bins.clamp(0, size // 2).flatten(-3)).reshape_as(bins)
-    strength = gathered.masked_fill(~valid, 0).amax(-1)
-    score = strength.masked_fill(strength < 0.16 * peak[..., None, None], 0).sum(-1)
-    # A divided peak needs independent support in non-overlapping bands.
-    score[..., 1:] = score[..., 1:].masked_fill(candidates[..., 1:] < 3, -1)
-    return candidates * (8000 / size), score, strength, peak
+def run():
+    torch.set_num_threads(1)
+    start = time.process_time()
+    train = [(s, 'clean' if s % 2 == 0 else 'combined') for s in TRAIN]
+    valid = [(s, r) for s in VALID for r in REGIMES]
+    test = [(s, r) for s in TEST for r in REGIMES]
+    prepared = {k: prepare(*k) for k in train + valid + test}
+    data = {k: v[0] for k, v in prepared.items()}
+    fit = fit_linear(data, train, 'fusion')
+    scores = {k: decompose(data[k][0], fit) for k in valid + test}
+    groups = {r: [(scores[k][0].tolist(), prepared[k][1])
+                  for k in valid if k[1] == r] for r in REGIMES}
+    cal = grouped_curve(groups, budgets=(BUDGET,))[str(BUDGET)]
+    rows = {arm: {r: [] for r in REGIMES} for arm in ('immediate', 'agreement')}
+    for k in test:
+        (_, y), hits, quiet = prepared[k]
+        raw_ap = ap(scores[k][0], y)
+        for arm, fired in decide(*scores[k], cal['cut']).items():
+            tp = len(match(fired, hits))
+            rows[arm][k[1]].append(dict(
+                seed=k[0], windows=len(y), hits=len(hits), ap=raw_ap,
+                tp=tp, false=len(fired)-tp, silent=int(not fired),
+                quiet_windows=len(quiet), quiet=sum(i in quiet for i in fired)))
+    summary = {a: {r: aggregate(v) for r, v in by_regime.items()}
+               for a, by_regime in rows.items()}
+    checks = {r: passes(summary['immediate'][r], summary['agreement'][r])
+              for r in REGIMES}
+    intervals = {r: interval(rows['agreement'][r], rows['immediate'][r])
+                 for r in REGIMES}
+    return dict(experiment='E13e', train=list(TRAIN), valid=list(VALID),
+                test=list(TEST), coefficients=fit[2].numel(), budget=BUDGET,
+                calibration=cal, rows=rows, summary=summary, intervals=intervals,
+                checks=checks, criterion=all(checks.values()),
+                cpu=time.process_time()-start,
+                peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                torch=str(torch.__version__), python=platform.python_version())
 
 
-def inferred(raw):
-    candidates, score, _, _ = evidence(raw)
-    choice = score.argmax(-1, keepdim=True)
-    return candidates.gather(-1, choice).squeeze(-1)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--infer", action="store_true")
-    infer = parser.parse_args().infer
-    readers = (compact, full, inferred) if infer else (half, periodic, compact, full)
-    evaluator = partial(probe, readers=readers, missing=True)
-    seeds = range(300, 305) if infer else range(295, 300)
-    report = dict(python=platform.python_version(), torch=str(torch.__version__),
-                  results=[trial(s, "fine", evaluator=evaluator) for s in seeds])
-    print(json.dumps(report, indent=2, allow_nan=False))
+if __name__ == '__main__':
+    print(json.dumps(run(), indent=2))
