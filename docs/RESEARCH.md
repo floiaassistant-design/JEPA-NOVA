@@ -4028,3 +4028,40 @@ Même nombre de paramètres, pas même coût de calcul des entrées :
 chronométrage exploratoire incluant extraction des corrélations et
 recherche de gabarits. Même si succès, ne pas activer sans comparaison
 de coût répétée et générateur indépendant. Aucun réglage après test.
+
+
+### E14c — agrégation invariante aux retards (protocole avant mesure)
+
+Hypothèse : ne pas exposer l'indice de retard au prédicteur latent
+permet de transférer vers un retard inédit, sans augmenter sa taille.
+Réutiliser le générateur et les cinq retards causaux E14b mais avec
+graines disjointes 2001–2005 (train), +100 (standard), +200 (bruit),
++300 (retard inédit), +400 (indépendant). Mêmes effectifs, bruit,
+cibles latentes et étapes d'ajustement E14b. Aucun ajustement test.
+
+Quatre bras : concaténation brute (image + lumière + son), corrélations
+indexées (image + les 5 valeurs, sans flux brut), maximum absolu signé
+(image + une valeur, moyenne des égalités) et agrégation apprise
+(image + une valeur). Cette dernière utilise la même température
+positive pour tous les retards, poids softmax(T*abs(c)) et somme
+pondérée des c signés, T = 1+softplus(t), t initialisé à 2. Aucune
+identité de retard. MLP commun de largeurs 48,32,6, dimension d'entrée
+adaptée, pas de paramètres inutilisés pour égaliser artificiellement.
+Pour les deux agrégats, mêmes initialisation et lots ; Adam 0,005,
+400 pas sur MSE du latent futur. Autoencodeur E14b ajusté sur images
+présentes (200 pas), gelé. Règle analytique E14b et hasard inchangés.
+
+Critère fixé pour l'agrégat appris : sur au moins 4/5 graines, en sens,
+gain retard inédit >=5 points face au modèle indexé ; écart à la
+règle >=-2 points en bruit et retard inédit ; contrôle indépendant
+45–55 % ; destination standard >= concaténation -2 points ; rang
+latent et variance comme E14b en bruit et inédit. Nombre de poids
+<= indexé ; CPU total <=30 s hors import. Comparer aussi au maximum
+fixe : si ce dernier respecte les mêmes contraintes de précision,
+ne pas préférer la variante apprise sans bénéfice mesuré. Rapporter
+pour chaque bras exactitude libre et sens, dispersion par graine,
+température finale, paramètres, RSS, CPU (incluant corrélations et
+décodage). Test de permutation des retards avec égalités ; contrôle
+de non-fuite vers cibles ; analyse des temps exploratoire uniquement.
+Même famille de générateur : un succès ne valide ni une JEPA générale
+ni une perception réelle. Pas d'activation. E12s reste suspendu.
