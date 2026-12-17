@@ -3296,3 +3296,21 @@ Chronométrer les deux fenêtres sur les 4096 observations stationnaires
 converties en coordonnées Python, médiane de cinq passages après chauffe.
 Temps CPU par pas avec lecture de masse, distances et mise à jour,
 hors prédiction des positions, grille, conversions et évaluation.
+
+## E11e — sélection causale entre deux mémoires
+
+Hypothèse : utiliser temporairement 16 observations quand les fenêtres
+16 et 64 favorisent des branches opposées améliore le gain moyen face
+aux deux fenêtres fixes. Conserver les deux historiques. Déclencher après
+2, 4 ou 8 oppositions consécutives, utiliser la courte pendant 32 pas
+y compris celui de la décision, remettre le compteur à zéro puis revenir
+à 64. Aucun taux ni instant de bascule fourni. Limites E11d calibrées
+sur 16384 scènes (+820000). Par graine, choisir la persistance minimisant
+le score espéré moyen variable sur les flux de calibration E11a (+920000),
+sous plafonds rare 10 % et stable 1 %, sinon repli sur 64. Tirages à
++100000 par rapport aux scènes. Tester sur nouveaux flux E11d (+1120000)
+avec critères E11d par flux (gain ≥ 2 % sur 50/50, rare ≤ +10 %, stable
+≤ +1 %). Compter les alertes sur le témoin stable et mesurer le délai
+jusqu'au premier déclenchement dans les 64 pas après bascule, avec
+nombre de bascules sans alerte. Ce délai ne prouve pas une détection
+correcte. Mesurer aussi la part du temps passée en mémoire courte.
