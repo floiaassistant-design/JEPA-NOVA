@@ -3444,3 +3444,23 @@ sélection les dix fenêtres train et les dix-huit fenêtres test.
 Même extraction EMA, moyenne des jetons et ridge que E12d. Critère
 de préférence pour l'encodeur : dépasser strictement le mouvement
 local en moyenne et dépasser 50 % dans chaque sens. Mesurer CPU et RSS.
+
+## E12g — témoins proches et alertes en continu
+
+Conserver le ridge E12e sur les cinq paires d'ajustement, calibrer
+le seuil comme E12a sur les trois films du 24 septembre 2015
+(au plus 10 % des fenêtres négatives signalées). Exclure les films
+E12e et ceux de son historique, les secondes de capture associées et
+les dates d'ajustement et de calibration. Même sélection que E12e,
+sel E12g et distance symétrique minimale de 600 à 900 ms. Prévoir
+jusqu'à six dates de test distinctes, au moins quatre pour conclure.
+Comparer mouvement local, global, dernière image. Hypothèse locale :
+au moins 2/3 des comparaisons, plus de 50 % par sens et mieux que
+les deux témoins. En continu, toutes les fenêtres E12a des films
+retenus, AP moyenne par film supérieure aux deux témoins et à la
+prévalence moyenne de 0,03 au moins pour cette dernière, rappel
+par fenêtre ≥ 20 % et taux de faux positifs ≤ 15 %. Distinguer
+les fenêtres des alertes : après émission, bloquer 500 ms, même en
+cas d'erreur. Une alerte est juste si au moins une frappe survient
+dans [t,t+200 ms). Rapporter les fausses alertes par minute de
+décisions. Chaque film repart à zéro. Aucun réglage sur test.

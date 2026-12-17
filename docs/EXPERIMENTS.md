@@ -5513,3 +5513,50 @@ antérieur. Mesurer aussi la qualité en continu et les fausses alertes
 à seuil calibré sur des dates séparées. Conserver la comparaison par
 sens et un témoin statique. Éviter de régler une fusion sur ces six
 films. Ne relancer le grand encodeur que pour une hypothèse ciblée.
+
+## E12g — témoins proches et lecture continue, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Mesures par film](../reports/e12g.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50015233937).
+`python close_hits.py` avec PyAV 16.1.0, Python 3.11.18,
+PyTorch 2.7.1+cpu. Greatest Hits, Owens et coll., CC BY 4.0, mêmes
+sources E7k/m. Sur 32 candidats parcourus, 19 exclusions historiques
+et 7 pour date. Six fichiers distincts, dates disjointes du train
+et de la calibration mais déjà rencontrées ailleurs dans le projet.
+Dans les six cas, le premier écart admissible était de 600 ms.
+Les 5 paires train E12d et les 3 films de calibration E12a restent
+séparés du test. Ridge déterministe, 8, 43 ou 61 coefficients avec
+biais respectivement. Un fil Torch, 10,05 s CPU hors collecte,
+pic RSS 394 408 Kio. Aucun encodage V-JEPA.
+
+| Méthode | Avant | Après | AP macro | Rappel fenêtres | Faux positifs fenêtres | Alertes fausses / émises | Fausses/min |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Global | 4/6 | 4/6 | 0,1704 | 30,14 % | 23,23 % | 205/243 | 58,13 |
+| Local | 4/6 | 1/6 | 0,1401 | 10,99 % | 8,78 % | 90/105 | 25,52 |
+| Image fixe | 3/6 | 3/6 | 0,1378 | 8,16 % | 9,43 % | 46/52 | 13,04 |
+
+**Hypothèses locales rejetées.** 5/12 contre 8/12 pour le global.
+L'écart se concentre sur le témoin postérieur. Le mouvement après
+une frappe pourrait tromper le modèle, à vérifier. Par rapport à E12e
+les films et les distances ont changé ensemble. Impossible d'attribuer
+la baisse à la distance seule. Six triplets, deux comparaisons liées
+par film. AP locale de 0,0466 à 0,2423, moyenne à peine supérieure
+à la prévalence macro de 0,1309.
+
+2116 fenêtres chevauchantes dont 282 positives. Le local en signale
+31 sur 282 et 161 sur 1834 négatives avant la pause de 500 ms.
+Après cette pause, 15 alertes justes et 90 fausses en 211,6 s de
+décisions. Les taux par fenêtre et par alerte ont des dénominateurs
+différents. Le global dépasse le plafond de faux positifs de 15 %.
+Aucune adoption. Cette relecture causale hors ligne ne mesure pas
+la latence réelle ni le rappel par frappe.
+
+### Reprise E12h proposée
+
+Isoler l'effet de la distance à film et instant positif fixes. Pour
+chaque centre admissible, exiger des témoins des deux côtés à 600 ms
+et à une distance plus grande prédéfinie, publier les exclusions et
+les écarts de score appariés par film. Séparer les témoins dont
+l'historique contient une frappe récente des autres. Garder les
+coefficients gelés. Traiter les mêmes films comme diagnostic,
+réserver de nouvelles sessions pour confirmer toute modification.
