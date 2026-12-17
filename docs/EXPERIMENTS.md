@@ -6077,3 +6077,35 @@ en fonction de la distance à une transition et de l'accord entre
 mémoire courte et longue, sans réglage sur 40–59. Aucun modèle activé.
 E12s réel toujours suspendu. Rapport complet par graine à archiver
 après reproduction CI.
+
+### E12v — reproduction CI vérifiée
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50036948505)
+et [rapport intégral](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50036948505/artifacts/17106373844).
+Rapport JSON effectivement lu : agrégats et gains identiques au
+résumé local, critère faux. Python 3.11.18, Torch 2.7.1+cpu,
+0,712497 s CPU, pic RSS 288484 Kio. Tous les contrôles CI réussis.
+
+## E12w — mémoire adaptative, résultat local
+
+[Plan](RESEARCH.md) · [Résumé](../reports/e12w_local_summary.json).
+Conteneur CPU ChatGPT, mêmes fonctions de référence locales que E12v,
+1 fil Torch, Python 3.13.5, Torch 2.10.0+cpu, 0,571477 s CPU hors
+import, pic RSS 268412 Kio. Vingt nouvelles graines par régime.
+
+| Régime | Rythme initial | Adaptatif | Différence |
+|---|---:|---:|---:|
+| Propre | 0,6778 | 0,6744 | −0,0034 |
+| Omissions | 0,5691 | 0,5503 | −0,0188 |
+| Parasites | 0,5200 | 0,5917 | +0,0717 |
+| Combiné | 0,4350 | 0,4559 | +0,0209 |
+| Permuté | 0,4675 | 0,4655 | −0,0020 |
+
+Critère global non atteint : gain combiné inférieur à +0,03.
+Les trois autres contraintes sont satisfaites. Ne pas modifier
+le seuil a posteriori ni activer la variante. Gain AP ne signifie
+pas gain de rappel à fausses alertes constantes. Reproduction CI
+et rapport intégral par graine à obtenir. E12s reste suspendu.
+Prochaine piste : distinguer contributions d'un pic manquant et
+d'un pic parasite par analyse causale des intervalles, fixer
+un nouveau protocole sur graines réservées avant tout calcul.

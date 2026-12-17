@@ -3724,3 +3724,18 @@ en parasites et combinaison, perte maximale 0,02 en propre et
 omissions. Le témoin permuté est descriptif. Le diagnostic ne
 distingue pas l'effet de la mémoire, du vote et de la phase modulo ;
 aucun résultat général sur sons réels. Pas d'activation par défaut.
+
+## E12w — mémoire adaptative conditionnelle
+
+Avant calcul local : conserver les trois descripteurs du rythme initial
+tant que les trois derniers intervalles ont une dispersion relative
+≤0,15. Après huit pics, si dispersion >0,15, utiliser le vote E12v
+seulement si sa dispersion ≤0,5 et son ancre est parmi les deux
+derniers pics ; sinon garder la référence courte. Réévaluer à chaque
+nouveau pic, aucune observation future. Les seuils sont heuristiques,
+non optimisés. Mémoire bornée à huit pics, toujours 15 coefficients
+avec biais ; pas de revendication de coût identique. Même protocole
+E12v et critères : gain ≥0,03 en parasites ET combiné, pertes
+≤0,02 en propre et omissions. Graines test inédites 60–79,
+entraînement propre 0–9. Témoin permuté descriptif. Pas de réglage
+sur ces graines ni activation par défaut.
