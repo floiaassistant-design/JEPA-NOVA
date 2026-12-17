@@ -3314,3 +3314,33 @@ avec critères E11d par flux (gain ≥ 2 % sur 50/50, rare ≤ +10 %, stable
 jusqu'au premier déclenchement dans les 64 pas après bascule, avec
 nombre de bascules sans alerte. Ce délai ne prouve pas une détection
 correcte. Mesurer aussi la part du temps passée en mémoire courte.
+
+## Comparaison vidéo proposée après E11e — réutiliser un encodeur gelé
+
+Candidat à évaluer, sans adoption à ce stade : V-JEPA 2.1 ViT-B/16
+(80 M de paramètres annoncés, résolution 384), Mur-Labadia et al.,
+[arXiv:2603.14482](https://arxiv.org/abs/2603.14482), [dépôt et poids
+officiels](https://github.com/facebookresearch/vjepa2), consultés
+le 17 décembre 2026. Avant toute exécution, vérifier la licence applicable
+au fichier de poids et au code, figer révision et empreinte, mesurer
+la faisabilité CPU sur un extrait. Aucun poids dans le dépôt.
+
+Question : pour anticiper une frappe dans les 200 ms suivantes,
+la représentation préentraînée apporte-t-elle un gain utile sur les
+caractéristiques compactes du projet ? Première étape, constituer
+un petit banc temporel avec les annotations historiques E7, vérifier
+les horodatages et séparer les enregistrements par session. Réserver
+des sessions inédites pour la confirmation. Aucune image ni piste
+sonore postérieure à la coupure dans l'entrée, y compris au moment de
+l'encodage. Comparer à historique identique une référence constante,
+le mouvement visuel léger et l'encodeur gelé avec la même famille de
+classifieurs linéaires. Comparer ensuite chaque variante avec et sans
+audio, puis mesurer l'apport d'une mémoire si un signal exploitable
+existe. Ne jamais injecter les annotations réelles en ligne.
+
+Fixer avant le test les partitions, horizons, seuils et budgets sur
+validation. Rapporter précision moyenne par film (AP), rappel à taux
+de fausses alertes fixé, temps CPU total et par extrait avec et sans
+cache, pic mémoire et coût de stockage. Distinguer coût initial et coût
+récurrent. La sortie de l'encodeur ne fournit pas directement les deux
+positions E11, une comparaison directe des scores serait invalide.

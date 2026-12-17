@@ -5250,3 +5250,47 @@ longue raccourcie temporairement quand les observations récentes
 contredisent durablement la branche dominante. Fixer la règle sur
 calibration séparée. Compter les fausses alertes en régime stable,
 mesurer le délai après bascule et conserver les critères E11d.
+
+## E11e — sélection entre mémoires, 17 décembre 2026
+
+[Protocole](RESEARCH.md) · [Rapport](../reports/e11e.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50006437097).
+Reproduction avec `python adaptive_mass.py`. Python 3.11.18,
+PyTorch 2.7.1+cpu, un fil, 0,425 à 0,476 s CPU par graine hors
+imports et chargement, calibration et évaluation comprises. Même
+modèle à 16 coefficients gelés, deux bornes et deux historiques.
+Persistance calibrée de 4, 4 et 2 pas pour 13501, 13502, 13503.
+Simulation par relecture des deux sorties causales précalculées,
+aucune mesure de latence en production.
+
+Variations relatives moyennes face à 50/50 sur 24 flux appariés.
+Les références fixes sont recalculées sur les mêmes scènes nouvelles.
+
+| Mémoire | Gain espéré | Gain réalisé | Surcoût rare | Flux conformes |
+|---|---:|---:|---:|---:|
+| 16 | 3,24 % | 3,15 % | 7,12 % | 13/24 |
+| 64 | 2,77 % | 2,64 % | 6,56 % | 18/24 |
+| Adaptative | 3,28 % | 3,16 % | 7,33 % | 17/24 |
+
+Gain adaptatif moyen par graine de 3,21 à 3,41 %, seulement 0,02
+à 0,05 point devant 16. Trois graines ne suffisent pas à établir un
+avantage robuste. Échec du critère complet sur chaque graine.
+Surcoût rare maximal 8,96 %, témoin stable au plus +0,40 %.
+Échecs du seuil de gain à 30 % de minorité, six sur six à 128 pas
+(gain moyen 1,66 %) et un sur six à 1024 pas (2,14 %).
+
+385 des 408 bascules sont suivies d'un déclenchement dans les 64 pas,
+délai moyen conditionnel 12,18 pas. Aucune alerte dans ce délai pour
+23 bascules. En stationnaire, 71, 64 et 92 fausses alertes par 4096
+pas, soit 50 à 72 % du temps en mémoire courte. Un désaccord près de
+50/50 suffit trop souvent. Le taux de déclenchement après bascule
+surestime donc potentiellement la capacité à repérer un changement.
+Conserver 50/50 par défaut et suspendre les réglages sur ce banc.
+Si reprise, tester une amplitude minimale de désaccord hors test.
+
+### Reprise proposée — comparaison vidéo
+
+Priorité à une comparaison de représentations sur vidéos réelles,
+voir le plan dans RESEARCH.md. Aucun modèle externe chargé ou testé
+dans E11e. Les scores synthétiques ne démontrent aucun avantage sur
+un encodeur vidéo préentraîné.
