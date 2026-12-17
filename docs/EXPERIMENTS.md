@@ -5661,3 +5661,53 @@ de fausses alertes par minute et comparer le rappel par frappe avec
 appariement univoque, sans choisir le seuil sur le test. Réserver
 des films supplémentaires pour confirmation. Ne pas ajouter la
 vision avant d'avoir établi cette référence.
+
+## E12j — la phase aide-t-elle à anticiper chaque frappe ? 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Mesures et seuils](../reports/e12j.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50020141658).
+`python phase_hits.py` avec Python 3.11.18, PyTorch 2.7.1+cpu et
+PyAV 16.1.0. Greatest Hits, Owens et coll., CC BY 4.0, sources E7k/m.
+63 exclusions historiques et 7 pour date. Six fichiers distincts,
+dates séparées de l'ajustement et de la validation, déjà rencontrées
+dans le projet. Même ridge déterministe avec biais (11, 12, 14 et 15
+coefficients). La phase est ici l'indicateur pondéré d'une attaque
+prévue dans les 200 ms, pas un modèle de rythme appris séparément.
+
+1790 décisions couvrant 104 frappes évaluables, aucune fenêtre
+tronquée. Historique de quatre pics disponible à 1739 décisions.
+AP moyenne des fenêtres par film, rappel et précision calculés
+sur événements groupés après pause de 500 ms et appariement unique.
+
+| Entrée cumulative | AP | Frappes anticipées | Rappel | Précision | Fausses alertes | Fausses/min |
+|---|---:|---:|---:|---:|---:|---:|
+| Audio court | 0,1925 | 4 | 3,85 % | 18,18 % | 18 | 6,03 |
+| + délai | 0,1953 | 7 | 6,73 % | 26,92 % | 19 | 6,37 |
+| + statistiques des intervalles | 0,2196 | 3 | 2,88 % | 25,00 % | 9 | 3,02 |
+| + phase | 0,2361 | 5 | 4,81 % | 35,71 % | 9 | 3,02 |
+
+**Hypothèse rejetée.** Gain de 1,92 point de rappel face aux
+intervalles seuls, inférieur aux 5 points requis. Deux films en
+progrès, trois égalités et une baisse. Toutes les vraies alertes du
+modèle avec phase se concentrent sur deux films. Le plafond de 10
+fausses alertes/min est respecté. Il ne garantit pas des taux réalisés
+égaux entre méthodes. En validation, phase et intervalles seuls
+anticipaient respectivement 25 et 16 frappes sur 86 pour 15 fausses
+alertes chacun. Forte dégradation au transfert. La calibration sur
+trois films peut être instable. Pas de comparaison directe avec le
+rappel par fenêtre E12i. Aucune fusion activée.
+
+Sur 14 films hors collecte, 9,63 s CPU pour le décodage vidéo et les
+fenêtres communes E12i (aucune image en entrée du modèle), 1,69 s
+pour les niveaux audio, 0,027 s de caractéristiques et 0,255 s pour
+ajustement, calibration et évaluation. Un fil Torch, pic RSS
+597 048 Kio. Pas de mesure de latence en production.
+
+### Reprise E12k proposée
+
+Distinguer manque de signal et instabilité du seuil. Sur les films
+de développement, laisser une date de côté à tour de rôle pour
+mesurer la dispersion du rappel et des fausses alertes avec seuil
+commun. Comparer à une normalisation causale du niveau sonore sans
+annotation à l'inférence. Garder délai seul et phase séparés et
+réserver de nouveaux enregistrements à la confirmation.
