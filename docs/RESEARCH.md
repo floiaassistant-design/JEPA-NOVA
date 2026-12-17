@@ -3484,3 +3484,24 @@ des films éligibles. Au moins quatre films exigés. Moyennes par film
 puis entre films, égalités à demi-point. Rapporter les deux sens,
 les trois représentations, les exclusions et la différence des marges.
 Les fenêtres peuvent se chevaucher, aucune inférence par tick indépendant.
+
+## E12i — périodicité sonore et anticipation à 200 ms
+
+Six autres films Greatest Hits sélectionnés comme E12g, sel E12i,
+hors historique E12g inclus, sans condition de triplet. Au moins
+quatre films pour conclure. Toutes les fenêtres des cinq films train
+E12a, seuil par modèle sur les trois films du 24 septembre (≤10 %
+de fenêtres négatives signalées), alertes espacées de 500 ms. Même
+ridge E12a, pénalité 0,1. Aucune annotation en entrée. Comparer
+mouvement local seul, dix niveaux RMS logarithmiques sur 200 ms,
+puis ajout du temps depuis la dernière attaque sonore, puis ajout
+du rythme. Marge de sécurité audio 60 ms avant décision. Attaque
+si RMS sur 20 ms supérieur à trois fois la médiane des dix blocs
+précédents et à 0,003, délai minimal 160 ms. Derniers trois intervalles,
+période médiane, dispersion relative et indicateur de prochaine
+attaque prévue dans les 200 ms modulé par cette dispersion.
+Hypothèse : AP moyenne par film du rythme supérieure de 0,02 ou plus
+à chacun des trois témoins, rappel fenêtre ≥20 %, faux positifs ≤15 %
+et pas plus de fausses alertes par minute que l'audio court. Mesurer
+le temps CPU, les exclusions, les marges par film et la couverture.
+Aucune fusion des modalités.
