@@ -3558,3 +3558,26 @@ Hypothèse postérieure à E12k : à volume nominal, la normalisation
 des pics seuls réduit davantage le rappel moyen par date que celle
 des niveaux seuls. Vérifier également l'AP par film et les fausses
 alertes. Aucun seuil choisi sur les dates évaluées.
+
+## E12m–n — plafond groupé ou exigé sur chaque date
+
+E12m : huit films E12k, même validation imbriquée et mêmes scores
+bruts délai et phase, aucun changement de pics. Comparer le plafond
+groupé à un plafond respecté sur chacune des dates de calibration
+avec un seuil commun. Même optimisation et départage E12j. Produire
+les points de courbe à 5, 10 et 20 fausses alertes/min et compter
+les films silencieux (aucune alerte). Vérifier que le seuil groupé
+à 10 reproduit E12k. Les seuils de silence dépassent le maximum de
+calibration, sans garantie de silence hors échantillon.
+
+E12n : sans choisir sur E12m, garder les deux règles à 10. Prédictions
+de calibration hors date sur les quatre dates, puis ajustement final
+sur les huit films. Jusqu'à six fichiers réservés, sel E12n, sélection
+E12j hors E12j inclus, aucune date commune avec le développement.
+Hypothèse principale pour la phase, délai en contrôle : la contrainte
+par date réduit le maximum de fausses alertes/min par date hors
+calibration, reste à 10 ou moins en moyenne groupée et conserve au
+moins 80 % des vrais positifs groupés de la référence avec au moins
+une détection correcte. Au moins quatre dates pour conclure. Compter
+aussi les dates dépassant 10 et le rappel par date. Pas de réglage
+sur la confirmation. E12m et E12n évaluées séparément.

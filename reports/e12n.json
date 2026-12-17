@@ -1,0 +1,150 @@
+{
+  "experiment": "E12n",
+  "sources": {
+    "2015-02-16-17-32-18.mp4": {
+      "sha256": "b92be0a690db9ca44792cca2b364e7f16b93a0af25fa6340ac2e9a58313594cd",
+      "windows": 379,
+      "hits": 8
+    },
+    "2015-03-29-01-10-43.mp4": {
+      "sha256": "6deab86a064b89a1beceb0eef845f51416d421bc5655d6bd0c49d4f0275075d6",
+      "windows": 295,
+      "hits": 29
+    },
+    "2015-09-23-15-20-31-666.mp4": {
+      "sha256": "485c886cbe44e074bfda92dbbab33e78989aa76f26345d9dc33e3f3292e6e1bd",
+      "windows": 239,
+      "hits": 10
+    },
+    "2015-09-23-15-41-10-69.mp4": {
+      "sha256": "86bf48c988c00398e89fe26fa63c19a94ab8aa1b6199070e3fea0ac78246d325",
+      "windows": 239,
+      "hits": 17
+    },
+    "2015-09-23-16-13-51-173.mp4": {
+      "sha256": "88a30b6f1f0ece1bad2df1bbd36906a1507a227667565fa7fd60dd3f361007f8",
+      "windows": 379,
+      "hits": 57
+    },
+    "2015-09-24-14-56-05-1.mp4": {
+      "sha256": "e0fa2debf739b85306224ae61a880b76c4ccfe667a632be27dd0657b98337d03",
+      "windows": 299,
+      "hits": 41
+    },
+    "2015-09-24-15-32-09-485.mp4": {
+      "sha256": "eb4c009efcc35007e7767f849c81f5a209e72c3b6900764d6ce4ba7cea1be914",
+      "windows": 329,
+      "hits": 23
+    },
+    "2015-09-24-16-38-42-322.mp4": {
+      "sha256": "1cfa38e01609d906bc175d82e874cb2ed4d34c4f28227a56c5e1917e79029671",
+      "windows": 309,
+      "hits": 22
+    },
+    "2015-03-28-17-37-58.mp4": {
+      "sha256": "560103c0afc5f3a146695b7af7426ee14d2bfb40753348601cbcfc970fd44ffc",
+      "windows": 379,
+      "hits": 10
+    },
+    "2015-03-31-01-55-05.mp4": {
+      "sha256": "088d7697caef8438541c8549c352bc5e33f31bc161998ab47cb4b15fcffa247c",
+      "windows": 299,
+      "hits": 16
+    }
+  },
+  "selection": {
+    "archive": "71110450d6a3242018af0d4b763fc731c225340b61fbdee5e463462f99884d94",
+    "page": "06680b7d44115f7fc6eca8bc5ec23d54862de204fb7ad3355ab6e1df5e5ac377",
+    "excluded": {
+      "history": 77,
+      "date": 8,
+      "no_hits": 0,
+      "no_triplet": 0
+    },
+    "new_dates": []
+  },
+  "prep_cpu": 1.257545604,
+  "eval_cpu": 0.8911823929999998,
+  "peak_kib": 388724,
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu",
+  "av": "16.1.0",
+  "rows": {
+    "age": {
+      "2015-03-28": {
+        "hits": 10,
+        "windows": 379,
+        "metrics": {
+          "pooled_10": {
+            "cut": 0.360259216484472,
+            "tp": 0,
+            "false": 3,
+            "silent": 0
+          },
+          "each_10": {
+            "cut": 0.47317460746592604,
+            "tp": 0,
+            "false": 0,
+            "silent": 1
+          }
+        }
+      },
+      "2015-03-31": {
+        "hits": 16,
+        "windows": 299,
+        "metrics": {
+          "pooled_10": {
+            "cut": 0.360259216484472,
+            "tp": 0,
+            "false": 2,
+            "silent": 0
+          },
+          "each_10": {
+            "cut": 0.47317460746592604,
+            "tp": 0,
+            "false": 0,
+            "silent": 1
+          }
+        }
+      }
+    },
+    "rhythm": {
+      "2015-03-28": {
+        "hits": 10,
+        "windows": 379,
+        "metrics": {
+          "pooled_10": {
+            "cut": 0.3900786192452438,
+            "tp": 0,
+            "false": 2,
+            "silent": 0
+          },
+          "each_10": {
+            "cut": 0.4252467527879521,
+            "tp": 0,
+            "false": 0,
+            "silent": 1
+          }
+        }
+      },
+      "2015-03-31": {
+        "hits": 16,
+        "windows": 299,
+        "metrics": {
+          "pooled_10": {
+            "cut": 0.3900786192452438,
+            "tp": 0,
+            "false": 0,
+            "silent": 1
+          },
+          "each_10": {
+            "cut": 0.4252467527879521,
+            "tp": 0,
+            "false": 0,
+            "silent": 1
+          }
+        }
+      }
+    }
+  }
+}

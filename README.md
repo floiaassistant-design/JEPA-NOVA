@@ -828,3 +828,11 @@ reproduit [E12k](reports/e12k.json). Pour [E12l](reports/e12l.json),
 lancer `python -c "from gain_transfer import run; print(run(ablation=True))"`.
 La normalisation stabilise les décomptes mais pénalise le rappel.
 Voir le [journal](docs/EXPERIMENTS.md).
+
+### E12m–n — plafonds de fausses alertes
+
+Avec PyAV 16.1.0, `python alarm_budget.py` reproduit le
+[développement](reports/e12m.json). Pour la [confirmation partielle](reports/e12n.json),
+lancer `python -c "from alarm_budget import run; print(run(confirm=True))"`.
+Le plafond par date entraîne beaucoup de silence. Deux films admissibles
+seulement pour la confirmation. Voir le [journal](docs/EXPERIMENTS.md).

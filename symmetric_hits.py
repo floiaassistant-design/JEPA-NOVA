@@ -42,7 +42,8 @@ def triplet(hits, last, gaps=range(10, 31)):
     return eligible[len(eligible)//2] if eligible else None
 
 
-def select(train, *, near=False, rhythm=False, phase=False):
+def select(train, *, near=False, rhythm=False, phase=False, budget=False):
+    phase = phase or budget
     rhythm = rhythm or phase
     historical = {}
     for exp in ['e7h', 'e7i', 'e7k', 'e7m', 'e8a', 'e8b', 'e8c-real']:
@@ -55,6 +56,8 @@ def select(train, *, near=False, rhythm=False, phase=False):
         historical.update(read("reports/e12e.json")["sources"])
     if phase:
         historical.update(read("reports/e12i.json")["sources"])
+    if budget:
+        historical.update(read("reports/e12j.json")["sources"])
     seconds = {k[:19] for k in historical}
     dates = {k[:10] for k in historical}
     used = {k[:10] for k in train}
@@ -75,7 +78,7 @@ def select(train, *, near=False, rhythm=False, phase=False):
         ids = select_ids(page.decode(), members, set(), len(members))
         salt = 'E12i:' if rhythm else ('E12g:' if near else 'E12e:')
         if phase:
-            salt = "E12j:"
+            salt = "E12n:" if budget else "E12j:"
         ids.sort(key=lambda k: (k[:10] in dates, digest((salt+k).encode())))
         for k in ids:
             if k[:19] in seconds:
