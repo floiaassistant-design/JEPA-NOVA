@@ -852,3 +852,14 @@ Avec PyAV 16.1.0 et le réseau, `python rank_alerts.py` reproduit le
 lancer `python -c "from rank_alerts import run; print(run(confirm=True))"`.
 Le rang retrouve des frappes mais génère encore de nombreuses fausses
 alertes. Voir le [journal](docs/EXPERIMENTS.md).
+
+
+### E13c–d — délai des alertes synthétiques
+
+Sur Linux CPU, lancer `python timing_fusion.py` pour la
+[comparaison avec recalibration](reports/e13c.json), puis
+`python fixed_delay.py` pour le [rejeu à seuil fixe](reports/e13d.json).
+Le rejeu utilise le seuil et vérifie les comptes de référence du rapport
+E13c versionné. À seuil égal, attendre 100 ms fait passer les détections
+de 45 à 15 sur 288 contacts en condition dégradée. Aucun délai activé.
+[Protocole](docs/RESEARCH.md) et [journal](docs/EXPERIMENTS.md).

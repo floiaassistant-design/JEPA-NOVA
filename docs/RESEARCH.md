@@ -3767,3 +3767,148 @@ non centrés ; séparer apprentissage, calibration et test par graines.
 Comparer à budget d'alertes identique, avec appariement événementiel,
 coût CPU et incertitude entre séquences. Définir les distributions,
 les partitions et le critère avant calcul. E12s reste suspendu.
+
+## E12y — générateur indépendant, budget d'alertes
+
+Protocole avant mesure. Deux séquences de 12 frappes, cadence évoluant
+linéairement entre 24 et 60 blocs de 20 ms, jitter ±3 ; pause entre
+séquences 180–250 blocs. Fond sinusoïdal bruité, amplitudes
+log-uniformes 0,012–0,072 et décroissance sur deux blocs.
+Régime combiné : masquer 5 frappes, ajouter 5 parasites non centrés
+à au moins 8 blocs des événements et des autres parasites, y compris
+en silence. Cibles identiques par paire. Graines inédites train 100–109
+(propre uniquement), calibration 110–117 (deux régimes mélangés),
+test 118–129 (deux régimes, rapport séparé). Descripteurs initiaux et
+adaptatifs gelés, coefficients ridge réajustés sur train seulement.
+Comparer délai, rythme et adaptatif, scores bruts et rang causal ;
+calibrer un seuil par bras à 5/10/20 fausses alertes par minute,
+sans accès au test. Horizon 200 ms, garde 60 ms, cooldown 500 ms,
+appariement E12s. AP des scores bruts descriptif. Critère primaire
+fixé rang/budget10 : gain adaptatif en rappel combiné ≥5 points
+face au rythme ET délai, perte propre ≤2 points face au rythme,
+fausses alertes combinées ≤10/min et ≤ chacun des témoins, propres
+≤10/min. Autres budgets descriptifs, ne pas sélectionner après
+mesure. IC bootstrap apparié par séquence, descriptif. Mesurer CPU,
+RSS, faux en silence, séquences sans alertes. Pas de validation
+réelle ni transfert de poids historiques. Aucun mécanisme activé.
+
+## E12z — calibration par régime et score causal continu
+
+E12y a montré une absence de gain adaptatif sur le critère primaire,
+et le rang strict peut devenir muet au faible budget (égalité au rang
+maximum). Ne pas changer le modèle rythmique. Tester le score de
+dépassement du 90e percentile des 50 scores précédents, divisé par
+l'écart 90e–10e percentile (quantiles par indices entiers), borné
+à [-10,10], plancher échelle 1e-8 ; sentinelle -11 avant dix scores
+ou historique entièrement plat. Comparer brut, rang, record E12q
+et dépassement, même modèle initial, mêmes coefficients et données.
+Apprentissage propre 100–109 comme E12y ; nouvelles graines
+calibration 130–137, test 138–149, deux régimes appariés par graine.
+Un seuil commun pour les deux régimes, contraint à respecter
+individuellement chacun des budgets 5/10/20 sur calibration ;
+maximiser le total d'événements anticipés, puis minimiser fausses
+alertes, puis seuil le plus haut. Aucun réglage test. Critère primaire
+budget 5 : gain de rappel combiné ≥0,05 face aux trois témoins,
+perte propre ≤0,02 face au rang, et ≤5 fausses/min dans chaque régime
+test. Autres budgets descriptifs. IC bootstrap apparié, temps CPU,
+RSS, silence et faux en périodes calmes. Pas de nouvelle architecture,
+pas de validation réelle. Même générateur qu'E12y : nouvelles graines,
+non indépendance de la famille de simulations. Le seuil max peut
+encore provoquer le silence ; ne pas relâcher le critère après mesure.
+
+## E13a — apprendre en présence de perturbations
+
+Hypothèse : exposer le prédicteur rythmique initial à des observations
+corrompues durant l'ajustement améliore l'anticipation sous perturbation
+à taille et quantité de données identiques. Ne plus modifier les
+heuristiques de mémoire ou de score dans cet essai. Générateur E12y
+inchangé ; nouvelles graines train 150–169, calibration 170–177,
+test 178–189. Deux entraînements : 20 séquences propres, ou les mêmes
+20 séquences dont les 10 graines impaires sont corrompues (cibles
+physiques identiques). Vérifier même nombre de séquences, fenêtres,
+positifs ; ridge E12i, 14 entrées + biais, mêmes hyperparamètres.
+Calibrer chaque bras sur les deux régimes avec contraintes séparées
+E12z et budgets 5/10/20 ; deux règles gelées, brute et record E12q.
+Critère primaire record/budget5 : gain de rappel combiné ≥0,05,
+perte propre ≤0,02 et ≤5 fausses alertes/min dans chacun des deux
+régimes test pour le modèle mixte. Les autres résultats descriptifs.
+IC bootstrap apparié, AP, fausses alertes, silence, CPU, RSS.
+Aucun réglage sur les graines test historiques ou nouvelles.
+Le générateur et les cibles idéalisées limitent la validité externe ;
+il s'agit d'une expérience de robustesse, pas d'une validation
+multimodale JEPA. Aucun nouveau modèle activé.
+
+## E13b — complémentarité audio / mouvement simulé
+
+Après E13a, ne pas multiplier les variantes de calibration audio.
+Diagnostic de fusion de deux observations causales : rythme acoustique
+E12i et proxy scalaire de mouvement (pas de vraie image). Le simulateur
+connaît le calendrier des contacts et génère une rampe d'approche
+9–18 blocs avant chaque contact, amplitude uniforme 0,4–1, bruit
+uniforme 0–0,08. Ajouter des approches avortées de même forme,
+éloignées d'au moins 18 blocs des contacts et autres leurres.
+4 leurres en propre ; 8 et 6 approches réelles masquées en combiné.
+Générateur audio E12y inchangé. Trois descripteurs du mouvement :
+dernier échantillon, moyenne sur 5 blocs, différence des extrémités ;
+garde 60 ms, aucune date de contact fournie au prédicteur.
+Attention : le proxy est construit à partir du calendrier latent,
+donc suppose explicitement une information anticipatrice ; il ne
+démontre pas qu'une caméra réelle fournirait cette information.
+Comparer rythme 15 coefficients, mouvement 4, fusion 18 (biais
+inclus), même ridge, mêmes données. Le surcoût de 3 coefficients
+par rapport à l'audio est déclaré ; ce n'est pas une ablation à
+taille identique. Nouvelles graines train 190–209 (10 propres,
+10 combinées), calibration 210–217, test 218–229 (régimes appariés).
+Brut et record, seuil commun contraint par régime à 5/10/20 faux/min.
+Critère primaire record/budget10 : fusion gagne ≥5 points de rappel
+combiné face à chacun des témoins, perte propre ≤2 points face
+à chacun, ≤10 faux/min dans les deux régimes test. IC appariés,
+AP, silence, CPU, RSS ; autres budgets descriptifs.
+Aucun réglage sur test ni activation. Cette expérience vérifie
+seulement une complémentarité simulée, pas un JEPA multimodal
+entraîné, ni une validation réelle. E12s reste suspendu.
+
+## E13c — diagnostic temporel des alertes multimodales
+
+Hypothèse : une partie des fausses alertes vient d'une anticipation
+trop précoce pour la fenêtre de 200 ms. Garder le générateur et
+l'ajustement E13b (train 190–209) identiques ; nouvelles graines
+calibration 230–237, test 238–249, deux régimes. Comparer les scores
+bruts des trois modèles avec délai causal de 0, 100 ou 200 ms
+(score courant = score d'une décision passée ; sentinelle exclue
+au démarrage). Aucun coefficient supplémentaire, aucun réajustement
+du prédicteur selon le délai. Un seuil par bras, calibré sur les
+deux régimes avec budgets séparés 5/10/20 faux/min ; mêmes cibles,
+garde et cooldown E13b. Compter aussi les alertes non appariées
+dont le prochain contact non consommé est à 200–400 ms, sans
+supposer que ce contact explique causalement l'alerte.
+Critère primaire fixé avant exécution : fusion brute retardée
+de 100 ms au budget 5, gain de rappel combiné ≥5 points contre
+fusion sans retard, perte propre ≤2 points et ≤5 faux/min dans
+les deux régimes test. Toutes autres comparaisons descriptives ;
+AP du score original, IC bootstrap apparié, coût CPU/RSS.
+Le choix de la règle brute et du budget 5 est motivé par E13b
+exploratoire, testé exclusivement sur de nouvelles graines.
+Le retard réduit le temps d'anticipation utile ; pas d'activation
+automatique, pas de validation sur de vraies images. Ce diagnostic
+ne constitue pas un entraînement JEPA multimodal.
+
+### E13d — effet du retard à seuil constant
+
+Après E13c, hypothèse exploratoire : même sans recalibrer, retarder
+la fusion de 100 ms diminue le rappel combiné. Rejouer les mêmes
+séquences et la même fusion à 18 coefficients avec le seuil de
+calibration E13c à 0 ms, budget 5. Vérifier les comptes par graine
+contre le rapport original. Comparer les rappels appariés, les fausses
+alertes par minute et le coût CPU/RSS. Aucun réglage, aucune conclusion
+de généralisation. La variation de rappel seule ne valide pas le budget.
+
+### Suite après E13d
+
+Le délai fixe dégrade le rappel combiné de 10,42 points à seuil constant.
+Abandonner cette piste dans ce protocole. E13e proposé, non mesuré :
+tester si un accord minimal entre rythme et mouvement réduit les fausses
+alertes en conservant les contacts. Comparer à la fusion immédiate sur
+de nouvelles graines, sans ajouter de paramètres entraînés. Fixer la
+règle, les budgets et le plan de test avant exécution. Contrôler le
+taux de silence pour écarter une réduction triviale des alertes.

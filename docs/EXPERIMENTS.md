@@ -6162,3 +6162,174 @@ La prochaine série utilisera un générateur indépendant et les
 budgets de fausses alertes ; ne pas optimiser sur les graines historiques.
 Les améliorations AP ne démontrent ni rappel événementiel ni
 généralisation réelle.
+
+## E12y — préparation, 17 décembre 2026
+
+PR distincte après fusion de la série E12s–x. Générateur et protocole
+figés avant exécution ; tests unitaires et mesure CI à effectuer.
+Aucun résultat disponible au moment de ce commit. E12s reste suspendu.
+
+### E12y — résultat CI, 17 décembre 2026
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50045396769)
+· [rapport permanent](../reports/e12y.json) extrait du JSON du job
+154277992628. Tous les contrôles ont réussi. Python 3.11.18,
+Torch 2.7.1+cpu, préparation 0,486762 s CPU, évaluation 5,897602 s,
+pic RSS 290184 Kio. 288 événements et 3404 décisions par régime.
+
+| Rang / budget 10 | Propre TP / faux/min | Combiné TP / faux/min |
+|---|---:|---:|
+| Délai | 0 / 0 | 0 / 0 |
+| Rythme | 77 / 7,93 | 39 / 9,17 |
+| Adaptatif | 78 / 7,93 | 38 / 9,69 |
+
+Critère faux : gain adaptatif combiné −0,00347 (IC bootstrap
+descriptif [-0,01042,0]), propre +0,00347. Le témoin délai rang est
+muet ; l'exigence de ne pas excéder ses fausses alertes rend le
+critère particulièrement strict. Même hors cette contrainte,
+le gain contre le rythme initial n'est pas atteint. Les seuils
+bruts au budget 10 dépassent 13 faux/min en propre, quoique le
+mélange des régimes soit calibré sous 10 ; rang à budget 5 muet.
+Ne pas sélectionner un autre budget après observation. Conserver
+la référence simple. E12z isolera les effets de normalisation et
+calibration par régime avec nouvelles graines ; E12s reste suspendu.
+
+## E12z — préparation
+
+Protocole et code fixés avant mesure. Aucun score E12z à ce commit.
+
+### E12z — résultat CI, 17 décembre 2026
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50046451584)
+· [rapport permanent](../reports/e12z.json) extrait du JSON du job
+154281609996. Tous les contrôles réussis. Python 3.11.18,
+Torch 2.7.1+cpu, préparation 0,270083 s CPU, évaluation 2,519144 s,
+pic RSS 290800 Kio. 288 événements et 3382 décisions par régime.
+
+| Budget 5 | Propre TP / faux/min | Combiné TP / faux/min |
+|---|---:|---:|
+| Brut | 78 / 8,16 | 19 / 3,37 |
+| Rang | 0 / 0 | 0 / 0 |
+| Record | 60 / 3,73 | 27 / 5,32 |
+| Dépassement | 18 / 3,02 | 16 / 4,08 |
+
+Critère faux : dépassement respecte les deux budgets test mais ne
+gagne pas contre brut ni record en rappel combiné (−0,01042 et
+−0,03819). Gain face au rang muet +0,05556. Le brut et le record
+dépassent le plafond test dans un régime chacun, malgré la calibration
+par régime. Le seuil de calibration n'est pas une garantie hors
+échantillon. Tous les autres budgets et IC conservés dans le rapport.
+Aucun seuil modifié après test, aucune activation. La prochaine piste
+E13a isole l'exposition aux corruptions pendant l'ajustement, à nombre
+de paramètres et d'exemples identique. E12s réel toujours suspendu.
+
+## E13a — préparation
+
+Protocole, code et tests fixés avant mesure. Aucun score E13a disponible.
+
+### E13a — résultat CI, 17 décembre 2026
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50047990744)
+· [rapport permanent](../reports/e13a.json), extrait du JSON du job
+154286847332. Tests et expérience réussis. Python 3.11.18,
+Torch 2.7.1+cpu, préparation 0,234581 s CPU, évaluation 2,249471 s,
+pic RSS 292232 Kio. Les deux apprentissages ont 20 séquences,
+5822 fenêtres, 960 cibles positives, 15 coefficients.
+288 contacts et 3330 décisions par régime test.
+
+| Record / budget 5 | Propre TP / faux/min | Combiné TP / faux/min |
+|---|---:|---:|
+| Propre train | 74 / 4,86 | 24 / 5,95 |
+| Mixte train | 68 / 4,86 | 19 / 2,34 |
+
+Critère faux : gain combiné −0,01736 (IC bootstrap descriptif
+[-0,03125,-0,00347]), propre −0,02083 ; le mixte respecte les deux
+budgets mais anticipe moins. Le témoin dépasse le budget combiné,
+donc ne pas conclure à une domination à faux égaux. Le mélange
+réduit les faux de 33 à 13 dans ce bras. Aucun changement de seuil,
+pas de sélection d'un autre budget, aucune activation.
+Les scores audio seuls restent modestes sous corruption.
+E13b explore la complémentarité d'une observation de mouvement
+synthétique, sans revendiquer une validation multimodale réelle.
+
+## E13b — préparation
+
+Code, protocole et tests figés avant mesure. Aucun score disponible.
+
+### E13b — résultat CI, 17 décembre 2026
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50050150994)
+· [rapport permanent](../reports/e13b.json), extrait du JSON du job
+154294211010. Tests réussis. Python 3.11.18, Torch 2.7.1+cpu,
+préparation 0,978402 s CPU, évaluation 5,038847 s, pic RSS 300408 Kio.
+288 contacts, 3422 décisions par régime.
+
+| Record / budget 10 | Propre TP / faux/min | Combiné TP / faux/min |
+|---|---:|---:|
+| Rythme (15) | 109 / 9,12 | 45 / 10,52 |
+| Mouvement (4) | 12 / 9,29 | 13 / 9,99 |
+| Fusion (18) | 92 / 7,54 | 58 / 7,36 |
+
+Critère faux : gain combiné contre rythme +0,04514, inférieur
+à 0,05, perte propre −0,05903, supérieure à la tolérance. Gain
+combiné contre mouvement +0,15625. La fusion respecte les deux
+budgets test. Le témoin rythme dépasse légèrement le budget
+combiné ; pas de comparaison exacte à faux égaux. Le proxy de
+mouvement est construit à partir des contacts latents.
+Observation secondaire, non confirmatoire : fusion brute à budget
+5 donne 161/288 propres et 48/288 combinés, 4,73 et 4,03 faux/min.
+Mouvement seul, AP brute 0,4852/0,3731, mais 0 contact au budget 5 ;
+un problème de chronologie des alertes est plausible et non démontré.
+E13c testera un retard causal fixe sur de nouvelles graines.
+Aucun modèle activé, E12s réel toujours suspendu.
+
+## E13c — préparation
+
+Code et protocole fixés avant mesure. Aucun score disponible.
+
+### E13c — résultat du 17 décembre 2026
+
+[CI, 440 tests réussis](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50054413016)
+· [rapport complet](../reports/e13c.json) · Python 3.11.18, Torch 2.7.1+cpu.
+Préparation 1,033 s CPU, évaluation 15,011 s CPU, pic RSS 296044 Kio.
+Douze séquences, 3418 fenêtres et 288 contacts par régime.
+
+| Fusion, budget 5 | Seuil | Propre TP / faux par min | Combiné TP / faux par min |
+|---|---:|---:|---:|
+| Immédiate | 0,54433 | 172 / 6,67 | 45 / 5,79 |
+| +100 ms | 0,88910 | 0 / 0,35 | 0 / 0,18 |
+
+Critère rejeté. Écart de rappel combiné −15,63 points (bootstrap apparié
+descriptif à 95 % [−19,44 ; −11,46]), propre −59,72 [−64,24 ; −54,17].
+La référence dépasse le budget sur les deux régimes test. Au seuil retardé,
+aucune alerte en calibration et seulement trois en test. Sans retard,
+4/38 et 2/33 fausses alertes précèdent de 200 à moins de 400 ms le prochain
+contact disponible. La comparaison mélange le délai et la recalibration.
+Mouvement seul à ce budget, zéro vrai positif aux trois délais.
+Aucune activation. E12s reste suspendu.
+
+### E13d — protocole avant rejeu
+
+Voir RESEARCH.md. Rejouer avec le seuil immédiat figé. Analyse exploratoire.
+
+### E13d — résultat du 17 décembre 2026
+
+[CI, 440 tests réussis](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50096780905)
+· [rapport par graine](../reports/e13d.json) · Python 3.11.18,
+Torch 2.7.1+cpu, 0,748 s CPU, pic RSS 292756 Kio. Les comptes de
+référence coïncident pour les 12 graines dans chaque régime.
+Seuil unique 0,544328497148084. Chaque régime contient 288 contacts.
+
+| Régime | TP immédiat → +100 ms | Faux/min immédiat → +100 ms | Δ rappel en points (bootstrap apparié 95 %) |
+|---|---:|---:|---:|
+| Propre | 172 → 73 | 6,67 → 24,05 | −34,38 [−42,01 ; −26,04] |
+| Combiné | 45 → 15 | 5,79 → 11,06 | −10,42 [−14,24 ; −6,60] |
+
+Les nombres totaux d’alertes restent égaux (210 en propre, 78 en
+combiné). Le retard dégrade leur appariement même à seuil constant.
+Le zéro détecté en E13c dépend donc aussi du seuil recalibré.
+Aucun bras ne respecte les 5 faux/min. IC descriptifs sur séquences
+réutilisées, AP calculée avant retard. Ne pas activer ce délai.
+Les contacts synthétiques alimentent le proxy de mouvement. Ce test
+ne mesure ni la vision réelle ni l’apprentissage JEPA. Prochaine
+question : peut-on s'abstenir quand les indices divergent ?
