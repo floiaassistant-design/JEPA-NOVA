@@ -820,3 +820,11 @@ Avec PyAV 16.1.0, `python phase_hits.py` reproduit le
 frappes anticipées à nombre égal de fausses alertes face aux seules
 statistiques d'intervalles ajoutées au délai. Gain insuffisant selon
 le [critère fixé](docs/EXPERIMENTS.md).
+
+### E12k–l — adaptation au volume
+
+Avec PyAV 16.1.0 et accès aux films temporaires, `python gain_transfer.py`
+reproduit [E12k](reports/e12k.json). Pour [E12l](reports/e12l.json),
+lancer `python -c "from gain_transfer import run; print(run(ablation=True))"`.
+La normalisation stabilise les décomptes mais pénalise le rappel.
+Voir le [journal](docs/EXPERIMENTS.md).

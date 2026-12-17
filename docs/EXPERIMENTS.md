@@ -5711,3 +5711,54 @@ mesurer la dispersion du rappel et des fausses alertes avec seuil
 commun. Comparer à une normalisation causale du niveau sonore sans
 annotation à l'inférence. Garder délai seul et phase séparés et
 réserver de nouveaux enregistrements à la confirmation.
+
+## E12k et E12l — niveau sonore et seuil, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [E12k](../reports/e12k.json) · [E12l](../reports/e12l.json)
+· [Exécution K](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50021022762)
+· [Exécution L](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50021553633).
+Commandes dans le README. Huit films de développement Greatest Hits
+(E12a, Owens et coll., CC BY 4.0). 2468 décisions, 207 frappes.
+Quatre dates avec 8, 29, 84 et 86 frappes. Régressions déterministes
+à 12 coefficients avec délai et 15 avec phase, biais inclus.
+AP moyenne des huit films, rappel moyen des quatre dates à poids égal,
+décomptes et fausses alertes par minute regroupés au volume initial.
+
+| Entrée | Frappes anticipées | Rappel par date | AP | Fausses/min |
+|---|---:|---:|---:|---:|
+| Délai brut | 17 | 14,08 % | 0,3082 | 9,97 |
+| Délai normalisé | 17 | 12,35 % | 0,2940 | 10,70 |
+| Phase brute | 47 | 23,96 % | 0,3334 | 13,86 |
+| Phase normalisée | 17 | 8,38 % | 0,3049 | 10,70 |
+| Phase, niveaux seuls normalisés | 34 | 21,32 % | 0,3316 | 10,70 |
+| Phase, pics seuls normalisés | 18 | 8,69 % | 0,2954 | 9,48 |
+
+**E12k rejetée pour les deux variantes.** Les décomptes regroupés
+après normalisation complète restent à 17 vraies et 44 fausses alertes
+pour chaque gain. Pour la phase brute, respectivement 52/81, 47/57,
+34/40 vraies/fausses à ×0,25, ×1 et ×4. La stabilité au gain ne
+suffit pas. À volume initial, la phase brute dépasse le plafond du test.
+Le seuil transféré donne notamment 13/29 avec 14 fausses alertes en
+29,5 s le 29 mars. Sur cette date, le meilleur seuil choisi a posteriori
+sous plafond ne donne que 2/29. Le seuil oracle n'est pas une borne
+du rappel lorsque la méthode dépasse le budget. Comparer les rappels
+sans les taux d'erreurs serait trompeur.
+
+**E12l exploratoire.** L'hypothèse directionnelle tient sur ces films.
+Modifier les pics coûte davantage de rappel moyen que modifier les dix
+niveaux seuls. Les modèles et seuils ont été recalculés pour chaque
+variante. Aucun effet causal général établi, ni validation indépendante.
+La première tentative E12l répétait les clés E12k et a été écartée.
+Sélection corrigée puis vérifiée avant archivage. Ne rien activer.
+
+Python 3.11.18, PyTorch 2.7.1+cpu, PyAV 16.1.0, un fil Torch.
+CPU préparation puis évaluation hors téléchargement : 1,06 et 4,81 s
+pour K, 1,94 et 2,91 s pour L. Pics RSS 421 572 et 418 784 Kio.
+
+### Reprise E12m proposée
+
+Conserver la détection de pics brute. Comparer sur les dates de
+développement la calibration groupée à une calibration plafonnant
+les fausses alertes par date. Rapporter le silence, les courbes rappel
+contre fausses alertes et la variabilité selon la date. Fixer la
+méthode avant confirmation sur enregistrements réservés.
