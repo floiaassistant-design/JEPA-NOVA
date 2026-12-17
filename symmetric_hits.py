@@ -25,7 +25,7 @@ def read(path):
     return json.loads(Path(path).read_text())
 
 
-def triplet(hits, last):
+def triplet(hits, last, gaps=range(10, 31)):
     times = [round(t*1000000) for t in hits]
     def event(a, b):
         return any(a*100000 <= h < b*100000 for h in times)
@@ -33,7 +33,7 @@ def triplet(hits, last):
     for t in range(22, last+1):
         if not event(t, t+2):
             continue
-        for d in range(10, 31):
+        for d in gaps:
             a, b = t-d, t+d
             if a >= 22 and b <= last and not event(a-3, a+5) and not event(b-3, b+5):
                 eligible.append([a, t, b])
@@ -41,10 +41,12 @@ def triplet(hits, last):
     return eligible[len(eligible)//2] if eligible else None
 
 
-def select(train):
+def select(train, *, near=False):
     historical = {}
     for exp in ['e7h', 'e7i', 'e7k', 'e7m', 'e8a', 'e8b', 'e8c-real']:
         historical.update(read('reports/'+exp+'.json')['sources'])
+    if near:
+        historical.update(read("reports/e12e.json")["sources"])
     seconds = {k[:19] for k in historical}
     dates = {k[:10] for k in historical}
     used = {k[:10] for k in train}
@@ -58,7 +60,7 @@ def select(train):
         members = {Path(m.name).name[:-10]: m for m in tar
                    if m.isfile() and m.name.endswith('_times.txt')}
         ids = select_ids(page.decode(), members, set(), len(members))
-        ids.sort(key=lambda k: (k[:10] in dates, digest(('E12e:'+k).encode())))
+        ids.sort(key=lambda k: (k[:10] in dates, digest((('E12g:' if near else 'E12e:')+k).encode())))
         for k in ids:
             if k[:19] in seconds:
                 counts['history'] += 1
@@ -73,7 +75,7 @@ def select(train):
                     raise
                 counts['no_hits'] += 1
                 continue
-            if not triplet(labels['hit'], 394):
+            if not triplet(labels['hit'], 394, range(6, 10) if near else range(10, 31)):
                 counts['no_triplet'] += 1
                 continue
             selected[k+'.mp4'] = labels
@@ -84,7 +86,7 @@ def select(train):
                           new_dates=[k for k in selected if k[:10] not in dates]), historical
 
 
-def compare(train, test):
+def fit_pairs(train):
     mu = train.mean(0)
     x = normalize(train-mu)
     center = x.mean(0)
@@ -92,9 +94,14 @@ def compare(train, test):
     y = x.new_tensor([.5, -.5]).repeat(len(x)//2)
     gram = x@x.T + .1*len(y)*torch.eye(len(x), dtype=x.dtype)
     w = x.T@torch.linalg.solve(gram, y)
+    return lambda row: (normalize(row-mu)-center)@w
+
+
+def compare(train, test):
+    predict = fit_pairs(train)
     margins = {}
     for name, row in test.items():
-        scores = (normalize(row-mu)-center)@w
+        scores = predict(row)
         margins[name] = (scores[1]-scores[[0, 2]]).tolist()
     values = torch.tensor(list(margins.values()), dtype=torch.double)
     rates = ((1+values.sign())/2).mean(0)
