@@ -3739,3 +3739,21 @@ E12v et critères : gain ≥0,03 en parasites ET combiné, pertes
 ≤0,02 en propre et omissions. Graines test inédites 60–79,
 entraînement propre 0–9. Témoin permuté descriptif. Pas de réglage
 sur ces graines ni activation par défaut.
+
+## E12x — réparation causale d'intervalles
+
+Hypothèse : une cadence stable fournit une référence pour corriger
+un intervalle doublé (omission) ou deux intervalles courts dont la
+somme correspond à la période (parasite). Fixer avant calcul : six
+pics maximum, médiane p de trois intervalles précédents stables
+(écart maximum 15 %), fusion des deux derniers si chacun <0,8p et
+somme à ±0,15p, sinon division du dernier par deux s'il est à
+±0,3p de 2p. En dehors de ces cas, revenir à la référence courte.
+Ancre = dernier pic observé, horizon d'une période (pas de modulo),
+trois descripteurs remplacés et 15 coefficients avec biais.
+Comparer référence initiale, E12w et réparation sur mêmes graines
+80–99 inédites, apprentissage 0–9 propre, AP macro et mêmes critères
+E12v (gain ≥0,03 parasites et combiné, pertes ≤0,02 propre/omissions).
+Témoin permuté descriptif. Un vrai changement de cadence peut
+imiter une anomalie : pas de revendication d'identification causale
+des événements réels. Aucun changement de modèle par défaut.

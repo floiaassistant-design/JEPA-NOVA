@@ -6109,3 +6109,39 @@ et rapport intégral par graine à obtenir. E12s reste suspendu.
 Prochaine piste : distinguer contributions d'un pic manquant et
 d'un pic parasite par analyse causale des intervalles, fixer
 un nouveau protocole sur graines réservées avant tout calcul.
+
+### E12w — reproduction CI et archivage
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50043234945),
+[rapport permanent](../reports/e12w.json) extrait du JSON des logs
+du job 154270542420. Agrégats identiques au résumé local, critère
+faux, 20 graines par régime. CPU 0,504085 s, pic RSS 293696 Kio,
+Python 3.11.18, Torch 2.7.1+cpu. Tests réussis.
+
+## E12x — réparation d'intervalles, résultat local
+
+[Plan](RESEARCH.md) · [Résumé](../reports/e12x_local_summary.json).
+Calcul exécuté dans le conteneur CPU ChatGPT à partir des copies
+locales des fonctions de référence précédentes ; script versionné
+avec imports d'origine. CPU 0,923498 s hors import, pic RSS
+269312 Kio, Python 3.13.5, Torch 2.10.0+cpu, 1 fil.
+AP macro sur 20 nouvelles graines par régime.
+
+| Régime | Rythme initial | Adaptatif E12w | Réparation E12x |
+|---|---:|---:|---:|
+| Propre | 0,6810 | 0,6684 | 0,6750 |
+| Omissions | 0,5616 | 0,5262 | 0,5421 |
+| Parasites | 0,5090 | 0,5858 | 0,5326 |
+| Combiné | 0,4264 | 0,4492 | 0,4066 |
+| Permuté | 0,4638 | 0,4476 | 0,4642 |
+
+Critère rejeté localement : gain parasites +0,0236 et combiné
+−0,0198. E12w reste plus efficace face aux parasites et au combiné
+sur ce lot, sans que cela autorise son activation. Les heuristiques
+de réparation exigent un historique stable et ne corrigent pas les
+anomalies imbriquées ; mécanisme de l'échec non isolé.
+Reproduction CI à vérifier. Après celle-ci, éviter de multiplier les
+heuristiques sur le même générateur ; évaluer le compromis en
+fausses alertes et tester un générateur indépendant (bruit variable,
+parasites non centrés, changement progressif de cadence) avec
+protocole fixé avant mesure. E12s réel toujours suspendu.
