@@ -1,5 +1,7 @@
 """E12h: fixed-center comparison of two control distances."""
+import io
 import json
+import tarfile
 import platform
 import resource
 import tempfile
@@ -10,7 +12,8 @@ import torch
 
 from anticipate import extract
 from learned_samples import fetch_media
-from symmetric_hits import fit_pairs, read, select
+from symmetric_hits import digest, fit_pairs, read
+from transfer_samples import ARCHIVE, download, parse_annotations
 
 
 def matched(y, hits, strict):
@@ -48,11 +51,17 @@ def run():
     import av
     torch.set_num_threads(1)
     pairs = {k: v for k, v in read('reports/e12d_pairs.json').items() if k[:10] < '2015-09-24'}
-    base = sorted(pairs)+[k for k in read('reports/e12a.json')['sources'] if k[:10] == '2015-09-24']
-    selected, info, history = select(base, near=True)
+    history = read('reports/e12a.json')['sources']
     old = read('reports/e12g.json')
-    if set(selected) != set(old['sources']) or info['archive'] != old['selection']['archive']:
-        raise ValueError('E12g selection changed')
+    raw = download(ARCHIVE, 2000000)
+    if digest(raw) != old['selection']['archive']:
+        raise ValueError('annotation archive changed')
+    with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+        members = {Path(m.name).name: m for m in archive if m.isfile()}
+        selected = {}
+        for name in old['sources']:
+            member = members[Path(name).stem+'_times.txt']
+            selected[name] = parse_annotations(archive.extractfile(member).read().decode())
     labels = {**read('e7k_times.json'), **read('e7m_times.json'), **selected}
     rows, train = {}, []
     with tempfile.TemporaryDirectory() as tmp:
