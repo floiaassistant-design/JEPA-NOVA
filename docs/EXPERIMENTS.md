@@ -6360,3 +6360,44 @@ dans les deux régimes test. Pas de comparaison à nombre d'alertes égal.
 Le mouvement est dérivé des contacts simulés. Aucune conclusion sur la
 vidéo réelle ou sur un encodeur JEPA. Aucun veto activé. Clore E13,
 sans retoucher le seuil sur ces graines. E12s réel reste suspendu.
+
+### E14a — préparation
+
+Protocole avant mesure dans RESEARCH.md. Rejouer avec `python nova_sync14.py`.
+
+### E14a — résultat du 17 décembre 2026
+
+[CI, 445 tests](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50104853291)
+· [rapport par graine](../reports/e14a.json). Python 3.11.18, PyTorch
+2.7.1+cpu, un fil, 4,420 s CPU pour l'expérience, pic RSS 374632 Kio.
+Autoencodeur commun de 302 paramètres dont 246 pour l'encodeur gelé,
+3350 par prédicteur. Exactitude en %, moyenne [min ; max] des cinq
+graines, 2048 scènes par graine et niveau de bruit.
+
+| Entrée ou règle | Standard | Bruit accru, exploratoire |
+|---|---:|---:|
+| Image et lumière | 17,46 [14,99 ; 20,75] | 18,28 [15,48 ; 21,19] |
+| Son seul | 13,10 [12,45 ; 14,45] | 12,51 [12,30 ; 12,70] |
+| Son décalé avec produit | 22,87 [18,26 ; 25,93] | 25,71 [22,27 ; 29,20] |
+| Signaux alignés bruts | 99,79 [99,61 ; 99,95] | 81,96 [77,29 ; 85,16] |
+| Alignés avec produit | 100 [100 ; 100] | 96,58 [96,09 ; 97,17] |
+| Règle analytique | 100 [100 ; 100] | 98,84 [98,39 ; 99,27] |
+| Persistance | 0 | 0 |
+
+Critère primaire atteint 5/5. Gain minimal du produit sur le meilleur
+témoin primaire +74,07 points. Rangs effectifs des cibles 3,97–4,37
+et des prédictions 3,90–4,19, variance conservée 92,7–97,3 % en standard.
+Les signaux bruts suffisent presque en standard. Dans le bruit, produit
+contre concaténation +14,62 points, mais −2,26 points face à la règle.
+Chronométrage indicatif par lot standard de 2048, environ 0,60 ms CPU
+pour produit et recherche du gabarit contre 0,21 ms pour les deux
+contrôles directs réunis. Appels uniques, pas un benchmark de latence.
+
+Le générateur encode le sens via le signe du produit. La règle en
+connaît la structure. Les gabarits couvrent les mêmes huit positions
+qu'à l'apprentissage. Sans signe, choisir systématiquement un des deux
+voisins de la position réelle donnerait 50 % en espérance. La MSE
+latente peut viser une moyenne qui ne correspond à aucun voisin, ce
+qui limite l'interprétation des témoins faibles. Succès sur ce problème
+construit uniquement. Aucun avantage démontré d'un JEPA complet ou
+sur médias réels. Pas d'activation. E12s reste suspendu.
