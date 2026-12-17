@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14c (mesure locale) inclus.**
+**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14d (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -35,6 +35,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 
 | E14c, [résumé local](../reports/e14c_local_summary.json) | Maximum fixe et agrégation apprise : 100 % sens retard inédit contre indexé 39,26 %, critère 5/5. Maximum fixe 94,79 % sens bruit, 94,09 % destination, 2246 poids. | Préférer le maximum fixe comme référence de test, non activée. Générateur construit pour la corrélation dominante ; tester un distracteur dominant sur nouveau générateur. |
 
+| E14d, [résumé local](../reports/e14d_local_summary.json) | Nouveau générateur à trois fenêtres : médiane 97,89 % avec un distracteur, maximum entraîné 76,04 %, 2246 poids chacun ; 97,25 % en retard inédit ; critère 5/5. Deux distracteurs : 0 %. | Préférer médiane au trié comme témoin, pas d'activation. Majorité correcte imposée, gain/bruit confondus avec distracteur ; pas de gain sur règle. |
+
 ## 3. Registre anti-répétition (décisions à respecter)
 
 | Ne pas reprendre à l'identique | Pourquoi / condition de réouverture |
@@ -52,6 +54,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | Qualifier E14a de découverte ou de gain d'efficacité d'une JEPA générale | Tâche construite, règle analytique plus performante sous bruit. Concevoir un test où la loi du générateur ne donne pas directement la solution. |
 
 Ne pas retoucher E14b sur les mêmes graines : l'avantage du MLP sur les réseaux plus simples ne compense pas son retard sur la règle ni son échec de transfert. La prochaine expérience doit tester une invariance structurelle et conserver un témoin non appris.
+
+Ne pas assimiler E14d à une fiabilité générale : médiane échoue lorsque deux indices sont faux. Réouverture seulement avec un protocole découplant fiabilité, amplitude et bruit, et permettant l'abstention.
 
 Les échecs restent des connaissances ; ne pas effacer les rapports. Une reproduction du même protocole peut être justifiée par une anomalie, un changement de code ou un contrôle ciblé, à documenter.
 
@@ -78,7 +82,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14c local, 17 décembre 2026 ; deux agrégats passent 5/5, maximum fixe préféré comme référence expérimentale. Tests locaux réussis ; pas de rejeu CI des scores. E14b rejeté, rejeu local concordant.
+- Dernier résultat revu : E14d local, 17 décembre 2026 ; médiane et trié 5/5, médiane préférée comme référence expérimentale, deux distracteurs 0 %. Trois tests locaux réussis, scores CI non reproduits. E14c : PR 96 fusionnée après CI verte.
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E14d, nouveau générateur où la corrélation dominante peut être un distracteur ; fixer protocole, graines réservées, témoins et budget avant calcul. Ne pas optimiser sur E14c. Vérifier les PR ouvertes.
+- Prochaine piste : E14e, fiabilité des sources et abstention, nouveau générateur découplant bruit/gain et fiabilité ; critères couverture/erreur à fixer avant calcul. Ne pas optimiser sur E14d. Vérifier les PR ouvertes.
