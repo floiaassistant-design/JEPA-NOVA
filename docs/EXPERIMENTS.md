@@ -5762,3 +5762,60 @@ développement la calibration groupée à une calibration plafonnant
 les fausses alertes par date. Rapporter le silence, les courbes rappel
 contre fausses alertes et la variabilité selon la date. Fixer la
 méthode avant confirmation sur enregistrements réservés.
+
+## E12m–n — seuil commun sous contrainte par date, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Développement](../reports/e12m.json) ·
+[Confirmation partielle](../reports/e12n.json) ·
+[Exécution M](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50022568781) ·
+[Exécution N](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50022739940).
+Commandes dans le README. Greatest Hits, Owens et coll., CC BY 4.0,
+sources E7k/m. Python 3.11.18, PyTorch 2.7.1+cpu, PyAV 16.1.0.
+Un fil Torch, ridge déterministe à 12 ou 15 coefficients avec biais.
+Temps CPU préparation puis évaluation hors collecte : 0,53 et 1,41 s
+pour M, 1,26 et 0,89 s pour N. Pics RSS 388 816 et 388 724 Kio.
+
+### E12m — validation imbriquée sur quatre dates
+
+Huit films, 2468 décisions, 207 frappes. Référence groupée à 10
+reproduite pour chaque date et chaque modèle (seuil et décomptes).
+Chaque cellule donne les détections correctes sur 207 puis les
+fausses alertes/min observées hors calibration. Un plafond appliqué
+en calibration ne garantit pas le même taux au transfert.
+
+| Modèle et règle | Budget 5 | Budget 10 | Budget 20 |
+|---|---:|---:|---:|
+| Délai, groupé | 1 / 0,97 | 17 / 9,97 | 40 / 19,69 |
+| Délai, par date | 0 / 0,73 | 1 / 0,97 | 1 / 1,22 |
+| Phase, groupé | 10 / 3,65 | 47 / 13,86 | 73 / 28,69 |
+| Phase, par date | 0 / 0,73 | 1 / 1,46 | 47 / 13,13 |
+
+Au budget 10, phase groupée : 47/207 (22,7 %), une vidéo silencieuse,
+deux dates au-dessus du plafond et maximum de 28,47 fausses/min.
+Rappels par date 1/8, 13/29, 5/84 et 28/86. La contrainte par date
+abaisse le maximum à 3,17 et ne dépasse le plafond sur aucune date
+mais donne 0/8, 0/29, 1/84 et 0/86. Six films silencieux sur huit.
+Le délai seul tombe aussi à une seule détection. La réduction des
+erreurs s'accompagne d'une perte excessive de rappel.
+
+### E12n — confirmation insuffisante
+
+Le catalogue a donné seulement deux films éligibles sur 87 candidats
+(77 exclusions historiques, 8 pour date). Dates du 28 et du 31 mars,
+distinctes du développement mais déjà présentes ailleurs dans le
+projet. 678 décisions, 10 et 16 frappes. Aucune détection correcte
+dans les quatre conditions. La règle groupée produit deux fausses
+alertes avec phase (1,77/min) et cinq avec délai (4,42/min).
+La règle par date reste entièrement silencieuse. Aucun avantage
+confirmé, minimum de quatre dates non atteint. Ne pas assouplir les
+exclusions après observation. Aucun changement de modèle par défaut.
+
+### Reprise E12o proposée
+
+Le catalogue de démonstration ne suffit plus aux confirmations.
+Vérifier la disponibilité, les licences, la taille et la possibilité
+d'accès sélectif à d'autres enregistrements annotés, sans télécharger
+un corpus massif. Fixer un lot de confirmation par session avant
+mesure. En développement, contrôler d'abord si les frappes restent
+mieux classées que les témoins à plusieurs horizons avant d'optimiser
+d'autres seuils. Conserver les échecs et mesurer le silence.
