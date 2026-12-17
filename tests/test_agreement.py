@@ -2,7 +2,7 @@ import unittest
 
 import torch
 
-from agreement import TEST, TRAIN, VALID, decide, decompose, fit_linear, passes
+from motion_agreement import TEST, TRAIN, VALID, decide, decompose, fit_linear, passes
 from rhythm_hits import predict
 from timing_fusion import TEST as OLD_TEST, VALID as OLD_VALID
 

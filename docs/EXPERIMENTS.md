@@ -6336,4 +6336,4 @@ question : peut-on s'abstenir quand les indices divergent ?
 
 ### E13e — préparation
 
-Protocole dans RESEARCH.md. Reproduction CPU avec `python agreement.py`.
+Protocole dans RESEARCH.md. Reproduction CPU avec `python motion_agreement.py`.

@@ -3922,7 +3922,7 @@ de variables. Même générateur, ajustement E13c (190–209), calibration
 10 faux/min maximum par régime (budget intermédiaire E13c). Conserver
 la planification des alertes, y compris les 500 ms de blocage. Veto
 si l'une des deux contributions linéaires centrées sur l'apprentissage
-est ≤0 (15 variables rythme, 3 mouvement). Aucun nouvel ajustement.
+est ≤0 (14 variables audio et rythme, 3 mouvement, biais séparé). Aucun nouvel ajustement.
 Succès si, dans chaque régime, la référence a des vrais et faux positifs,
 le filtre garde ≥90 % des vrais, retire ≥20 % des faux, reste à ≤10
 faux/min et laisse au plus 1 séquence sur 12 sans alerte. Comparer
