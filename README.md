@@ -744,3 +744,10 @@ Voir le [journal](docs/EXPERIMENTS.md).
 `python oracle_mass.py` reproduit le [diagnostic](reports/e11c.json).
 La marge moyenne de 9 % fonctionne sur ces flux avec fréquence fournie.
 Le test causal reste à faire. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E11d — adaptation en ligne
+
+`python rolling_mass.py` reproduit les [essais](reports/e11d.json).
+Sans taux fourni, la fenêtre courte réagit plus vite et la longue
+passe davantage de scénarios. Aucune ne passe tous les seuils.
+Voir le [journal](docs/EXPERIMENTS.md).

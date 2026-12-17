@@ -5194,3 +5194,59 @@ limites de masse selon la branche rare et borner la sortie causale
 E10z. Comparer fenêtres 16 et 64, isoler les erreurs de sens après
 bascule et vérifier le témoin stable. Nouveaux flux, mêmes seuils.
 Mesurer séparément le temps de mise à jour par observation sur CPU.
+
+## E11d — adaptation causale, 17 décembre 2026
+
+[Protocole](RESEARCH.md) · [Rapport par graine](../reports/e11d.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50005543635).
+Reproduire avec `python rolling_mass.py`. Python 3.11.18, PyTorch
+2.7.1+cpu, un fil, 0,290–0,348 s CPU par graine (13501–13503),
+hors imports et chargement. 16 coefficients gelés, deux bornes calibrées,
+deux sommes et 16 ou 64 couples de scalaires mémorisés. Le test de
+causalité modifie les observations à partir de t et vérifie que les
+prévisions jusqu'à t inclus restent identiques. Concordance vérifiée
+avec E10z vectorisé borné en double précision.
+
+Moyennes des variations relatives par flux face à 50/50, en %.
+Gains positifs pour les scores espérés et réalisés, surcoûts positifs
+pour le score rare. Seuils inchangés. Tous les témoins stables
+respectent 1 % (surcoûts moyens de 0,45 et 0,34 % pour 16 et 64).
+
+| Méthode | Gain espéré | Gain réalisé | Surcoût rare | Flux variables conformes |
+|---|---:|---:|---:|---:|
+| E11b causal | 1,48 | 1,49 | 3,06 | 6/24 |
+| E11d 16 | 3,26 | 3,23 | 7,25 | 14/24 |
+| E11d 64 | 2,74 | 2,74 | 6,54 | 18/24 |
+| Extrême choisi avec taux connu | 4,01 | 3,98 | 9,00 | 24/24 |
+
+| Durée, minorité | Gain 16 (%) | Gain 64 (%) | Succès 16 et 64 sur 6 |
+|---|---:|---:|---:|
+| 128, 15 % | 4,38 | 2,39 | 6 et 6 |
+| 128, 30 % | 1,66 | 1,12 | 0 et 0 |
+| 1024, 15 % | 5,04 | 4,96 | 6 et 6 |
+| 1024, 30 % | 1,97 | 2,50 | 2 et 6 |
+
+Échec du critère complet pour les deux fenêtres sur les trois graines.
+Les pertes rares maximales par flux restent à 8,91 et 8,72 %.
+Seul le gain minimal de 2 % pose problème. À 128 et 30 %, les gains
+vont de 1,46 à 1,81 % pour 16 et de 0,86 à 1,23 % pour 64.
+Les 64 pas suivant une bascule donnent 17,03 % de mauvais choix
+de branche pour 16 contre 52,67 % pour 64, par rapport au témoin à
+taux connu. Hors de ces périodes, démarrage inclus, 5,81 % contre
+0,30 %. Égalité au premier pas. La fenêtre courte réagit plus vite
+mais fluctue davantage. Flux appariés, trois graines seulement,
+protection moyenne sans garantie individuelle. Maintenir 50/50 par défaut.
+
+Médianes CPU par graine de 629 à 635 ns par pas pour 16 et de 624 à
+635 ns pour 64. Cinq passages de 4096 pas après chauffe sur le témoin
+stationnaire, appels Python et stockage de la sortie inclus. Ces mesures
+sur le runner excluent perception, prédiction des positions, conversion
+et quantification. Elles ne mesurent ni l'énergie ni la latence complète.
+
+### Reprise E11e proposée
+
+Comparer sur de nouvelles scènes les deux fenêtres fixes à une mémoire
+longue raccourcie temporairement quand les observations récentes
+contredisent durablement la branche dominante. Fixer la règle sur
+calibration séparée. Compter les fausses alertes en régime stable,
+mesurer le délai après bascule et conserver les critères E11d.
