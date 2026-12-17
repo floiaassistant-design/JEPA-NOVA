@@ -6401,3 +6401,13 @@ latente peut viser une moyenne qui ne correspond à aucun voisin, ce
 qui limite l'interprétation des témoins faibles. Succès sur ce problème
 construit uniquement. Aucun avantage démontré d'un JEPA complet ou
 sur médias réels. Pas d'activation. E12s reste suspendu.
+
+
+### E14b — préparation, 17 décembre 2026
+
+[Protocole](RESEARCH.md) fixé avant toute mesure. Script `python nova_lag14.py`,
+tests `tests/test_nova_lag14.py`. Retard audio variable, témoins appariés,
+corrélation analytique et hasard. E14a conserve son statut exploratoire ;
+E12s demeure suspendu. Aucune mesure E14b à ce commit. Prochaine étape :
+exécuter le script CPU et archiver le rapport par graine, sans modification
+des critères ; vérifier les tests et la cohérence avant fusion.
