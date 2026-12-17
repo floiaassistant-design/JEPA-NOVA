@@ -1,6 +1,6 @@
 import json
 import unittest
-from anticipate import run
+from video_preflight import run
 
 
 class Measure(unittest.TestCase):
