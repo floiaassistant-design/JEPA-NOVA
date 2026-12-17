@@ -3837,3 +3837,33 @@ Aucun réglage sur les graines test historiques ou nouvelles.
 Le générateur et les cibles idéalisées limitent la validité externe ;
 il s'agit d'une expérience de robustesse, pas d'une validation
 multimodale JEPA. Aucun nouveau modèle activé.
+
+## E13b — complémentarité audio / mouvement simulé
+
+Après E13a, ne pas multiplier les variantes de calibration audio.
+Diagnostic de fusion de deux observations causales : rythme acoustique
+E12i et proxy scalaire de mouvement (pas de vraie image). Le simulateur
+connaît le calendrier des contacts et génère une rampe d'approche
+9–18 blocs avant chaque contact, amplitude uniforme 0,4–1, bruit
+uniforme 0–0,08. Ajouter des approches avortées de même forme,
+éloignées d'au moins 18 blocs des contacts et autres leurres.
+4 leurres en propre ; 8 et 6 approches réelles masquées en combiné.
+Générateur audio E12y inchangé. Trois descripteurs du mouvement :
+dernier échantillon, moyenne sur 5 blocs, différence des extrémités ;
+garde 60 ms, aucune date de contact fournie au prédicteur.
+Attention : le proxy est construit à partir du calendrier latent,
+donc suppose explicitement une information anticipatrice ; il ne
+démontre pas qu'une caméra réelle fournirait cette information.
+Comparer rythme 15 coefficients, mouvement 4, fusion 18 (biais
+inclus), même ridge, mêmes données. Le surcoût de 3 coefficients
+par rapport à l'audio est déclaré ; ce n'est pas une ablation à
+taille identique. Nouvelles graines train 190–209 (10 propres,
+10 combinées), calibration 210–217, test 218–229 (régimes appariés).
+Brut et record, seuil commun contraint par régime à 5/10/20 faux/min.
+Critère primaire record/budget10 : fusion gagne ≥5 points de rappel
+combiné face à chacun des témoins, perte propre ≤2 points face
+à chacun, ≤10 faux/min dans les deux régimes test. IC appariés,
+AP, silence, CPU, RSS ; autres budgets descriptifs.
+Aucun réglage sur test ni activation. Cette expérience vérifie
+seulement une complémentarité simulée, pas un JEPA multimodal
+entraîné, ni une validation réelle. E12s reste suspendu.

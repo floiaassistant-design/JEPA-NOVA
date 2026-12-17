@@ -6226,3 +6226,32 @@ de paramètres et d'exemples identique. E12s réel toujours suspendu.
 ## E13a — préparation
 
 Protocole, code et tests fixés avant mesure. Aucun score E13a disponible.
+
+### E13a — résultat CI, 17 décembre 2026
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50047990744)
+· [rapport permanent](../reports/e13a.json), extrait du JSON du job
+154286847332. Tests et expérience réussis. Python 3.11.18,
+Torch 2.7.1+cpu, préparation 0,234581 s CPU, évaluation 2,249471 s,
+pic RSS 292232 Kio. Les deux apprentissages ont 20 séquences,
+5822 fenêtres, 960 cibles positives, 15 coefficients.
+288 contacts et 3330 décisions par régime test.
+
+| Record / budget 5 | Propre TP / faux/min | Combiné TP / faux/min |
+|---|---:|---:|
+| Propre train | 74 / 4,86 | 24 / 5,95 |
+| Mixte train | 68 / 4,86 | 19 / 2,34 |
+
+Critère faux : gain combiné −0,01736 (IC bootstrap descriptif
+[-0,03125,-0,00347]), propre −0,02083 ; le mixte respecte les deux
+budgets mais anticipe moins. Le témoin dépasse le budget combiné,
+donc ne pas conclure à une domination à faux égaux. Le mélange
+réduit les faux de 33 à 13 dans ce bras. Aucun changement de seuil,
+pas de sélection d'un autre budget, aucune activation.
+Les scores audio seuls restent modestes sous corruption.
+E13b explore la complémentarité d'une observation de mouvement
+synthétique, sans revendiquer une validation multimodale réelle.
+
+## E13b — préparation
+
+Code, protocole et tests figés avant mesure. Aucun score disponible.
