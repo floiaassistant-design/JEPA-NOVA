@@ -3687,3 +3687,22 @@ et permuté ≥0,05. Ce diagnostic teste un signal construit, pas la
 compréhension de sons réels ni le transfert d'un modèle entraîné sur
 un régime vers l'autre. Le mélange peut modifier la prévalence par tick
 et conserve des régularités résiduelles. Pas d'activation par défaut.
+
+## E12u — transfert du rythme sous corruption des observations
+
+Diagnostic synthétique distinct d'E12s. Script et critère fixés avant
+l'exécution locale. Modèles E12t ajustés sur les graines régulières
+0–9 uniquement, sans corruption. Nouvelles graines 20–39 exclusivement
+en test. Pour chaque graine : 33 événements réels, mêmes cibles et même
+bruit de fond en condition propre, 6 pics physiques rendus inaudibles
+(6 parmi les 32 après le premier), 6 pics parasites à mi-intervalle,
+ou les deux. Les mêmes tirages sont utilisés en conditions simples
+et combinée. Les parasites ont la même amplitude que les vrais pics.
+Témoin supplémentaire : mêmes intervalles permutés (cibles déplacées),
+modèle toujours ajusté sur le régime propre. Aucun réajustement sur
+test. Comparer audio, délai et rythme via AP macro. Critère : gain
+rythme–délai ≥0,05 dans chacune des quatre conditions périodiques.
+Le témoin permuté est descriptif. Rapporter graines, coût et
+dégradation face au régime propre. Les pics RMS idéalisés ne simulent
+ni la diversité du son naturel ni la confusion sémantique complète.
+Ne pas assimiler AP à rappel par frappe. Aucun changement de modèle.

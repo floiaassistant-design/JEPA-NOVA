@@ -6004,3 +6004,39 @@ Ce résultat n'est pas une validation E12s. Conserver les deux pistes
 séparées. Prochaine étape : reproduction CI, puis retour E12s uniquement
 si les médias exacts redeviennent disponibles, ou nouveau protocole
 explicitement distinct sur données indépendantes.
+
+### E12t — reproduction CI vérifiée
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50033279892),
+[rapport CI](../reports/e12t.json) : tests et diagnostic réussis.
+Les scores par graine et les agrégats reproduisent le rapport local
+exactement. Python 3.11.18, Torch 2.7.1+cpu, 0,145806 s CPU,
+pic RSS 285612 Kio. Reproduction logicielle, pas validation indépendante
+sur des données réelles.
+
+## E12u — résistance aux pics manquants et parasites, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Résumé local](../reports/e12u_local_summary.json).
+Calcul local dans le conteneur CPU isolé de ChatGPT, mêmes fonctions
+features/predict/ap recopiées que pour E12t, un fil Torch,
+Python 3.13.5, Torch 2.10.0+cpu. Temps CPU 0,327839 s hors import,
+pic RSS 266876 Kio. Script versionné important les fonctions originales ;
+reproduction CI et archivage du rapport complet par graine à effectuer.
+
+| Régime | Audio | Délai | Rythme | Gain rythme-délai |
+|---|---:|---:|---:|---:|
+| Propre | 0,2968 | 0,4026 | 0,6791 | 0,2765 |
+| Pics manquants | 0,2815 | 0,3272 | 0,5754 | 0,2482 |
+| Pics parasites | 0,2866 | 0,3742 | 0,5099 | 0,1357 |
+| Deux corruptions | 0,2714 | 0,3108 | 0,4145 | 0,1037 |
+| Intervalles permutés | 0,3135 | 0,4123 | 0,4455 | 0,0333 |
+
+Critère synthétique atteint localement. Gain sur 20/20 graines dans
+chacune des quatre conditions périodiques, 12/20 dans le témoin
+permuté. Les parasites dégradent le rythme davantage que les omissions
+dans ce générateur ; la combinaison réduit le score rythme de 0,2646.
+Aucune validation de rappel à budget d'alertes constant ni sur sons
+réels. Aucun modèle activé. E12s reste suspendu. Prochaine piste :
+tester un estimateur de période robuste aux pics parasites, avec
+même nombre de coefficients et nouvelles graines réservées, seulement
+après reproduction E12u. Pas de réglage sur les graines 20–39.
