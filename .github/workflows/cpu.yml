@@ -44,6 +44,3 @@ jobs:
           name: e12s-report
           path: e12s.json
           retention-days: 14
-      - name: E14a synthetic synchrony
-        if: github.event_name == 'pull_request' && github.head_ref == 'research/e14a-latent-synchrony'
-        run: python nova_sync14.py

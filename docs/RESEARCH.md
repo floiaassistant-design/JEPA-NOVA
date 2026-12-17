@@ -3976,3 +3976,16 @@ variance prédite ≥1 % de celle des cibles train. Dispersion par graine.
 signe du produit scalaire) descriptif. La persistance seule est faible
 par construction. Mesurer CPU, pic RSS et paramètres. Pas de sélection
 sur test, pas de revendication sur vidéos ou de nouveauté algorithmique.
+
+### Après E14a — E14b proposé, sans mesure
+
+[Résultat](../reports/e14a.json) : synchronie exploitable sur le jouet,
+avantage de la règle analytique dans le bruit. Avant toute montée en
+taille, tester un décalage temporel inconnu et variable sur de nouvelles
+graines. Comparer à une corrélation sur plusieurs retards causaux,
+au produit instantané et à la concaténation, avec le même historique
+disponible. Ajouter un témoin qui choisit un voisin au hasard, et
+rapporter séparément le choix du sens et l'exactitude de destination.
+Prévoir un contrôle où les deux flux sont indépendants. Fixer les
+critères et le coût admissible avant exécution. Ne pas retenir un
+réseau plus coûteux sur la seule foi d'un succès au bruit standard.
