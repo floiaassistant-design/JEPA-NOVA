@@ -3989,3 +3989,42 @@ rapporter séparément le choix du sens et l'exactitude de destination.
 Prévoir un contrôle où les deux flux sont indépendants. Fixer les
 critères et le coût admissible avant exécution. Ne pas retenir un
 réseau plus coûteux sur la seule foi d'un succès au bruit standard.
+
+
+### E14b — retard variable, protocole fixé avant mesure
+
+Question nouvelle : la représentation par corrélations causales à plusieurs
+retards aide-t-elle un petit prédicteur latent lorsque le retard audio varie ?
+E14a reste un jouet construit ; ce nouveau test ne prétend pas résoudre
+l'identifiabilité d'un générateur indépendant.
+
+Anneau et cible E14a conservés. Historique de 24 ticks, retard par scène
+uniforme 0–3, audio = signe de direction × lumière retardée × gain uniforme
+[0,6 ; 1,4], bruit indépendant. Préfixe de 4 ticks généré pour éviter
+tout enroulement artificiel. Corrélations sur 20 ticks communs, retards
+candidats 0–4, sans accès au futur. Train 4096 scènes, bruit 0,35 ; test
+2048 par graine : standard 0,35, bruit 0,85, retard inédit 4 au bruit 0,35
+et contrôle indépendant (audio sans relation avec direction, même gain).
+Graines train 1501–1505 ; test +100/+200/+300/+400. Pas de calibration.
+
+Même encodeur gelé E14a et MLP de largeur 48/32 à 61 entrées (8 image,
+24 lumière, 24 son, 5 corrélations ; blocs inutilisés à zéro). Quatre bras :
+visuel, concaténation, produit instantané moyenné (retard 0), banque
+de corrélations normalisées. 400 pas Adam 0,005, lots 128 appariés, cible
+latente future uniquement. Témoin analytique : position argmax, signe de
+la corrélation de valeur absolue maximale ; hasard : voisin ±1 équiprobable.
+Rapporter choix du sens parmi les deux voisins de la position observée et
+destination par recherche non contrainte parmi 8 gabarits ; variance/rang
+latent, paramètres, CPU et RSS. Contrôle indépendant attendu à 50 % pour
+le choix du sens, sans fuite. Critère primaire fixé : dans le bruit accru,
+sur au moins 4/5 graines, banque ≥3 points au-dessus de concaténation,
+≥5 points au-dessus de l'instantané, et à moins de 2 points sous la règle
+analytique en choix du sens ; rang ≥2, variance ≥1 % de celle des cibles,
+exactitude standard de destination au plus 2 points sous concaténation,
+contrôle indépendant banque entre 45 et 55 % en choix du sens.
+Retard inédit descriptif uniquement. CPU un fil, budget expérimental
+30 s CPU hors import ; aucun entraînement long ni téléchargement.
+Même nombre de paramètres, pas même coût de calcul des entrées :
+chronométrage exploratoire incluant extraction des corrélations et
+recherche de gabarits. Même si succès, ne pas activer sans comparaison
+de coût répétée et générateur indépendant. Aucun réglage après test.
