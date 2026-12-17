@@ -44,13 +44,3 @@ jobs:
           name: e12s-report
           path: e12s.json
           retention-days: 14
-      - name: E12x interval repair diagnostic
-        if: github.event_name == 'pull_request' && github.head_ref == 'research/e12s-rhythm-ablation'
-        run: python repair_rhythm.py | tee e12x.json
-        shell: bash
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request' && github.head_ref == 'research/e12s-rhythm-ablation'
-        with:
-          name: e12x-report
-          path: e12x.json
-          retention-days: 14

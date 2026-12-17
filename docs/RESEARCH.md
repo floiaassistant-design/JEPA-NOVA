@@ -3757,3 +3757,13 @@ E12v (gain ≥0,03 parasites et combiné, pertes ≤0,02 propre/omissions).
 Témoin permuté descriptif. Un vrai changement de cadence peut
 imiter une anomalie : pas de revendication d'identification causale
 des événements réels. Aucun changement de modèle par défaut.
+
+### Suite après E12x
+
+Figer les variantes initiale et adaptative ; ne plus ajuster leurs
+heuristiques sur le générateur E12t–x. Nouvelle série indépendante :
+générateur à cadence évolutive, amplitudes variables et parasites
+non centrés ; séparer apprentissage, calibration et test par graines.
+Comparer à budget d'alertes identique, avec appariement événementiel,
+coût CPU et incertitude entre séquences. Définir les distributions,
+les partitions et le critère avant calcul. E12s reste suspendu.

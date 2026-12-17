@@ -6145,3 +6145,20 @@ heuristiques sur le même générateur ; évaluer le compromis en
 fausses alertes et tester un générateur indépendant (bruit variable,
 parasites non centrés, changement progressif de cadence) avec
 protocole fixé avant mesure. E12s réel toujours suspendu.
+
+### E12x — reproduction CI et clôture de la série
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50044240743) :
+tests et expérience réussis. Agrégats identiques au résumé local,
+critère faux, 0,683577 s CPU, pic RSS 294120 Kio, Python 3.11.18,
+Torch 2.7.1+cpu. Les rapports complets CI E12u, E12v et E12x sont
+archivés dans reports/e12u.json, reports/e12v.json et reports/e12x.json,
+extraits des logs de leurs jobs respectifs. Aucun résultat E12s réel.
+Clôture de la série sans activation d'une variante. Retrait du
+déclenchement CI propre à E12x ; le script reste reproductible.
+E12s demeure disponible par lancement manuel explicite depuis
+une branche contenant le script, sans accès réseau automatique.
+La prochaine série utilisera un générateur indépendant et les
+budgets de fausses alertes ; ne pas optimiser sur les graines historiques.
+Les améliorations AP ne démontrent ni rappel événementiel ni
+généralisation réelle.
