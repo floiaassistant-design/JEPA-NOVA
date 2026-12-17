@@ -3276,3 +3276,23 @@ sous borne ponctuelle h de E11b par h × somme sur les régimes des
 valeurs absolues des sommes des termes linéaires espérés, divisée par
 le score total 50/50 (terme quadratique positif ignoré). Ce certificat
 ne concerne que les masses constantes par taux dans cet intervalle.
+
+## E11d — adaptation en ligne sans taux fourni
+
+Hypothèse par fenêtre (16 et 64) : atteindre sur chaque flux variable
+au moins 2 % de gain espéré contre 50/50, dégrader le score moyen du
+futur rare de 10 % au plus et le témoin stable de 1 % au plus. Fixer
+les deux extrêmes par les solutions E11c à 9 % aux taux 0 et 1 sur
+16384 scènes indépendantes (+520000 par graine E10y). Inclure 0,5 dans
+l'intervalle. Borner E10z à cet intervalle après chaque mise à jour.
+Aucune fréquence, durée ou frontière fournie en ligne. Tester sur les
+neuf régimes E11c avec nouvelles scènes (+620000) et tirages (+720000).
+Comparer aussi à E11b causal et à la sélection de l'extrême par taux
+connu. Mesurer les choix du mauvais côté de 0,5 relativement à ce
+dernier pendant les 64 pas après bascule hors démarrage et le reste,
+égalité comptée séparément sur l'ensemble du flux.
+
+Chronométrer les deux fenêtres sur les 4096 observations stationnaires
+converties en coordonnées Python, médiane de cinq passages après chauffe.
+Temps CPU par pas avec lecture de masse, distances et mise à jour,
+hors prédiction des positions, grille, conversions et évaluation.
