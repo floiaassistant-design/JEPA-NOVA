@@ -44,6 +44,3 @@ jobs:
           name: e12s-report
           path: e12s.json
           retention-days: 14
-      - name: E13e synthetic agreement
-        if: github.event_name == 'pull_request' && github.head_ref == 'research/e13e-agreement'
-        run: python agreement.py
