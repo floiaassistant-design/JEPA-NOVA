@@ -3791,3 +3791,27 @@ fausses alertes combinées ≤10/min et ≤ chacun des témoins, propres
 mesure. IC bootstrap apparié par séquence, descriptif. Mesurer CPU,
 RSS, faux en silence, séquences sans alertes. Pas de validation
 réelle ni transfert de poids historiques. Aucun mécanisme activé.
+
+## E12z — calibration par régime et score causal continu
+
+E12y a montré une absence de gain adaptatif sur le critère primaire,
+et le rang strict peut devenir muet au faible budget (égalité au rang
+maximum). Ne pas changer le modèle rythmique. Tester le score de
+dépassement du 90e percentile des 50 scores précédents, divisé par
+l'écart 90e–10e percentile (quantiles par indices entiers), borné
+à [-10,10], plancher échelle 1e-8 ; sentinelle -11 avant dix scores
+ou historique entièrement plat. Comparer brut, rang, record E12q
+et dépassement, même modèle initial, mêmes coefficients et données.
+Apprentissage propre 100–109 comme E12y ; nouvelles graines
+calibration 130–137, test 138–149, deux régimes appariés par graine.
+Un seuil commun pour les deux régimes, contraint à respecter
+individuellement chacun des budgets 5/10/20 sur calibration ;
+maximiser le total d'événements anticipés, puis minimiser fausses
+alertes, puis seuil le plus haut. Aucun réglage test. Critère primaire
+budget 5 : gain de rappel combiné ≥0,05 face aux trois témoins,
+perte propre ≤0,02 face au rang, et ≤5 fausses/min dans chaque régime
+test. Autres budgets descriptifs. IC bootstrap apparié, temps CPU,
+RSS, silence et faux en périodes calmes. Pas de nouvelle architecture,
+pas de validation réelle. Même générateur qu'E12y : nouvelles graines,
+non indépendance de la famille de simulations. Le seuil max peut
+encore provoquer le silence ; ne pas relâcher le critère après mesure.

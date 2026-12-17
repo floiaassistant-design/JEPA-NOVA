@@ -6168,3 +6168,32 @@ généralisation réelle.
 PR distincte après fusion de la série E12s–x. Générateur et protocole
 figés avant exécution ; tests unitaires et mesure CI à effectuer.
 Aucun résultat disponible au moment de ce commit. E12s reste suspendu.
+
+### E12y — résultat CI, 17 décembre 2026
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50045396769)
+· [rapport permanent](../reports/e12y.json) extrait du JSON du job
+154277992628. Tous les contrôles ont réussi. Python 3.11.18,
+Torch 2.7.1+cpu, préparation 0,486762 s CPU, évaluation 5,897602 s,
+pic RSS 290184 Kio. 288 événements et 3404 décisions par régime.
+
+| Rang / budget 10 | Propre TP / faux/min | Combiné TP / faux/min |
+|---|---:|---:|
+| Délai | 0 / 0 | 0 / 0 |
+| Rythme | 77 / 7,93 | 39 / 9,17 |
+| Adaptatif | 78 / 7,93 | 38 / 9,69 |
+
+Critère faux : gain adaptatif combiné −0,00347 (IC bootstrap
+descriptif [-0,01042,0]), propre +0,00347. Le témoin délai rang est
+muet ; l'exigence de ne pas excéder ses fausses alertes rend le
+critère particulièrement strict. Même hors cette contrainte,
+le gain contre le rythme initial n'est pas atteint. Les seuils
+bruts au budget 10 dépassent 13 faux/min en propre, quoique le
+mélange des régimes soit calibré sous 10 ; rang à budget 5 muet.
+Ne pas sélectionner un autre budget après observation. Conserver
+la référence simple. E12z isolera les effets de normalisation et
+calibration par régime avec nouvelles graines ; E12s reste suspendu.
+
+## E12z — préparation
+
+Protocole et code fixés avant mesure. Aucun score E12z à ce commit.
