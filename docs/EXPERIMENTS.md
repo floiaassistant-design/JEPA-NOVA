@@ -5395,3 +5395,52 @@ chaque sortie par moyenne sur les jetons avant stockage. Comparer
 aux deux témoins recalculés aux mêmes coupures, sans confondre ce
 classement sur paires avec l'AP E12a en flux continu. Aucune décision
 d'adoption à ce stade.
+
+## E12d — comparaison appariée, 17 décembre 2026
+
+[Plan fixé en PR 79](RESEARCH.md) · [Paires](../reports/e12d_pairs.json) ·
+[Résultats par film](../reports/e12d.json) · [Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50009637784).
+Reproduction ponctuelle avec `python video_pairs.py` en environnement
+E12c. Le SHA-256 mesuré en E12c a été vérifié avant chargement.
+Dix exemples d'ajustement, six de validation et huit de test, une
+paire par film. Même ridge déterministe avec biais, 8, 43 ou 769
+coefficients. Aucun réglage des 86 833 152 paramètres de l'encodeur.
+Score : nombre de films où la fenêtre précédant une frappe reçoit un
+score plus élevé que la fenêtre témoin.
+
+| Entrée | Validation | Test |
+|---|---:|---:|
+| Mouvement global | 2/3 | 2/4 |
+| Mouvement local | 3/3 | 1/4 |
+| V-JEPA 2.1, moyenne des jetons | 3/3 | 3/4 |
+
+Critère pilote atteint exactement. Un seul film d'avance sur le global.
+Les trois méthodes échouent sur 2015-10-06-21-19-34-14.mp4. Marges de
+l'encodeur en test de −0,0144 à +0,0126, scores non calibrés.
+**Biais temporel identifié après mesure** : dans 4/4 paires de test,
+la fenêtre positive est la plus tardive (9/12 sur tout le corpus).
+Un témoin choisissant systématiquement le dernier extrait réussirait
+donc 4/4. L'heure absolue n'entre pas dans les modèles, mais l'évolution
+du contexte peut suffire. Le petit nombre de films, leur réutilisation
+et la sélection de négatifs éloignés interdisent toute conclusion
+générale. Le classement ne mesure ni rappel en continu ni taux de
+fausses alertes. Pas d'adoption par défaut.
+
+Un fil Torch. CPU pour les 24 encodages et moyennes 145,39 s soit
+6,06 s par fenêtre, plus 4,26 s de préparation RGB. Références légères
+7,00 s sur les films complets avant sélection, donc charges de décodage
+différentes. Ajustement et évaluation 0,0011 s. Pic RSS du processus
+1 023 768 Kio. Hors téléchargement et initialisation dans ces durées.
+Le temps par extrait dépasse l'estimation E12c de 3,95 s. Ne pas en
+déduire une latence universelle ni une consommation électrique.
+
+### Reprise E12e proposée
+
+Sur des sessions réservées, fixer des triplets avant calcul, une frappe
+et deux témoins à distances temporelles égales avant et après. Vérifier
+l'éligibilité sans scores, compter les exclusions. Inclure les règles
+chronologiques et une référence sur image fixe pour isoler l'apport du
+mouvement. Comparer les deux ordres séparément et le classement moyen
+par film. Limiter d'abord le coût avec les témoins légers, réserver
+l'encodeur gelé aux essais ponctuels. Ne pas réutiliser les quatre films
+pour confirmer l'avantage.

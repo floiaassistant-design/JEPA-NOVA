@@ -774,4 +774,11 @@ Sur Linux avec PyAV 16.1.0, `python video_probe.py` reproduit le
 [contrôle](reports/e12c.json) sur huit images d'entraînement.
 Prévoir un téléchargement temporaire de 1,66 Go de poids Meta.
 Le test ordinaire ne les télécharge pas. [Pilote E12d](docs/RESEARCH.md)
-préparé, sans score d'anticipation V-JEPA à ce stade.
+réalisé ci-dessous.
+
+### E12d — classement de paires sur vidéos réelles
+
+`python video_pairs.py` reproduit le [pilote](reports/e12d.json) avec
+les mêmes dépendances et poids que E12c et les douze vidéos E12a.
+V-JEPA classe correctement 3 paires de test sur 4, avec un biais
+chronologique important. Voir le [journal](docs/EXPERIMENTS.md).
