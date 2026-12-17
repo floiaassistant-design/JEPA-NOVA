@@ -782,3 +782,12 @@ réalisé ci-dessous.
 les mêmes dépendances et poids que E12c et les douze vidéos E12a.
 V-JEPA classe correctement 3 paires de test sur 4, avec un biais
 chronologique important. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E12e–f — ordre équilibré sur six autres films
+
+Avec PyAV 16.1.0, `python symmetric_hits.py` refait la sélection et les
+[témoins légers](reports/e12e.json) depuis les sources publiques.
+`python symmetric_encoder.py` rejoue les mêmes coupures figées avec
+[V-JEPA 2.1](reports/e12f.json), poids temporaires de 1,66 Go en plus
+des vidéos. Égalité à 8/12 avec le mouvement local. Voir les limites
+et les coûts dans le [journal](docs/EXPERIMENTS.md).

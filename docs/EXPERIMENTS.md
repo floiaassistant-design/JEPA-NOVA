@@ -5444,3 +5444,72 @@ mouvement. Comparer les deux ordres séparément et le classement moyen
 par film. Limiter d'abord le coût avec les témoins légers, réserver
 l'encodeur gelé aux essais ponctuels. Ne pas réutiliser les quatre films
 pour confirmer l'avantage.
+
+## E12e — contrôle de l'ordre, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Manifeste, marges et mesures](../reports/e12e.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50013045139).
+`python symmetric_hits.py` avec PyAV 16.1.0, Python 3.11.18,
+PyTorch 2.7.1+cpu. Greatest Hits, Owens et coll., CC BY 4.0,
+mêmes sources et attribution que E7k/m. Les ticks sont en dixièmes
+de seconde, les marges valent score positif moins score témoin.
+Le manifeste distingue les cinq paires d'ajustement des six triplets
+d'évaluation par leur longueur. Sélection sur annotations avant calcul.
+Parmi les treize candidats parcourus, six exclus pour historique,
+un pour date, aucun pour manque de triplet. Six fichiers et secondes
+de capture distincts de l'historique examiné. Dates disjointes de
+l'ajustement, mais toutes déjà rencontrées ailleurs dans le projet.
+L'indépendance des lieux, objets et sessions n'est pas établie.
+
+| Représentation | Face au témoin antérieur | Face au témoin postérieur | Total |
+|---|---:|---:|---:|
+| Toujours le plus tardif | 6/6 | 0/6 | 6/12 |
+| Toujours le plus précoce | 0/6 | 6/6 | 6/12 |
+| Dernière image | 0/6 | 1/6 | 1/12 |
+| Mouvement global | 2/6 | 3/6 | 5/12 |
+| Mouvement local | 4/6 | 4/6 | 8/12 |
+
+Seul le mouvement local passe son critère, exactement au seuil.
+Il surclasse les deux témoins simultanément sur trois films sur six.
+Le mauvais résultat de l'image seule ne prouve pas l'absence de signal
+statique, notamment avec dix exemples d'ajustement seulement.
+Ridge déterministe, 61, 8 et 43 coefficients avec biais pour image,
+global et local. Un fil Torch, 9,11 s CPU hors collecte et sélection,
+pic RSS 596 624 Kio. Les douze comparaisons sont corrélées par film.
+L'ordre absolu ne suffit plus en comparaison par paire. La fenêtre
+positive est toujours au centre du triplet, les notes sont donc
+calculées indépendamment sans donner l'indice dans le triplet.
+
+## E12f — encodeur gelé sur les mêmes triplets
+
+[Mesures](../reports/e12f.json) · [Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50013349146).
+`python symmetric_encoder.py` reprend le manifeste figé E12e.
+Même environnement, sources et empreintes de l'encodeur que E12c/d.
+86 833 152 paramètres gelés, moyenne des jetons puis 769 coefficients
+avec biais. Aucune optimisation sur le test. Même règle déterministe
+et mêmes fenêtres que les témoins. Le critère de préférence a été
+fixé après les résultats légers et avant l'encodage.
+
+V-JEPA 2.1 réussit 5/6 contre le témoin antérieur et 3/6 contre le
+postérieur, soit 8/12 comme le mouvement local. Il bat les deux
+témoins simultanément sur 3/6 films. **Critère rejeté** sur les deux
+conditions. Ne pas interpréter le dernier chiffre flottant des taux
+comme un avantage. Les succès diffèrent sur quatre comparaisons,
+deux en faveur de chaque méthode. Un seul film pèse un sixième du score.
+Ni équivalence générale ni supériorité démontrée. Pas de mesure
+d'anticipation continue. Conserver la référence locale légère.
+
+Sur un fil, 189,06 s CPU pour les 28 encodages et moyennes, 193,76 s
+avec préparation RGB et ajustement, hors acquisition et initialisation.
+Pic RSS 1 028 940 Kio. Les temps E12e et E12f couvrent des décodages
+différents, sans mesure électrique. Pas de téléchargement récurrent
+dans les tests ordinaires.
+
+### Reprise E12g proposée
+
+Tester d'abord sur des films réservés si le mouvement local conserve
+son avantage avec des témoins plus proches et un historique strictement
+antérieur. Mesurer aussi la qualité en continu et les fausses alertes
+à seuil calibré sur des dates séparées. Conserver la comparaison par
+sens et un témoin statique. Éviter de régler une fusion sur ces six
+films. Ne relancer le grand encodeur que pour une hypothèse ciblée.
