@@ -1,13 +1,14 @@
 name: CPU research checks
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: jepa-cpu-${{ github.ref }}
-  cancel-in-progress: true
+  group: jepa-cpu
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -24,4 +25,17 @@ jobs:
         with:
           name: cpu-experiment-results
           path: results.json
+          retention-days: 14
+      - name: E12s real audio development ablation
+        if: github.event_name == 'pull_request' && github.head_ref == 'research/e12s-rhythm-ablation'
+        run: |
+          python -m pip install av==16.1.0
+          python rhythm_ablation.py | tee e12s-output.txt
+          python -c "import json; from pathlib import Path; s=Path('e12s-output.txt').read_text(); Path('e12s.json').write_text(json.dumps(json.loads(s[s.index('{'):]), indent=2)+'\\n')"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'research/e12s-rhythm-ablation'
+        with:
+          name: e12s-report
+          path: e12s.json
           retention-days: 14
