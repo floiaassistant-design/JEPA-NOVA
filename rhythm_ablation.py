@@ -5,6 +5,7 @@ import platform
 import resource
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 from urllib.error import URLError
 
@@ -13,7 +14,7 @@ import torch
 from archive_horizons import targets
 from close_hits import alarms
 from gain_transfer import splits
-from hits_archive import digest
+from hits_archive import RemoteZip, digest
 from transfer_samples import LIMIT, download
 from phase_hits import covered, match
 from rank_alerts import transform
@@ -51,6 +52,38 @@ def fetch_development(root, names, fetch=download):
         (root/name).write_bytes(raw)
         remaining -= len(raw)
     return dict(media_bytes=LIMIT*len(names)-remaining, timeout_retries=retries)
+
+
+def extract_verified_thumbs(archive, root, names, expected):
+    """Extract only the exact development thumbnails, never new sessions."""
+    remaining = LIMIT * len(names)
+    members = {}
+    for item in archive.infolist():
+        members.setdefault(Path(item.filename).name, []).append(item)
+    for name in names:
+        wanted = Path(name).stem + '_denoised_thumb.mp4'
+        matches = members.get(wanted, [])
+        if len(matches) != 1:
+            raise ValueError('missing or ambiguous development thumbnail: ' + wanted)
+        item = matches[0]
+        if item.file_size > min(3*LIMIT, remaining):
+            raise ValueError('media budget exceeded')
+        raw = archive.read(item)
+        if digest(raw) != expected[name]['sha256']:
+            raise ValueError('archive thumbnail differs from historical media: ' + name)
+        (root/name).write_bytes(raw)
+        remaining -= len(raw)
+    return LIMIT*len(names)-remaining
+
+
+def fetch_archive_development(root, names, expected):
+    remote = RemoteZip(budget=100_000_000)
+    if remote.size != read('reports/e12o.json')['size']:
+        raise ValueError('archive size changed')
+    with zipfile.ZipFile(remote) as archive:
+        received = extract_verified_thumbs(archive, root, names, expected)
+    return dict(source='official_256_zip_exact_thumbnails',
+                media_bytes=received, archive_bytes=remote.used)
 
 
 def measures(scores, hits, quiet, cut):
@@ -151,7 +184,7 @@ def run():
     data, hits, quiet, sources = {}, {}, {}, {}
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        collection = fetch_development(root, names)
+        collection = fetch_archive_development(root, names, old)
         start = time.process_time()
         for k in names:
             path = root/k

@@ -5956,3 +5956,18 @@ d'une connexion expirée ne sont pas mesurés. Test de cette limite
 ajouté. Le rapport comptabilise les octets utiles et les retries.
 Si l'accès échoue de nouveau, suspendre la collecte et envisager
 une source vérifiable strictement identique, sans changer le lot.
+
+### E12s — seconde collecte échouée, source alternative
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50030489590) :
+tests réussis, deux connexions expirées sur le premier fichier, aucun
+résultat E12s. Suspendre les tentatives sur andrewowens.com.
+L'inventaire E12o contient 977 entrées _denoised_thumb.mp4 dans
+l'archive officielle CC BY 4.0 de l'université du Michigan. Essayer
+uniquement les huit miniatures historiques par plages HTTP 206,
+plafond de 100 Mo transférés, taille archive vérifiée (E12o), aucune
+nouvelle session, aucun WAV ni MP4 de résolution différente en repli.
+L'identité SHA-256 de chaque fichier est obligatoire avant évaluation ;
+si elle échoue, interrompre sans produire de scores. L'équivalence
+effective des miniatures n'est pas encore mesurée. Test ZIP synthétique
+ajouté. Aucun changement de seuil, de support ou de critère scientifique.

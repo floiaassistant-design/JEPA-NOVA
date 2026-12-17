@@ -1,12 +1,14 @@
 import unittest
 import tempfile
+import zipfile
+import hashlib
 from pathlib import Path
 from urllib.error import URLError
 from unittest.mock import Mock
 
 from phase_hits import calibrate
 from rank_alerts import transform
-from rhythm_ablation import curve, measures, summarize, fetch_development
+from rhythm_ablation import curve, measures, summarize, fetch_development, extract_verified_thumbs
 
 
 class RhythmAblationTest(unittest.TestCase):
@@ -55,3 +57,24 @@ class RhythmAblationTest(unittest.TestCase):
             with self.assertRaises(URLError):
                 fetch_development(root, ['d.mp4'], other)
             self.assertEqual(other.call_count, 1)
+
+    def test_archive_uses_exact_verified_thumbnail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root/'archive.zip'
+            with zipfile.ZipFile(path, 'w') as archive:
+                archive.writestr('folder/a_denoised_thumb.mp4', b'exact')
+                archive.writestr('folder/a_denoised.mp4', b'different')
+                archive.writestr('folder/b_denoised_thumb.mp4', b'not selected')
+            expected = {'a.mp4': {'sha256': hashlib.sha256(b'exact').hexdigest()}}
+            with zipfile.ZipFile(path) as archive:
+                self.assertEqual(extract_verified_thumbs(archive, root, ['a.mp4'], expected), 5)
+                self.assertEqual((root/'a.mp4').read_bytes(), b'exact')
+                self.assertFalse((root/'b.mp4').exists())
+                (root/'a.mp4').unlink()
+                expected['a.mp4']['sha256'] = 'bad'
+                with self.assertRaisesRegex(ValueError, 'differs'):
+                    extract_verified_thumbs(archive, root, ['a.mp4'], expected)
+                self.assertFalse((root/'a.mp4').exists())
+                with self.assertRaisesRegex(ValueError, 'missing'):
+                    extract_verified_thumbs(archive, root, ['c.mp4'], expected)
