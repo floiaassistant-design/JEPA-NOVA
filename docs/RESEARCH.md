@@ -3912,3 +3912,36 @@ alertes en conservant les contacts. Comparer à la fusion immédiate sur
 de nouvelles graines, sans ajouter de paramètres entraînés. Fixer la
 règle, les budgets et le plan de test avant exécution. Contrôler le
 taux de silence pour écarter une réduction triviale des alertes.
+
+### E13e — protocole fixé avant exécution
+
+Hypothèse : les fausses alertes dépendent plus souvent d'un seul bloc
+de variables. Même générateur, ajustement E13c (190–209), calibration
+250–257 et test 258–269 dans les deux régimes. Fusion immédiate brute
+à 18 coefficients, un seuil commun calibré sur la référence pour
+10 faux/min maximum par régime (budget intermédiaire E13c). Conserver
+la planification des alertes, y compris les 500 ms de blocage. Veto
+si l'une des deux contributions linéaires centrées sur l'apprentissage
+est ≤0 (14 variables audio et rythme, 3 mouvement, biais séparé). Aucun nouvel ajustement.
+Succès si, dans chaque régime, la référence a des vrais et faux positifs,
+le filtre garde ≥90 % des vrais, retire ≥20 % des faux, reste à ≤10
+faux/min et laisse au plus 1 séquence sur 12 sans alerte. Comparer
+rappel et IC bootstrap apparié descriptif sur 1000 tirages, silence,
+faux/min, CPU et RSS. AP du score brut commun avant veto. Aucun
+balayage après test. Si échec, clore cette série de réglages et revenir
+à l'évaluation des représentations apprises. Mouvement simulé, sans
+images réelles ni preuve de généralisation.
+
+### Bilan E13e et orientation E14 proposée
+
+L'accord écarte des faux mais perd trop de contacts en combiné. Le
+[rapport](../reports/e13e.json) ne justifie pas son activation.
+Arrêter les réglages de décision sur ce simulateur. Question E14 :
+un petit prédicteur latent autosupervisé exploite-t-il la synchronie
+entre modalités pour anticiper un état futur sur des scènes inédites ?
+Avant exécution, inventorier les essais antérieurs et choisir une tâche
+non redondante. Comparer à coût égal les modalités alignées et décalées
+ainsi qu'au meilleur témoin unimodal. Prévoir un contrôle de persistance,
+une mesure de variance et de rang des représentations pour détecter
+l'effondrement, un test de fuite temporelle et un bilan CPU/mémoire.
+Aucune mesure E14 à ce stade.
