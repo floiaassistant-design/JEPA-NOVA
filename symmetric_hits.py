@@ -6,6 +6,7 @@ from pathlib import Path
 import platform
 import resource
 import tarfile
+from urllib.error import URLError
 import tempfile
 import time
 
@@ -54,7 +55,12 @@ def select(train, *, near=False, rhythm=False):
     seconds = {k[:19] for k in historical}
     dates = {k[:10] for k in historical}
     used = {k[:10] for k in train}
-    page = download(PAGE, 1000000)
+    try:
+        page = download(PAGE, 1000000)
+    except URLError as exc:
+        if not isinstance(exc.reason, TimeoutError):
+            raise
+        page = download(PAGE, 1000000)
     raw = download(ARCHIVE, 2000000)
     if digest(raw) != read('reports/e7m.json')['provenance']['archive_sha256']:
         raise ValueError('archive changed')
