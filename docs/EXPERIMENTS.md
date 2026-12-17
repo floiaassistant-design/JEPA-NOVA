@@ -5929,3 +5929,16 @@ déclenche sur des maxima locaux sans information de rythme.
 Mesurer la concentration des erreurs en l'absence de frappe. Si le
 gain subsiste, réserver par avance d'autres prises de l'archive
 hors secondes et sessions déjà évaluées. Ne pas optimiser sur E12r.
+
+## E12s — reprise : protocole et implémentation, 17 décembre 2026
+
+[Plan](RESEARCH.md). Script `python rhythm_ablation.py` (PyTorch CPU
+et PyAV, versions E12q recommandées) ; sortie JSON sur stdout.
+Comparaison factorielle de trois entrées et deux règles à trois budgets,
+sur les seules dates de développement E12q. Tests synthétiques de
+calibration, silence et causalité ; contrôle exact de la reproduction
+E12q au moment de l'exécution. Aucun score E12s mesuré ou revendiqué
+dans cette modification. Ne pas utiliser E12r pour ajuster les seuils.
+Prochaine étape : exécuter une fois sur CPU, archiver le rapport JSON,
+analyser les taux réalisés et les erreurs calmes, puis décider si un
+nouveau lot indépendant est justifié. Aucune activation par défaut.

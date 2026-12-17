@@ -3639,3 +3639,34 @@ et les alertes dans les fenêtres sans frappe annotée autour de t
 [t−500 ms,t+500 ms), avec couverture d'annotations complète, de 2,5 s
 jusqu'à 500 ms avant la fin utile. Ce contrôle ne garantit pas
 l'absence de tout bruit. Pause entre alertes de 500 ms.
+
+## E12s — ablation rythme × règle de déclenchement
+
+Statut : protocole exploratoire fixé avant calcul E12s. Ne lire ni
+les médias E12r ni un nouveau lot à cette étape. Huit films E12q, quatre
+dates, mêmes annotations, empreintes, support, garde audio 60 ms,
+horizon 200 ms, pause 500 ms et définition de fenêtre calme E12q.
+Validation imbriquée par date : scores internes hors date pour choisir
+les seuils, scores externes sur la date exclue. Ridge déterministe
+inchangé. Trois entrées : audio court (11 coefficients avec biais),
+audio + délai (12), audio + délai + rythme (15). Pour chacune, brut
+et rang strict E12q ; le rang sur audio/délai constitue un témoin
+de maxima locaux sans périodicité explicite. Le témoin peut toutefois
+contenir une information rythmique implicite. Budgets de calibration
+communs 5, 10 et 20 fausses/min, départage E12j ; un seul balayage
+des seuils par modèle et règle. Les taux réellement observés peuvent
+différer. Aucun seuil choisi sur les dates externes.
+
+Hypothèse principale (budget 10 fixé) : le rang rythme gagne au moins
+5 points de rappel groupé face au rang délai et au rang audio, avec
+≤10 fausses/min et sans augmenter le taux de fausses alertes réalisé
+face à chacun des deux témoins. Le gain contre le brut rythme est
+secondaire et ne prouve pas l'apport du rythme. Rapporter résultats
+par film/date, silence, taux d'alertes dans les fenêtres calmes et
+part des fausses alertes qui y surviennent, plus temps CPU et pic RSS.
+Les budgets 5 et 20 sont descriptifs ; ne pas choisir a posteriori.
+Exiger reproduction exacte E12q au budget 10 pour les deux règles
+rythme, seuils et décomptes par film inclus. Aucun modèle activé.
+Un seul fil Torch, aucune collecte nouvelle, aucun encodeur lourd.
+Si le critère tient, figer une confirmation sur prises et sessions
+hors historique avant accès aux signaux ; E12r reste consommé.
