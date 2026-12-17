@@ -4065,3 +4065,47 @@ décodage). Test de permutation des retards avec égalités ; contrôle
 de non-fuite vers cibles ; analyse des temps exploratoire uniquement.
 Même famille de générateur : un succès ne valide ni une JEPA générale
 ni une perception réelle. Pas d'activation. E12s reste suspendu.
+
+
+### E14d — plusieurs événements concurrents, protocole avant mesure
+
+Question : la compression au seul maximum E14c résiste-t-elle à un
+signal dominant trompeur ? Nouveau générateur à trois fenêtres
+indépendantes de 24 ticks et préfixe de 4 ticks par fenêtre, signaux
+gaussiens lissés (moyenne de deux ticks adjacents), retards 0–3.
+Deux fenêtres ou trois transmettent le même sens latent; un distracteur
+éventuel, de position uniforme, transmet le signe opposé avec gain
+1,8 et bruit audio/lumière 0,08 contre gain 0,7 et bruit audio 0,55,
+lumière 0,45 pour les fenêtres normales. La position et le sens sont
+uniformes sur anneau 8 et ±1. Bruit image 0,08. Le distracteur peut
+dominer la corrélation normalisée mais aucune dominance n'est imposée
+après génération. Apprentissage 4096 scènes, moitié avec distracteur
+au sens d'une Bernoulli 0,5. Test 2048 par graine et régime : propre,
+un distracteur, un distracteur avec retard inédit 4 dans toutes les
+fenêtres, deux distracteurs (diagnostic de limite), contrôle indépendant
+(remplacer les signes des trois fenêtres par des signes indépendants
+de la direction, gain/bruit du régime un distracteur conservés).
+Graines train 31401–31405, test +100/+200/+300/+400/+500.
+
+Même objectif latent et autoencodeur E14c (200 pas), prédicteurs
+48/32/6, 400 pas Adam 0,005, lots 128 appariés. Calculer cinq
+corrélations normalisées sur 20 ticks dans chaque fenêtre. Comparer
+concaténation brute des flux; 15 corrélations indexées; maximum
+absolu signé global; médiane des trois maxima signés par fenêtre;
+et leurs trois valeurs triées (invariant, conservation de plusieurs
+indices). Pas de poids de pooling appris. Maximum et médiane:
+même taille de réseau, égalités au maximum moyennées. Règles
+analytiques: signe du maximum global et de la médiane; hasard
+50 % en espérance. Critère primaire médiane : sur >=4/5 graines,
+en sens avec un distracteur, +10 points vs maximum global et
+écart >=-2 points vs règle médiane; mêmes contraintes en retard
+inédit, perte propre <=2 points vs maximum, contrôle indépendant
+45–55 %, rang effectif >=2 et variance >=1 % des cibles train
+dans les deux régimes à un distracteur. CPU total <=30 s hors
+import, même nombre de paramètres que maximum. Trié: appliquer
+les mêmes seuils descriptivement, ne préférer au médian que si
+gain moyen >=2 points de destination libre avec un distracteur
+et en inédit. Mesurer par graine sens, destination, rang, variance,
+temps et RSS; vérifier causalité, égalités et permutation des
+fenêtres. Deux distracteurs descriptif (limite de majorité).
+Aucune activation, pas de test réel ni revendication de généralité.

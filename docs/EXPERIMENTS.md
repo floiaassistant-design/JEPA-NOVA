@@ -6511,3 +6511,57 @@ coexistent. Prochaine expérience : nouveau générateur où le signal
 dominant peut être un distracteur, préfixes réservés, comparaison
 à règles non apprises et agrégat invariant, sans privilégier
 le maximum fixe par construction. Aucun module activé. E12s suspendu.
+
+
+### E14d — événements concurrents, résultat local du 17 décembre 2026
+
+[Protocole préalable](RESEARCH.md) · [Résumé par graine](../reports/e14d_local_summary.json).
+Conteneur ChatGPT CPU, Python 3.13.5, Torch 2.10.0+cpu, un fil,
+11,483609 s CPU hors import (rejeu réussi), pic RSS 344292 Kio.
+Trois tests locaux réussis ; blobs du script et du test vérifiés.
+Le premier calcul a échoué lors de l'assemblage du rapport (KeyError,
+ordre d'indexation des contrôles inversé) ; correction de cette seule
+ligne, aucune précision observée ni seuil ajusté avant rejeu.
+Les cinq prédicteurs sont réentraînés sur E14d, aucun transfert des
+poids E14c. Cinq graines inédites, 2048 scènes par graine/régime.
+
+Exactitude sens / destination libre (%), moyenne sur cinq graines :
+
+| Bras (paramètres) | Propre | Un distracteur | Retard 4 inédit | Deux distracteurs | Indépendant |
+|---|---:|---:|---:|---:|---:|
+| Brut (9110) | 51,11 / 26,73 | 50,04 / 24,59 | 50,75 / 25,66 | 48,72 / 24,23 | 50,89 / 25,76 |
+| Indexé (2918) | 99,99 / 99,90 | 75,11 / 63,27 | 55,89 / 43,98 | 1,73 / 0,77 | 49,62 / 44,93 |
+| Maximum global (2246) | 26,95 / 7,28 | 76,04 / 30,02 | 76,35 / 30,32 | 76,59 / 30,98 | 50,20 / 18,50 |
+| Médiane (2246) | 99,97 / 99,97 | 97,89 / 97,75 | 97,25 / 97,18 | 0 / 0 | 49,19 / 49,14 |
+| Trié (2342) | 99,97 / 99,97 | 97,89 / 97,85 | 97,25 / 97,21 | 0 / 0 | 49,19 / 49,12 |
+| Règle maximum | 99,85 / 99,85 | 0 / 0 | 0 / 0 | 0 / 0 | 49,64 / 49,64 |
+| Règle médiane | 99,97 / 99,97 | 97,89 / 97,89 | 97,25 / 97,25 | 0 / 0 | 49,19 / 49,19 |
+
+Critère médiane et trié atteint sur 5/5 graines. Gain moyen médiane
+vs maximum entraîné +21,855 points (un distracteur), +20,898 points
+(inédit); minimum +14,209 et +12,305 points. Médiane égale exactement
+la règle médiane en sens sur chaque graine et régime. Trié n'apporte
+pas les 2 points de destination libre exigés (environ +0,10 et +0,03).
+Préférer la médiane comme référence expérimentale, sans activation.
+Le maximum appris inverse fréquemment le signe dominant (hypothèse
+compatible avec ses résultats, pas un mécanisme isolé), d'où son
+échec en propre et sa meilleure précision en présence de distracteurs.
+La concaténation brute est au niveau du hasard pour ce budget
+d'apprentissage, pas une preuve d'infériorité générale.
+
+Limite majeure : la majorité correcte est imposée dans train et dans
+le test primaire; avec deux distracteurs, les deux agrégats échouent
+à 0 % sur toutes les graines. Le générateur lie aussi bruit/gain au
+statut du distracteur : risque de raccourcis. Le succès mesure une
+robustesse conditionnelle, pas la fiabilité en général. Pas de preuve
+de supériorité sur la règle analytique ni de mesure énergétique.
+Les chronos incluent extraction et décodage (ainsi que diagnostic
+de rang dans ce script) : comparaison indicative, pas de benchmark
+de latence. Reproduction CI des scores non effectuée à ce stade.
+
+Prochaine question : E14e, distinguer la fiabilité d'une source de
+son amplitude et évaluer l'abstention en cas d'information ambiguë.
+Prévoir un générateur avec signes/bruit/gains découplés, témoins
+majorité, hasard et abstention, une information de fiabilité causale
+apprise sur contexte indépendant et un compromis couverture/erreur
+prédéfini. Ne pas ajuster sur les graines E14d. E12s reste suspendu.
