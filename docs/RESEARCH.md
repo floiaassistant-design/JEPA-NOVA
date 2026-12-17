@@ -3581,3 +3581,35 @@ moins 80 % des vrais positifs groupés de la référence avec au moins
 une détection correcte. Au moins quatre dates pour conclure. Compter
 aussi les dates dépassant 10 et le rappel par date. Pas de réglage
 sur la confirmation. E12m et E12n évaluées séparément.
+
+## E12o — accès sélectif et réserve de sessions
+
+A. Owens, P. Isola, J. McDermott, A. Torralba, E. H. Adelson,
+W. T. Freeman, Visually Indicated Sounds, [arXiv:1512.08512](https://arxiv.org/abs/1512.08512).
+[Page officielle](https://andrewowens.com/vis/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+[archive 456×256](https://web.eecs.umich.edu/~ahowens/vis/vis-data-256.zip)
+consultées le 17 décembre 2026. Vérifier si l'index ZIP et les annotations
+peuvent être lus par plages HTTPS sans rapatrier l'archive entière.
+Exiger HTTP 206 et Content-Range cohérent. Dériver les identifiants,
+exclure secondes historiques et dates de développement E12k. Priorité
+aux dates jamais rencontrées, puis tri SHA-256 avec sel E12o, un seul
+fichier par date, six dates pour confirmation et six en réserve.
+Aucune sélection selon les scores. Ne stocker ni vidéo ni son dans Git.
+
+## E12p — classement à trois horizons et confirmation du seuil E12n
+
+Avant scores sur les six films de confirmation E12o, geler les choix.
+Huit films de développement E12k, ridge délai et phase ajustés à 200 ms
+comme E12n. Évaluer les mêmes scores pour les cibles à 100, 200 et 400 ms
+sur le support commun (deux derniers ticks retirés pour 400 ms).
+AP par film puis moyenne, contre prévalence par film. Exclure de
+l'AP les films sans positif sur le support commun, compter les exclusions.
+Développement hors date, puis confirmation avec les huit films train.
+Critère principal à 200 ms : au moins quatre films évaluables, phase
+devant délai et prévalence, avantage sur délai sur une majorité stricte
+des films. Autres horizons descriptifs, pas de choix a posteriori.
+Rejouer les seuils E12n déjà archivés sur support 200 ms, rapporter
+frappes anticipées, fausses alertes et silence même en cas d'échec.
+Priorité à la piste MP4 débruitée, WAV débruité du même enregistrement
+si la vidéo ne contient pas de piste. Pas de remplacement ni d'accès
+aux médias de réserve.

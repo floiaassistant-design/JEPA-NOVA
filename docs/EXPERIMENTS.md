@@ -5819,3 +5819,63 @@ un corpus massif. Fixer un lot de confirmation par session avant
 mesure. En développement, contrôler d'abord si les frappes restent
 mieux classées que les témoins à plusieurs horizons avant d'optimiser
 d'autres seuils. Conserver les échecs et mesurer le silence.
+
+## E12o — accès à l'archive Greatest Hits, 17 décembre 2026
+
+[Manifeste](../reports/e12o.json) · [Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50024508012).
+`python hits_archive.py` a lu 740 074 octets utiles par plages
+HTTP 206 sur 21 142 601 241 octets. L'index contient 977 identifiants
+avec MP4 et annotations sur 28 dates. Ce nombre inclut des scènes
+déjà rencontrées, plusieurs prises par date et des fichiers sans
+garantie de frappe exploitable. Le tri prédéfini a fixé six films
+de confirmation et six en réserve avant calcul des scores. Douze
+dates distinctes, hors développement. Une seule date entièrement
+nouvelle dans l'historique examiné, le 26 septembre 2015. Les secondes
+de capture sont distinctes de cet historique. Aucun fichier média
+archivé, uniquement des métadonnées et empreintes des annotations.
+Sources, auteurs et licence CC BY 4.0 dans le [protocole](RESEARCH.md).
+
+## E12p — classement et alertes à seuil gelé
+
+[Rapport par film](../reports/e12p.json) · [Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50024887051).
+`python archive_horizons.py` a lu 7 186 976 octets de l'archive
+officielle incluant l'index, six vidéos débruitées et leurs annotations,
+en plus des huit films de développement historiques. Aucun média
+de réserve lu. Même ridge déterministe à 12 ou 15 coefficients.
+Python 3.11.18, PyTorch 2.7.1+cpu, PyAV 16.1.0, un fil Torch,
+1,70 s CPU hors collecte, pic RSS 387 664 Kio.
+
+AP moyenne par film. La référence constante égale la prévalence.
+Les paires numériques du JSON indiquent prévalence et AP, les clés
+1, 2 et 4 comptent des pas de 100 ms. Aucun film sans positif.
+Les scores sont ceux du modèle ajusté à 200 ms, seules les cibles
+d'évaluation changent. La hausse de prévalence interdit de conclure
+qu'un horizon est meilleur par simple comparaison des AP brutes.
+
+| Lot | Horizon | Constante | Délai | Rythme | Films où le rythme bat le délai |
+|---|---:|---:|---:|---:|---:|
+| Développement hors date | 100 ms | 0,0828 | 0,1651 | 0,2016 | 6/8 |
+| Développement hors date | 200 ms | 0,1653 | 0,3095 | 0,3336 | 7/8 |
+| Développement hors date | 400 ms | 0,3181 | 0,4045 | 0,4052 | 3/8 |
+| Confirmation | 100 ms | 0,0432 | 0,0670 | 0,1310 | 6/6 |
+| Confirmation | 200 ms | 0,0863 | 0,1320 | 0,2190 | 6/6 |
+| Confirmation | 400 ms | 0,1726 | 0,2663 | 0,2824 | 4/6 |
+
+**Critère de classement atteint à 200 ms. Échec des alertes.**
+1709 décisions, 73 frappes. Aux seuils groupés E12n, chacun des deux
+modèles produit une seule alerte, fausse (0,35/min), cinq films
+silencieux. Aux seuils par date, silence sur les six films. Aucun
+seuil modifié. Classer les instants d'un film et franchir un seuil
+absolu sont deux propriétés distinctes. Le changement de fichiers
+(démonstrations vers archive 256), de conditions sonores et de fréquence
+des frappes peut jouer, sans cause établie. Six films ne suffisent
+pas à établir une généralisation. Aucun modèle activé par défaut.
+
+### Reprise E12q proposée
+
+Tester sur le développement une décision fondée sur le rang du score
+par rapport aux seules secondes précédentes, avec démarrage explicite
+et contrôle du silence. Comparer aux seuils absolus à budget identique,
+vérifier les fausses alertes sur les passages sans frappe et tester
+l'absence de fuite temporelle. Ne pas régler sur E12p. Garder les six
+médias de réserve E12o pour une méthode figée avant confirmation.
