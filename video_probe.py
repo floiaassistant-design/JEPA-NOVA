@@ -25,7 +25,7 @@ SOURCES = {
     "app/vjepa_2_1/models/utils/patch_embed.py": "29e11ab97ab3ccdef107d6a7d0d7b374b58e712076cc3561f07b7e603c9b5165"
 }
 SIZE = 1664223428
-EXPECTED = None
+EXPECTED = '848a77c33cc9e6649ed2119c9bea1e2c569bcdab9539ff3e7c02ccc2959ddf4d'
 
 
 def source(root):
@@ -62,8 +62,8 @@ def weights(path):
             digest.update(block)
             f.write(block)
     sha = digest.hexdigest()
-    print('Checkpoint SHA256', sha, flush=True)
-    if path.stat().st_size != SIZE or (EXPECTED and sha != EXPECTED):
+    print('Checkpoint SHA256', sha, file=sys.stderr, flush=True)
+    if path.stat().st_size != SIZE or sha != EXPECTED:
         raise ValueError('checkpoint integrity')
     with zipfile.ZipFile(path) as archive:
         if sum(z.file_size for z in archive.infolist()) > SIZE or archive.testzip():

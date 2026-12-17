@@ -3393,3 +3393,26 @@ d'anticipation ni de sélection sur test. Aucun ajustement aléatoire.
 Source, licences et révision documentées en E12b. Essai ponctuel hors
 suite ordinaire, aucune redistribution. Contrôler archive, taille, clés
 et enregistrer le SHA-256 mesuré à la première acquisition officielle.
+
+## E12d — plan pilote fixé avant les scores
+
+Sur chacun des douze films E12a, conserver le tick positif médian
+supérieur (indice n//2 après tri, unité 100 ms), puis le tick négatif
+le plus proche à au moins 1 s, sans frappe dans [t−0,3 s,t+0,5 s),
+priorité au plus ancien à égalité. Les annotations servent à construire
+les paires uniquement, aucun temps absolu ni ordre de classe en entrée.
+Décisions répertoriées dans reports/e12d_pairs.json. Sélection équilibrée
+artificiellement, négatifs éloignés des frappes et souvent antérieurs,
+biais de position possible. Coût projeté d'environ 95 s CPU pour les
+24 passages, hors initialisation. Exécution ponctuelle et séquentielle.
+
+Même découpage par date, prétraitements E12a et E12c. Comparer sur huit
+images strictement passées le mouvement global, local et la moyenne
+des jetons de l'encodeur gelé. Centrer chaque représentation sur le
+train puis normaliser chaque exemple en norme L2, ridge avec biais
+libre et pénalité 0,1 sur la perte moyenne, aucune recherche de seuil.
+Mesurer la fraction de paires où la fenêtre positive est mieux classée
+(égalité 0,5), rapporter validation et test séparément. Poursuivre vers
+un essai plus large si au moins trois des quatre paires de test sont
+correctes et si le résultat dépasse les deux témoins. Rapporter temps
+et RSS. Quatre paires ne permettent aucune conclusion générale.

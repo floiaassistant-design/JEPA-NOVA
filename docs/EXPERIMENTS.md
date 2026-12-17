@@ -5354,3 +5354,44 @@ extrait, vérifier que huit images sont acceptées et que les sorties
 sont finies avant toute extension. Si le coût est excessif, définir
 un échantillonnage commun avant mesure, recalculer les témoins sur les
 mêmes coupures et garder des sessions inédites pour la confirmation.
+
+## E12c — premier encodage V-JEPA 2.1, 17 décembre 2026
+
+[Mesures](../reports/e12c.json) · [Exécution CPU](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50008919022).
+Commande explicite `python video_probe.py` avec PyAV 16.1.0, Python
+3.11.18, PyTorch 2.7.1+cpu sous Linux. Téléchargement temporaire des
+poids officiels (1 664 223 428 octets), hors tests ordinaires. Aucun
+poids ni film conservé. Pas de distribution officielle séparée de
+l'encodeur avec empreinte trouvée lors de la recherche. SHA-256 du
+premier transfert HTTPS enregistré dans le rapport et désormais exigé
+avant chargement. C'est une empreinte de reproductibilité locale,
+sans attestation indépendante de Meta. Taille et CRC ZIP vérifiés,
+chargement restreint aux poids, correspondance stricte des clés EMA.
+Cinq fichiers de la révision E12b vérifiés par empreinte, deux imports
+inutilisés désactivés (audio et drop path nul). Licence du projet et
+limites documentées en E12b. Aucune redistribution du modèle.
+
+**Compatibilité confirmée sur un extrait** du 16 février 2015,
+mêmes huit PTS que E12b. Encodeur gelé de 86 833 152 paramètres,
+sans prédicteur. Sortie 1×2304×768 en float32 (6,75 Mio), finie,
+écart type moyen entre jetons 0,5071. Écart quadratique moyen
+racine 0,5492 face à la lecture inversée, à indices fixes. La simple
+permutation des contenus peut suffire à produire cet écart. Aucune
+preuve de compréhension temporelle ou de prédiction d'une frappe.
+
+Xeon 6975P-C, un fil Torch. Premier passage chargé 3,913 s CPU,
+puis 3,944 à 4,060 s, médiane 3,952 s. Pic RSS du processus isolé
+1 147 Mio, incluant import, décodage, contrôle sur architecture
+initialisée et chargement. Un seul film et trois répétitions, aucun
+test GPU ou mesure électrique. À débit identique, extrapolation de
+3,93 heures CPU pour 3584 fenêtres, 23,63 Gio pour conserver toutes
+les sorties brutes. Ni l'une ni l'autre opération n'a été effectuée.
+
+### Reprise E12d — comparaison pilote appariée
+
+[24 coupures fixées](../reports/e12d_pairs.json), protocole dans
+[RESEARCH.md](RESEARCH.md). Réutiliser une seule instance et réduire
+chaque sortie par moyenne sur les jetons avant stockage. Comparer
+aux deux témoins recalculés aux mêmes coupures, sans confondre ce
+classement sur paires avec l'AP E12a en flux continu. Aucune décision
+d'adoption à ce stade.

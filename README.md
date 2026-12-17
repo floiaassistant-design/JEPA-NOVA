@@ -767,3 +767,11 @@ sur douze films temporaires (240 Mo maximum). `python video_preflight.py`
 [contrôle un extrait RGB et les métadonnées](reports/e12b.json) sans
 télécharger les poids. Aucun score de V-JEPA à ce stade. Voir le
 [journal](docs/EXPERIMENTS.md).
+
+### E12c — faisabilité de V-JEPA 2.1 sur CPU
+
+Sur Linux avec PyAV 16.1.0, `python video_probe.py` reproduit le
+[contrôle](reports/e12c.json) sur huit images d'entraînement.
+Prévoir un téléchargement temporaire de 1,66 Go de poids Meta.
+Le test ordinaire ne les télécharge pas. [Pilote E12d](docs/RESEARCH.md)
+préparé, sans score d'anticipation V-JEPA à ce stade.
