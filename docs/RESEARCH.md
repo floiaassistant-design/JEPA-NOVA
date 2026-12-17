@@ -3364,3 +3364,17 @@ tel quel au test. Rappel par fenêtre, pas par événement. Hypothèse :
 gain AP macro ≥ 0,03 sur constante, supérieur au global et taux de faux
 positifs test ≤ 15 %. Conserver toutes les fenêtres, aucune sélection
 sur les résultats. CPU, coût de décodage et pic RSS documentés.
+
+### E12b — provenance et compatibilité
+
+[PyAV 16.1.0](https://pypi.org/project/av/16.1.0/) sous BSD-3-Clause,
+dépendance facultative pour le décodage. Pour V-JEPA 2.1, [révision
+Meta examinée](https://github.com/facebookresearch/vjepa2/tree/204698b45b3712590f06245fbfba32d3be539812),
+arXiv:2603.14482. README sous section License, majorité du projet
+MIT et trois utilitaires Apache 2.0. Pas de mention séparée identifiée
+pour le fichier ViT-B/16 dans cette section. Dans cette révision,
+[src/hub/backbones.py](https://github.com/facebookresearch/vjepa2/blob/204698b45b3712590f06245fbfba32d3be539812/src/hub/backbones.py)
+définit l'URL de base active sur localhost:8300. Utiliser uniquement
+l'URL HTTPS du README pour le contrôle de métadonnées. Clé indiquée
+ema_encoder, configuration 64 images par défaut, taille 384, tubelets
+de 2. L'entrée de huit images reste à vérifier avec le modèle lui-même.

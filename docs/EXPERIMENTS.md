@@ -5294,3 +5294,63 @@ Priorité à une comparaison de représentations sur vidéos réelles,
 voir le plan dans RESEARCH.md. Aucun modèle externe chargé ou testé
 dans E11e. Les scores synthétiques ne démontrent aucun avantage sur
 un encodeur vidéo préentraîné.
+
+## E12a — anticipation à 200 ms, 17 décembre 2026
+
+[Protocole](RESEARCH.md) · [Mesures et empreintes](../reports/e12a.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50007723133).
+Après installation de PyAV 16.1.0, lancer `python anticipate.py`.
+Le premier essai s'est arrêté avant mesure en l'absence de ffprobe.
+PyAV lit désormais pixels et PTS ensemble. Images grises 42×24, 8
+images strictement antérieures à la décision, aucun son ni annotation
+dans les entrées. Horodatages croissants à origine nulle et empreintes
+vérifiées. Aucun contrôle humain de l'alignement des annotations.
+
+Les douze films E7k/m de Greatest Hits totalisent 11 808 images.
+Ajustement sur 5 films (1531 fenêtres dont 241 positives), validation
+sur 3 (937 dont 172), test sur 4 (1116 dont 121). Dates disjointes,
+sans garantie de lieux ou objets distincts. Calcul déterministe sans
+initialisation aléatoire. AP moyenne non pondérée entre films, rappel
+et faux positifs calculés sur l'ensemble des fenêtres de test.
+
+| Modèle | Coefficients avec biais | AP | Rappel | Faux positifs |
+|---|---:|---:|---:|---:|
+| Constante | 1 | 0,0876 | 0/121 | 0/995 |
+| Mouvement global | 8 | 0,1227 | 24/121 | 141/995 |
+| Mouvement local | 43 | 0,1239 | 35/121 | 168/995 |
+
+**Critère rejeté.** Le mouvement local gagne 0,0363 d'AP face à la
+constante mais seulement 0,0013 face au global. Il bat le global
+sur trois films sur quatre, AP locale de 0,0243 à 0,2769. Le taux de
+faux positifs atteint 16,88 % (plafond 15 %). Toutes les vraies alertes
+locales viennent du même film du 6 octobre. Fenêtres chevauchantes,
+plusieurs décisions possibles par frappe. Aucun résultat de détection
+par événement ni généralisation hors corpus.
+
+Python 3.11.18, PyTorch 2.7.1+cpu, un fil Torch et un fil de décodage,
+61 606 629 octets de médias temporaires. CPU hors téléchargement
+12,274 s pour décoder et extraire, 0,0057 s pour ajuster et évaluer
+les trois modèles. Pic RSS du processus de tests partagé 457 620 Kio,
+non attribuable au seul module. Pas de cache persistant.
+
+## E12b — contrôle d'entrée, 17 décembre 2026
+
+[Relevé](../reports/e12b.json) · [Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50008012246).
+`python video_preflight.py` reprend la première décision du premier
+film d'ajustement à 2 s. Huit images RGB de 340×604 pixels aux mêmes
+indices que E12a, de 1,7351 à 1,9686 s. Lecture partielle et conversion
+en 0,067 s CPU, une mesure. Pas de redimensionnement modèle, aucun
+encodage neuronal. La requête HEAD officielle répond 200 et annonce
+1 664 223 428 octets. Aucun poids téléchargé. Aucun score V-JEPA.
+
+### Reprise E12c
+
+Vérifier la portée de la licence sur le fichier de poids et rechercher
+une distribution officielle de l'encodeur seul avec empreinte publiée.
+Éviter le téléchargement récurrent de 1,66 Go dans la CI ordinaire.
+Prévoir un essai CPU unique avec poids vérifiés, sans exécuter de
+code distant non relu. Mesurer temps et pic mémoire sur le premier
+extrait, vérifier que huit images sont acceptées et que les sorties
+sont finies avant toute extension. Si le coût est excessif, définir
+un échantillonnage commun avant mesure, recalculer les témoins sur les
+mêmes coupures et garder des sessions inédites pour la confirmation.

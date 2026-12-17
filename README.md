@@ -758,3 +758,12 @@ Voir le [journal](docs/EXPERIMENTS.md).
 Faible gain moyen supplémentaire et fausses alertes en régime stable.
 Voir le [journal](docs/EXPERIMENTS.md) et la [comparaison vidéo
 proposée](docs/RESEARCH.md).
+
+### E12a–b — anticipation vidéo réelle à 200 ms
+
+Installer la dépendance facultative avec `python -m pip install av==16.1.0`.
+Avec accès réseau, `python anticipate.py` reproduit le [test léger](reports/e12a.json)
+sur douze films temporaires (240 Mo maximum). `python video_preflight.py`
+[contrôle un extrait RGB et les métadonnées](reports/e12b.json) sans
+télécharger les poids. Aucun score de V-JEPA à ce stade. Voir le
+[journal](docs/EXPERIMENTS.md).
