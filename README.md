@@ -751,3 +751,10 @@ Le test causal reste à faire. Voir le [journal](docs/EXPERIMENTS.md).
 Sans taux fourni, la fenêtre courte réagit plus vite et la longue
 passe davantage de scénarios. Aucune ne passe tous les seuils.
 Voir le [journal](docs/EXPERIMENTS.md).
+
+### E11e — mémoire adaptative
+
+`python adaptive_mass.py` reproduit les [essais](reports/e11e.json).
+Faible gain moyen supplémentaire et fausses alertes en régime stable.
+Voir le [journal](docs/EXPERIMENTS.md) et la [comparaison vidéo
+proposée](docs/RESEARCH.md).
