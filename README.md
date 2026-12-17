@@ -836,3 +836,11 @@ Avec PyAV 16.1.0, `python alarm_budget.py` reproduit le
 lancer `python -c "from alarm_budget import run; print(run(confirm=True))"`.
 Le plafond par date entraîne beaucoup de silence. Deux films admissibles
 seulement pour la confirmation. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E12o–p — archive sélective et trois horizons
+
+`python hits_archive.py` reproduit le [manifeste](reports/e12o.json)
+sans télécharger le ZIP complet. Avec PyAV 16.1.0 et accès réseau,
+`python archive_horizons.py` reproduit les [scores](reports/e12p.json).
+Le classement rythmique progresse, mais les seuils absolus échouent
+sur les six films de confirmation. Voir le [journal](docs/EXPERIMENTS.md).
