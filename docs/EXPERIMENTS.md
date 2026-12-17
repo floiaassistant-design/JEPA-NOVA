@@ -6337,3 +6337,26 @@ question : peut-on s'abstenir quand les indices divergent ?
 ### E13e — préparation
 
 Protocole dans RESEARCH.md. Reproduction CPU avec `python motion_agreement.py`.
+
+### E13e — résultat du 17 décembre 2026
+
+[CI, 443 tests](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50102161133)
+· [rapport par graine](../reports/e13e.json) · Python 3.11.18,
+Torch 2.7.1+cpu, 2,757 s CPU, pic RSS 297208 Kio. Un conflit de nom
+avec agreement.py a été corrigé avant toute mesure. 17 poids plus
+biais, seuil commun 0,43490337. Chaque régime comporte 3438 fenêtres,
+288 contacts et 12 séquences. Aucune séquence entièrement silencieuse.
+
+| Immédiat → accord | Vrais | Faux | Faux/min | Vrais conservés | Δ rappel en points (IC descriptif 95 %) |
+|---|---:|---:|---:|---:|---:|
+| Propre | 174 → 158 | 100 → 60 | 17,45 → 10,47 | 90,8 % | −5,56 [−7,64 ; −3,47] |
+| Combiné | 87 → 68 | 91 → 37 | 15,88 → 6,46 | 78,2 % | −6,60 [−9,03 ; −3,82] |
+
+Critère rejeté dans les deux régimes. En propre le budget de 10 faux/min
+est dépassé. En combiné la rétention est inférieure à 90 %. La baisse
+des faux (40 % et 59,3 %) touche respectivement 11 et 12 séquences sur 12.
+Le seuil de référence respecte le budget en calibration mais le dépasse
+dans les deux régimes test. Pas de comparaison à nombre d'alertes égal.
+Le mouvement est dérivé des contacts simulés. Aucune conclusion sur la
+vidéo réelle ou sur un encodeur JEPA. Aucun veto activé. Clore E13,
+sans retoucher le seuil sur ces graines. E12s réel reste suspendu.

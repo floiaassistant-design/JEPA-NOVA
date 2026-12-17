@@ -3931,3 +3931,17 @@ faux/min, CPU et RSS. AP du score brut commun avant veto. Aucun
 balayage après test. Si échec, clore cette série de réglages et revenir
 à l'évaluation des représentations apprises. Mouvement simulé, sans
 images réelles ni preuve de généralisation.
+
+### Bilan E13e et orientation E14 proposée
+
+L'accord écarte des faux mais perd trop de contacts en combiné. Le
+[rapport](../reports/e13e.json) ne justifie pas son activation.
+Arrêter les réglages de décision sur ce simulateur. Question E14 :
+un petit prédicteur latent autosupervisé exploite-t-il la synchronie
+entre modalités pour anticiper un état futur sur des scènes inédites ?
+Avant exécution, inventorier les essais antérieurs et choisir une tâche
+non redondante. Comparer à coût égal les modalités alignées et décalées
+ainsi qu'au meilleur témoin unimodal. Prévoir un contrôle de persistance,
+une mesure de variance et de rang des représentations pour détecter
+l'effondrement, un test de fuite temporelle et un bilan CPU/mémoire.
+Aucune mesure E14 à ce stade.

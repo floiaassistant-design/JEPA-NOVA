@@ -46,4 +46,4 @@ jobs:
           retention-days: 14
       - name: E13e synthetic agreement
         if: github.event_name == 'pull_request' && github.head_ref == 'research/e13e-agreement'
-        run: python motion_agreement.py
+        run: python agreement.py
