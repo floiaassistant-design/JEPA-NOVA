@@ -3945,3 +3945,34 @@ ainsi qu'au meilleur témoin unimodal. Prévoir un contrôle de persistance,
 une mesure de variance et de rang des représentations pour détecter
 l'effondrement, un test de fuite temporelle et un bilan CPU/mémoire.
 Aucune mesure E14 à ce stade.
+
+### E14a — synchronie et prédiction latente, protocole avant mesure
+
+E7a/b modulait la vision avec le volume réel, E8n évaluait des films
+par date et E13 traitait les alertes. Ici le simulateur impose une
+interaction identifiable. Position uniforme sur un anneau de 8 cases,
+déplacement ±1 équiprobable. Le signe relie deux suites de 8 impulsions
+lumineuses et sonores simulées, indépendantes du lieu. Son décalé :
+bloc précédent indépendant, sans recouvrement. Bruit gaussien 0,35
+sur les deux signaux, 0,08 sur l'image de position. Aucun média réel.
+
+Graines 1401–1405, 4096 scènes train, 2048 test par graine (+100),
+2048 en bruit 0,85 (+200) en diagnostic. Même loi spatiale, nouvelles
+réalisations. Autoencodeur 8→16→6→8 ajusté sur images présentes
+(200 pas), encodeur gelé commun. Prédire par MSE le latent de l'image
+future (400 pas, Adam 0,005, lots 128). Aucune destination fournie à
+l'optimiseur. Même réseau 32→48→32→6, initialisation et lots appariés.
+Blocs absents à zéro. Bras image et lumière, son seul, décalé avec produit,
+concaténation brute et produit aligné ajouté à la concaténation.
+Le produit instantané est un a priori explicite. La cible apprise par
+reconstruction distingue cette sonde d'un JEPA entraîné de bout en bout.
+
+Exactitude de la destination par voisin latent parmi 8 gabarits propres.
+Succès primaire si, sur ≥4/5 graines au bruit standard, produit aligné
+≥10 points au-dessus du meilleur des deux unimodaux, du décalé et de
+la persistance, rang effectif entropique ≥2 pour cible et prédiction,
+variance prédite ≥1 % de celle des cibles train. Dispersion par graine.
+Écart au réseau brut et à la règle analytique (position maximale et
+signe du produit scalaire) descriptif. La persistance seule est faible
+par construction. Mesurer CPU, pic RSS et paramètres. Pas de sélection
+sur test, pas de revendication sur vidéos ou de nouveauté algorithmique.

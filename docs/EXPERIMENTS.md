@@ -6360,3 +6360,7 @@ dans les deux régimes test. Pas de comparaison à nombre d'alertes égal.
 Le mouvement est dérivé des contacts simulés. Aucune conclusion sur la
 vidéo réelle ou sur un encodeur JEPA. Aucun veto activé. Clore E13,
 sans retoucher le seuil sur ces graines. E12s réel reste suspendu.
+
+### E14a — préparation
+
+Protocole avant mesure dans RESEARCH.md. Rejouer avec `python nova_sync14.py`.
