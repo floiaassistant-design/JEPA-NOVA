@@ -34,7 +34,9 @@ def splits(names):
 def inputs(rms, n):
     raw = features(rms, n)
     adjusted = features(relative(rms), n)
-    return {**raw, 'rel_age': adjusted['age'], 'rel_rhythm': adjusted['rhythm']}
+    return {**raw, 'levels_only': torch.cat((adjusted['audio'], raw['rhythm'][:, 10:]), 1),
+            'peaks_only': torch.cat((raw['audio'], adjusted['rhythm'][:, 10:]), 1),
+            'rel_age': adjusted['age'], 'rel_rhythm': adjusted['rhythm']}
 
 
 def evaluate(data, hits, key):
@@ -61,7 +63,7 @@ def evaluate(data, hits, key):
     return results
 
 
-def run():
+def run(ablation=False):
     import av
     torch.set_num_threads(1)
     old = read('reports/e12a.json')['sources']
@@ -90,7 +92,7 @@ def run():
     start = time.process_time()
     keys = ('age', 'rel_age', 'rhythm', 'rel_rhythm')
     rows = {k: evaluate(data, hits, k) for k in keys}
-    return dict(experiment='E12k', rows=rows, prep_cpu=prep, eval_cpu=time.process_time()-start,
+    return dict(experiment='E12l' if ablation else 'E12k', rows=rows, prep_cpu=prep, eval_cpu=time.process_time()-start,
                 peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                 python=platform.python_version(), torch=str(torch.__version__), av=av.__version__)
 

@@ -3548,3 +3548,13 @@ seuil sur la date évaluée (oracle optimiste exclu du critère).
 Stress secondaire sur les mêmes pistes avec gain numérique constant
 ×0,25 et ×4 sans saturation, sans modifier entraînement ni seuil.
 Réserver de nouveaux films pour confirmation.
+
+## E12l — décomposition exploratoire après E12k
+
+Même validation et mêmes huit films, sans nouvel échantillon de test.
+Intervertir les dix niveaux logarithmiques et les quatre propriétés
+de pics du modèle avec phase entre versions brute et normalisée.
+Hypothèse postérieure à E12k : à volume nominal, la normalisation
+des pics seuls réduit davantage le rappel moyen par date que celle
+des niveaux seuls. Vérifier également l'AP par film et les fausses
+alertes. Aucun seuil choisi sur les dates évaluées.
