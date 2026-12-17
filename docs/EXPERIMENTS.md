@@ -6458,3 +6458,16 @@ réservées et comparaison obligatoire à la règle analytique, au
 modèle brut et à un agrégat invariant non appris. Le générateur
 indépendant reste nécessaire pour toute généralisation. E12s
 reste suspendu. Ne pas relancer E14b pour modifier ses seuils.
+
+
+### E14b — rejeu local à sources identiques
+
+Rejeu CPU ChatGPT des deux fichiers vérifiés par `git hash-object` :
+`nova_lag14.py` = 18218340c554a4ef81ef274c6f338e46521960d3,
+`nova_sync14.py` = 4919fbde9778764d6ccc1c0f1ffb6ce9e24ba07f.
+Python 3.13.5, Torch 2.10.0+cpu, 1 fil, 8,310768 s CPU, pic RSS
+328956 Kio. Les 32 agrégats direction/destination des quatre bras
+et les quatre agrégats direction de la règle coïncident à deux
+décimales avec le résumé local ; critère faux 0/5. Rejeu du même
+protocole, non validation indépendante. [CI du code et du résumé](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50131129576)
+verte ; elle ne rejoue pas le script E14b. Aucun changement de modèle.
