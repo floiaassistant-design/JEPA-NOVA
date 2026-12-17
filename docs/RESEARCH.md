@@ -3378,3 +3378,18 @@ définit l'URL de base active sur localhost:8300. Utiliser uniquement
 l'URL HTTPS du README pour le contrôle de métadonnées. Clé indiquée
 ema_encoder, configuration 64 images par défaut, taille 384, tubelets
 de 2. L'entrée de huit images reste à vérifier avec le modèle lui-même.
+
+## E12c — faisabilité de V-JEPA 2.1 ViT-B/16 sur CPU
+
+Sur le premier extrait d'ajustement E12b uniquement, vérifier la sortie
+de l'encodeur EMA gelé pour 8 images RGB, forme attendue 1×2304×768,
+valeurs finies et dispersion non nulle entre jetons. Comparer à l'ordre
+inversé à pixels identiques (diagnostic de sensibilité, sans cible).
+Un passage initial puis trois chronométrés, un fil CPU, float32, sans
+gradient. Redimensionner le petit côté à 384 puis recadrer au centre,
+normalisation ImageNet. Mesurer CPU, pic RSS et taille de la sortie.
+Exclure téléchargement et décodage du temps de l'encodeur. Pas de score
+d'anticipation ni de sélection sur test. Aucun ajustement aléatoire.
+Source, licences et révision documentées en E12b. Essai ponctuel hors
+suite ordinaire, aucune redistribution. Contrôler archive, taille, clés
+et enregistrer le SHA-256 mesuré à la première acquisition officielle.
