@@ -2,7 +2,7 @@
 import json
 import platform
 import resource
-import subprocess
+import hashlib
 import tempfile
 import time
 from fractions import Fraction
@@ -11,7 +11,6 @@ from pathlib import Path
 import torch
 from torch.nn.functional import adaptive_avg_pool2d
 
-from filmed import decode
 from learned_samples import fetch_media
 
 
@@ -31,16 +30,22 @@ def windows(pts, hits):
 
 
 def extract(path, annotations, digest):
-    frames, meta = decode(path)
-    if meta['sha256'] != digest:
+    import av
+    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError('media changed')
-    probe = json.loads(subprocess.check_output([
-        'ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
-        'stream=time_base:frame=pts', '-of', 'json', str(path)]))
-    unit = Fraction(probe['streams'][0]['time_base'])
-    pts = [v['pts']*unit for v in probe['frames']]
-    if len(pts) != len(frames) or pts[0] != 0:
-        raise ValueError('frame alignment')
+    pts, pixels = [], []
+    with av.open(str(path)) as video:
+        video.streams.video[0].codec_context.thread_count = 1
+        for frame in video.decode(video=0):
+            pts.append(frame.pts*frame.time_base)
+            gray = frame.reformat(width=42, height=24, format='gray', interpolation='AREA')
+            plane = gray.planes[0]
+            raw = torch.frombuffer(plane, dtype=torch.uint8)
+            pixels.append(raw[:24*plane.line_size].view(24, -1)[:, :42].clone())
+    if not pts or pts[0] != 0:
+        raise ValueError('invalid start')
+    frames = torch.stack(pixels).float().unsqueeze(1)/255
+    meta = dict(sha256=digest, frames=len(pts), last_pts=float(pts[-1]))
     index, y = windows(pts, [round(h*1000000) for h in annotations['hit']])
     motion = frames.diff(dim=0).abs()
     features = {key: adaptive_avg_pool2d(motion, shape)[index[:, :-1]].flatten(1).double()
@@ -95,6 +100,7 @@ def evaluate(data, key):
 
 
 def run():
+    import av
     torch.set_num_threads(1)
     labels, hashes = {}, {}
     for exp in ['e7k', 'e7m']:
@@ -114,14 +120,12 @@ def run():
         start = time.process_time()
         results = {key: evaluate(data, key) for key in ('constant', 'global', 'local')}
         fit_cpu = time.process_time()-start
-    child = resource.getrusage(resource.RUSAGE_CHILDREN)
     sources = {k: dict(**m, windows=len(y), positives=int(y.sum())) for k, (_, y, m) in data.items()}
     return dict(experiment='E12a', sources=sources, results=results, media_bytes=size,
-                extract_cpu=extraction, fit_cpu=fit_cpu, child_cpu=child.ru_utime+child.ru_stime,
+                extract_cpu=extraction, fit_cpu=fit_cpu,
                 rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-                child_peak_kib=child.ru_maxrss, python=platform.python_version(),
-                torch=str(torch.__version__), ffmpeg=subprocess.check_output(
-                    ['ffmpeg', '-version'], text=True).splitlines()[0])
+                python=platform.python_version(),
+                torch=str(torch.__version__), pyav=av.__version__, libraries=av.library_versions)
 
 
 if __name__ == '__main__':
