@@ -6565,3 +6565,46 @@ Prévoir un générateur avec signes/bruit/gains découplés, témoins
 majorité, hasard et abstention, une information de fiabilité causale
 apprise sur contexte indépendant et un compromis couverture/erreur
 prédéfini. Ne pas ajuster sur les graines E14d. E12s reste suspendu.
+
+
+### E14e — fiabilité historique et abstention, résultat local du 17 décembre 2026
+
+[Protocole préalable](RESEARCH.md) · [Rapport par graine](../reports/e14e_local_summary.json).
+Conteneur ChatGPT CPU, Python 3.13.5, Torch 2.10.0+cpu, un fil,
+0,357077 s CPU hors import, pic RSS 266648 Kio. Trois tests locaux
+réussis, blobs des sources identiques aux fichiers exécutés.
+Cinq graines, 4096 scènes train, 2048 calibration et 4096 par
+régime test et par graine. Deux coefficients appris ou aucun.
+
+Précision sans abstention / couverture / erreur parmi réponses (%),
+agrégats sur 20480 scènes par régime :
+
+| Bras | Standard | Majorité trompeuse | Ambigu |
+|---|---:|---:|---:|
+| Majorité | 49,56 / 100 / 50,44 | 24,49 / 100 / 75,51 | 49,56 / 100 / 50,44 |
+| Brut | 49,46 / 69,97 / 50,17 | 26,36 / 65,09 / 76,19 | 49,53 / 70,10 / 50,74 |
+| Historique fixe | 92,23 / 70,45 / 2,42 | 91,97 / 69,87 / 2,67 | 49,86 / 1,79 / 46,32 |
+| Historique appris | 92,09 / 70,01 / 2,34 | 91,78 / 69,67 / 2,68 | 49,82 / 1,72 / 46,74 |
+
+Critères fixe et appris satisfaits 5/5. Gain fixe en précision face
+à majorité trompeuse +67,48 points ; erreur sélective 2,67 %.
+Aucun gain appris significatif revendiqué, écart d'erreur agrégée
++0,008 point et écart de précision -0,19 point en trompeur.
+Préférer règle fixe selon critère préétabli. Le seuil du vote
+majoritaire garde toutes les scènes à cause des égalités : les
+couvertures ne sont pas strictement appariées, et ne permettent pas
+de revendiquer une supériorité à couverture identique.
+En ambigu, les rares réponses restent peu fiables (46,32 % d'erreur
+pour fixe) : l'abstention ne garantit pas la détection de toute
+information non exploitable. Le protocole fournit des résultats
+passés exacts et une fiabilité stable ; le mécanisme utilise ces
+informations, non une perception réelle. Il apprend à pondérer
+des signes, pas des latents JEPA. Aucun déploiement. Rejeu CI du
+score non effectué à ce stade.
+
+Prochaine hypothèse E14f : tester un changement de fiabilité en cours
+de séquence, avec retours différés ou manquants et sources corrélées
+dans des diagnostics distincts. Comparer mémoire cumulative,
+fenêtre récente et oubli exponentiel à coût et couverture comparables.
+Fixer le générateur, les budgets, les seuils et les graines avant
+mesure ; aucun ajustement sur E14e. E12s reste suspendu.
