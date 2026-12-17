@@ -6652,3 +6652,49 @@ et corrélées sur la confiance, en séparant ce facteur du
 changement temporel. Comparer indépendance supposée et
 pondération de redondance causale, sous protocole fixé et
 nouveaux flux. E12s reste suspendu.
+
+
+### E14g — dépendance des sources, résultat local du 17 décembre 2026
+
+[Protocole préalable](RESEARCH.md) · [Rapport par graine](../reports/e14g_local_summary.json).
+Calcul CPU local, Python 3.13.5, Torch 2.10.0+cpu, un fil,
+0,448941 s CPU hors import, pic RSS 277216 Kio. Trois tests locaux
+réussis, SHA du script et du test vérifiés après dépôt. Cinq graines,
+2048 scènes de calibration, 4096 scènes par régime et graine.
+Aucun paramètre appris.
+
+Précision / Brier (plus bas est préférable), agrégation des comptes
+et moyenne des scores par graine :
+
+| Fusion | Indépendant | Copies | Partiel | Dépendance nouvelle |
+|---|---:|---:|---:|---:|
+| Indépendance supposée | 88,39 % / 0,08810 | 76,20 % / 0,18298 | 79,86 % / 0,15287 | 75,94 % / 0,18035 |
+| Souple | 88,25 % / 0,08961 | 83,01 % / 0,13042 | 83,46 % / 0,12373 | 76,07 % / 0,17099 |
+| Seuil | 88,38 % / 0,08816 | 83,49 % / 0,12822 | 83,96 % / 0,12370 | 75,94 % / 0,18024 |
+| Oracle | 88,39 % / 0,08810 | 83,51 % / 0,12824 | 84,16 % / 0,12254 | 75,94 % / 0,18035 |
+
+Copies : couverture / risque au seuil calibré indépendant / risque
+aux 2867 meilleures confiances (environ 70 %), respectivement :
+indépendance 83,44 / 16,98 / 12,68 % ; souple 54,14 / 7,97 /
+11,75 % ; seuil 50,36 / 6,61 / 11,70 % ; oracle 50,32 / 6,59 /
+11,71 %. Ne pas attribuer toute la baisse de risque au changement
+de méthode : l'abstention est plus fréquente. À couverture appariée
+le gain du seuil est de 0,98 point. Brier et log-loss mesurent
+la qualité des probabilités, pas à eux seuls leur calibration.
+
+Les deux critères passent 5/5. Préférer le seuil selon le protocole
+(Brier copies inférieur), sans intégration. Le régime de dépendance
+nouvelle reste proche de 76 % pour les quatre bras : pas de détection
+fiable d'une redondance absente de l'historique. Le groupe oracle est
+un témoin construit, pas un modèle à déployer. Les historiques sont
+fournis et vérifiés ; pas de JEPA latent ni de preuve sur des médias
+réels. Le banc calcule les corrélations sur 48 événements en batch ;
+les 16 compteurs de l'estimateur théorique ne sont pas une mesure
+de mémoire de production. Une estimation de toutes les paires
+coûte quadratiquement en nombre de sources. Pas de rejeu CI du score.
+Prochaine piste E14h : revenir à la prédiction latente audiovisuelle
+avec sources dépendantes et retours causaux, comparer un prédicteur
+brut et des modules de fiabilité sous une même cible future. Tester
+le bénéfice au-delà des signes simulés, sans utiliser les labels
+courants comme entrée. Protocole et nouvelles graines avant calcul ;
+E12s reste suspendu.
