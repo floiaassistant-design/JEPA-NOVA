@@ -29,7 +29,7 @@ def windows(pts, hits):
     return ends[:, None]+torch.arange(-8, 0), labels
 
 
-def extract(path, annotations, digest):
+def extract(path, annotations, digest, still=False):
     import av
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError('media changed')
@@ -50,6 +50,8 @@ def extract(path, annotations, digest):
     motion = frames.diff(dim=0).abs()
     features = {key: adaptive_avg_pool2d(motion, shape)[index[:, :-1]].flatten(1).double()
                 for key, shape in [('global', (1, 1)), ('local', (2, 3))]}
+    if still:
+        features['still'] = adaptive_avg_pool2d(frames[index[:, -1]], (6, 10)).flatten(1).double()
     return features, y, meta
 
 

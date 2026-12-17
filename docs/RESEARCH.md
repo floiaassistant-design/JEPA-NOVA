@@ -3416,3 +3416,23 @@ Mesurer la fraction de paires où la fenêtre positive est mieux classée
 un essai plus large si au moins trois des quatre paires de test sont
 correctes et si le résultat dépasse les deux témoins. Rapporter temps
 et RSS. Quatre paires ne permettent aucune conclusion générale.
+
+## E12e — triplets symétriques sur six autres films Greatest Hits
+
+Garder les cinq paires train E12d et le même ridge. Tester les deux
+mouvements et la dernière image grise réduite à 6×10. Pas de nouveau
+téléchargement de modèle à cette étape. Exclure les films E7h/i/k/m,
+E8a/b/c et leurs secondes de capture ainsi que les dates train E12d.
+Ordre SHA-256 E12e, priorité aux dates inédites puis une vidéo par
+date. Annotations E7k/m (même archive CC BY 4.0, Owens et coll.).
+Avant mesure, fixer pour chaque film le tick positif médian supérieur
+parmi ceux ayant deux témoins symétriques sans hit de −300 à +500 ms
+(intervalle semi-ouvert), écart minimal de 1 à 3 s par pas de 100 ms.
+Limiter les trois ticks à [2,2 s, 39,4 s] et au support décodé moins
+500 ms. Exclure les films sans triplet, compter les exclusions. Aucune
+entrée temporelle absolue ni comparaison entre extraits dans le modèle.
+Comparer la note de la fenêtre positive aux deux témoins séparément,
+égalité 0,5. Les règles plus tôt et plus tard valent chacune 50 % en
+moyenne. Hypothèse par méthode de mouvement : sur au moins quatre films,
+moyenne ≥ 2/3, chaque sens strictement au-dessus de 50 % et moyenne
+supérieure à l'image fixe. Pilote, pas une mesure de rappel en continu.
