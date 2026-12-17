@@ -91,6 +91,8 @@ def run(ablation=False):
     prep = time.process_time()-start
     start = time.process_time()
     keys = ('age', 'rel_age', 'rhythm', 'rel_rhythm')
+    if ablation:
+        keys = ('levels_only', 'peaks_only')
     rows = {k: evaluate(data, hits, k) for k in keys}
     return dict(experiment='E12l' if ablation else 'E12k', rows=rows, prep_cpu=prep, eval_cpu=time.process_time()-start,
                 peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
