@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14e (mesure locale) inclus.**
+**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14f (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -39,6 +39,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 
 | E14e, [rapport local](../reports/e14e_local_summary.json) | Fiabilité historique fixe : 91,97 % en majorité trompeuse contre 24,49 % vote ; couverture 69,87 %, erreur sélective 2,67 %. Ambigu : couverture 1,79 %. Fixe et appris 5/5. | Préférer fixe, aucun paramètre appris ; historiques exacts et fiabilité stable fournis. Diagnostic de décision, pas JEPA entraîné. Pas d'activation. |
 
+| E14f, [rapport local](../reports/e14f_local_summary.json) | Après inversion : exponentielle 92,67 %, cumulative 10,81 %, fenêtre 92,33 % ; après retours différés 92,43 %, risque sélectif 2,27 %. Deux variantes passent 5/5. | Exponentielle préférée comme témoin (4 scalaires hors file), mais risque 70,85 % pendant transition différée. Retour externe nécessaire, aucune intégration. |
+
 ## 3. Registre anti-répétition (décisions à respecter)
 
 | Ne pas reprendre à l'identique | Pourquoi / condition de réouverture |
@@ -58,6 +60,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 Ne pas retoucher E14b sur les mêmes graines : l'avantage du MLP sur les réseaux plus simples ne compense pas son retard sur la règle ni son échec de transfert. La prochaine expérience doit tester une invariance structurelle et conserver un témoin non appris.
 
 Ne pas assimiler E14d à une fiabilité générale : médiane échoue lorsque deux indices sont faux. Réouverture seulement avec un protocole découplant fiabilité, amplitude et bruit, et permettant l'abstention.
+
+Ne pas assimiler E14f à une détection instantanée de changement : la transition sans nouveau retour reste dangereuse. Comparer des sources corrélées séparément avant d'interpréter la confiance.
 
 Les échecs restent des connaissances ; ne pas effacer les rapports. Une reproduction du même protocole peut être justifiée par une anomalie, un changement de code ou un contrôle ciblé, à documenter.
 
@@ -84,7 +88,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14e local, 17 décembre 2026 ; fixe et appris 5/5, fixe préféré, trois tests locaux réussis. Rejeu CI des scores non effectué. E14d : PR 97 fusionnée après CI verte.
+- Dernier résultat revu : E14f local, 17 décembre 2026 ; deux mémoires bornées passent 5/5, exponentielle préférée comme témoin. Trois tests locaux réussis, scores CI non reproduits. E14e : PR 98 fusionnée après CI verte.
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E14f, changement de fiabilité, retour différé ou manquant, diagnostics de corrélation des sources ; comparer mémoires sous budgets préétablis. Ne pas optimiser sur E14e. Vérifier les PR ouvertes.
+- Prochaine piste : E14g, dépendances entre sources et confiance, isoler la redondance sur de nouveaux flux ; protocole et critères avant mesure. Ne pas optimiser sur E14f. Vérifier les PR ouvertes.

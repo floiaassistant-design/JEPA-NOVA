@@ -6608,3 +6608,47 @@ dans des diagnostics distincts. Comparer mémoire cumulative,
 fenêtre récente et oubli exponentiel à coût et couverture comparables.
 Fixer le générateur, les budgets, les seuils et les graines avant
 mesure ; aucun ajustement sur E14e. E12s reste suspendu.
+
+
+### E14f — mémoire de fiabilité causale, résultat local du 17 décembre 2026
+
+[Protocole préalable](RESEARCH.md) · [Rapport par graine](../reports/e14f_local_summary.json).
+Calcul CPU local, Python 3.13.5, Torch 2.10.0+cpu, un fil,
+1,501861 s CPU hors import, pic RSS 266268 Kio. Trois tests locaux
+réussis ; SHA des deux fichiers exécutés vérifiés après dépôt.
+Cinq graines, 128 flux de 240 décisions par régime et graine.
+Aucun paramètre appris. Précision globale / couverture / risque
+parmi les réponses retenues (%), agrégation des comptes :
+
+| Mémoire | Stable avant | Changement transition | Changement après | Différé transition | Différé après |
+|---|---:|---:|---:|---:|---:|
+| Cumulative | 93,47 / 71,31 / 2,65 | 6,30 / 63,29 / 99,00 | 10,81 / 12,55 / 99,36 | 5,85 / 66,74 / 98,52 | 10,03 / 16,77 / 99,44 |
+| Fenêtre 12 | 91,88 / 69,81 / 2,50 | 69,26 / 48,72 / 19,25 | 92,33 / 70,10 / 2,35 | 36,75 / 42,14 / 73,72 | 92,23 / 70,03 / 2,42 |
+| Exponentielle | 92,29 / 69,61 / 2,35 | 74,31 / 44,26 / 15,37 | 92,67 / 69,98 / 2,30 | 44,06 / 39,41 / 70,85 | 92,43 / 68,99 / 2,27 |
+
+Fenêtre et exponentielle satisfont le critère 5/5. Récupération
+(80 % dans un bloc de 12, mesurée à sa fin) : 24 pas après
+inversion, 36 avec délai et pertes de retours, pour les deux
+mémoires bornées sur toutes les graines. Cumulative censurée
+à 120 pas sur toutes. Exponentielle préférée comme témoin
+expérimental pour son état de quatre scalaires et sa précision
+proche ou supérieure à la fenêtre, sans paramètre appris.
+Le gain de 81,86 points face à cumulative dépend de l'inversion
+simultanée et persistante imposée ; il ne mesure pas un gain
+universel. Les taux de couverture ne sont pas strictement égaux.
+
+Limite majeure : pendant les 24 premières décisions après
+inversion avec retours différés, le risque sélectif de
+l'exponentielle reste 70,85 %, malgré l'abstention. Sans
+retour nouveau, le changement de fiabilité est invisible à
+cette mémoire. Elle suppose les identités stables et les
+résultats vérifiés externes. L'implémentation de banc stocke
+les séquences entières : quatre scalaires désignent uniquement
+l'état de l'estimateur par flux, hors file de retours, entrées,
+sorties et temporaires ; aucune mesure de mémoire de production.
+Aucune intégration ni validation JEPA, aucun rejeu CI du score.
+Prochaine piste E14g : mesurer l'effet de sources redondantes
+et corrélées sur la confiance, en séparant ce facteur du
+changement temporel. Comparer indépendance supposée et
+pondération de redondance causale, sous protocole fixé et
+nouveaux flux. E12s reste suspendu.

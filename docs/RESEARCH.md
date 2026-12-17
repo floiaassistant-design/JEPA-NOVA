@@ -4149,3 +4149,49 @@ Aucune optimisation après mesure. Tester permutation des sources,
 absence de dépendance à la cible courante, séparation des graines.
 Les historiques sont fournis, la stabilité de fiabilité et le retour
 sur résultat sont des hypothèses fortes; aucune validation réelle.
+
+
+### E14f — changement de fiabilité et retours différés, protocole avant mesure
+
+Diagnostic de décision causal, non JEPA. Trois sources par flux,
+fiabilités initiales indépendantes p=0,15 ou 0,85 équiprobables,
+signes corrects avec probabilité p, amplitudes uniformes 0,5–1,5,
+bruit gaussien 0,15 indépendant. 128 flux de 240 décisions par
+graine et régime. À t=120, inverser les trois fiabilités en régime
+changement ; stable : pas de changement. Régime différé : même
+inversion, délai de retour 8 pas, 25% des retours manquants de
+façon indépendante (un retour concerne les trois sources).
+Autres régimes : délai 1, aucun retour manquant. Les décisions
+utilisent seulement les retours effectivement arrivés avant la
+prédiction, jamais le résultat courant. Aucun p communiqué.
+Graines calibration 51001–51005 (stable), test stable +100,
+changement +200, différé +300. Pas de réglage des hyperparamètres.
+
+Comparer trois estimateurs de log-odds des signes correctement
+prédits, l=log((1+c)/(1+n-c)): mémoire cumulative, fenêtre des
+12 derniers retours reçus, et oubli exponentiel 0,85 par retour
+reçu (c et n pondérés). Initialisation zéro. Fusion somme(s*l),
+confiance absolue. Fenêtre: 12 bits de succès par source, buffer
+commun; cumulative et exponentiel: 3 compteurs de succès et 1
+compteur total. Mesurer états persistants, inclure file d'attente
+des retours séparément, aucun poids entraînable. Calibration par
+bras et graine: quantile 30% confiance après 24 pas de chauffe,
+seuil fixe pour tous tests, égalités conservées. Rapport précision,
+couverture et erreur sélective par phase (24–119 avant, 120–143
+transition, 144–239 après), par graine et global; préciser si
+couverture nulle. Délai de récupération: premier bloc non
+chevauchant de 12 pas après bascule dont précision agrégée sur
+flux >=80%, sinon censuré à 120. Écart de couverture signalé,
+pas de prétention à couverture égale.
+
+Critère primaire exponentiel sur >=4/5 graines: précision phase
+après changement >= cumulative +10 points, >= fenêtre -2 points;
+en stable avant: perte <=3 points vs cumulative; en différé après:
+précision >=75%, couverture >=45%, risque <=15%; récupération
+changement <=36 pas. Budget total <=30 s CPU hors import, états
+persistants <=4 scalaires hors file de retours. Appliquer mêmes
+critères de précision à fenêtre, sans contrainte de 4 scalaires;
+ne préférer exponentiel si fenêtre seule passe. Tests de causalité
+sur retours retardés/manquants et invariance des sources.
+Aucune activation, pas de retours auto-générés ni d'inférence réelle.
+Corrélation des sources réservée à une expérience séparée.
