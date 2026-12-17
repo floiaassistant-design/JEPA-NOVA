@@ -805,3 +805,10 @@ Le mouvement local échoue à conserver son avantage. Voir le
 [mesures](reports/e12h.json) sur les six films E12g et cinq films
 d'ajustement temporaires. Éloigner les témoins ne procure pas de
 gain robuste. Voir le [journal](docs/EXPERIMENTS.md).
+
+### E12i — rythme et anticipation sonore
+
+Avec PyAV 16.1.0, `python rhythm_hits.py` reproduit le
+[diagnostic](reports/e12i.json) sur les vidéos publiques temporaires.
+Le rythme améliore le classement mais le rappel reste insuffisant.
+Voir le [journal](docs/EXPERIMENTS.md).
