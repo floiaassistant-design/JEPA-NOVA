@@ -6,6 +6,7 @@ import resource
 import tempfile
 import time
 from pathlib import Path
+from urllib.error import URLError
 
 import torch
 
@@ -13,7 +14,7 @@ from archive_horizons import targets
 from close_hits import alarms
 from gain_transfer import splits
 from hits_archive import digest
-from learned_samples import fetch_media
+from transfer_samples import LIMIT, download
 from phase_hits import covered, match
 from rank_alerts import transform
 from rhythm_hits import features, levels, predict
@@ -22,6 +23,34 @@ from symmetric_hits import read
 MODELS = ('audio', 'age', 'rhythm')
 RULES = ('raw', 'rank')
 BUDGETS = (5, 10, 20)
+
+
+def fetch_development(root, names, fetch=download):
+    """Retry a timeout once per file, never substitute a recording."""
+    remaining = LIMIT * len(names)
+    retries = 0
+    for name in names:
+        if remaining <= 0:
+            raise ValueError('media budget exhausted')
+        url = ('https://andrewowens.com/vis/vis-data/'
+               + Path(name).stem + '_denoised_thumb.mp4')
+        limit = min(3 * LIMIT, remaining)
+        print('download', name, flush=True)
+        for attempt in range(2):
+            try:
+                raw = fetch(url, limit=limit)
+                break
+            except (TimeoutError, URLError) as exc:
+                cause = exc.reason if isinstance(exc, URLError) else exc
+                if attempt or not isinstance(cause, TimeoutError):
+                    raise
+                retries += 1
+                print('timeout: one retry', name, flush=True)
+        if len(raw) > limit:
+            raise ValueError('media budget exceeded')
+        (root/name).write_bytes(raw)
+        remaining -= len(raw)
+    return dict(media_bytes=LIMIT*len(names)-remaining, timeout_retries=retries)
 
 
 def measures(scores, hits, quiet, cut):
@@ -122,7 +151,7 @@ def run():
     data, hits, quiet, sources = {}, {}, {}, {}
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        fetch_media(root, names)
+        collection = fetch_development(root, names)
         start = time.process_time()
         for k in names:
             path = root/k
@@ -149,7 +178,7 @@ def run():
     summary = summarize(rows, sources)
     return dict(experiment='E12s', status='exploratory_development',
                 models=dict(audio=11, age=12, rhythm=15),
-                sources=sources, rows=rows, summary=summary,
+                sources=sources, rows=rows, summary=summary, collection=collection,
                 prep_cpu=prep, eval_cpu=time.process_time()-start,
                 peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                 python=platform.python_version(), torch=str(torch.__version__),

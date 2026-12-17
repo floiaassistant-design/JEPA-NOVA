@@ -5942,3 +5942,17 @@ dans cette modification. Ne pas utiliser E12r pour ajuster les seuils.
 Prochaine étape : exécuter une fois sur CPU, archiver le rapport JSON,
 analyser les taux réalisés et les erreurs calmes, puis décider si un
 nouveau lot indépendant est justifié. Aucune activation par défaut.
+
+### E12s — incident de collecte et correction
+
+[Première exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50029401923) :
+tests unitaires et expérience synthétique CI réussis, échec E12s au
+premier téléchargement (URLError, connexion expirée après 20 s).
+Aucun score E12s ni rapport produit. Une seule nouvelle tentative
+par fichier en cas de timeout, sans changer l'URL, le lot, les
+empreintes, les seuils ou le protocole. Les autres erreurs interrompent
+la collecte. Budget des fichiers reçus inchangé ; les octets partiels
+d'une connexion expirée ne sont pas mesurés. Test de cette limite
+ajouté. Le rapport comptabilise les octets utiles et les retries.
+Si l'accès échoue de nouveau, suspendre la collecte et envisager
+une source vérifiable strictement identique, sans changer le lot.

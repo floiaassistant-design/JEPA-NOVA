@@ -1,8 +1,12 @@
 import unittest
+import tempfile
+from pathlib import Path
+from urllib.error import URLError
+from unittest.mock import Mock
 
 from phase_hits import calibrate
 from rank_alerts import transform
-from rhythm_ablation import curve, measures, summarize
+from rhythm_ablation import curve, measures, summarize, fetch_development
 
 
 class RhythmAblationTest(unittest.TestCase):
@@ -33,3 +37,21 @@ class RhythmAblationTest(unittest.TestCase):
         for scores in (list(range(30)), [i % 7 for i in range(30)]):
             self.assertEqual(transform(scores, 'rank'),
                              transform(scores+[10000], 'rank')[:-1])
+
+    def test_bounded_timeout_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fetch = Mock(side_effect=[URLError(TimeoutError()), b'abc', b'def'])
+            result = fetch_development(root, ['a.mp4', 'b.mp4'], fetch)
+            self.assertEqual(fetch.call_count, 3)
+            self.assertEqual(result, dict(media_bytes=6, timeout_retries=1))
+            self.assertEqual((root/'a.mp4').read_bytes(), b'abc')
+            failed = Mock(side_effect=TimeoutError())
+            with self.assertRaises(TimeoutError):
+                fetch_development(root, ['c.mp4'], failed)
+            self.assertEqual(failed.call_count, 2)
+            self.assertFalse((root/'c.mp4').exists())
+            other = Mock(side_effect=URLError('not a timeout'))
+            with self.assertRaises(URLError):
+                fetch_development(root, ['d.mp4'], other)
+            self.assertEqual(other.call_count, 1)
