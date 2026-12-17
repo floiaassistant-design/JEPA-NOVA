@@ -6197,3 +6197,32 @@ calibration par régime avec nouvelles graines ; E12s reste suspendu.
 ## E12z — préparation
 
 Protocole et code fixés avant mesure. Aucun score E12z à ce commit.
+
+### E12z — résultat CI, 17 décembre 2026
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50046451584)
+· [rapport permanent](../reports/e12z.json) extrait du JSON du job
+154281609996. Tous les contrôles réussis. Python 3.11.18,
+Torch 2.7.1+cpu, préparation 0,270083 s CPU, évaluation 2,519144 s,
+pic RSS 290800 Kio. 288 événements et 3382 décisions par régime.
+
+| Budget 5 | Propre TP / faux/min | Combiné TP / faux/min |
+|---|---:|---:|
+| Brut | 78 / 8,16 | 19 / 3,37 |
+| Rang | 0 / 0 | 0 / 0 |
+| Record | 60 / 3,73 | 27 / 5,32 |
+| Dépassement | 18 / 3,02 | 16 / 4,08 |
+
+Critère faux : dépassement respecte les deux budgets test mais ne
+gagne pas contre brut ni record en rappel combiné (−0,01042 et
+−0,03819). Gain face au rang muet +0,05556. Le brut et le record
+dépassent le plafond test dans un régime chacun, malgré la calibration
+par régime. Le seuil de calibration n'est pas une garantie hors
+échantillon. Tous les autres budgets et IC conservés dans le rapport.
+Aucun seuil modifié après test, aucune activation. La prochaine piste
+E13a isole l'exposition aux corruptions pendant l'ajustement, à nombre
+de paramètres et d'exemples identique. E12s réel toujours suspendu.
+
+## E13a — préparation
+
+Protocole, code et tests fixés avant mesure. Aucun score E13a disponible.

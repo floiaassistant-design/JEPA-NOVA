@@ -3815,3 +3815,25 @@ RSS, silence et faux en périodes calmes. Pas de nouvelle architecture,
 pas de validation réelle. Même générateur qu'E12y : nouvelles graines,
 non indépendance de la famille de simulations. Le seuil max peut
 encore provoquer le silence ; ne pas relâcher le critère après mesure.
+
+## E13a — apprendre en présence de perturbations
+
+Hypothèse : exposer le prédicteur rythmique initial à des observations
+corrompues durant l'ajustement améliore l'anticipation sous perturbation
+à taille et quantité de données identiques. Ne plus modifier les
+heuristiques de mémoire ou de score dans cet essai. Générateur E12y
+inchangé ; nouvelles graines train 150–169, calibration 170–177,
+test 178–189. Deux entraînements : 20 séquences propres, ou les mêmes
+20 séquences dont les 10 graines impaires sont corrompues (cibles
+physiques identiques). Vérifier même nombre de séquences, fenêtres,
+positifs ; ridge E12i, 14 entrées + biais, mêmes hyperparamètres.
+Calibrer chaque bras sur les deux régimes avec contraintes séparées
+E12z et budgets 5/10/20 ; deux règles gelées, brute et record E12q.
+Critère primaire record/budget5 : gain de rappel combiné ≥0,05,
+perte propre ≤0,02 et ≤5 fausses alertes/min dans chacun des deux
+régimes test pour le modèle mixte. Les autres résultats descriptifs.
+IC bootstrap apparié, AP, fausses alertes, silence, CPU, RSS.
+Aucun réglage sur les graines test historiques ou nouvelles.
+Le générateur et les cibles idéalisées limitent la validité externe ;
+il s'agit d'une expérience de robustesse, pas d'une validation
+multimodale JEPA. Aucun nouveau modèle activé.

@@ -44,13 +44,13 @@ jobs:
           name: e12s-report
           path: e12s.json
           retention-days: 14
-      - name: E12z causal alarm normalization
+      - name: E13a matched-data robust training
         if: github.event_name == 'pull_request' && github.head_ref == 'research/e12y-independent-rhythm'
-        run: python alarm_normalization.py | tee e12z.json
+        run: python robust_training.py | tee e13a.json
         shell: bash
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request' && github.head_ref == 'research/e12y-independent-rhythm'
         with:
-          name: e12z-report
-          path: e12z.json
+          name: e13a-report
+          path: e13a.json
           retention-days: 14
