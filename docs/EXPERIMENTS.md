@@ -5929,3 +5929,236 @@ déclenche sur des maxima locaux sans information de rythme.
 Mesurer la concentration des erreurs en l'absence de frappe. Si le
 gain subsiste, réserver par avance d'autres prises de l'archive
 hors secondes et sessions déjà évaluées. Ne pas optimiser sur E12r.
+
+## E12s — reprise : protocole et implémentation, 17 décembre 2026
+
+[Plan](RESEARCH.md). Script `python rhythm_ablation.py` (PyTorch CPU
+et PyAV, versions E12q recommandées) ; sortie JSON sur stdout.
+Comparaison factorielle de trois entrées et deux règles à trois budgets,
+sur les seules dates de développement E12q. Tests synthétiques de
+calibration, silence et causalité ; contrôle exact de la reproduction
+E12q au moment de l'exécution. Aucun score E12s mesuré ou revendiqué
+dans cette modification. Ne pas utiliser E12r pour ajuster les seuils.
+Prochaine étape : exécuter une fois sur CPU, archiver le rapport JSON,
+analyser les taux réalisés et les erreurs calmes, puis décider si un
+nouveau lot indépendant est justifié. Aucune activation par défaut.
+
+### E12s — incident de collecte et correction
+
+[Première exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50029401923) :
+tests unitaires et expérience synthétique CI réussis, échec E12s au
+premier téléchargement (URLError, connexion expirée après 20 s).
+Aucun score E12s ni rapport produit. Une seule nouvelle tentative
+par fichier en cas de timeout, sans changer l'URL, le lot, les
+empreintes, les seuils ou le protocole. Les autres erreurs interrompent
+la collecte. Budget des fichiers reçus inchangé ; les octets partiels
+d'une connexion expirée ne sont pas mesurés. Test de cette limite
+ajouté. Le rapport comptabilise les octets utiles et les retries.
+Si l'accès échoue de nouveau, suspendre la collecte et envisager
+une source vérifiable strictement identique, sans changer le lot.
+
+### E12s — seconde collecte échouée, source alternative
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50030489590) :
+tests réussis, deux connexions expirées sur le premier fichier, aucun
+résultat E12s. Suspendre les tentatives sur andrewowens.com.
+L'inventaire E12o contient 977 entrées _denoised_thumb.mp4 dans
+l'archive officielle CC BY 4.0 de l'université du Michigan. Essayer
+uniquement les huit miniatures historiques par plages HTTP 206,
+plafond de 100 Mo transférés, taille archive vérifiée (E12o), aucune
+nouvelle session, aucun WAV ni MP4 de résolution différente en repli.
+L'identité SHA-256 de chaque fichier est obligatoire avant évaluation ;
+si elle échoue, interrompre sans produire de scores. L'équivalence
+effective des miniatures n'est pas encore mesurée. Test ZIP synthétique
+ajouté. Aucun changement de seuil, de support ou de critère scientifique.
+
+### E12s — collecte suspendue
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50031837772) :
+tests réussis, expiration de la première requête de plage sur l'archive
+universitaire après 30 s. Aucun résultat, identité non vérifiée.
+Suspendre les accès automatiques aux médias ; reprise explicite
+uniquement via workflow_dispatch sur la branche contenant E12s.
+Aucune nouvelle tentative dans cette session.
+
+## E12t — diagnostic synthétique, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Rapport local](../reports/e12t_local.json).
+Exécution dans le conteneur CPU isolé de ChatGPT, Python 3.13.5,
+Torch 2.10.0+cpu, 1 fil, 0,144 s CPU hors import, pic RSS 265824 Kio.
+Fonctions features/predict/ap recopiées du dépôt pour exécution locale ;
+le script versionné importe les originales. Reproduction CI à vérifier
+avec les versions du dépôt. Aucun média externe. AP macro, 10 graines
+test indépendantes par régime, même multiensemble d'intervalles par paire.
+
+| Régime | Constante | Audio | Délai | Rythme | Gain rythme-délai |
+|---|---:|---:|---:|---:|---:|
+| Régulier | 0,2060 | 0,2719 | 0,4289 | 0,6770 | 0,2481 |
+| Permuté | 0,2068 | 0,3096 | 0,4325 | 0,4663 | 0,0339 |
+
+Critère synthétique atteint localement : différence des gains 0,2143.
+Le rythme gagne sur 10/10 graines régulières et 7/10 permutées.
+Limites : pics idéalisés, pas de signal audio réel, modèles ajustés
+séparément, aucune comparaison de rappel à fausses alertes égales.
+Ce résultat n'est pas une validation E12s. Conserver les deux pistes
+séparées. Prochaine étape : reproduction CI, puis retour E12s uniquement
+si les médias exacts redeviennent disponibles, ou nouveau protocole
+explicitement distinct sur données indépendantes.
+
+### E12t — reproduction CI vérifiée
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50033279892),
+[rapport CI](../reports/e12t.json) : tests et diagnostic réussis.
+Les scores par graine et les agrégats reproduisent le rapport local
+exactement. Python 3.11.18, Torch 2.7.1+cpu, 0,145806 s CPU,
+pic RSS 285612 Kio. Reproduction logicielle, pas validation indépendante
+sur des données réelles.
+
+## E12u — résistance aux pics manquants et parasites, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Résumé local](../reports/e12u_local_summary.json).
+Calcul local dans le conteneur CPU isolé de ChatGPT, mêmes fonctions
+features/predict/ap recopiées que pour E12t, un fil Torch,
+Python 3.13.5, Torch 2.10.0+cpu. Temps CPU 0,327839 s hors import,
+pic RSS 266876 Kio. Script versionné important les fonctions originales ;
+reproduction CI et archivage du rapport complet par graine à effectuer.
+
+| Régime | Audio | Délai | Rythme | Gain rythme-délai |
+|---|---:|---:|---:|---:|
+| Propre | 0,2968 | 0,4026 | 0,6791 | 0,2765 |
+| Pics manquants | 0,2815 | 0,3272 | 0,5754 | 0,2482 |
+| Pics parasites | 0,2866 | 0,3742 | 0,5099 | 0,1357 |
+| Deux corruptions | 0,2714 | 0,3108 | 0,4145 | 0,1037 |
+| Intervalles permutés | 0,3135 | 0,4123 | 0,4455 | 0,0333 |
+
+Critère synthétique atteint localement. Gain sur 20/20 graines dans
+chacune des quatre conditions périodiques, 12/20 dans le témoin
+permuté. Les parasites dégradent le rythme davantage que les omissions
+dans ce générateur ; la combinaison réduit le score rythme de 0,2646.
+Aucune validation de rappel à budget d'alertes constant ni sur sons
+réels. Aucun modèle activé. E12s reste suspendu. Prochaine piste :
+tester un estimateur de période robuste aux pics parasites, avec
+même nombre de coefficients et nouvelles graines réservées, seulement
+après reproduction E12u. Pas de réglage sur les graines 20–39.
+
+### E12u — reproduction CI vérifiée
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50034306705),
+[artefact intégral](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50034306705/artifacts/17105629373).
+Rapport JSON effectivement téléchargé et lu. Agrégats et nombre de
+graines à gain positif exactement identiques au résumé local.
+Python 3.11.18, Torch 2.7.1+cpu, 0,258579 s CPU, pic RSS 292156 Kio.
+Tous les tests réussis. Rapport complet disponible dans l'artefact
+temporaire ; résumé permanent E12u dans Git. Pas de validation réelle.
+
+## E12v — vote de période, résultat local
+
+[Plan](RESEARCH.md) · [Résumé](../reports/e12v_local_summary.json).
+Calcul dans conteneur CPU ChatGPT, fonctions de référence locales
+identiques à celles utilisées pour E12u ; reproduction CI à vérifier.
+Python 3.13.5, Torch 2.10.0+cpu, 0,453601 s CPU hors import,
+pic RSS 268516 Kio. AP macro, 20 nouvelles graines par régime.
+
+| Régime | Délai | Rythme initial | Vote huit pics |
+|---|---:|---:|---:|
+| Propre | 0,4231 | 0,6793 | 0,5639 |
+| Omissions | 0,3400 | 0,5547 | 0,4261 |
+| Parasites | 0,3880 | 0,5448 | 0,5600 |
+| Combiné | 0,3166 | 0,4369 | 0,4132 |
+| Permuté | 0,4127 | 0,4329 | 0,3681 |
+
+Hypothèse rejetée localement. Gain parasites +0,0152 inférieur au
+critère ; perte propre −0,1154, omissions −0,1286, combiné −0,0237.
+Une mémoire plus longue peut conserver une période périmée après
+changement de cadence ; le vote peut aussi sélectionner un multiple
+ou sous-multiple. Ces causes sont des hypothèses non isolées.
+Conserver le rythme initial. Prochaine piste : analyser les erreurs
+en fonction de la distance à une transition et de l'accord entre
+mémoire courte et longue, sans réglage sur 40–59. Aucun modèle activé.
+E12s réel toujours suspendu. Rapport complet par graine à archiver
+après reproduction CI.
+
+### E12v — reproduction CI vérifiée
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50036948505)
+et [rapport intégral](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50036948505/artifacts/17106373844).
+Rapport JSON effectivement lu : agrégats et gains identiques au
+résumé local, critère faux. Python 3.11.18, Torch 2.7.1+cpu,
+0,712497 s CPU, pic RSS 288484 Kio. Tous les contrôles CI réussis.
+
+## E12w — mémoire adaptative, résultat local
+
+[Plan](RESEARCH.md) · [Résumé](../reports/e12w_local_summary.json).
+Conteneur CPU ChatGPT, mêmes fonctions de référence locales que E12v,
+1 fil Torch, Python 3.13.5, Torch 2.10.0+cpu, 0,571477 s CPU hors
+import, pic RSS 268412 Kio. Vingt nouvelles graines par régime.
+
+| Régime | Rythme initial | Adaptatif | Différence |
+|---|---:|---:|---:|
+| Propre | 0,6778 | 0,6744 | −0,0034 |
+| Omissions | 0,5691 | 0,5503 | −0,0188 |
+| Parasites | 0,5200 | 0,5917 | +0,0717 |
+| Combiné | 0,4350 | 0,4559 | +0,0209 |
+| Permuté | 0,4675 | 0,4655 | −0,0020 |
+
+Critère global non atteint : gain combiné inférieur à +0,03.
+Les trois autres contraintes sont satisfaites. Ne pas modifier
+le seuil a posteriori ni activer la variante. Gain AP ne signifie
+pas gain de rappel à fausses alertes constantes. Reproduction CI
+et rapport intégral par graine à obtenir. E12s reste suspendu.
+Prochaine piste : distinguer contributions d'un pic manquant et
+d'un pic parasite par analyse causale des intervalles, fixer
+un nouveau protocole sur graines réservées avant tout calcul.
+
+### E12w — reproduction CI et archivage
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50043234945),
+[rapport permanent](../reports/e12w.json) extrait du JSON des logs
+du job 154270542420. Agrégats identiques au résumé local, critère
+faux, 20 graines par régime. CPU 0,504085 s, pic RSS 293696 Kio,
+Python 3.11.18, Torch 2.7.1+cpu. Tests réussis.
+
+## E12x — réparation d'intervalles, résultat local
+
+[Plan](RESEARCH.md) · [Résumé](../reports/e12x_local_summary.json).
+Calcul exécuté dans le conteneur CPU ChatGPT à partir des copies
+locales des fonctions de référence précédentes ; script versionné
+avec imports d'origine. CPU 0,923498 s hors import, pic RSS
+269312 Kio, Python 3.13.5, Torch 2.10.0+cpu, 1 fil.
+AP macro sur 20 nouvelles graines par régime.
+
+| Régime | Rythme initial | Adaptatif E12w | Réparation E12x |
+|---|---:|---:|---:|
+| Propre | 0,6810 | 0,6684 | 0,6750 |
+| Omissions | 0,5616 | 0,5262 | 0,5421 |
+| Parasites | 0,5090 | 0,5858 | 0,5326 |
+| Combiné | 0,4264 | 0,4492 | 0,4066 |
+| Permuté | 0,4638 | 0,4476 | 0,4642 |
+
+Critère rejeté localement : gain parasites +0,0236 et combiné
+−0,0198. E12w reste plus efficace face aux parasites et au combiné
+sur ce lot, sans que cela autorise son activation. Les heuristiques
+de réparation exigent un historique stable et ne corrigent pas les
+anomalies imbriquées ; mécanisme de l'échec non isolé.
+Reproduction CI à vérifier. Après celle-ci, éviter de multiplier les
+heuristiques sur le même générateur ; évaluer le compromis en
+fausses alertes et tester un générateur indépendant (bruit variable,
+parasites non centrés, changement progressif de cadence) avec
+protocole fixé avant mesure. E12s réel toujours suspendu.
+
+### E12x — reproduction CI et clôture de la série
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50044240743) :
+tests et expérience réussis. Agrégats identiques au résumé local,
+critère faux, 0,683577 s CPU, pic RSS 294120 Kio, Python 3.11.18,
+Torch 2.7.1+cpu. Les rapports complets CI E12u, E12v et E12x sont
+archivés dans reports/e12u.json, reports/e12v.json et reports/e12x.json,
+extraits des logs de leurs jobs respectifs. Aucun résultat E12s réel.
+Clôture de la série sans activation d'une variante. Retrait du
+déclenchement CI propre à E12x ; le script reste reproductible.
+E12s demeure disponible par lancement manuel explicite depuis
+une branche contenant le script, sans accès réseau automatique.
+La prochaine série utilisera un générateur indépendant et les
+budgets de fausses alertes ; ne pas optimiser sur les graines historiques.
+Les améliorations AP ne démontrent ni rappel événementiel ni
+généralisation réelle.

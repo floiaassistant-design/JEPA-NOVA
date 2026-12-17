@@ -1,0 +1,56 @@
+{
+  "experiment": "E12u",
+  "status": "synthetic_stress_local_summary",
+  "execution_note": "Local isolated ChatGPT CPU; functions features/predict/ap copied from repository as E12t. Full per-seed report to be archived from CI after verification.",
+  "summary": {
+    "clean": {
+      "prevalence": 0.22551121853853837,
+      "audio": 0.2968311512496945,
+      "age": 0.4025986113233485,
+      "rhythm": 0.6791311024319145
+    },
+    "drop": {
+      "prevalence": 0.22551121853853837,
+      "audio": 0.2815402250495313,
+      "age": 0.32721692289006743,
+      "rhythm": 0.5754238625876639
+    },
+    "extra": {
+      "prevalence": 0.22551121853853837,
+      "audio": 0.28663187095327247,
+      "age": 0.3741843019735163,
+      "rhythm": 0.5099227965451882
+    },
+    "combined": {
+      "prevalence": 0.22551121853853837,
+      "audio": 0.27144172891131585,
+      "age": 0.31082176263156935,
+      "rhythm": 0.41450371844384915
+    },
+    "shuffled": {
+      "prevalence": 0.22652647057434444,
+      "audio": 0.3134773345599429,
+      "age": 0.4122524381872685,
+      "rhythm": 0.44550605722682773
+    }
+  },
+  "gains": {
+    "clean": 0.27653249110856604,
+    "drop": 0.24820693969759644,
+    "extra": 0.13573849457167192,
+    "combined": 0.10368195581227979,
+    "shuffled": 0.03325361903955926
+  },
+  "criterion": true,
+  "positive_gain_seeds": {
+    "clean": 20,
+    "drop": 20,
+    "extra": 20,
+    "combined": 20,
+    "shuffled": 12
+  },
+  "cpu": 0.32783871600000003,
+  "peak_kib": 266876,
+  "torch": "2.10.0+cpu",
+  "python": "3.13.5"
+}

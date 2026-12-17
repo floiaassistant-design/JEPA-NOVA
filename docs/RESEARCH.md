@@ -3639,3 +3639,131 @@ et les alertes dans les fenêtres sans frappe annotée autour de t
 [t−500 ms,t+500 ms), avec couverture d'annotations complète, de 2,5 s
 jusqu'à 500 ms avant la fin utile. Ce contrôle ne garantit pas
 l'absence de tout bruit. Pause entre alertes de 500 ms.
+
+## E12s — ablation rythme × règle de déclenchement
+
+Statut : protocole exploratoire fixé avant calcul E12s. Ne lire ni
+les médias E12r ni un nouveau lot à cette étape. Huit films E12q, quatre
+dates, mêmes annotations, empreintes, support, garde audio 60 ms,
+horizon 200 ms, pause 500 ms et définition de fenêtre calme E12q.
+Validation imbriquée par date : scores internes hors date pour choisir
+les seuils, scores externes sur la date exclue. Ridge déterministe
+inchangé. Trois entrées : audio court (11 coefficients avec biais),
+audio + délai (12), audio + délai + rythme (15). Pour chacune, brut
+et rang strict E12q ; le rang sur audio/délai constitue un témoin
+de maxima locaux sans périodicité explicite. Le témoin peut toutefois
+contenir une information rythmique implicite. Budgets de calibration
+communs 5, 10 et 20 fausses/min, départage E12j ; un seul balayage
+des seuils par modèle et règle. Les taux réellement observés peuvent
+différer. Aucun seuil choisi sur les dates externes.
+
+Hypothèse principale (budget 10 fixé) : le rang rythme gagne au moins
+5 points de rappel groupé face au rang délai et au rang audio, avec
+≤10 fausses/min et sans augmenter le taux de fausses alertes réalisé
+face à chacun des deux témoins. Le gain contre le brut rythme est
+secondaire et ne prouve pas l'apport du rythme. Rapporter résultats
+par film/date, silence, taux d'alertes dans les fenêtres calmes et
+part des fausses alertes qui y surviennent, plus temps CPU et pic RSS.
+Les budgets 5 et 20 sont descriptifs ; ne pas choisir a posteriori.
+Exiger reproduction exacte E12q au budget 10 pour les deux règles
+rythme, seuils et décomptes par film inclus. Aucun modèle activé.
+Un seul fil Torch, aucune collecte nouvelle, aucun encodeur lourd.
+Si le critère tient, figer une confirmation sur prises et sessions
+hors historique avant accès aux signaux ; E12r reste consommé.
+
+## E12t — contrôle synthétique de la régularité
+
+Diagnostic indépendant d'E12s suspendu. Fixer 20 graines, 0–9 train,
+10–19 test, 4 blocs de 8 intervalles chacun avec période tirée entre
+22 et 65 pas de 20 ms et jitter uniforme ±2. Pour chaque graine,
+permuter les mêmes 32 intervalles dans le témoin, même durée et nombre
+d'événements, bruit de fond identique par indice, pics RMS idéalisés.
+Pas de média ni de décodage. Ajuster séparément les deux régimes avec
+le ridge E12q et les mêmes entrées audio, délai, rythme. Évaluer AP
+macro sur graines inédites à 200 ms, sans calibration d'alertes.
+Critère fixé dans le script avant exécution locale : gain rythme
+moins délai ≥0,05 en régulier et différence de gains entre régulier
+et permuté ≥0,05. Ce diagnostic teste un signal construit, pas la
+compréhension de sons réels ni le transfert d'un modèle entraîné sur
+un régime vers l'autre. Le mélange peut modifier la prévalence par tick
+et conserve des régularités résiduelles. Pas d'activation par défaut.
+
+## E12u — transfert du rythme sous corruption des observations
+
+Diagnostic synthétique distinct d'E12s. Script et critère fixés avant
+l'exécution locale. Modèles E12t ajustés sur les graines régulières
+0–9 uniquement, sans corruption. Nouvelles graines 20–39 exclusivement
+en test. Pour chaque graine : 33 événements réels, mêmes cibles et même
+bruit de fond en condition propre, 6 pics physiques rendus inaudibles
+(6 parmi les 32 après le premier), 6 pics parasites à mi-intervalle,
+ou les deux. Les mêmes tirages sont utilisés en conditions simples
+et combinée. Les parasites ont la même amplitude que les vrais pics.
+Témoin supplémentaire : mêmes intervalles permutés (cibles déplacées),
+modèle toujours ajusté sur le régime propre. Aucun réajustement sur
+test. Comparer audio, délai et rythme via AP macro. Critère : gain
+rythme–délai ≥0,05 dans chacune des quatre conditions périodiques.
+Le témoin permuté est descriptif. Rapporter graines, coût et
+dégradation face au régime propre. Les pics RMS idéalisés ne simulent
+ni la diversité du son naturel ni la confusion sémantique complète.
+Ne pas assimiler AP à rappel par frappe. Aucun changement de modèle.
+
+## E12v — vote de période sur huit pics
+
+Diagnostic synthétique, sans accès réseau. Avant calcul local, fixer
+la variante suivante et le critère : huit derniers pics détectés
+causalement par les règles E12u, distances entre paires entre 8 et
+150 blocs, vote ±2 blocs, égalités en faveur de la période courte.
+Exiger au moins deux paires, période médiane des distances soutenant
+le vote, ancre au dernier pic soutenu, dispersion = 1 moins support
+divisé par nombre de pics moins un (plancher zéro). Phase modulo
+période. Trois descripteurs remplacés, délai et audio inchangés,
+15 coefficients avec biais. Entraînement propre graines 0–9,
+test 40–59, jamais 20–39. Même corruption et métrique AP que E12u.
+Critère fixé dans le script avant exécution : gain de 0,03 ou plus
+en parasites et combinaison, perte maximale 0,02 en propre et
+omissions. Le témoin permuté est descriptif. Le diagnostic ne
+distingue pas l'effet de la mémoire, du vote et de la phase modulo ;
+aucun résultat général sur sons réels. Pas d'activation par défaut.
+
+## E12w — mémoire adaptative conditionnelle
+
+Avant calcul local : conserver les trois descripteurs du rythme initial
+tant que les trois derniers intervalles ont une dispersion relative
+≤0,15. Après huit pics, si dispersion >0,15, utiliser le vote E12v
+seulement si sa dispersion ≤0,5 et son ancre est parmi les deux
+derniers pics ; sinon garder la référence courte. Réévaluer à chaque
+nouveau pic, aucune observation future. Les seuils sont heuristiques,
+non optimisés. Mémoire bornée à huit pics, toujours 15 coefficients
+avec biais ; pas de revendication de coût identique. Même protocole
+E12v et critères : gain ≥0,03 en parasites ET combiné, pertes
+≤0,02 en propre et omissions. Graines test inédites 60–79,
+entraînement propre 0–9. Témoin permuté descriptif. Pas de réglage
+sur ces graines ni activation par défaut.
+
+## E12x — réparation causale d'intervalles
+
+Hypothèse : une cadence stable fournit une référence pour corriger
+un intervalle doublé (omission) ou deux intervalles courts dont la
+somme correspond à la période (parasite). Fixer avant calcul : six
+pics maximum, médiane p de trois intervalles précédents stables
+(écart maximum 15 %), fusion des deux derniers si chacun <0,8p et
+somme à ±0,15p, sinon division du dernier par deux s'il est à
+±0,3p de 2p. En dehors de ces cas, revenir à la référence courte.
+Ancre = dernier pic observé, horizon d'une période (pas de modulo),
+trois descripteurs remplacés et 15 coefficients avec biais.
+Comparer référence initiale, E12w et réparation sur mêmes graines
+80–99 inédites, apprentissage 0–9 propre, AP macro et mêmes critères
+E12v (gain ≥0,03 parasites et combiné, pertes ≤0,02 propre/omissions).
+Témoin permuté descriptif. Un vrai changement de cadence peut
+imiter une anomalie : pas de revendication d'identification causale
+des événements réels. Aucun changement de modèle par défaut.
+
+### Suite après E12x
+
+Figer les variantes initiale et adaptative ; ne plus ajuster leurs
+heuristiques sur le générateur E12t–x. Nouvelle série indépendante :
+générateur à cadence évolutive, amplitudes variables et parasites
+non centrés ; séparer apprentissage, calibration et test par graines.
+Comparer à budget d'alertes identique, avec appariement événementiel,
+coût CPU et incertitude entre séquences. Définir les distributions,
+les partitions et le critère avant calcul. E12s reste suspendu.
