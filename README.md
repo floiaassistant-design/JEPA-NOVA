@@ -791,3 +791,10 @@ Avec PyAV 16.1.0, `python symmetric_hits.py` refait la sélection et les
 [V-JEPA 2.1](reports/e12f.json), poids temporaires de 1,66 Go en plus
 des vidéos. Égalité à 8/12 avec le mouvement local. Voir les limites
 et les coûts dans le [journal](docs/EXPERIMENTS.md).
+
+### E12g — anticipation continue et témoins proches
+
+Avec PyAV 16.1.0, `python close_hits.py` reproduit les
+[mesures](reports/e12g.json) sur les vidéos publiques temporaires.
+Le mouvement local échoue à conserver son avantage. Voir le
+[journal](docs/EXPERIMENTS.md) pour les fausses alertes et les limites.
