@@ -6255,3 +6255,34 @@ synthétique, sans revendiquer une validation multimodale réelle.
 ## E13b — préparation
 
 Code, protocole et tests figés avant mesure. Aucun score disponible.
+
+### E13b — résultat CI, 17 décembre 2026
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50050150994)
+· [rapport permanent](../reports/e13b.json), extrait du JSON du job
+154294211010. Tests réussis. Python 3.11.18, Torch 2.7.1+cpu,
+préparation 0,978402 s CPU, évaluation 5,038847 s, pic RSS 300408 Kio.
+288 contacts, 3422 décisions par régime.
+
+| Record / budget 10 | Propre TP / faux/min | Combiné TP / faux/min |
+|---|---:|---:|
+| Rythme (15) | 109 / 9,12 | 45 / 10,52 |
+| Mouvement (4) | 12 / 9,29 | 13 / 9,99 |
+| Fusion (18) | 92 / 7,54 | 58 / 7,36 |
+
+Critère faux : gain combiné contre rythme +0,04514, inférieur
+à 0,05, perte propre −0,05903, supérieure à la tolérance. Gain
+combiné contre mouvement +0,15625. La fusion respecte les deux
+budgets test. Le témoin rythme dépasse légèrement le budget
+combiné ; pas de comparaison exacte à faux égaux. Le proxy de
+mouvement est construit à partir des contacts latents.
+Observation secondaire, non confirmatoire : fusion brute à budget
+5 donne 161/288 propres et 48/288 combinés, 4,73 et 4,03 faux/min.
+Mouvement seul, AP brute 0,4852/0,3731, mais 0 contact au budget 5 ;
+un problème de chronologie des alertes est plausible et non démontré.
+E13c testera un retard causal fixe sur de nouvelles graines.
+Aucun modèle activé, E12s réel toujours suspendu.
+
+## E13c — préparation
+
+Code et protocole fixés avant mesure. Aucun score disponible.

@@ -44,13 +44,13 @@ jobs:
           name: e12s-report
           path: e12s.json
           retention-days: 14
-      - name: E13b synthetic motion fusion
+      - name: E13c causal alert timing
         if: github.event_name == 'pull_request' && github.head_ref == 'research/e12y-independent-rhythm'
-        run: python synthetic_motion_fusion.py | tee e13b.json
+        run: python timing_fusion.py | tee e13c.json
         shell: bash
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request' && github.head_ref == 'research/e12y-independent-rhythm'
         with:
-          name: e13b-report
-          path: e13b.json
+          name: e13c-report
+          path: e13c.json
           retention-days: 14

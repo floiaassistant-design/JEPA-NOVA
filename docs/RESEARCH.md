@@ -3867,3 +3867,28 @@ AP, silence, CPU, RSS ; autres budgets descriptifs.
 Aucun réglage sur test ni activation. Cette expérience vérifie
 seulement une complémentarité simulée, pas un JEPA multimodal
 entraîné, ni une validation réelle. E12s reste suspendu.
+
+## E13c — diagnostic temporel des alertes multimodales
+
+Hypothèse : une partie des fausses alertes vient d'une anticipation
+trop précoce pour la fenêtre de 200 ms. Garder le générateur et
+l'ajustement E13b (train 190–209) identiques ; nouvelles graines
+calibration 230–237, test 238–249, deux régimes. Comparer les scores
+bruts des trois modèles avec délai causal de 0, 100 ou 200 ms
+(score courant = score d'une décision passée ; sentinelle exclue
+au démarrage). Aucun coefficient supplémentaire, aucun réajustement
+du prédicteur selon le délai. Un seuil par bras, calibré sur les
+deux régimes avec budgets séparés 5/10/20 faux/min ; mêmes cibles,
+garde et cooldown E13b. Compter aussi les alertes non appariées
+dont le prochain contact non consommé est à 200–400 ms, sans
+supposer que ce contact explique causalement l'alerte.
+Critère primaire fixé avant exécution : fusion brute retardée
+de 100 ms au budget 5, gain de rappel combiné ≥5 points contre
+fusion sans retard, perte propre ≤2 points et ≤5 faux/min dans
+les deux régimes test. Toutes autres comparaisons descriptives ;
+AP du score original, IC bootstrap apparié, coût CPU/RSS.
+Le choix de la règle brute et du budget 5 est motivé par E13b
+exploratoire, testé exclusivement sur de nouvelles graines.
+Le retard réduit le temps d'anticipation utile ; pas d'activation
+automatique, pas de validation sur de vraies images. Ce diagnostic
+ne constitue pas un entraînement JEPA multimodal.
