@@ -3613,3 +3613,29 @@ frappes anticipées, fausses alertes et silence même en cas d'échec.
 Priorité à la piste MP4 débruitée, WAV débruité du même enregistrement
 si la vidéo ne contient pas de piste. Pas de remplacement ni d'accès
 aux médias de réserve.
+
+## E12q–r — rang causal et alertes à 200 ms
+
+Modèle de phase E12m gelé dans sa définition. Trois règles fixées
+avant mesure : score brut (référence), rang strict parmi les 50 scores
+précédents (proportion strictement inférieure), et variante secondaire
+qui départage les records stricts de rang 1 par le score brut via
+1 + sigmoïde(score). Les deux rangs attendent 10 décisions (1 s)
+et restent muets sur historique constant. Aucun score futur ni vérité
+terrain pour transformer les scores. Réinitialiser par film. Compter
+la première seconde dans la durée et les frappes évaluables.
+
+E12q : développement E12m hors date imbriqué, recalcul du seuil groupé
+par règle à 10 fausses alertes/min sur les dates internes, départage
+E12j. Contrôler la référence contre E12m. Fixer ensuite les trois
+seuils sur les prédictions hors date des huit films avant toute lecture
+de la réserve. E12r : appliquer les seuils tels quels aux six films
+réservés E12o, modèle ajusté sur les huit films. Pas de remplacement.
+Hypothèse principale : le rang strict gagne au moins 5 points de rappel
+groupé face au brut, reste à 10 fausses alertes/min ou moins et réussit
+sur au moins trois films (≥ une frappe correctement anticipée). Même
+critère exploratoire pour le départage. Rapporter le silence, les coûts
+et les alertes dans les fenêtres sans frappe annotée autour de t
+[t−500 ms,t+500 ms), avec couverture d'annotations complète, de 2,5 s
+jusqu'à 500 ms avant la fin utile. Ce contrôle ne garantit pas
+l'absence de tout bruit. Pause entre alertes de 500 ms.

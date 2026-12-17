@@ -34,10 +34,12 @@ def count(scores, hits, cut):
     return dict(tp=tp, false=len(fired)-tp)
 
 
-def calibrate(valid):
+def calibrate(valid, floor=None):
     size = sum(len(scores) for scores, _ in valid)
     cuts = {v for scores, _ in valid for v in scores}
     cuts.add(math.nextafter(max(cuts), math.inf))
+    if floor is not None:
+        cuts = {v for v in cuts if v >= floor} | {floor}
     best = None
     for cut in cuts:
         rows = [count(scores, hits, cut) for scores, hits in valid]

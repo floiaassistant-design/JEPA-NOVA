@@ -1,0 +1,158 @@
+{
+  "experiment": "E12r",
+  "cuts": {
+    "raw": 0.39007861941148714,
+    "rank": 1,
+    "record": 1.5606696266364377
+  },
+  "folds": {},
+  "sources": {
+    "2015-03-27-23-12-35": {
+      "windows": 378,
+      "hits": 27,
+      "quiet": 154,
+      "sha256": "38af3ab16ba9cb8d96906b069f9b23b528350d21705c00e521f987b0ee3e8ce8"
+    },
+    "2015-03-31-00-18-22": {
+      "windows": 378,
+      "hits": 18,
+      "quiet": 230,
+      "sha256": "05d0803b92fa0eab7afcb42cbdea4fed2772e6c1362cedacb9efcde15cdf6afd"
+    },
+    "2015-03-15-19-08-13": {
+      "windows": 300,
+      "hits": 12,
+      "quiet": 184,
+      "sha256": "7bf82f951958a711c2c5b84ba50e61ac97e7e20627fab44a6c70030c550ae1d7"
+    },
+    "2015-10-06-18-10-08-78": {
+      "windows": 189,
+      "hits": 21,
+      "quiet": 38,
+      "sha256": "5a09b86ed7495a5295f29bcb7e95a0d91034fc10018f290026fea0c0426ae699"
+    },
+    "2015-02-21-17-37-20": {
+      "windows": 294,
+      "hits": 8,
+      "quiet": 207,
+      "sha256": "3237cea6a4e9978b0248cfd77f0cb9d365ba19b6a40d02f6c88be423f5294027"
+    },
+    "2015-03-28-17-45-41": {
+      "windows": 378,
+      "hits": 16,
+      "quiet": 237,
+      "sha256": "5614b1a2c6b22eb623825ce44b16377eeae8ade14d5fc2bba7dba79b907563a6"
+    }
+  },
+  "rows": {
+    "2015-03-27-23-12-35": {
+      "raw": {
+        "tp": 0,
+        "false": 0,
+        "quiet": 0
+      },
+      "rank": {
+        "tp": 1,
+        "false": 6,
+        "quiet": 4
+      },
+      "record": {
+        "tp": 1,
+        "false": 5,
+        "quiet": 4
+      }
+    },
+    "2015-03-31-00-18-22": {
+      "raw": {
+        "tp": 0,
+        "false": 1,
+        "quiet": 0
+      },
+      "rank": {
+        "tp": 4,
+        "false": 5,
+        "quiet": 2
+      },
+      "record": {
+        "tp": 4,
+        "false": 5,
+        "quiet": 2
+      }
+    },
+    "2015-03-15-19-08-13": {
+      "raw": {
+        "tp": 0,
+        "false": 0,
+        "quiet": 0
+      },
+      "rank": {
+        "tp": 1,
+        "false": 6,
+        "quiet": 3
+      },
+      "record": {
+        "tp": 1,
+        "false": 5,
+        "quiet": 3
+      }
+    },
+    "2015-10-06-18-10-08-78": {
+      "raw": {
+        "tp": 0,
+        "false": 0,
+        "quiet": 0
+      },
+      "rank": {
+        "tp": 2,
+        "false": 1,
+        "quiet": 0
+      },
+      "record": {
+        "tp": 2,
+        "false": 1,
+        "quiet": 0
+      }
+    },
+    "2015-02-21-17-37-20": {
+      "raw": {
+        "tp": 0,
+        "false": 0,
+        "quiet": 0
+      },
+      "rank": {
+        "tp": 1,
+        "false": 3,
+        "quiet": 2
+      },
+      "record": {
+        "tp": 1,
+        "false": 1,
+        "quiet": 1
+      }
+    },
+    "2015-03-28-17-45-41": {
+      "raw": {
+        "tp": 0,
+        "false": 1,
+        "quiet": 0
+      },
+      "rank": {
+        "tp": 4,
+        "false": 6,
+        "quiet": 4
+      },
+      "record": {
+        "tp": 3,
+        "false": 5,
+        "quiet": 3
+      }
+    }
+  },
+  "archive_bytes": 9043133,
+  "prep_cpu": 1.0762164929999998,
+  "eval_cpu": 0.009542390000000012,
+  "peak_kib": 598700,
+  "python": "3.11.18",
+  "torch": "2.7.1+cpu",
+  "av": "16.1.0"
+}

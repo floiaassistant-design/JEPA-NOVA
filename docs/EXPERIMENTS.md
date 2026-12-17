@@ -5879,3 +5879,53 @@ et contrôle du silence. Comparer aux seuils absolus à budget identique,
 vérifier les fausses alertes sur les passages sans frappe et tester
 l'absence de fuite temporelle. Ne pas régler sur E12p. Garder les six
 médias de réserve E12o pour une méthode figée avant confirmation.
+
+## E12q–r — rang causal, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Développement](../reports/e12q.json) ·
+[Confirmation](../reports/e12r.json) · [Exécution Q](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50026079253)
+· [Exécution R](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50026291668).
+Greatest Hits, Owens et coll., CC BY 4.0, sources E12o.
+Ridge de phase déterministe à 15 coefficients, historique limité
+à 50 scores. Validation imbriquée sur quatre dates E12k, référence
+E12m reproduite pour chaque date. Seuils recalculés hors date puis
+figés dans E12q avant accès aux médias E12r : brut 0,390079, rang
+1 (record strict), départage 1,560670. La réserve E12o est utilisée.
+Dates distinctes du développement mais déjà rencontrées historiquement.
+
+| Lot et règle | Frappes anticipées | Rappel | Fausses alertes | Fausses/min | Films sans alerte |
+|---|---:|---:|---:|---:|---:|
+| Q brut | 47/207 | 22,71 % | 57 | 13,86 | 1/8 |
+| Q rang | 21/207 | 10,14 % | 29 | 7,05 | 0/8 |
+| Q départage | 20/207 | 9,66 % | 30 | 7,29 | 0/8 |
+| R brut | 0/102 | 0 % | 2 | 0,63 | 4/6 |
+| R rang | 13/102 | 12,75 % | 27 | 8,45 | 0/6 |
+| R départage | 12/102 | 11,76 % | 22 | 6,89 | 0/6 |
+
+**Critère principal atteint en confirmation, pas en développement.**
+Le rang récupère des détections sur six films sur six, avec des rappels
+de 1/27 à 4/16. Une date dépasse le plafond global prise isolément
+(12/min). Le départage passe aussi son critère exploratoire mais
+perd une détection pour cinq fausses alertes évitées. Sur 1050 des
+1917 décisions R sans frappe annotée autour de la coupure, le rang
+émet 15 alertes (8,57/min), le départage 13 (7,43/min), le brut zéro.
+Sur Q, 1185 décisions de ce type sur 2468, respectivement 14, 14 et 21
+alertes. Le rang peut réagir à un maximum local même en l'absence
+d'événement. Précision du rang sur R : 32,5 %. Le gain face à une
+référence quasi muette n'établit pas de supériorité à taux réalisé
+de fausses alertes identique. Aucune activation par défaut.
+
+Python 3.11.18, PyTorch 2.7.1+cpu, PyAV 16.1.0, un fil Torch.
+CPU préparation puis évaluation hors collecte : 0,93 et 2,02 s
+pour Q, 1,08 et 0,010 s pour R (seuils déjà fixés). Pics RSS
+610 108 et 598 700 Kio. R a lu 9 043 133 octets de l'archive
+en plus des huit films de développement. Pas de mesure temps réel.
+
+### Reprise E12s proposée
+
+Sur le développement, comparer les courbes rappel/fausses alertes
+du brut et du rang à budgets communs et ajouter un témoin qui
+déclenche sur des maxima locaux sans information de rythme.
+Mesurer la concentration des erreurs en l'absence de frappe. Si le
+gain subsiste, réserver par avance d'autres prises de l'archive
+hors secondes et sessions déjà évaluées. Ne pas optimiser sur E12r.

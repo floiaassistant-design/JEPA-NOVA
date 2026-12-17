@@ -24,14 +24,14 @@ def targets(times, n, horizon):
                          for t in range(20, 20+n)], dtype=torch.double)
 
 
-def reserved(root, manifest):
+def reserved(root, manifest, group='confirmation'):
     import av
     remote = RemoteZip(budget=100000000)
     if remote.size != manifest['size']:
         raise ValueError('archive size changed')
     records = {}
     with zipfile.ZipFile(remote) as archive:
-        for name in manifest['confirmation']:
+        for name in manifest[group]:
             info = manifest['manifest'][name]
             raw = archive.read(info['label'])
             if digest(raw) != info['sha256']:
