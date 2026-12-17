@@ -3526,3 +3526,25 @@ au moins face aux intervalles sans phase et augmente le rappel sur une
 majorité stricte des films, tout en respectant le plafond en test.
 Rapporter aussi AP par fenêtre, précision et coût CPU. Pas de réglage
 sur les résultats de test.
+
+## E12k — sensibilité au volume et transfert du seuil
+
+Huit films de développement E12a uniquement, quatre dates. À chaque
+tour, exclure une date. Sur les trois dates restantes, produire les
+scores hors apprentissage de chacune en ajustant sur les deux autres.
+Calibrer un seuil commun par méthode sur ces scores regroupés, règle
+E12j à 10 fausses alertes/min. Réajuster le ridge sur les trois dates,
+tester sans réajustement sur la quatrième. Conserver garde de 60 ms,
+fenêtres, appariement et pause E12j. Comparer délai seul et phase,
+chacun avec niveaux RMS bruts ou divisés par le RMS quadratique des
+50 blocs précédents (1 s, préfixe disponible au démarrage, plancher
+0,00001, premier bloc nul). Normalisation aussi avant détection de pics.
+
+Hypothèse par variante : gain de rappel moyen par date ≥ 5 points,
+hausse sur au moins trois dates et ≤ 10 fausses alertes/min regroupées.
+Mesurer AP moyenne par film et rappel par date. À titre diagnostique,
+calculer aussi le meilleur rappel au même budget en choisissant le
+seuil sur la date évaluée (oracle optimiste exclu du critère).
+Stress secondaire sur les mêmes pistes avec gain numérique constant
+×0,25 et ×4 sans saturation, sans modifier entraînement ni seuil.
+Réserver de nouveaux films pour confirmation.
