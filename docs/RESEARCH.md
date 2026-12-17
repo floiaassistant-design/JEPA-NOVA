@@ -3344,3 +3344,23 @@ de fausses alertes fixé, temps CPU total et par extrait avec et sans
 cache, pic mémoire et coût de stockage. Distinguer coût initial et coût
 récurrent. La sortie de l'encodeur ne fournit pas directement les deux
 positions E11, une comparaison directe des scores serait invalide.
+
+## E12a — référence visuelle avant comparaison à un encodeur gelé
+
+Greatest Hits, Owens et coll., CC BY 4.0, mêmes extraits et annotations
+dérivées E7k et E7m, SHA-256 vérifiés. Douze films historiques, donc
+exploration uniquement. Dates jusqu'au 23 septembre 2015 inclus pour
+ajuster, 24 septembre pour valider, suivantes pour évaluer. Aucun
+découpage d'un film entre partitions. Une décision toutes les 100 ms
+depuis 2 s jusqu'à 40 s ou fin du support moins 200 ms. Huit images
+consécutives de PTS strictement antérieur à t. Cible : au moins un hit
+dans [t,t+200 ms). Pas de son. Régression ridge déterministe sur les
+sept différences absolues moyennées sur une grille 2×3, standardisation
+train, pénalité 0,1 sur la perte moyenne, intercept libre. Comparer à
+prévalence constante et au même modèle avec un seul mouvement global
+par différence. AP par film avec ex æquo groupés. Seuil minimal donnant
+≤ 10 % de fenêtres négatives signalées sur validation groupée, appliqué
+tel quel au test. Rappel par fenêtre, pas par événement. Hypothèse :
+gain AP macro ≥ 0,03 sur constante, supérieur au global et taux de faux
+positifs test ≤ 15 %. Conserver toutes les fenêtres, aucune sélection
+sur les résultats. CPU, coût de décodage et pic RSS documentés.
