@@ -6471,3 +6471,43 @@ et les quatre agrégats direction de la règle coïncident à deux
 décimales avec le résumé local ; critère faux 0/5. Rejeu du même
 protocole, non validation indépendante. [CI du code et du résumé](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50131129576)
 verte ; elle ne rejoue pas le script E14b. Aucun changement de modèle.
+
+
+### E14c — agrégation invariante, résultat local du 17 décembre 2026
+
+[Protocole préalable](RESEARCH.md) · [Résumé par graine](../reports/e14c_local_summary.json).
+Conteneur ChatGPT CPU, Python 3.13.5, Torch 2.10.0+cpu, 1 fil ;
+8,284707 s CPU hors import, pic RSS 328828 Kio. Les trois sources
+et le fichier de tests correspondent aux blobs Git ; trois tests locaux
+réussis. Cinq graines inédites, 2048 scènes par graine et par régime.
+
+| Bras (paramètres prédicteur) | Standard sens / destination (%) | Bruit | Retard inédit | Indépendant |
+|---|---:|---:|---:|---:|
+| Brut (4502) | 87,00 / 70,90 | 73,19 / 53,63 | 65,54 / 47,16 | 50,42 / 34,11 |
+| Indexé (2438) | 99,25 / 98,04 | 91,30 / 86,29 | 39,26 / 31,84 | 49,71 / 40,91 |
+| Maximum fixe (2246) | 100 / 100 | 94,79 / 94,09 | 100 / 100 | 50,13 / 44,77 |
+| Agrégation apprise (2247) | 100 / 99,94 | 94,05 / 85,53 | 100 / 99,97 | 49,90 / 30,58 |
+
+Règle analytique sens : 100 / 94,79 / 100 / 50,01 %.
+Critère atteint 5/5 pour les deux agrégats. Gain minimal inédit
+face à indexé +55,18 points ; écart sens bruit du maximum fixe à
+la règle entre -0,049 et 0 point, partagé entre -1,563 et -0,293.
+Le maximum fixe préserve mieux la destination libre en bruit et
+coûte un paramètre de moins ; pas de bénéfice de l'apprentissage
+de la température (4,19–4,36) sur ce banc. Rangs et variance
+satisfont les contraintes. Préférer le maximum fixe comme référence
+expérimentale E14 suivante. Les temps par lot uniques incluent
+extraction et décodage, mais ne permettent pas une conclusion
+énergétique. Pas de reproduction CI des scores à ce stade.
+
+Le générateur encode précisément le sens dans le signe de la
+corrélation dominante : le succès ne constitue pas une découverte
+de mécanisme général. L'invariance est garantie par construction
+à permutation des cinq valeurs près (test avec égalités), et n'est
+pas une garantie de robustesse à tout décalage hors fenêtre.
+La compression retire l'identité du retard et les informations
+secondaires ; elle peut être délétère si plusieurs événements
+coexistent. Prochaine expérience : nouveau générateur où le signal
+dominant peut être un distracteur, préfixes réservés, comparaison
+à règles non apprises et agrégat invariant, sans privilégier
+le maximum fixe par construction. Aucun module activé. E12s suspendu.
