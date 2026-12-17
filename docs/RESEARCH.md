@@ -3892,3 +3892,13 @@ exploratoire, testé exclusivement sur de nouvelles graines.
 Le retard réduit le temps d'anticipation utile ; pas d'activation
 automatique, pas de validation sur de vraies images. Ce diagnostic
 ne constitue pas un entraînement JEPA multimodal.
+
+### E13d — effet du retard à seuil constant
+
+Après E13c, hypothèse exploratoire : même sans recalibrer, retarder
+la fusion de 100 ms diminue le rappel combiné. Rejouer les mêmes
+séquences et la même fusion à 18 coefficients avec le seuil de
+calibration E13c à 0 ms, budget 5. Vérifier les comptes par graine
+contre le rapport original. Comparer les rappels appariés, les fausses
+alertes par minute et le coût CPU/RSS. Aucun réglage, aucune conclusion
+de généralisation. La variation de rappel seule ne valide pas le budget.

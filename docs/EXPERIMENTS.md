@@ -6286,3 +6286,28 @@ Aucun modèle activé, E12s réel toujours suspendu.
 ## E13c — préparation
 
 Code et protocole fixés avant mesure. Aucun score disponible.
+
+### E13c — résultat du 17 décembre 2026
+
+[CI, 440 tests réussis](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50054413016)
+· [rapport complet](../reports/e13c.json) · Python 3.11.18, Torch 2.7.1+cpu.
+Préparation 1,033 s CPU, évaluation 15,011 s CPU, pic RSS 296044 Kio.
+Douze séquences, 3418 fenêtres et 288 contacts par régime.
+
+| Fusion, budget 5 | Seuil | Propre TP / faux par min | Combiné TP / faux par min |
+|---|---:|---:|---:|
+| Immédiate | 0,54433 | 172 / 6,67 | 45 / 5,79 |
+| +100 ms | 0,88910 | 0 / 0,35 | 0 / 0,18 |
+
+Critère rejeté. Écart de rappel combiné −15,63 points (bootstrap apparié
+descriptif à 95 % [−19,44 ; −11,46]), propre −59,72 [−64,24 ; −54,17].
+La référence dépasse le budget sur les deux régimes test. Au seuil retardé,
+aucune alerte en calibration et seulement trois en test. Sans retard,
+4/38 et 2/33 fausses alertes précèdent de 200 à moins de 400 ms le prochain
+contact disponible. La comparaison mélange le délai et la recalibration.
+Mouvement seul à ce budget, zéro vrai positif aux trois délais.
+Aucune activation. E12s reste suspendu.
+
+### E13d — protocole avant rejeu
+
+Voir RESEARCH.md. Rejouer avec le seuil immédiat figé. Analyse exploratoire.
