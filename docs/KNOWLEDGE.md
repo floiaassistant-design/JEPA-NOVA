@@ -1,7 +1,7 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14a inclus.**
-Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; aucun nouveau calcul ni reproduction indépendante effectué pour la rédiger. Le journal et les rapports font foi en cas de divergence.
+**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14b (mesure locale) inclus.**
+Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
 
@@ -31,6 +31,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E13a–e, [E13d](../reports/e13d.json), [E13e](../reports/e13e.json) | Ajustement avec corruptions, proxy de mouvement, délai et veto par accord ne passent pas les critères. E13d à seuil fixe : retard +100 ms dégrade l'appariement. E13e : faux réduits, mais rappel/budget insuffisants. | **E13 clos ; aucun délai ni veto activé.** Mouvement dérivé de contacts simulés, pas de perception vidéo. |
 | E14a, [rapport](../reports/e14a.json) | Produit audiovisuel aligné : 100 % standard, 96,58 % sous bruit accru ; concaténation alignée 99,79 % / 81,96 % ; règle analytique 100 % / 98,84 %. Critère primaire 5/5 graines. | Prometteur pour étudier une interaction explicite, mais problème construit pour le produit ; pas de gain sur la règle ni de preuve d'une JEPA complète. Aucun déploiement. |
 
+| E14b, [résumé local](../reports/e14b_local_summary.json) | Banque de corrélations à retards variables : sens 90,19 % sous bruit, concaténation 74,14 %, règle 94,77 %. Retard inédit : 39,31 % contre 100 % règle. Critère 0/5. | Mesure locale, contrôles CI de préparation réussis, reproduction des scores non effectuée. Ne pas activer. Hypothèse E14c : partage des poids entre retards. |
+
 ## 3. Registre anti-répétition (décisions à respecter)
 
 | Ne pas reprendre à l'identique | Pourquoi / condition de réouverture |
@@ -46,6 +48,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | Relancer automatiquement E12s ou substituer des médias non identiques | Échec réseau, identité non vérifiée. Suivre la reprise explicite prévue, empreintes et budget documentés ; aucune boucle de retries. |
 | Continuer à régler le vote, les seuils, le retard ou le veto E12v–E13e sur les mêmes graines | Critères rejetés, série E13 close. Nouvelle hypothèse causale et nouvelles graines indispensables. |
 | Qualifier E14a de découverte ou de gain d'efficacité d'une JEPA générale | Tâche construite, règle analytique plus performante sous bruit. Concevoir un test où la loi du générateur ne donne pas directement la solution. |
+
+Ne pas retoucher E14b sur les mêmes graines : l'avantage du MLP sur les réseaux plus simples ne compense pas son retard sur la règle ni son échec de transfert. La prochaine expérience doit tester une invariance structurelle et conserver un témoin non appris.
 
 Les échecs restent des connaissances ; ne pas effacer les rapports. Une reproduction du même protocole peut être justifiée par une anomalie, un changement de code ou un contrôle ciblé, à documenter.
 
@@ -72,7 +76,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14a, journal du 17 décembre 2026. **445 tests CI** indiqués par le journal pour cette expérience ; ce nombre ne prouve pas une performance générale.
+- Dernier résultat revu : E14b local, journal du 17 décembre 2026 ; rejeu à sources vérifiées concordant, critère rejeté, aucune activation. CI des tests verte (pas de rejeu CI du score).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste proposée par cette synthèse : contrôler le caractère construit du bénéfice E14a et comparer au témoin analytique sur un nouveau générateur. Ne pas doubler une PR de recherche en cours.
+- Prochaine piste : E14c après rejeu local E14b concordant, avec partage des poids et agrégation invariante aux retards, comparés à la règle et à un agrégat invariant non appris sur des graines réservées. Un générateur indépendant demeure nécessaire. Ne pas doubler une PR en cours.

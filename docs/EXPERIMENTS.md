@@ -6401,3 +6401,73 @@ latente peut viser une moyenne qui ne correspond à aucun voisin, ce
 qui limite l'interprétation des témoins faibles. Succès sur ce problème
 construit uniquement. Aucun avantage démontré d'un JEPA complet ou
 sur médias réels. Pas d'activation. E12s reste suspendu.
+
+
+### E14b — préparation, 17 décembre 2026
+
+[Protocole](RESEARCH.md) fixé avant toute mesure. Script `python nova_lag14.py`,
+tests `tests/test_nova_lag14.py`. Retard audio variable, témoins appariés,
+corrélation analytique et hasard. E14a conserve son statut exploratoire ;
+E12s demeure suspendu. Aucune mesure E14b à ce commit. Prochaine étape :
+exécuter le script CPU et archiver le rapport par graine, sans modification
+des critères ; vérifier les tests et la cohérence avant fusion.
+
+
+### E14b — résultat local, 17 décembre 2026
+
+[Résumé par graine](../reports/e14b_local_summary.json). Conteneur CPU
+ChatGPT, Python 3.13.5, Torch 2.10.0+cpu, un fil, 10,918231 s CPU
+hors import, pic RSS 328008 Kio. Blob Git du script local identique
+au script versionné ; fonctions E14a recopiées localement (formatage
+différent). Les contrôles CI de préparation ont réussi (run
+[50130522125](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50130522125)) ;
+ils n'exécutent pas l'expérience E14b complète. Reproduction des
+scores CI à obtenir. 4742 paramètres par prédicteur, encodeur gelé
+246, autoencodeur 302. Cinq graines, 2048 scènes par graine/régime.
+
+Exactitude du sens / destination libre (%), moyenne sur cinq graines :
+
+| Bras | Standard | Bruit accru | Retard 4 inédit | Audio indépendant |
+|---|---:|---:|---:|---:|
+| Visuel | 49,71 / 19,80 | 49,66 / 21,72 | 49,40 / 19,71 | 49,94 / 19,56 |
+| Concaténation | 86,87 / 64,18 | 74,14 / 49,44 | 65,90 / 42,20 | 49,86 / 29,52 |
+| Instantané | 93,97 / 82,90 | 79,34 / 64,18 | 68,23 / 50,54 | 49,95 / 34,53 |
+| Banque | 98,86 / 96,41 | 90,19 / 82,53 | 39,31 / 30,25 | 49,69 / 39,37 |
+| Règle analytique | 99,99 / 99,99 | 94,77 / 94,77 | 100 / 100 | 50,13 / 50,13 |
+| Hasard | 49,34 / 49,34 | 49,87 / 49,87 | 50,39 / 50,39 | 49,65 / 49,65 |
+
+Critère rejeté 0/5 : la banque perd 4,20 à 5,18 points en sens
+face à la règle (tolérance 2 points), malgré le gain sur les deux
+réseaux, le contrôle indépendant proche de 50 %, le rang effectif
+3,38–4,03 en bruit et la variance suffisante. Le retard inédit
+est un diagnostic descriptif mais préoccupant : la banque est
+pire que le hasard. Hypothèse non vérifiée : l'entrée de retard 4
+n'a jamais porté le signal principal durant l'ajustement et
+le MLP apprend une dépendance aux indices. Ne pas ajuster sur ces
+graines. La règle connaît la structure du générateur.
+Temps moyens exploratoires bruit par lot 2048 : banque 2,52 ms,
+concaténation 1,21 ms, règle 1,18 ms. Le bras instantané calcule
+les cinq retards avant masquage, donc son temps n'est pas celui
+d'une véritable implémentation à un seul retard. Aucun benchmark
+de coût répétitif ni mesure énergétique ; aucune activation.
+
+Prochaine hypothèse E14c : partager les poids entre retards avant
+agrégation, sans identité de retard, pour tester une invariance
+structurelle plutôt qu'un MLP indexé. Nouveau protocole, graines
+réservées et comparaison obligatoire à la règle analytique, au
+modèle brut et à un agrégat invariant non appris. Le générateur
+indépendant reste nécessaire pour toute généralisation. E12s
+reste suspendu. Ne pas relancer E14b pour modifier ses seuils.
+
+
+### E14b — rejeu local à sources identiques
+
+Rejeu CPU ChatGPT des deux fichiers vérifiés par `git hash-object` :
+`nova_lag14.py` = 18218340c554a4ef81ef274c6f338e46521960d3,
+`nova_sync14.py` = 4919fbde9778764d6ccc1c0f1ffb6ce9e24ba07f.
+Python 3.13.5, Torch 2.10.0+cpu, 1 fil, 8,310768 s CPU, pic RSS
+328956 Kio. Les 32 agrégats direction/destination des quatre bras
+et les quatre agrégats direction de la règle coïncident à deux
+décimales avec le résumé local ; critère faux 0/5. Rejeu du même
+protocole, non validation indépendante. [CI du code et du résumé](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50131129576)
+verte ; elle ne rejoue pas le script E14b. Aucun changement de modèle.
