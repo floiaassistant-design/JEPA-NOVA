@@ -71,14 +71,18 @@ def features(rms, n):
                 rhythm=torch.cat((short, extra), 1))
 
 
-def evaluate(data, train, valid, test, key):
+def predict(data, train, names, key):
     x = torch.cat([data[k][0][key] for k in train])
     y = torch.cat([data[k][1] for k in train])
     mu, sd = x.mean(0), x.std(0).clamp_min(1e-8)
     x = (x-mu)/sd
     reg = .1*len(y)*torch.eye(x.size(1), dtype=x.dtype)
     w = torch.linalg.solve(x.T@x+reg, x.T@(y-y.mean()))
-    scores = {k: ((data[k][0][key]-mu)/sd)@w+y.mean() for k in valid+test}
+    return {k: ((data[k][0][key]-mu)/sd)@w+y.mean() for k in names}
+
+
+def evaluate(data, train, valid, test, key):
+    scores = predict(data, train, valid+test, key)
     cut = threshold(torch.cat([scores[k] for k in valid]), torch.cat([data[k][1] for k in valid]))
     rows = {}
     for k in test:
@@ -91,13 +95,13 @@ def evaluate(data, train, valid, test, key):
     return dict(cut=cut, films=rows)
 
 
-def run():
+def dataset(phase=False):
     import av
     torch.set_num_threads(1)
     old = read('reports/e12a.json')['sources']
     train = sorted(k for k in old if k[:10] < '2015-09-24')
     valid = sorted(k for k in old if k[:10] == '2015-09-24')
-    selected, info, history = select(train+valid, rhythm=True)
+    selected, info, history = select(train+valid, rhythm=True, phase=phase)
     test = sorted(selected)
     print('Candidates', test, flush=True)
     labels = {**read('e7k_times.json'), **read('e7m_times.json'), **selected}
@@ -126,11 +130,19 @@ def run():
             start = time.process_time()
             inputs = features(rms, n)
             cpu['features'] += time.process_time()-start
+            if phase:
+                inputs['intervals'] = inputs['rhythm'][:, :-1]
             inputs['local'] = x['local'][:n]
             data[k] = inputs, y[:n]
             if k in test:
                 sources[k] = dict(sha256=sha, windows=n, positives=int(y[:n].sum()),
                                   trimmed=len(y)-n, ready=int((inputs['rhythm'][:, -3] > 0).sum()))
+    return data, labels, train, valid, test, sources, info, cpu
+
+
+def run():
+    import av
+    data, _, train, valid, test, sources, info, cpu = dataset()
     start = time.process_time()
     results = {key: evaluate(data, train, valid, test, key)
                for key in ('local', 'audio', 'age', 'rhythm')}

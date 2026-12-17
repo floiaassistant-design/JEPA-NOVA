@@ -812,3 +812,11 @@ Avec PyAV 16.1.0, `python rhythm_hits.py` reproduit le
 [diagnostic](reports/e12i.json) sur les vidéos publiques temporaires.
 Le rythme améliore le classement mais le rappel reste insuffisant.
 Voir le [journal](docs/EXPERIMENTS.md).
+
+### E12j — phase et rappel par frappe
+
+Avec PyAV 16.1.0, `python phase_hits.py` reproduit le
+[test sur films réservés](reports/e12j.json). La phase ajoute deux
+frappes anticipées à nombre égal de fausses alertes face aux seules
+statistiques d'intervalles ajoutées au délai. Gain insuffisant selon
+le [critère fixé](docs/EXPERIMENTS.md).
