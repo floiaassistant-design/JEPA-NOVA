@@ -76,7 +76,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14b local, journal du 17 décembre 2026 ; critère rejeté, aucune activation. **445 tests CI** indiqués par le journal pour cette expérience ; ce nombre ne prouve pas une performance générale.
+- Dernier résultat revu : E14b local, journal du 17 décembre 2026 ; rejeu à sources vérifiées concordant, critère rejeté, aucune activation. CI des tests verte (pas de rejeu CI du score).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : reproduire E14b si possible, puis E14c avec partage des poids et agrégation invariante aux retards, comparés à la règle et à un agrégat invariant non appris sur des graines réservées. Un générateur indépendant demeure nécessaire. Ne pas doubler une PR en cours.
+- Prochaine piste : E14c après rejeu local E14b concordant, avec partage des poids et agrégation invariante aux retards, comparés à la règle et à un agrégat invariant non appris sur des graines réservées. Un générateur indépendant demeure nécessaire. Ne pas doubler une PR en cours.
