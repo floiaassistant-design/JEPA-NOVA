@@ -44,3 +44,13 @@ jobs:
           name: e12s-report
           path: e12s.json
           retention-days: 14
+      - name: E12y independent generator alarm budgets
+        if: github.event_name == 'pull_request' && github.head_ref == 'research/e12y-independent-rhythm'
+        run: python independent_rhythm.py | tee e12y.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && github.head_ref == 'research/e12y-independent-rhythm'
+        with:
+          name: e12y-report
+          path: e12y.json
+          retention-days: 14

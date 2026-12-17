@@ -3767,3 +3767,27 @@ non centrés ; séparer apprentissage, calibration et test par graines.
 Comparer à budget d'alertes identique, avec appariement événementiel,
 coût CPU et incertitude entre séquences. Définir les distributions,
 les partitions et le critère avant calcul. E12s reste suspendu.
+
+## E12y — générateur indépendant, budget d'alertes
+
+Protocole avant mesure. Deux séquences de 12 frappes, cadence évoluant
+linéairement entre 24 et 60 blocs de 20 ms, jitter ±3 ; pause entre
+séquences 180–250 blocs. Fond sinusoïdal bruité, amplitudes
+log-uniformes 0,012–0,072 et décroissance sur deux blocs.
+Régime combiné : masquer 5 frappes, ajouter 5 parasites non centrés
+à au moins 8 blocs des événements et des autres parasites, y compris
+en silence. Cibles identiques par paire. Graines inédites train 100–109
+(propre uniquement), calibration 110–117 (deux régimes mélangés),
+test 118–129 (deux régimes, rapport séparé). Descripteurs initiaux et
+adaptatifs gelés, coefficients ridge réajustés sur train seulement.
+Comparer délai, rythme et adaptatif, scores bruts et rang causal ;
+calibrer un seuil par bras à 5/10/20 fausses alertes par minute,
+sans accès au test. Horizon 200 ms, garde 60 ms, cooldown 500 ms,
+appariement E12s. AP des scores bruts descriptif. Critère primaire
+fixé rang/budget10 : gain adaptatif en rappel combiné ≥5 points
+face au rythme ET délai, perte propre ≤2 points face au rythme,
+fausses alertes combinées ≤10/min et ≤ chacun des témoins, propres
+≤10/min. Autres budgets descriptifs, ne pas sélectionner après
+mesure. IC bootstrap apparié par séquence, descriptif. Mesurer CPU,
+RSS, faux en silence, séquences sans alertes. Pas de validation
+réelle ni transfert de poids historiques. Aucun mécanisme activé.

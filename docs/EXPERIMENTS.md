@@ -6162,3 +6162,9 @@ La prochaine série utilisera un générateur indépendant et les
 budgets de fausses alertes ; ne pas optimiser sur les graines historiques.
 Les améliorations AP ne démontrent ni rappel événementiel ni
 généralisation réelle.
+
+## E12y — préparation, 17 décembre 2026
+
+PR distincte après fusion de la série E12s–x. Générateur et protocole
+figés avant exécution ; tests unitaires et mesure CI à effectuer.
+Aucun résultat disponible au moment de ce commit. E12s reste suspendu.
