@@ -3670,3 +3670,20 @@ rythme, seuils et décomptes par film inclus. Aucun modèle activé.
 Un seul fil Torch, aucune collecte nouvelle, aucun encodeur lourd.
 Si le critère tient, figer une confirmation sur prises et sessions
 hors historique avant accès aux signaux ; E12r reste consommé.
+
+## E12t — contrôle synthétique de la régularité
+
+Diagnostic indépendant d'E12s suspendu. Fixer 20 graines, 0–9 train,
+10–19 test, 4 blocs de 8 intervalles chacun avec période tirée entre
+22 et 65 pas de 20 ms et jitter uniforme ±2. Pour chaque graine,
+permuter les mêmes 32 intervalles dans le témoin, même durée et nombre
+d'événements, bruit de fond identique par indice, pics RMS idéalisés.
+Pas de média ni de décodage. Ajuster séparément les deux régimes avec
+le ridge E12q et les mêmes entrées audio, délai, rythme. Évaluer AP
+macro sur graines inédites à 200 ms, sans calibration d'alertes.
+Critère fixé dans le script avant exécution locale : gain rythme
+moins délai ≥0,05 en régulier et différence de gains entre régulier
+et permuté ≥0,05. Ce diagnostic teste un signal construit, pas la
+compréhension de sons réels ni le transfert d'un modèle entraîné sur
+un régime vers l'autre. Le mélange peut modifier la prévalence par tick
+et conserve des régularités résiduelles. Pas d'activation par défaut.

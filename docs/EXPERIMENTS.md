@@ -5971,3 +5971,36 @@ L'identité SHA-256 de chaque fichier est obligatoire avant évaluation ;
 si elle échoue, interrompre sans produire de scores. L'équivalence
 effective des miniatures n'est pas encore mesurée. Test ZIP synthétique
 ajouté. Aucun changement de seuil, de support ou de critère scientifique.
+
+### E12s — collecte suspendue
+
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50031837772) :
+tests réussis, expiration de la première requête de plage sur l'archive
+universitaire après 30 s. Aucun résultat, identité non vérifiée.
+Suspendre les accès automatiques aux médias ; reprise explicite
+uniquement via workflow_dispatch sur la branche contenant E12s.
+Aucune nouvelle tentative dans cette session.
+
+## E12t — diagnostic synthétique, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Rapport local](../reports/e12t_local.json).
+Exécution dans le conteneur CPU isolé de ChatGPT, Python 3.13.5,
+Torch 2.10.0+cpu, 1 fil, 0,144 s CPU hors import, pic RSS 265824 Kio.
+Fonctions features/predict/ap recopiées du dépôt pour exécution locale ;
+le script versionné importe les originales. Reproduction CI à vérifier
+avec les versions du dépôt. Aucun média externe. AP macro, 10 graines
+test indépendantes par régime, même multiensemble d'intervalles par paire.
+
+| Régime | Constante | Audio | Délai | Rythme | Gain rythme-délai |
+|---|---:|---:|---:|---:|---:|
+| Régulier | 0,2060 | 0,2719 | 0,4289 | 0,6770 | 0,2481 |
+| Permuté | 0,2068 | 0,3096 | 0,4325 | 0,4663 | 0,0339 |
+
+Critère synthétique atteint localement : différence des gains 0,2143.
+Le rythme gagne sur 10/10 graines régulières et 7/10 permutées.
+Limites : pics idéalisés, pas de signal audio réel, modèles ajustés
+séparément, aucune comparaison de rappel à fausses alertes égales.
+Ce résultat n'est pas une validation E12s. Conserver les deux pistes
+séparées. Prochaine étape : reproduction CI, puis retour E12s uniquement
+si les médias exacts redeviennent disponibles, ou nouveau protocole
+explicitement distinct sur données indépendantes.
