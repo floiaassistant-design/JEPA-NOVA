@@ -1,0 +1,78 @@
+# Mémoire scientifique — JEPA-NOVA
+
+**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14a inclus.**
+Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; aucun nouveau calcul ni reproduction indépendante effectué pour la rédiger. Le journal et les rapports font foi en cas de divergence.
+
+## 1. Objectif et état réel
+
+Explorer une perception prédictive multimodale sobre, capable à terme de traiter des flux continus, de garder les informations utiles et de prévoir plusieurs futurs possibles. **Aucune architecture JEPA-NOVA intégrée, générale ou supérieure à l'état de l'art n'est validée.** Des modules et des références légères ont été étudiés séparément. Ne pas confondre un résultat obtenu sur un simulateur, une relecture de vidéo réelle, une reproduction CI, une validation indépendante, un système temps réel et une mesure énergétique.
+
+Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = critère prédéfini non atteint, pas impossibilité universelle ; **prometteur** = piste à confirmer ; **bloqué** = pas de résultat utilisable ; **proposé** = hypothèse non testée dans ce cadre.
+
+## 2. Carte des acquis et des limites
+
+| Famille / références | Ce que les essais ont appris | Portée et décision |
+|---|---|---|
+| E0–E1d, [E0c](../reports/e0c.json), [E1c](../reports/e1c.json) | E0c : encodage périodique appris 99,69 %, fixe 98,13 %, matrices libres 3,44 % sur trajets réservés. E1c : diagonale 97,74 % à un pas, 46,90 % à quatre. | Mesuré en grille synthétique ; géométrie fournie. Séparer identifiabilité, apprentissage et accumulation d'erreurs. Pas de généralisation visuelle. |
+| E2a–o, [E2f](../reports/e2f.json), [E2k](../reports/e2k.json) | Contexte, masquage et démonstrations permettent certains transferts de commandes ; la vérification sélective E2k économise environ 27 % d'exemples face à neuf vérifications pour 0,28 point de précision perdu. | Commandes artificielles et règles fournies ; pas de modèle de langage général. Les erreurs corrélées peuvent rendre l'accord trompeur. |
+| E3a–r, [E3i](../reports/e3i.json), [E3o](../reports/e3o.json) | Les candidats harmoniques et les contrôles de fréquence améliorent certaines lectures de tons ; E3o privilégie 80 échantillons fixes : la sélection plus coûteuse ne justifie pas son gain. | Sons synthétiques et conventions de déplacement imposées ; pas de validation sur parole naturelle. |
+| E4a–n (journal, section E3r/E4) | Exploration de navigation, observation de retour, vérifications, obstacles et passages temporaires. E4f : +4,87 points de réussite sélective, sous le seuil de +5. | Cartes et règles simulées ; le budget, le délai et la dérive comptent. Ne pas assimiler à la robotique réelle. |
+| E1e–m, E1v–j, [E1vj](../reports/e1vj.json) | Perception sur chiffres et transfert exploratoire à des vidéos ; E1v-j filtre les fausses coupes sur les contrôles et retrouve 17/17 coupes sur trois extraits réutilisés. | Critères locaux atteints mais cadrage modifié ; aucune mesure de prédiction E1v-j, validation indépendante nécessaire. |
+| E6, journal section apprentissage continu | Deux mémoires par proximité insuffisantes (E6e). E6g : deux rythmes et détecteur, baisse de 8,40 % de l'erreur au retour avec détecteur, seulement 0,10 % de gain global face à la moyenne fixe. | Relecture de films et raccords construits ; pas de latence complète ni généralisation universelle. |
+| E7a–m, journal sections contacts réels | Les gains apparents du son peuvent provenir d'une seule coupe (E7b). E7k ne confirme pas E7j ; E7m rejette le bénéfice visuel et conserve un repli audio. | Référence audio et repli à conserver ; pas de fusion visuelle par défaut. |
+| E8a–r, journal E8 | Ordre temporel exploitable sur tâche synthétique appariée (E8d). Corrélations centrées utiles à vitesses connues (E8g). Les modèles audiovisuels réels ne démontrent pas un gain robuste face à l'audio. | Ne pas généraliser à une JEPA jointe. Contrôler ordre, raccourcis, vitesse, distracteurs, coût du cache et témoins simples. |
+| E8s–z, E9a–j, E10a–p, journal E8 à E10 | Association d'identités et prédiction compacte de trajectoires ; E8w : couverture 95,08 % en autorisant deux réponses dans 5,63 % des cas, contre 92,97 % de bonnes réponses uniques. Les corrections physiques ont des compromis bruit/résolution/coût. | Scènes simulées, historiques parfois correctement associés, hypothèses de mouvement fournies ; pas de modèle universel. |
+| E10q–y, [E10u](../reports/e10u.json), [E10y](../reports/e10y.json) | Deux futurs possibles et petit prédicteur : E10t/u apprennent une séparation sur préfixes synthétiques avec une seule suite observée à l'entraînement ; E10y montre le compromis futur rare / score global. | Deux sorties et poids égaux imposés ; aucune probabilité calibrée ou décision future devinée. |
+| E10z–E11e, [E11c](../reports/e11c.json), [E11e](../reports/e11e.json) | Adapter la masse peut améliorer le score moyen mais pénaliser le futur rare. Les fenêtres fixes/adaptatives ne satisfont pas l'ensemble des contraintes. | **50/50 par défaut** ; réglages suspendus sur ce banc. Les 24 flux appariés ne sont pas 24 réplications indépendantes. |
+| E12a–h, [E12c](../reports/e12c.json), [E12f](../reports/e12f.json) | V-JEPA 2.1 gelé testé sur CPU : 86,8 M de paramètres, médiane 3,952 s CPU par passage sur un extrait E12c. Le pilote E12d est biaisé par l'ordre ; E12f : 8/12 pour V-JEPA et mouvement local. | Pas de supériorité ni équivalence générale ; référence locale légère. Pas de comparaison énergétique, pas de réentraînement du grand encodeur. |
+| E12i–r, [E12p](../reports/e12p.json), [E12r](../reports/e12r.json) | Rythme prometteur pour classer les instants : AP moyenne 0,219 contre 0,132 délai seul à 200 ms, six films E12p. Mais seuils gelés : aucun vrai positif. Rang causal E12r : 13/102 anticipations, 8,45 fausses/min, contre 0/102 et 0,63/min pour brut. | Classement ≠ alerte utilisable. Gain non établi à taux de fausses alertes réalisé identique ; pas d'activation. |
+| E12s, journal section collecte suspendue | Protocole factoriel et tests écrits ; plusieurs collectes réelles expirées. | **Bloqué, aucun score E12s.** Pas de relance automatique ni de changement de lot/seuil. |
+| E12t–z, [E12u](../reports/e12u.json), [E12x](../reports/e12x.json) | Le rythme aide sur pics périodiques idéalisés, y compris certaines corruptions. Vote de période, mémoire adaptative, réparation, normalisation et règles d'alerte ne franchissent pas les critères complets. | Conserver la référence simple. Succès synthétique ne valide pas E12s réel. |
+| E13a–e, [E13d](../reports/e13d.json), [E13e](../reports/e13e.json) | Ajustement avec corruptions, proxy de mouvement, délai et veto par accord ne passent pas les critères. E13d à seuil fixe : retard +100 ms dégrade l'appariement. E13e : faux réduits, mais rappel/budget insuffisants. | **E13 clos ; aucun délai ni veto activé.** Mouvement dérivé de contacts simulés, pas de perception vidéo. |
+| E14a, [rapport](../reports/e14a.json) | Produit audiovisuel aligné : 100 % standard, 96,58 % sous bruit accru ; concaténation alignée 99,79 % / 81,96 % ; règle analytique 100 % / 98,84 %. Critère primaire 5/5 graines. | Prometteur pour étudier une interaction explicite, mais problème construit pour le produit ; pas de gain sur la règle ni de preuve d'une JEPA complète. Aucun déploiement. |
+
+## 3. Registre anti-répétition (décisions à respecter)
+
+| Ne pas reprendre à l'identique | Pourquoi / condition de réouverture |
+|---|---|
+| Matrices libres/liées seules E0c ; entraînement plus long sans contrôle E1d | Échec de transfert ou avantage non établi à coût comparable. Nouvelle structure ou hypothèse isolée. |
+| Moyenne bidirectionnelle E2h, compression des inconnus E2i, confiance fondée sur le seul accord E2l–o | Perte de l'ordre ou d'information, sources corrélées. Mesurer collisions ou introduire une référence réellement indépendante. |
+| Écoute sélective E3o ; seuil spectral E3q universel | Surcoût ou dégradation sous bruit. Réutilisation effective des calculs et comparaison à budget égal. |
+| Multiplication des mémoires E6e ; fusion son/vision E7 et E8 sur les mêmes films | Gains insuffisants ou confondus. Nouveau protocole, contrôle des coupes et lot indépendant, référence unimodale forte. |
+| Accumuler des corrections de trajectoire E10 sans contrainte de calcul | Aucun gagnant universel. Comparer à règle simple, bruit et dynamique inédits, coût total. |
+| Refaire E11 avec une autre fenêtre sur les mêmes flux | Échecs sous contrainte rare ; E11e suspendu. Nouvelle variable explicative et données réservées. |
+| Relancer V-JEPA 2.1 de façon systématique ou conclure depuis E12d | Coût et biais temporel. Réserver un essai ciblé à une hypothèse discriminante, contrôles symétriques et mêmes fenêtres. |
+| Ajuster les seuils sur E12p/r ; réutiliser la réserve E12o comme test indépendant | Réserve déjà consommée par E12r, seuils figés. Nouveau lot défini avant score. |
+| Relancer automatiquement E12s ou substituer des médias non identiques | Échec réseau, identité non vérifiée. Suivre la reprise explicite prévue, empreintes et budget documentés ; aucune boucle de retries. |
+| Continuer à régler le vote, les seuils, le retard ou le veto E12v–E13e sur les mêmes graines | Critères rejetés, série E13 close. Nouvelle hypothèse causale et nouvelles graines indispensables. |
+| Qualifier E14a de découverte ou de gain d'efficacité d'une JEPA générale | Tâche construite, règle analytique plus performante sous bruit. Concevoir un test où la loi du générateur ne donne pas directement la solution. |
+
+Les échecs restent des connaissances ; ne pas effacer les rapports. Une reproduction du même protocole peut être justifiée par une anomalie, un changement de code ou un contrôle ciblé, à documenter.
+
+## 4. Pistes prometteuses et questions ouvertes
+
+Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernières PR et le journal avant de choisir une expérience.
+
+- **Interaction audiovisuelle compacte (E14a)** : isoler le bénéfice du produit explicite sur un générateur différent, où le signe d'un produit n'est pas la règle de vérité. Comparer concaténation, produit, règle analytique et modèle appris à paramètres et coût comparables ; contrôler décalage temporel, bruit et modalité absente. Réserver le test avant calcul.
+- **Rythme réel (E12s)** : une fois la collecte explicitement autorisée et vérifiable, isoler rythme, délai et règle de rang, à budgets communs et taux réalisés rapportés. La série synthétique ne remplace pas ce test.
+- **Futurs multiples** : tester des observations moins idéalisées et des probabilités calibrées, sans sacrifier les scénarios rares ; conserver 50/50 tant que le critère complet n'est pas satisfait.
+- **Perception continue** : confirmer le détecteur de coupes sur montage indépendant, cadrage égal (E1v-k) ; E1n et E4o restent signalés comme ouverts dans le journal historique, vérifier leur statut avant reprise.
+- **Architecture globale** : étudier une représentation latente commune, les modalités manquantes, l'abstention et une mémoire bornée, en comparaison à des références unimodales et analytiques. Ne pas confondre l'intégration de modules avec un avantage démontré d'une architecture.
+- **Sobriété réelle** : mesurer latence causale bout en bout, débit, mémoire maximale, coût de décodage/extraction/cache et nombre de paramètres sur le même matériel. Des microbenchmarks CPU hors extraction ne démontrent pas une économie électrique. Aucun GPU utilisateur, service payant ou calcul permanent sans autorisation applicable.
+- **Validation externe** : prévoir données/licences vérifiées, séparation par session, nouveaux lots non consommés et réplication indépendante avant toute revendication générale.
+
+## 5. Routine de reprise et de maintenance
+
+1. Lire [AGENTS.md](../AGENTS.md), cette synthèse, le dernier protocole dans [RESEARCH.md](RESEARCH.md), les dernières entrées du [journal](EXPERIMENTS.md) et les PR ouvertes.
+2. Choisir une question falsifiable et rechercher dans le journal **et les rapports** les essais similaires (y compris les résultats négatifs). Si le sujet figure déjà dans le registre, préciser l'information nouvelle attendue ; ne pas recommencer uniquement pour accumuler des résultats.
+3. Inscrire avant exécution : ID, hypothèse, témoins, variables, seuil de succès, données/graines réservées et budget CPU/mémoire. Séparer train/calibration/test ; audit de fuite et causalité si nécessaire.
+4. Après chaque série, ajouter au journal les mesures positives/négatives, les limites, le lien du rapport et l'exécution, puis actualiser cette carte si une décision, un acquis, un blocage ou une piste change. Reporter explicitement les échecs de collecte sans score. Garder la date et le dernier ID couverts à jour.
+5. Pour une reprise longue, identifier au plus trois pistes discriminantes, privilégier la valeur informative à coût modeste et arrêter une série qui ne produit plus de nouvelle information. Ne pas arrêter toute exploration parce qu'une variante échoue : changer l'hypothèse, pas le seuil après observation.
+6. Conserver les contraintes et la procédure de PR d'AGENTS.md. Cette synthèse n'autorise ni fusion, ni entraînement coûteux, ni changement de visibilité, ni nouvelle collecte interdite.
+
+## 6. Dernier état de reprise
+
+- Dernier résultat revu : E14a, journal du 17 décembre 2026. **445 tests CI** indiqués par le journal pour cette expérience ; ce nombre ne prouve pas une performance générale.
+- E13 clos ; E12s réel suspendu.
+- Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
+- Prochaine piste proposée par cette synthèse : contrôler le caractère construit du bénéfice E14a et comparer au témoin analytique sur un nouveau générateur. Ne pas doubler une PR de recherche en cours.
