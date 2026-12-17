@@ -4109,3 +4109,43 @@ et en inédit. Mesurer par graine sens, destination, rang, variance,
 temps et RSS; vérifier causalité, égalités et permutation des
 fenêtres. Deux distracteurs descriptif (limite de majorité).
 Aucune activation, pas de test réel ni revendication de généralité.
+
+
+### E14e — fiabilité historique et abstention, protocole avant mesure
+
+Diagnostic isolé de décision, non entraînement JEPA. Trois sources
+émettent chacune un signe sur une direction binaire. Fiabilité par
+source stable pendant 12 observations historiques dont les directions
+sont déjà connues, puis une observation courante sans cible visible.
+Chaque signe vaut la direction vraie avec probabilité p, sinon son
+opposé. Amplitudes uniformes [0,5; 1,5] et bruit gaussien 0,15,
+indépendants de p et des signes; signe mesuré après bruit. Le contexte
+contient le nombre de signes historiques corrects k, pas la fiabilité
+latente p ni la direction courante. Régimes : mélange de p=0,15/0,85
+indépendamment par source (train, calibration et standard); deux sources
+p=0,15 et une p=0,85 permutées (majorité trompeuse); p=0,5 partout
+(ambigu, sans signal exploitable). Graines train 41001–41005, calibration
++100, test standard +200, majorité trompeuse +300, ambigu +400;
+4096 scènes train, 2048 calibration, 4096 par régime test.
+
+Comparer vote de signes non pondéré, somme des signaux bruts, règle
+historique de log-odds l=log((k+1)/(13-k)), score sum(s*l), et score
+appris sum(s*(a*l+b)). Deux paramètres partagés, initialisation
+a=1,b=0, gradient logistique full batch, 100 pas, lr=0,1. Les labels
+train proviennent de directions futures devenues observables; il ne
+s'agit pas d'une perte latente. Confiance abs(score), décision signe
+du score (égalité +1). Pour chaque bras seuil quantile 30% sur la
+calibration standard seulement; garder score absolu >= seuil, égalités
+conservées. Rapporter couverture et erreur conditionnelle, effectifs
+et précision sans abstention; seuil gelé pour tous régimes. Critère
+primaire appris, >=4/5 graines : gain précision >=15 points contre
+majorité en régime trompeur, perte <=2 points contre règle historique
+sur standard et trompeur, couverture trompeur >=50%, erreur sélective
+trompeur <=5%, couverture ambigu <=30%, précision sans abstention
+ambigu 45–55%. CPU <=15 s un fil, pas de GPU ni téléchargement.
+Appliquer mêmes critères à règle fixe; préférer celle-ci si elle passe
+et que gain moyen appris en erreur sélective trompeur <2 points.
+Aucune optimisation après mesure. Tester permutation des sources,
+absence de dépendance à la cible courante, séparation des graines.
+Les historiques sont fournis, la stabilité de fiabilité et le retour
+sur résultat sont des hypothèses fortes; aucune validation réelle.
