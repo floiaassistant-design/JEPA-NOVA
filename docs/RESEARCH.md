@@ -3464,3 +3464,23 @@ les fenêtres des alertes : après émission, bloquer 500 ms, même en
 cas d'erreur. Une alerte est juste si au moins une frappe survient
 dans [t,t+200 ms). Rapporter les fausses alertes par minute de
 décisions. Chaque film repart à zéro. Aucun réglage sur test.
+
+## E12h — effet de la distance à centre fixé
+
+Diagnostic sur les six films E12g, mêmes cinq paires train, mêmes
+coefficients recalculés sans ajustement supplémentaire. Pour chaque
+tick positif (frappe dans les 200 ms), exiger quatre témoins à ±600
+et ±1200 ms dans le support E12g. Analyse principale stricte : aucun
+hit entre −300 et +500 ms autour de chaque témoin. Analyse secondaire :
+aucun hit seulement dans les 200 ms à prédire. Celle-ci permet de
+séparer les témoins dont l'historique contient une frappe (entre le
+PTS de la première des huit images inclus et la coupure exclue).
+Compter aussi les centres médians E12g retenus sans les remplacer.
+
+Hypothèse : pour le mouvement local, le taux de classement correct
+face au témoin postérieur augmente d'au moins 10 points à 1200 ms
+et la marge positive moins témoin augmente sur une majorité stricte
+des films éligibles. Au moins quatre films exigés. Moyennes par film
+puis entre films, égalités à demi-point. Rapporter les deux sens,
+les trois représentations, les exclusions et la différence des marges.
+Les fenêtres peuvent se chevaucher, aucune inférence par tick indépendant.

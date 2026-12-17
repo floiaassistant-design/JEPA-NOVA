@@ -798,3 +798,10 @@ Avec PyAV 16.1.0, `python close_hits.py` reproduit les
 [mesures](reports/e12g.json) sur les vidéos publiques temporaires.
 Le mouvement local échoue à conserver son avantage. Voir le
 [journal](docs/EXPERIMENTS.md) pour les fausses alertes et les limites.
+
+### E12h — comparaison à centres fixes
+
+`python control_distance.py` avec PyAV 16.1.0 reproduit les
+[mesures](reports/e12h.json) sur les six films E12g et cinq films
+d'ajustement temporaires. Éloigner les témoins ne procure pas de
+gain robuste. Voir le [journal](docs/EXPERIMENTS.md).

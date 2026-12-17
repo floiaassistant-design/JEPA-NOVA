@@ -5560,3 +5560,52 @@ les écarts de score appariés par film. Séparer les témoins dont
 l'historique contient une frappe récente des autres. Garder les
 coefficients gelés. Traiter les mêmes films comme diagnostic,
 réserver de nouvelles sessions pour confirmer toute modification.
+
+## E12h — témoins à distance variable, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Détail par film](../reports/e12h.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50016591012).
+`python control_distance.py` reprend directement le manifeste E12g
+après expiration de la requête catalogue initiale. Mêmes empreintes
+et annotations Greatest Hits (Owens et coll., CC BY 4.0, attribution
+E7k/m). Python 3.11.18, PyAV 16.1.0, PyTorch 2.7.1+cpu, un fil.
+7,18 s CPU hors collecte, pic RSS 420 368 Kio. Ajustement déterministe
+inchangé sur cinq paires, global 8, local 43, fixe 61 coefficients
+avec biais. Aucun nouvel entraînement neuronal.
+
+Sur 282 instants positifs, 23 hors limites et 162 avec une autre
+frappe dans la cible d'au moins un témoin. Il en reste 97 dont
+5 des 6 centres E12g. Le filtre strict en écarte encore 73, laissant
+24 instants dont 4 des 6 centres initiaux. Toutes les distances sont
+comparées sur les mêmes instants à l'intérieur de chaque filtre.
+Moyennes non pondérées entre six films (2 à 8 instants stricts par film).
+Les fenêtres chevauchantes ne sont pas des frappes indépendantes.
+
+| Filtre et représentation | Avant 600 ms | Avant 1200 ms | Après 600 ms | Après 1200 ms |
+|---|---:|---:|---:|---:|
+| Strict, global | 38,2 % | 48,6 % | 80,6 % | 56,9 % |
+| Strict, local | 49,3 % | 62,5 % | 57,6 % | 31,3 % |
+| Strict, fixe | 56,3 % | 56,3 % | 41,0 % | 51,4 % |
+| Cible seule, global | 47,5 % | 52,5 % | 52,1 % | 50,8 % |
+| Cible seule, local | 44,1 % | 46,9 % | 40,5 % | 48,3 % |
+| Cible seule, fixe | 59,8 % | 45,7 % | 59,8 % | 55,1 % |
+
+**Hypothèse rejetée.** En strict, perte de 26,4 points face au
+témoin postérieur éloigné, variation moyenne de marge locale −0,0527,
+amélioration sur un film sur six. En secondaire, gain de 7,8 points
+mais marge moyenne −0,0024, amélioration sur trois films sur six.
+Aucun témoin strict avec frappe récente. En secondaire, en regroupant
+les comparaisons, le local réussit 33/77 avec frappe dans l'historique
+et 128/311 sans. Le champ history donne effectif et succès avec
+frappe puis effectif et succès sans frappe. Pas de preuve qu'une
+frappe récente explique les erreurs. Échantillon sélectionné,
+observations liées et contextes différents à chaque distance.
+
+### Reprise E12i proposée
+
+Tester si le modèle exploite un rythme répétitif. Mesurer, à partir
+de l'audio passé uniquement, le délai depuis le dernier pic détecté
+et la régularité des intervalles. Comparer à l'audio seul sans rythme
+et au mouvement local sur des films réservés, calibration séparée.
+Interdire l'utilisation des annotations dans les entrées, contrôler
+les fausses alertes en continu et le coût CPU avant toute fusion.
