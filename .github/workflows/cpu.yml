@@ -44,13 +44,3 @@ jobs:
           name: e12s-report
           path: e12s.json
           retention-days: 14
-      - name: E13d fixed threshold replay
-        if: github.event_name == 'pull_request' && github.head_ref == 'research/e12y-independent-rhythm'
-        run: python fixed_delay.py | tee e13d.json
-        shell: bash
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request' && github.head_ref == 'research/e12y-independent-rhythm'
-        with:
-          name: e13d-report
-          path: e13d.json
-          retention-days: 14

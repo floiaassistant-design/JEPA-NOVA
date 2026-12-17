@@ -3902,3 +3902,13 @@ calibration E13c à 0 ms, budget 5. Vérifier les comptes par graine
 contre le rapport original. Comparer les rappels appariés, les fausses
 alertes par minute et le coût CPU/RSS. Aucun réglage, aucune conclusion
 de généralisation. La variation de rappel seule ne valide pas le budget.
+
+### Suite après E13d
+
+Le délai fixe dégrade le rappel combiné de 10,42 points à seuil constant.
+Abandonner cette piste dans ce protocole. E13e proposé, non mesuré :
+tester si un accord minimal entre rythme et mouvement réduit les fausses
+alertes en conservant les contacts. Comparer à la fusion immédiate sur
+de nouvelles graines, sans ajouter de paramètres entraînés. Fixer la
+règle, les budgets et le plan de test avant exécution. Contrôler le
+taux de silence pour écarter une réduction triviale des alertes.

@@ -6311,3 +6311,25 @@ Aucune activation. E12s reste suspendu.
 ### E13d — protocole avant rejeu
 
 Voir RESEARCH.md. Rejouer avec le seuil immédiat figé. Analyse exploratoire.
+
+### E13d — résultat du 17 décembre 2026
+
+[CI, 440 tests réussis](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50096780905)
+· [rapport par graine](../reports/e13d.json) · Python 3.11.18,
+Torch 2.7.1+cpu, 0,748 s CPU, pic RSS 292756 Kio. Les comptes de
+référence coïncident pour les 12 graines dans chaque régime.
+Seuil unique 0,544328497148084. Chaque régime contient 288 contacts.
+
+| Régime | TP immédiat → +100 ms | Faux/min immédiat → +100 ms | Δ rappel en points (bootstrap apparié 95 %) |
+|---|---:|---:|---:|
+| Propre | 172 → 73 | 6,67 → 24,05 | −34,38 [−42,01 ; −26,04] |
+| Combiné | 45 → 15 | 5,79 → 11,06 | −10,42 [−14,24 ; −6,60] |
+
+Les nombres totaux d’alertes restent égaux (210 en propre, 78 en
+combiné). Le retard dégrade leur appariement même à seuil constant.
+Le zéro détecté en E13c dépend donc aussi du seuil recalibré.
+Aucun bras ne respecte les 5 faux/min. IC descriptifs sur séquences
+réutilisées, AP calculée avant retard. Ne pas activer ce délai.
+Les contacts synthétiques alimentent le proxy de mouvement. Ce test
+ne mesure ni la vision réelle ni l’apprentissage JEPA. Prochaine
+question : peut-on s'abstenir quand les indices divergent ?
