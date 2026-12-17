@@ -3436,3 +3436,11 @@ Comparer la note de la fenêtre positive aux deux témoins séparément,
 moyenne. Hypothèse par méthode de mouvement : sur au moins quatre films,
 moyenne ≥ 2/3, chaque sens strictement au-dessus de 50 % et moyenne
 supérieure à l'image fixe. Pilote, pas une mesure de rappel en continu.
+
+## E12f — V-JEPA 2.1 sur les mêmes triplets
+
+Après mesure des témoins, figer le manifeste E12e. Rejouer sans
+sélection les dix fenêtres train et les dix-huit fenêtres test.
+Même extraction EMA, moyenne des jetons et ridge que E12d. Critère
+de préférence pour l'encodeur : dépasser strictement le mouvement
+local en moyenne et dépasser 50 % dans chaque sens. Mesurer CPU et RSS.
