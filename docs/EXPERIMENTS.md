@@ -5609,3 +5609,55 @@ et la régularité des intervalles. Comparer à l'audio seul sans rythme
 et au mouvement local sur des films réservés, calibration séparée.
 Interdire l'utilisation des annotations dans les entrées, contrôler
 les fausses alertes en continu et le coût CPU avant toute fusion.
+
+## E12i — rythme sonore, 17 décembre 2026
+
+[Plan](RESEARCH.md) · [Mesures par film](../reports/e12i.json) ·
+[Exécution](https://github.com/floiaassistant-design/JEPA-NOVA/actions/runs/50018344005).
+`python rhythm_hits.py`, Python 3.11.18, PyTorch 2.7.1+cpu,
+PyAV 16.1.0, un fil Torch. Après expiration initiale du catalogue,
+ajout d'une seule nouvelle tentative en cas de timeout. Greatest Hits,
+Owens et coll., CC BY 4.0, attribution E7k/m. 26 exclusions historiques
+et 5 pour date. Six fichiers distincts sur des dates hors ajustement
+et calibration, déjà rencontrées ailleurs dans le projet. Même
+découpage d'ajustement et de calibration qu'E12a, toutes les fenêtres
+train contrairement aux cinq paires E12g. Pas de comparaison directe
+entre scores des deux essais. Ridge déterministe, respectivement
+43, 11, 12 et 15 coefficients avec biais.
+
+AP moyenne non pondérée sur six films, prévalence macro 0,1212.
+1754 décisions de test à 10 Hz, 211 positives et 1543 négatives,
+aucune coupure raccourcie. Quatre pics disponibles pour 1667 fenêtres,
+sans garantie de périodicité. Les alertes sont espacées de 500 ms.
+
+| Entrée | AP | Fenêtres positives signalées | Négatives signalées | Alertes fausses / émises | Fausses/min |
+|---|---:|---:|---:|---:|---:|
+| Mouvement local | 0,1398 | 1 | 21 | 17/17 | 5,82 |
+| Audio court | 0,2488 | 33 | 105 | 74/97 | 25,31 |
+| Audio + délai | 0,2613 | 25 | 52 | 37/55 | 12,66 |
+| Audio + délai + rythme | 0,2973 | 21 | 42 | 27/40 | 9,24 |
+
+**Critère complet rejeté**. Le rythme gagne 0,0360 d'AP face au
+délai seul, et le dépasse sur quatre films sur six. AP de 0,1530
+à 0,4457. Faux positifs fenêtres 2,72 %, mais rappel de 9,95 %
+contre 20 % exigés. La baisse des fausses alertes accompagne une
+baisse des vraies alertes (23 à 13 face à l'audio court).
+Douze des 21 fenêtres positives signalées viennent du dernier film.
+Fenêtres chevauchantes, pas de rappel par frappe. Les signaux de
+rythme ajoutent aussi des informations d'historique, ils ne prouvent
+pas que la périodicité seule explique le gain. Aucune fusion activée.
+
+Sur les 14 films, CPU hors acquisition : 10,36 s pour la vision,
+3,06 s pour le décodage et les niveaux audio, 0,034 s pour les
+caractéristiques sonores, 0,0094 s pour ajustement et évaluation.
+Pic RSS 519 848 Kio. Relecture hors ligne, garde de 60 ms sur le
+signal décodé, aucune mesure de latence de bout en bout.
+
+### Reprise E12j proposée
+
+Isoler l'apport de la phase prédite en comparant délai, statistiques
+des intervalles seules puis ajout de la phase. Calibrer par budget
+de fausses alertes par minute et comparer le rappel par frappe avec
+appariement univoque, sans choisir le seuil sur le test. Réserver
+des films supplémentaires pour confirmation. Ne pas ajouter la
+vision avant d'avoir établi cette référence.
