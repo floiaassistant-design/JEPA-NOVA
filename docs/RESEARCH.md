@@ -3505,3 +3505,24 @@ Hypothèse : AP moyenne par film du rythme supérieure de 0,02 ou plus
 et pas plus de fausses alertes par minute que l'audio court. Mesurer
 le temps CPU, les exclusions, les marges par film et la couverture.
 Aucune fusion des modalités.
+
+## E12j — valeur de la phase et rappel par frappe
+
+Réserver jusqu'à six films (sel E12j, sélection E12i hors historique
+E12i inclus, dates distinctes de train et validation). Au moins quatre
+films pour conclure. Même train, validation, caractéristiques et ridge
+qu'E12i. Décomposer en audio court, ajout du délai, ajout de période
+et dispersion, puis ajout de l'indicateur de phase E12i. Aucun apport
+visuel au modèle. Décisions toutes les 100 ms, pause de 500 ms, marge
+audio 60 ms. Apparier chaque alerte à la première frappe non attribuée
+dans [t,t+200 ms), uniquement à l'évaluation. Dénominateur : toutes
+les annotations hit dans l'union des fenêtres évaluées.
+
+Sur validation groupée seulement, maximiser les frappes détectées sous
+10 fausses alertes/min parmi tous les seuils observés et le silence.
+Départager par moins de fausses alertes puis seuil le plus haut.
+Hypothèse : ajouter la phase améliore le rappel groupé de 5 points
+au moins face aux intervalles sans phase et augmente le rappel sur une
+majorité stricte des films, tout en respectant le plafond en test.
+Rapporter aussi AP par fenêtre, précision et coût CPU. Pas de réglage
+sur les résultats de test.
