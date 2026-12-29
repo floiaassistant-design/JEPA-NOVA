@@ -6741,3 +6741,7 @@ résultat sur médias réels ni preuve de gain énergétique. E14i proposé :
 tester la détection immédiate à partir de plusieurs observations
 courantes sans vérité future, avec témoin de mouvement commun légitime
 et mesure des fausses alertes. Nouvelles graines et protocole préalable.
+
+Premier contrôle GitHub (52619879746) en échec à l'import de NumPy,
+absent de l'environnement PyTorch CPU. Ajout de NumPy 2.3.5 au
+workflow pour exécuter les tests E14h. Le calcul complet reste local.
