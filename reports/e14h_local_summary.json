@@ -1,0 +1,638 @@
+{
+  "experiment": "E14h",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_seconds": 1.589951158,
+  "peak_kib": 98804,
+  "trials": [
+    {
+      "seed": 72011,
+      "results": {
+        "independent": {
+          "raw": {
+            "mse": 0.08405660570507675,
+            "variance_ratio": 0.9290542621070779
+          },
+          "mean": {
+            "mse": 0.08393353449897921,
+            "variance_ratio": 0.9283431425844929
+          },
+          "precision": {
+            "mse": 0.08040783401442224,
+            "variance_ratio": 0.9384385974765063
+          },
+          "corrected": {
+            "mse": 0.08040783401442224,
+            "variance_ratio": 0.9384385974765063
+          },
+          "position": {
+            "mse": 0.5044066333344736,
+            "variance_ratio": 0.5069693536477599
+          },
+          "analytic": {
+            "mse": 0.10124319797364573,
+            "variance_ratio": 1.1117443743149844
+          }
+        },
+        "copies": {
+          "raw": {
+            "mse": 0.17223489776683387,
+            "variance_ratio": 1.001134706541794
+          },
+          "mean": {
+            "mse": 0.17232765767111635,
+            "variance_ratio": 1.000975282832701
+          },
+          "precision": {
+            "mse": 0.16118859670358643,
+            "variance_ratio": 1.001641774318015
+          },
+          "corrected": {
+            "mse": 0.12915990158585336,
+            "variance_ratio": 0.9681120336570611
+          },
+          "position": {
+            "mse": 0.48793826953871056,
+            "variance_ratio": 0.48686226453900217
+          },
+          "analytic": {
+            "mse": 0.22586928643225407,
+            "variance_ratio": 1.2226760388804745
+          }
+        },
+        "partial": {
+          "raw": {
+            "mse": 0.14117581393908707,
+            "variance_ratio": 0.9892805229954439
+          },
+          "mean": {
+            "mse": 0.14120179173250313,
+            "variance_ratio": 0.9890346890481749
+          },
+          "precision": {
+            "mse": 0.13203997666484296,
+            "variance_ratio": 0.9929610683105228
+          },
+          "corrected": {
+            "mse": 0.11712299943933274,
+            "variance_ratio": 0.9775972491223889
+          },
+          "position": {
+            "mse": 0.4962222892266386,
+            "variance_ratio": 0.49466773955734666
+          },
+          "analytic": {
+            "mse": 0.18505341940351194,
+            "variance_ratio": 1.2018074886031815
+          }
+        },
+        "surprise": {
+          "raw": {
+            "mse": 0.1659945528339684,
+            "variance_ratio": 0.9965269718252069
+          },
+          "mean": {
+            "mse": 0.1659092941907563,
+            "variance_ratio": 0.996552220111293
+          },
+          "precision": {
+            "mse": 0.1540553837951834,
+            "variance_ratio": 0.9966258610071824
+          },
+          "corrected": {
+            "mse": 0.1540553837951834,
+            "variance_ratio": 0.9966258610071824
+          },
+          "position": {
+            "mse": 0.5120289424752049,
+            "variance_ratio": 0.4969467721157531
+          },
+          "analytic": {
+            "mse": 0.21825400360248698,
+            "variance_ratio": 1.2193089394932537
+          }
+        }
+      },
+      "gains": [
+        0.2500944741134522,
+        0.19870323194531814,
+        0.11297318889546593,
+        0.0
+      ],
+      "passed": true,
+      "parameters": {
+        "raw": 48,
+        "mean": 16,
+        "precision": 16,
+        "corrected": 16
+      }
+    },
+    {
+      "seed": 72012,
+      "results": {
+        "independent": {
+          "raw": {
+            "mse": 0.08599737012266827,
+            "variance_ratio": 0.8980827371961679
+          },
+          "mean": {
+            "mse": 0.08577851641774342,
+            "variance_ratio": 0.897897636443515
+          },
+          "precision": {
+            "mse": 0.07862430324957351,
+            "variance_ratio": 0.9057814897141501
+          },
+          "corrected": {
+            "mse": 0.07862430324957351,
+            "variance_ratio": 0.9057814897141501
+          },
+          "position": {
+            "mse": 0.504132282312808,
+            "variance_ratio": 0.5078750012858758
+          },
+          "analytic": {
+            "mse": 0.10341460876897209,
+            "variance_ratio": 1.0943135484164428
+          }
+        },
+        "copies": {
+          "raw": {
+            "mse": 0.16579105562090204,
+            "variance_ratio": 1.002189140110258
+          },
+          "mean": {
+            "mse": 0.1657656368623932,
+            "variance_ratio": 1.0021580540004225
+          },
+          "precision": {
+            "mse": 0.1549679989937225,
+            "variance_ratio": 1.0019973460070364
+          },
+          "corrected": {
+            "mse": 0.12496795770661494,
+            "variance_ratio": 0.9644371556805729
+          },
+          "position": {
+            "mse": 0.49891289213637635,
+            "variance_ratio": 0.5038557496213655
+          },
+          "analytic": {
+            "mse": 0.2228761238414687,
+            "variance_ratio": 1.2460055041420486
+          }
+        },
+        "partial": {
+          "raw": {
+            "mse": 0.14592035779465656,
+            "variance_ratio": 0.9697408327482829
+          },
+          "mean": {
+            "mse": 0.1456586885823756,
+            "variance_ratio": 0.9694491265949046
+          },
+          "precision": {
+            "mse": 0.1348906757251783,
+            "variance_ratio": 0.9697748850891726
+          },
+          "corrected": {
+            "mse": 0.1161228317271562,
+            "variance_ratio": 0.9493955189542919
+          },
+          "position": {
+            "mse": 0.49708755247777653,
+            "variance_ratio": 0.5040285728432111
+          },
+          "analytic": {
+            "mse": 0.19326506947291117,
+            "variance_ratio": 1.1929200801647712
+          }
+        },
+        "surprise": {
+          "raw": {
+            "mse": 0.16169644300021513,
+            "variance_ratio": 1.0049477351980969
+          },
+          "mean": {
+            "mse": 0.16146782633609968,
+            "variance_ratio": 1.0046503309352155
+          },
+          "precision": {
+            "mse": 0.15218191226226646,
+            "variance_ratio": 1.0092611048784028
+          },
+          "corrected": {
+            "mse": 0.15218191226226646,
+            "variance_ratio": 1.0092611048784028
+          },
+          "position": {
+            "mse": 0.49059363192360933,
+            "variance_ratio": 0.5139329015531983
+          },
+          "analytic": {
+            "mse": 0.2184652451189691,
+            "variance_ratio": 1.2426303429176264
+          }
+        }
+      },
+      "gains": [
+        0.24623220933964762,
+        0.193588621405138,
+        0.13913373846728339,
+        0.0
+      ],
+      "passed": true,
+      "parameters": {
+        "raw": 48,
+        "mean": 16,
+        "precision": 16,
+        "corrected": 16
+      }
+    },
+    {
+      "seed": 72013,
+      "results": {
+        "independent": {
+          "raw": {
+            "mse": 0.08918975775464186,
+            "variance_ratio": 0.9182446949657159
+          },
+          "mean": {
+            "mse": 0.08911955176148503,
+            "variance_ratio": 0.917836222277152
+          },
+          "precision": {
+            "mse": 0.08336007721847366,
+            "variance_ratio": 0.9200246203952844
+          },
+          "corrected": {
+            "mse": 0.08336007721847366,
+            "variance_ratio": 0.9200246203952844
+          },
+          "position": {
+            "mse": 0.49413019068572617,
+            "variance_ratio": 0.5211274541245452
+          },
+          "analytic": {
+            "mse": 0.10911180949931126,
+            "variance_ratio": 1.1074584661453457
+          }
+        },
+        "copies": {
+          "raw": {
+            "mse": 0.17076518127310664,
+            "variance_ratio": 0.9751663992827081
+          },
+          "mean": {
+            "mse": 0.17090032990698667,
+            "variance_ratio": 0.9750363953517207
+          },
+          "precision": {
+            "mse": 0.15838881308998914,
+            "variance_ratio": 0.9756709872106148
+          },
+          "corrected": {
+            "mse": 0.12841158694243654,
+            "variance_ratio": 0.9499292362628498
+          },
+          "position": {
+            "mse": 0.49355596161835,
+            "variance_ratio": 0.4889331873292444
+          },
+          "analytic": {
+            "mse": 0.225458214421856,
+            "variance_ratio": 1.1998715259397181
+          }
+        },
+        "partial": {
+          "raw": {
+            "mse": 0.14098332198975758,
+            "variance_ratio": 0.9657263700216437
+          },
+          "mean": {
+            "mse": 0.14090255548436836,
+            "variance_ratio": 0.9652789730936181
+          },
+          "precision": {
+            "mse": 0.1310328077936031,
+            "variance_ratio": 0.962857499711793
+          },
+          "corrected": {
+            "mse": 0.11800077790345914,
+            "variance_ratio": 0.9446194031393851
+          },
+          "position": {
+            "mse": 0.5058611645189323,
+            "variance_ratio": 0.49451593235598973
+          },
+          "analytic": {
+            "mse": 0.18701522793795455,
+            "variance_ratio": 1.1868885012547334
+          }
+        },
+        "surprise": {
+          "raw": {
+            "mse": 0.16896510121194125,
+            "variance_ratio": 1.006755162599605
+          },
+          "mean": {
+            "mse": 0.16877878976756408,
+            "variance_ratio": 1.006193629586441
+          },
+          "precision": {
+            "mse": 0.15682270952177757,
+            "variance_ratio": 0.9992963837868403
+          },
+          "corrected": {
+            "mse": 0.15682270952177757,
+            "variance_ratio": 0.9992963837868403
+          },
+          "position": {
+            "mse": 0.4927317463688246,
+            "variance_ratio": 0.505829834567376
+          },
+          "analytic": {
+            "mse": 0.22700502701974162,
+            "variance_ratio": 1.2380319970765508
+          }
+        }
+      },
+      "gains": [
+        0.24802242479942982,
+        0.18926353170233645,
+        0.09945623626314581,
+        0.0
+      ],
+      "passed": true,
+      "parameters": {
+        "raw": 48,
+        "mean": 16,
+        "precision": 16,
+        "corrected": 16
+      }
+    },
+    {
+      "seed": 72014,
+      "results": {
+        "independent": {
+          "raw": {
+            "mse": 0.08663418081327642,
+            "variance_ratio": 0.9207782386617871
+          },
+          "mean": {
+            "mse": 0.0865692745855261,
+            "variance_ratio": 0.9194785714604045
+          },
+          "precision": {
+            "mse": 0.07848940393072304,
+            "variance_ratio": 0.9231617569261941
+          },
+          "corrected": {
+            "mse": 0.07848940393072304,
+            "variance_ratio": 0.9231617569261941
+          },
+          "position": {
+            "mse": 0.504858938276214,
+            "variance_ratio": 0.48834113886831626
+          },
+          "analytic": {
+            "mse": 0.10711269564669976,
+            "variance_ratio": 1.12111884602458
+          }
+        },
+        "copies": {
+          "raw": {
+            "mse": 0.16594671353440077,
+            "variance_ratio": 0.9750303039109232
+          },
+          "mean": {
+            "mse": 0.16574096881467076,
+            "variance_ratio": 0.9749609422247486
+          },
+          "precision": {
+            "mse": 0.15484716502257667,
+            "variance_ratio": 0.9791600163214007
+          },
+          "corrected": {
+            "mse": 0.12308721254566178,
+            "variance_ratio": 0.9533367385848532
+          },
+          "position": {
+            "mse": 0.5186944644173579,
+            "variance_ratio": 0.4805553242014399
+          },
+          "analytic": {
+            "mse": 0.21860845601659523,
+            "variance_ratio": 1.2068615498965904
+          }
+        },
+        "partial": {
+          "raw": {
+            "mse": 0.14397788137057319,
+            "variance_ratio": 0.9646521761531122
+          },
+          "mean": {
+            "mse": 0.14372362990536192,
+            "variance_ratio": 0.9641695568482959
+          },
+          "precision": {
+            "mse": 0.13395860395655995,
+            "variance_ratio": 0.9616424762005525
+          },
+          "corrected": {
+            "mse": 0.11627979652894418,
+            "variance_ratio": 0.945022012596162
+          },
+          "position": {
+            "mse": 0.49695957758498355,
+            "variance_ratio": 0.49030527321954465
+          },
+          "analytic": {
+            "mse": 0.18717498601243676,
+            "variance_ratio": 1.185564769873396
+          }
+        },
+        "surprise": {
+          "raw": {
+            "mse": 0.16606748821431394,
+            "variance_ratio": 0.9860655811508424
+          },
+          "mean": {
+            "mse": 0.16585056475781104,
+            "variance_ratio": 0.9856858883716129
+          },
+          "precision": {
+            "mse": 0.15381301702870717,
+            "variance_ratio": 0.9802798499878641
+          },
+          "corrected": {
+            "mse": 0.15381301702870717,
+            "variance_ratio": 0.9802798499878641
+          },
+          "position": {
+            "mse": 0.49853977402498584,
+            "variance_ratio": 0.5082797872308374
+          },
+          "analytic": {
+            "mse": 0.22021705730325175,
+            "variance_ratio": 1.2094509492956964
+          }
+        }
+      },
+      "gains": [
+        0.2582726712442799,
+        0.2051051594795701,
+        0.131972168307671,
+        0.0
+      ],
+      "passed": true,
+      "parameters": {
+        "raw": 48,
+        "mean": 16,
+        "precision": 16,
+        "corrected": 16
+      }
+    },
+    {
+      "seed": 72015,
+      "results": {
+        "independent": {
+          "raw": {
+            "mse": 0.08835883682823079,
+            "variance_ratio": 0.9191098282091947
+          },
+          "mean": {
+            "mse": 0.08812079852907695,
+            "variance_ratio": 0.9192824222658252
+          },
+          "precision": {
+            "mse": 0.08292940195331469,
+            "variance_ratio": 0.9278753878879396
+          },
+          "corrected": {
+            "mse": 0.0829293028027055,
+            "variance_ratio": 0.9278311053768526
+          },
+          "position": {
+            "mse": 0.5009681900126788,
+            "variance_ratio": 0.5033412484876121
+          },
+          "analytic": {
+            "mse": 0.10558310820228889,
+            "variance_ratio": 1.1115135888314127
+          }
+        },
+        "copies": {
+          "raw": {
+            "mse": 0.16932133602994034,
+            "variance_ratio": 0.9964950794401408
+          },
+          "mean": {
+            "mse": 0.16918875747043022,
+            "variance_ratio": 0.9969335524168914
+          },
+          "precision": {
+            "mse": 0.15628078070098594,
+            "variance_ratio": 1.0010690405469624
+          },
+          "corrected": {
+            "mse": 0.12537733037410026,
+            "variance_ratio": 0.9653486480950414
+          },
+          "position": {
+            "mse": 0.5101178717669892,
+            "variance_ratio": 0.49799188709654046
+          },
+          "analytic": {
+            "mse": 0.22437405947285652,
+            "variance_ratio": 1.2314864116872348
+          }
+        },
+        "partial": {
+          "raw": {
+            "mse": 0.1423647012330902,
+            "variance_ratio": 0.9734692365194056
+          },
+          "mean": {
+            "mse": 0.14222502080430172,
+            "variance_ratio": 0.9730292387988833
+          },
+          "precision": {
+            "mse": 0.13382584358635355,
+            "variance_ratio": 0.9772052688709939
+          },
+          "corrected": {
+            "mse": 0.1177702726506217,
+            "variance_ratio": 0.9549194118323999
+          },
+          "position": {
+            "mse": 0.496137810081094,
+            "variance_ratio": 0.5093057242855028
+          },
+          "analytic": {
+            "mse": 0.18280660520898429,
+            "variance_ratio": 1.1860750787624552
+          }
+        },
+        "surprise": {
+          "raw": {
+            "mse": 0.1587184224053513,
+            "variance_ratio": 1.0065549140187016
+          },
+          "mean": {
+            "mse": 0.15865680632296786,
+            "variance_ratio": 1.0066707194184925
+          },
+          "precision": {
+            "mse": 0.14826160830265844,
+            "variance_ratio": 1.0068798547606659
+          },
+          "corrected": {
+            "mse": 0.14825443451070613,
+            "variance_ratio": 1.006832547757088
+          },
+          "position": {
+            "mse": 0.4860024600927142,
+            "variance_ratio": 0.515192074852795
+          },
+          "analytic": {
+            "mse": 0.2142154497632036,
+            "variance_ratio": 1.235791144747139
+          }
+        }
+      },
+      "gains": [
+        0.2595302321974926,
+        0.19774312739078048,
+        0.11997362023256519,
+        1.195602607251267e-06
+      ],
+      "passed": true,
+      "parameters": {
+        "raw": 48,
+        "mean": 16,
+        "precision": 16,
+        "corrected": 16
+      }
+    }
+  ],
+  "passed": true,
+  "gain_order": [
+    "copies_raw",
+    "copies_precision",
+    "partial_precision",
+    "independent_precision"
+  ],
+  "gain_mean": [
+    0.25243040233886044,
+    0.19688073438462864,
+    0.12070179043322626,
+    2.391205214502534e-07
+  ],
+  "gain_sd": [
+    0.006079558230304037,
+    0.0059280302751194575,
+    0.01563963883316508,
+    5.346897407779632e-07
+  ]
+}

@@ -6698,3 +6698,46 @@ brut et des modules de fiabilité sous une même cible future. Tester
 le bénéfice au-delà des signes simulés, sans utiliser les labels
 courants comme entrée. Protocole et nouvelles graines avant calcul ;
 E12s reste suspendu.
+
+
+### E14h — prévision de mouvement, 29 décembre 2026
+
+[Protocole](RESEARCH.md) fixé au commit 893c7f75b5b163a0184fe1b449775ec9dc25174e.
+[Rapport complet](../reports/e14h_local_summary.json). Python 3.12.16,
+NumPy 2.3.5, Linux CPU, 1,590 s hors imports, pic RSS 98 804 Kio.
+Trois tests locaux réussis et second calcul identique par graine.
+Reproduction depuis la racine avec NumPy installé :
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest discover -s tests -p test_nova_future14.py
+python nova_future14.py
+```
+
+MSE moyenne sur cinq graines, plus bas est préférable.
+48 coefficients pour le brut, 16 par régression agrégée, aucun
+pour les deux règles fixes. Aucune estimation du coût par méthode.
+
+| Méthode | Indépendant | Copies | Partiel | Surprise |
+|---|---:|---:|---:|---:|
+| Position seule | 0,501699 | 0,501844 | 0,498454 | 0,495979 |
+| Position + moyenne fixe | 0,105293 | 0,223437 | 0,187063 | 0,219631 |
+| Brut | 0,086847 | 0,168812 | 0,142884 | 0,164288 |
+| Moyenne puis ridge | 0,086704 | 0,168785 | 0,142742 | 0,164133 |
+| Précision | 0,080762 | 0,157135 | 0,133150 | 0,153027 |
+| Précision corrigée | 0,080762 | 0,126201 | 0,117059 | 0,153025 |
+
+Critères atteints 5/5, ratio de variance minimal 0,906 pour le bras
+corrigé. Réductions relatives appariées, moyenne ± écart type entre
+graines : copies 25,24 ± 0,61 % face au brut, 19,69 ± 0,59 % face à
+la précision seule. Partiel 12,07 ± 1,56 % face à la précision seule.
+Effet négligeable en indépendant et en surprise. Le contraste entre
+les deux derniers bras isole la correction à historique égal.
+Le brut ne reçoit pas cet historique. Les sources sont interchangeables,
+les étiquettes audio et vidéo restent conceptuelles. Projection fixe
+isométrique équivalente à une tâche 2D à facteur près, sans encodeur
+appris. Retours parfaits, corrélation stable sauf surprise. Aucun
+résultat sur médias réels ni preuve de gain énergétique. E14i proposé :
+tester la détection immédiate à partir de plusieurs observations
+courantes sans vérité future, avec témoin de mouvement commun légitime
+et mesure des fausses alertes. Nouvelles graines et protocole préalable.
