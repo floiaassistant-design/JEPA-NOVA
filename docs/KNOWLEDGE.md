@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 29 décembre 2026, jusqu'à E14h (mesure locale) inclus.**
+**Dernière revue documentaire : 29 décembre 2026, jusqu'à E14j (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -43,6 +43,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 
 | E14g, [rapport local](../reports/e14g_local_summary.json) | Copies : seuil 83,49 % vs indépendance 76,20 % ; Brier 0,12822 vs 0,18298 ; risque à couverture 70 % 11,70 vs 12,68 %. Deux variantes passent 5/5. | Seuil préféré comme témoin. Dépendance nouvelle non détectée ; historique vérifié requis, estimation par paires quadratique, aucune intégration. |
 | E14h, [rapport local](../reports/e14h_local_summary.json) | MSE copies −19,69 % face à la précision seule, partiel −12,07 %, critères 5/5. | Aucun gain utile en surprise. Caractéristiques synthétiques, projection fixe, historique vérifié. |
+| E14i, [rapport](../reports/e14i_local_summary.json) | Échec 2/5 à quatre instants. Copies +20,38 %, partiel +2,84 %, fausses alertes AR 18,33 %. | Début aligné, une observation insuffisante. |
+| E14j, [rapport](../reports/e14j_local_summary.json) | Mixte 5/5 sur critère de robustesse, fausses alertes AR 17,42 → 1,76 %. | Triplets partiels identifiés 27,14 → 2,11 %. AR connu en calibration. Aucune intégration. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -93,7 +95,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14h local, 29 décembre 2026. Double exécution identique, trois tests locaux. E14g fusionnée (PR 100, contrôles verts).
+- Dernier résultat revu : E14j local, 29 décembre 2026. Rejeu E14i/j identique, neuf tests locaux E14h–j. E14h fusionnée (PR 101).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E14i, détection de redondance soudaine sans vérité courante. Contrôler les fausses alertes sur mouvement commun. Fixer protocole et nouvelles graines avant calcul.
+- Prochaine piste : E14k, différences temporelles et persistance inconnue, à budget égal. Exiger simultanément sensibilité partielle et peu de fausses alertes. Voir le journal E14j.

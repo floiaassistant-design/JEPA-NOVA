@@ -6745,3 +6745,71 @@ et mesure des fausses alertes. Nouvelles graines et protocole préalable.
 Premier contrôle GitHub (52619879746) en échec à l'import de NumPy,
 absent de l'environnement PyTorch CPU. Ajout de NumPy 2.3.5 au
 workflow pour exécuter les tests E14h. Le calcul complet reste local.
+
+
+### E14i — rupture sans retour, 29 décembre 2026
+
+[Protocole](RESEARCH.md) b976d8b7cc52af1904ca2efad6e8aacc724dc88b · [résultats par graine](../reports/e14i_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 16 paramètres ridge et trois seuils
+calibrés. 2,040 s CPU hors imports, pic RSS 85 672 Kio. Deux calculs
+identiques par graine, quatre nouveaux tests réussis. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_sudden14.py`.
+
+Moyennes à quatre instants. Gain relatif apparié ± écart type sur
+cinq graines, exact sur toutes les scènes positives. Oracle = groupe
+fourni, même division des poids (pas un optimum mathématique).
+
+| Régime | MSE base | Détection | Oracle | Gain (%) | Alertes (%) | Exact (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| Indépendant | 0,079598 | 0,079866 | 0,079598 | −0,33 ± 0,21 | 1,07 | — |
+| Mouvement ×5 | 0,380670 | 0,380679 | 0,380670 | −0,00 ± 0,06 | 1,10 | — |
+| Copies | 0,157057 | 0,125048 | 0,125029 | 20,38 ± 0,89 | 99,99 | 99,98 |
+| Partiel | 0,134309 | 0,130495 | 0,117471 | 2,84 ± 0,75 | 31,31 | 27,74 |
+| AR(1) | 0,080307 | 0,085099 | 0,080307 | −5,95 ± 0,98 | 18,33 | — |
+
+Échec primaire 2/5 : gains partiels 2,53 / 2,14 / 2,32 / 3,23 /
+3,95 % pour un minimum de 3 %. Ratio de variance minimal hors
+stress 0,711. Un instant 0/5 (copies +1,36 %), huit instants 4/5
+descriptif (partiel +9,48 %, fausses alertes AR 30,79 %).
+Les écarts éliminent le mouvement commun mais les erreurs persistantes
+réduisent le nombre d'observations indépendantes. Les préfixes visent
+des instants différents. Rupture alignée, groupe de trois connu en taille,
+aucun test sur médias réels. Pas d'intégration. Suite : isoler le rôle
+de la persistance temporelle sans présumer un historique représentatif.
+
+
+### E14j — calibration mixte, 29 décembre 2026
+
+[Protocole](RESEARCH.md) 427e5673a6740c9e4a340042b7a499d9a794d5b2 · [résultats par graine](../reports/e14j_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 16 paramètres ridge, un seuil par bras.
+2,818 s CPU hors imports, pic RSS 88 188 Kio. Neuf tests locaux E14h–j.
+Le test de rang du bruit partagé emploie une tolérance absolue 1e-10
+après un faux échec numérique au seuil relatif par défaut. Aucun
+changement de score ni de critère. Rejeu exact des deux séries par
+graine après extension du générateur.
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_persistence14.py`
+
+Sur les mêmes scènes à quatre instants, MSE du ridge seul puis des
+deux calibrations. Gain mixte relatif au ridge seul, moyenne ± écart
+type entre graines. Alertes et identification exacte en pourcentage
+des scènes, ordre initial / mixte.
+
+| Régime | Base | Initial | Mixte | Gain mixte (%) | Alertes (%) | Exact (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| Indépendant | 0,079535 | 0,079779 | 0,079533 | 0,002 ± 0,005 | 0,97 / 0,03 | — |
+| Mouvement ×5 | 0,401119 | 0,401196 | 0,401119 | 0 ± 0 | 1,12 / 0 | — |
+| Copies | 0,155415 | 0,123241 | 0,124713 | 19,75 ± 0,48 | 99,97 / 98,96 | 99,95 / 98,94 |
+| Partiel | 0,133262 | 0,129308 | 0,132984 | 0,21 ± 0,34 | 30,41 / 2,33 | 27,14 / 2,11 |
+| AR(1) | 0,081106 | 0,085553 | 0,081622 | −0,64 ± 0,16 | 17,42 / 1,76 | — |
+| Copies AR(1) | 0,155648 | 0,123508 | 0,127105 | 18,32 ± 1,48 | 99,68 / 97,38 | 99,28 / 97,05 |
+
+Critère spécifique E14j mixte 5/5, initial 0/5. Ratio minimal mixte
+0,711. Le seuil prudent évite beaucoup de fausses alertes mais perd
+presque tout le gain partiel (+2,95 % initial). E14i reste en échec.
+Le mélange double la taille de calibration et inclut le coefficient
+AR testé. Pas de preuve de transfert à une persistance inconnue, à
+une fenêtre non alignée ou à des médias réels. Pas d'intégration.
+E14k proposé : à budget de calibration égal et sur des persistances
+inédites, comparer les différences temporelles des écarts au score
+brut. Exiger ensemble sensibilité partielle et maîtrise des fausses
+alertes. Fixer de nouveaux flux et critères avant calcul.
