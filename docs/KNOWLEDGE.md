@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 29 décembre 2026, jusqu'à E14j (mesure locale) inclus.**
+**Dernière revue documentaire : 29 décembre 2026, jusqu'à E14l (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -45,6 +45,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E14h, [rapport local](../reports/e14h_local_summary.json) | MSE copies −19,69 % face à la précision seule, partiel −12,07 %, critères 5/5. | Aucun gain utile en surprise. Caractéristiques synthétiques, projection fixe, historique vérifié. |
 | E14i, [rapport](../reports/e14i_local_summary.json) | Échec 2/5 à quatre instants. Copies +20,38 %, partiel +2,84 %, fausses alertes AR 18,33 %. | Début aligné, une observation insuffisante. |
 | E14j, [rapport](../reports/e14j_local_summary.json) | Mixte 5/5 sur critère de robustesse, fausses alertes AR 17,42 → 1,76 %. | Triplets partiels identifiés 27,14 → 2,11 %. AR connu en calibration. Aucune intégration. |
+| E14k, [rapport](../reports/e14k_local_summary.json) | Différences relatives sur quatre instants 0/5. Douze instants exploratoires 5/5. | Échec primaire conservé. Préfixes à dates distinctes. |
+| E14l, [rapport](../reports/e14l_local_summary.json) | À date commune, douze observations 5/5, identification partielle 75,21–78,42 %, gain MSE partiel 9,67–9,88 % face au ridge. | Dépendance présente sur la fenêtre entière, persistance homogène, données synthétiques. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -95,7 +97,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14j local, 29 décembre 2026. Rejeu E14i/j identique, neuf tests locaux E14h–j. E14h fusionnée (PR 101).
+- Dernier résultat revu : E14l local, 29 décembre 2026. Rejeu E14k/l identique, quinze tests locaux E14h–l. E14i/j fusionnées (PR 102).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E14k, différences temporelles et persistance inconnue, à budget égal. Exiger simultanément sensibilité partielle et peu de fausses alertes. Voir le journal E14j.
+- Prochaine piste : E14m, rupture à date variable sur flux continu. Mesurer délai et fausses alertes cumulées avant toute intégration. Nouvelles graines et protocole préalable.
