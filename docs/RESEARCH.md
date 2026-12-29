@@ -4195,3 +4195,48 @@ ne préférer exponentiel si fenêtre seule passe. Tests de causalité
 sur retours retardés/manquants et invariance des sources.
 Aucune activation, pas de retours auto-générés ni d'inférence réelle.
 Corrélation des sources réservée à une expérience séparée.
+
+
+### E14g — redondance entre sources, protocole avant mesure
+
+Diagnostic de décision synthétique, sans apprentissage latent. Après
+E14e/f (fiabilité individuelle), isoler la dépendance des erreurs.
+Cinq sources de signes binaires, fiabilité stable p=0,75 chacune,
+direction uniforme. Chaque scène contient 48 événements historiques
+avec résultat vérifié puis un courant sans résultat visible.
+Régimes : indépendant (5 erreurs Bernoulli indépendantes) ;
+copies (3 sources partagent exactement le même indicateur de
+correction, deux indépendantes) ; partiel (ces 3 partagent un
+indicateur avec probabilité 0,7 par événement, sinon indépendants) ;
+dépendance nouvelle (historique indépendant, courant copies).
+Permutation aléatoire des cinq sources par scène. Aucun identifiant
+de groupe fourni. Graines 61001–61005 calibration indépendante
+2048 scènes ; tests 4096 par graine et régime +100,+200,+300,+400.
+
+Poids individuels log-odds historiques l=log((1+c)/(49-c)).
+Témoin indépendant score somme(s*l). Estimer corrélations positives
+des indicateurs de correction historiques, Pearson centrée, zéro
+si variance nulle, diagonale exclue. Deux variantes : division
+du poids par 1+somme des corrélations positives (souple) et
+division par 1+nombre de corrélations >=0,5 (seuil). Aucune
+corrélation des signes bruts (la vérité commune induit un accord
+même entre sources indépendantes). Témoin oracle groupe connu
+pour copies/partiel : division des trois poids par 3, non déployable
+et non critère primaire. Calibration indépendante, seuil quantile
+30% de abs(score), égalités conservées ; score>=0 signifie +1.
+Rapporter précision, couverture, risque sélectif, Brier et
+log-loss de sigmoid(score) comme confiance probabiliste non calibrée.
+Aussi risque au meilleur 70% par confiance sur test (sans labels
+pour le classement, départage déterministe par ordre de scène).
+Critère primaire souple sur >=4/5 graines : copies, gain Brier
+>=0,005 sur indépendant supposé et gain précision >=2 points ;
+risque à couverture 70% <= témoin ; indépendant, perte précision
+<=1,5 point et Brier <= témoin+0,005 ; partiel Brier <= témoin ;
+CPU <=30 s, zéro paramètre appris. Appliquer mêmes seuils à variante
+seuil ; privilégier meilleur Brier copies si les deux passent,
+sans revendication de supériorité générale. Dépendance nouvelle
+diagnostic seulement ; la mémoire ne peut connaître une dépendance
+jamais observée. Tests de permutation, indépendance de la cible
+courante, corrélation des erreurs et séparation des graines.
+État théorique : 5 sommes, 10 cooccurrences, 1 effectif, hors
+tampons ; calcul batch historique dans ce banc. Aucun déploiement.
