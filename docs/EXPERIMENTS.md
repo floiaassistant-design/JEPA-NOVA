@@ -7025,3 +7025,78 @@ d'encodeur appris, un seul changement persistant, pas de mesure
 réversible face aux alertes erronées et aux dépendances temporaires.
 Comparer à la décision irréversible aux mêmes dates, mesurer la MSE
 après retour à l'indépendance et le maintien du gain en régime stable.
+
+
+### E14q — récupération après changement, 29 décembre 2026
+
+[Protocole](RESEARCH.md) e998eae12bb0308b6051175c87f40c239f6f9b07 · [mesures par graine](../reports/e14q_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 15,930 s CPU hors imports, pic RSS
+115 048 Kio. Quatre coefficients ridge et trois seuils. Rejeu exact
+E14p/q par graine, 32 tests locaux E14h–q. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_reversible14.py`.
+
+Réduction de MSE (%) face au même ridge sans correction, moyenne
+sur trois AR puis cinq graines ± écart type entre graines pour le
+maintien six. Négatif = surcroît d'erreur. Rang 1 = première
+observation avec innovations communes. Arrêt après le rang 24.
+
+| Régime et rang | Définitif | Instantané | Maintien six |
+|---|---:|---:|---:|
+| Indépendant, 79 décisions | −0,43 | −0,04 | −0,09 ± 0,04 |
+| Partiel arrêté, 25–36 | −15,26 | −3,03 | −8,65 ± 0,68 |
+| Partiel arrêté, 37–48 | −19,41 | −0,03 | −0,21 ± 0,07 |
+| Partiel arrêté, 25–48 | −17,14 | −1,52 | −4,45 ± 0,41 |
+| Partiel continu, 25–48 | 11,68 | 9,48 | 10,76 ± 0,57 |
+| Copies arrêtées, 25–36 | −13,49 | −6,81 | −12,06 ± 1,15 |
+| Copies arrêtées, 37–48 | −19,91 | −0,05 | −1,25 ± 0,13 |
+| Copies arrêtées, 25–48 | −16,28 | −3,32 | −6,53 ± 0,67 |
+| Copies continues, 25–48 | 20,52 | 20,82 | 20,82 ± 0,46 |
+
+Maintien six 5/5, instantané 1/5 (perte excessive en partiel
+continu). Aux rangs 37–48 après arrêt, maintien actif sur 0,93 %
+des décisions partielles et 5,49 % des copies. Les fenêtres du
+détecteur peuvent renouveler une alerte après l'arrêt. Le maintien
+borne la durée depuis la dernière alerte, pas depuis la rupture.
+Le bras réversible permet aussi de remplacer le triplet. Effets
+de remplacement et d'expiration non isolés face au définitif.
+Pas de média réel. Suite : isoler le poids entre deux alertes,
+à calendrier de remplacement et expiration inchangé.
+
+
+### E14r — atténuation progressive, 29 décembre 2026
+
+[Protocole](RESEARCH.md) 900968de099dabc117b1059454948e92799e6f31 · [mesures par graine](../reports/e14r_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 12,566 s CPU hors imports, pic RSS
+115 012 Kio. Quatre coefficients ridge et trois seuils. Rejeu exact
+par graine et 34 tests locaux E14h–r. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_decay14.py`.
+
+Réduction relative de MSE (%) face au même ridge sans correction,
+moyenne sur trois AR puis cinq graines ± écart type entre graines
+pour l'atténuation. Négatif = surcroît d'erreur. Comparaisons
+appariées sur les nouvelles graines, distinctes de celles d'E14q.
+
+| Régime et rang | Instantané | Maintien six | Atténuation |
+|---|---:|---:|---:|
+| Indépendant, 79 décisions | −0,03 | −0,07 | −0,04 ± 0,01 |
+| Partiel arrêté, 25–36 | −2,80 | −8,25 | −3,76 ± 0,29 |
+| Partiel arrêté, 37–48 | −0,03 | −0,25 | −0,08 ± 0,04 |
+| Partiel arrêté, 25–48 | −1,41 | −4,24 | −1,88 ± 0,16 |
+| Partiel continu, 25–48 | 9,63 | 11,00 | 10,84 ± 0,61 |
+| Copies arrêtées, 25–36 | −6,44 | −11,75 | −7,53 ± 0,73 |
+| Copies arrêtées, 37–48 | −0,05 | −1,31 | −0,25 ± 0,08 |
+| Copies arrêtées, 25–48 | −3,16 | −6,44 | −3,77 ± 0,42 |
+| Copies continues, 25–48 | 20,65 | 20,65 | 20,65 ± 0,21 |
+
+Critères atteints 5/5. Après arrêt, gain supplémentaire face au
+maintien six de 2,20 à 2,54 points en partiel et de 2,62 à 2,74
+points en copies selon la graine. Perte de 0,08 à 0,27 point en
+partiel continu. Le bras instantané récupère plus vite mais protège
+moins en partiel continu. L'atténuation ne détecte pas elle-même
+la fin de la dépendance. Chaque nouvelle alerte restaure la force
+maximale. Une seule durée de perturbation et un seul triplet par
+flux. Aucun apprentissage continu des paramètres, aucune intégration
+au modèle multimodal. E14s proposé : changer de triplet à mi-flux,
+avec un ou deux membres communs aux groupes, mesurer le délai
+de réattribution, les pénalités sur les capteurs redevenus fiables
+et la MSE. Conserver les témoins instantané, maintien et atténuation.
