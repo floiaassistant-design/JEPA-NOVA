@@ -6846,3 +6846,45 @@ Les préfixes visent des cibles à des dates différentes. Vérifier
 sur de nouvelles graines à date commune avant de retenir la fenêtre
 longue. Maintenir les réserves sur le début connu de la rupture,
 la persistance homogène et les caractéristiques synthétiques.
+
+
+### E14l — date commune et nouvelles graines, 29 décembre 2026
+
+[Protocole](RESEARCH.md) 3b0e957c2f5c608226611cd1f51edf787682f951 · [mesures par graine](../reports/e14l_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 16 coefficients ridge et trois seuils.
+4,660 s CPU hors imports, pic RSS 85 628 Kio. 15 tests locaux
+E14h–l. Rejeu exact par graine E14k/l après ajout de la sélection
+du bras à évaluer. Même instant 12 et même cible pour les trois bras.
+Reproduction : `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_suffix14.py`.
+
+Moyennes (%) sur cinq graines. Exact = identification du triplet
+parmi toutes les scènes partielles. Gains de MSE face au ridge seul.
+Dispersion = écart type entre graines.
+
+| Fenêtre et score | AR | Fausses alertes | Exact partiel | Gain partiel | Gain copies |
+|---|---:|---:|---:|---:|---:|
+| 4 différences | 0 | 1,40 | 13,16 | 1,64 ± 0,66 | 20,70 |
+| 4 différences | 0,50 | 0,48 | 11,31 | 1,18 ± 0,48 | 20,12 |
+| 4 différences | 0,95 | 0,47 | 10,55 | 1,23 ± 0,40 | 20,25 |
+| 12 différences | 0 | 1,48 | 75,21 | 9,78 ± 0,99 | 20,95 |
+| 12 différences | 0,50 | 0,66 | 77,26 | 9,88 ± 0,36 | 20,33 |
+| 12 différences | 0,95 | 0,36 | 78,42 | 9,67 ± 0,64 | 20,39 |
+| 12 brut relatif | 0 | 0,00 | 12,35 | 1,68 ± 0,59 | 20,95 |
+| 12 brut relatif | 0,50 | 0,00 | 16,03 | 2,00 ± 0,96 | 20,32 |
+| 12 brut relatif | 0,95 | 16,14 | 31,27 | 5,19 ± 1,15 | 20,26 |
+
+Critère complet 5/5. Écarts appariés de gain partiel entre fenêtres
+longue et courte, moyennes sur les trois AR par graine : 8,41 /
+8,40 / 8,13 / 8,43 / 8,76 points. La fenêtre courte et le brut
+relatif long échouent aux bornes E14k sur les cinq graines. Les
+différences sur douze observations identifient les copies complètes
+sur toutes les scènes testées. Sans dépendance entre capteurs,
+la MSE augmente de 0,09 à 0,41 % selon AR. Les variations temporelles
+suppriment une partie des effets de persistance, au prix d'un besoin
+de plusieurs observations. Ce banc ne mesure pas un délai de détection.
+Fausses alertes par scène, pas par flux. Les erreurs communes sont
+présentes tout au long de la fenêtre, avec même coefficient temporel
+pour tous et trois sources touchées. Pas de validation sur médias
+réels. Garder comme témoin, aucune intégration. E14m proposé :
+décaler le début de la rupture dans la fenêtre et mesurer le délai
+de détection ainsi que les fausses alertes sur fenêtres glissantes.

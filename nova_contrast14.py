@@ -45,14 +45,17 @@ def calibration(seed, n):
                 for arm, parts in arms.items()} for k, arms in minima.items()}
 
 
-def evaluate(data, k, model, thresholds, positive):
+def evaluate(data, k, model, thresholds, positive, *, selected=None):
     x, obs, p, targets, group = data
     last, y = obs[:, k-1], targets[:, k-1]
     base = float(np.mean((design(x, last, p) @ model - y)**2))
     results = {}
     for arm, values in scores(obs[:, :k], p).items():
+        if selected is not None and arm != selected:
+            continue
         guess = values.argmin(1)
-        alert = values.min(1) < thresholds[arm]
+        cutoff = thresholds[arm] if selected is None else thresholds
+        alert = values.min(1) < cutoff
         mask = MEMBERS[guess] & alert[:, None]
         pred = design(x, last, p/(1+2*mask)) @ model
         mse = float(np.mean((pred-y)**2))
