@@ -4471,3 +4471,32 @@ ces deux taux. Exiger aussi un gain moyen sur les trois AR >=10
 points en partiel à 12 face à la longue. Succès si >=4/5 graines
 et CPU total <=30 s hors imports. Aucun ajustement après mesure.
 Aucune revendication sur la MSE ou une surveillance illimitée.
+
+
+### E14p — conséquence sur la prédiction, 29 décembre 2026
+
+Hypothèse distincte : en cas de dépendance partielle, la première
+alerte de l'union réduit davantage l'erreur de déplacement sur
+les 24 premiers instants touchés que la fenêtre longue, malgré
+l'échec E14o. Reprendre sans retouche les trois détecteurs, dates,
+tailles et flux de calibration et de test E14o sur graines 80891–80895.
+Cible : déplacement synthétique 2D à un pas v (signal commun avant
+bruit), accessible seulement à l'évaluation et à l'apprentissage
+sur flux 0 indépendant de 4096 scènes, premier instant du générateur
+E14i. Ridge sans biais pénalité 1, entrée vitesse moyenne pondérée
+par précision historique, sortie 2D, quatre coefficients. Modèle
+identique pour tous. Base sans alerte, fenêtres 12, 18, union et
+témoin informé du triplet à la rupture. Dès la première alerte
+incluse, diviser définitivement par trois les poids des trois
+capteurs indiqués et renormaliser. Ni correction ni retour de cible.
+Témoin informé inchangé si aucune rupture, pas un optimum.
+
+MSE par coordonnée, sur les 79 décisions en négatif et sur les
+12, 24 premières observations touchées et la totalité après rupture
+en positif. Gain = 1 − MSE / MSE de base sur la même période.
+Critère union sur >=4/5 graines et CPU <=30 s hors imports :
+chaque AR perte négative <=1 %, gain à 24 >=3 % partiel et
+>=8 % copies. Gain partiel à 24 supérieur à celui de la longue
+d'au moins 0,5 point en moyenne sur les trois AR. Rapporter aussi
+la comparaison à la courte. Pas de requalification d'E14o, aucune
+conclusion sur vidéo réelle ou représentation apprise.

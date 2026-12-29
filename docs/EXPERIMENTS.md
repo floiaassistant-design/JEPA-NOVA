@@ -6959,3 +6959,32 @@ de MSE ou de médias réels. Pas d'intégration ni de réglage sur ces
 graines. E14o proposé : comparer une décision unique et deux fenêtres
 combinées sur les mêmes dates, avec seuil commun calibré sur le
 minimum conjoint par flux. Mesurer aussi la première alerte erronée.
+
+
+### E14o — première alerte, 29 décembre 2026
+
+[Protocole](RESEARCH.md) b32e4e092d68a1c3587132087d3cf16ab0eaca1f · [mesures par graine](../reports/e14o_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 7,443 s CPU hors imports, pic RSS
+112 828 Kio. Aucun poids entraîné, trois seuils. Rejeu exact par
+graine, 25 tests locaux E14h–o. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_first14.py`.
+
+Moyennes (%) sur trois AR équipondérés puis cinq graines ± écart
+type entre graines. Risque = au moins une alerte sur flux négatif.
+Succès = première alerte du flux au bon triplet après rupture,
+dans le délai indiqué. Même calendrier de 79 décisions par bras.
+
+| Fenêtre | Risque | Partiel à 12 | Partiel à 24 | Copies à 24 |
+|---|---:|---:|---:|---:|
+| 12 | 2,84 ± 0,47 | 51,33 ± 2,27 | 83,54 ± 1,61 | 98,35 ± 0,21 |
+| 18 | 2,64 ± 0,73 | 16,45 ± 1,93 | 91,89 ± 1,13 | 98,41 ± 0,49 |
+| Union | 2,60 ± 0,28 | 46,88 ± 2,22 | 90,18 ± 0,61 | 98,40 ± 0,35 |
+
+Échec 3/5. Perte partielle à 24 >2 points face à la longue sur
+79781 (AR 0,5 et 0,95) et 79783 (AR 0). Gain précoce moyen
++30,43 points. Union partielle : 0,73 % prématurées, 0,47 % mauvais
+triplet, 8,62 % sans alerte à 24. En autorisant une correction
+ultérieure, 91,15 % de succès à 24. Les risques moyens proches ne
+prouvent pas une différence entre méthodes. Horizon fixe et groupe
+persistant. Ne pas ajuster les seuils sur ce test. Suite : mesurer
+la conséquence de la première décision sur l'erreur de mouvement.
