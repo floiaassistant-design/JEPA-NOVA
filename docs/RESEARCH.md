@@ -4364,3 +4364,22 @@ Attribuer un bénéfice propre aux différences seulement si le candidat
 passe et gagne au moins 1 point de gain MSE partiel moyen sur les
 trois persistances face au brut relatif sur >=4/5 graines.
 Ne pas substituer un autre bras ni la fenêtre longue au primaire.
+
+
+### E14l — comparaison à date commune, 29 décembre 2026
+
+Hypothèse dérivée du résultat secondaire E14k : sur de nouvelles
+graines, douze instants permettent de détecter les erreurs partielles
+mieux que les quatre derniers, à cible strictement identique.
+Reprendre E14k sans modifier les scores ni les seuils de décision
+scientifique. Graines 76451–76455, mêmes tailles, flux et AR que
+E14k. Calibrer chaque fenêtre sur son suffixe à date 12, quantile
+1 % du mélange 0 / 0,85. Comparer les différences sur les deux
+suffixes et le brut relatif à douze. Même ridge, mêmes scènes,
+même dernière observation et même cible. Critère par graine :
+douze instants différences respectent toutes les bornes E14k et
+gagnent au moins trois points de réduction MSE partielle face aux
+quatre derniers en moyenne sur les trois AR. Exiger >=4/5 et
+CPU <=30 s. Rapporter écarts appariés par graine, alertes et
+identification. Pas de conclusion sur une rupture plus récente
+que douze instants ni sur la généralisation hors générateur.

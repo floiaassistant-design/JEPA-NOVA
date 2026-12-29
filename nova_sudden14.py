@@ -18,24 +18,29 @@ MEMBERS = np.array([np.isin(np.arange(5), t) for t in TRIOS])
 PAIR_MAP = (MEMBERS[:, LEFT] & MEMBERS[:, RIGHT]).T / 3
 
 
-def scene(seed, stream, n, mode):
+def scene(seed, stream, n, mode, *, steps=8, ar=None):
     rng = np.random.default_rng([seed, stream])
     normal = rng.standard_normal
     sigma = rng.uniform(.7, 1.3, (n, 1, 5, 1))
     history = sigma * normal((n, 48, 5, 2))
     p = weights(history)[0]
     x = normal((n, 2))
-    v = normal((n, 8, 2)) * (5 if mode == "motion" else 1)
+    v = normal((n, steps, 2)) * (5 if mode == "motion" else 1)
     group = rng.integers(len(TRIOS), size=n)
     rho = {"copies": 1., "serial_copies": 1., "partial": .7}.get(mode, 0.)
     share = rho * MEMBERS[group, None, :, None]
-    noise = normal((n, 8, 5, 2))
-    shared = normal((n, 8, 1, 2))
-    if mode in ("serial", "serial_copies"):
-        for i in range(1, 8):
-            noise[:, i] = .85 * noise[:, i-1] + np.sqrt(1-.85**2) * noise[:, i]
-            if mode == "serial_copies":
-                shared[:, i] = .85 * shared[:, i-1] + np.sqrt(1-.85**2) * shared[:, i]
+    noise = normal((n, steps, 5, 2))
+    shared = normal((n, steps, 1, 2))
+    if ar is None:
+        ar = .85 if mode in ("serial", "serial_copies") else 0.
+    if not 0 <= ar < 1:
+        raise ValueError("ar must be in [0, 1)")
+    if ar:
+        innovation = np.sqrt(1-ar**2)
+        for i in range(1, steps):
+            noise[:, i] = ar * noise[:, i-1] + innovation * noise[:, i]
+            if rho:
+                shared[:, i] = ar * shared[:, i-1] + innovation * shared[:, i]
     noise = np.sqrt(share)*shared + np.sqrt(1-share)*noise
     obs = v[:, :, None] + sigma * noise
     return x, obs, p, (x[:, None] + v) @ ENC, group

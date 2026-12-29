@@ -6813,3 +6813,36 @@ E14k proposé : à budget de calibration égal et sur des persistances
 inédites, comparer les différences temporelles des écarts au score
 brut. Exiger ensemble sensibilité partielle et maîtrise des fausses
 alertes. Fixer de nouveaux flux et critères avant calcul.
+
+
+### E14k — différences temporelles, 29 décembre 2026
+
+[Protocole](RESEARCH.md) 71a54eb1c1a9845755958bf7c77a89545704b033 · [mesures par graine](../reports/e14k_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 16 paramètres ridge, 8 seuils scalaires
+pour les quatre bras et deux fenêtres. 3,553 s CPU hors imports,
+pic RSS 85 736 Kio. Rejeu exact des mesures par graine E14i/j/k,
+13 tests locaux E14h–k. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_contrast14.py`.
+
+Moyennes (%) du candidat. Exact = identification du triplet sur
+toutes les scènes partielles. Gains MSE relatifs au ridge seul,
+dispersion = écart type entre graines.
+
+| Instants | AR | Fausses alertes | Exact partiel | Gain partiel | Gain copies |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 0 | 1,37 | 15,05 | 2,11 ± 0,53 | 21,04 |
+| 4 | 0,50 | 0,84 | 12,40 | 1,90 ± 0,64 | 20,92 |
+| 4 | 0,95 | 0,53 | 12,20 | 1,50 ± 0,36 | 19,96 |
+| 12 | 0 | 2,08 | 76,08 | 8,94 ± 0,57 | 20,96 |
+| 12 | 0,50 | 0,82 | 79,13 | 10,04 ± 1,68 | 21,43 |
+| 12 | 0,95 | 0,33 | 80,31 | 9,81 ± 1,33 | 19,85 |
+
+Échec primaire 0/5. Partiel trop faible. Avantage d'au moins un
+point face au brut relatif sur 1/5 seulement. Brut, relatif et
+mélange passent respectivement 0, 0 et 2 graines sur 5 à quatre
+instants. À AR 0,95 les fausses alertes du brut atteignent 9,96 %.
+Douze instants exploratoires : différences 5/5, autres bras 0/5.
+Les préfixes visent des cibles à des dates différentes. Vérifier
+sur de nouvelles graines à date commune avant de retenir la fenêtre
+longue. Maintenir les réserves sur le début connu de la rupture,
+la persistance homogène et les caractéristiques synthétiques.
