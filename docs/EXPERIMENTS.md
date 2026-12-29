@@ -6988,3 +6988,40 @@ ultérieure, 91,15 % de succès à 24. Les risques moyens proches ne
 prouvent pas une différence entre méthodes. Horizon fixe et groupe
 persistant. Ne pas ajuster les seuils sur ce test. Suite : mesurer
 la conséquence de la première décision sur l'erreur de mouvement.
+
+
+### E14p — impact sur le déplacement, 29 décembre 2026
+
+[Protocole](RESEARCH.md) 7833a4cfe32f2c900c73616cf1c8c6df95465615 · [MSE par graine](../reports/e14p_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 9,598 s CPU hors imports, pic RSS
+114 772 Kio. Quatre coefficients ridge et trois seuils. Rejeu
+exact par graine E14o/p, 28 tests locaux E14h–p. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_impact14.py`.
+
+Réduction relative de MSE (%) face au même ridge sans correction,
+moyenne sur les trois AR puis sur cinq graines, ± écart type entre
+graines pour l'union. Positif = réduction. Le témoin informé connaît
+le triplet et la date de rupture. La période complète après rupture
+pondère chaque instant également, donc les flux longs pèsent plus.
+
+| Régime et période | 12 | 18 | Union | Informé |
+|---|---:|---:|---:|---:|
+| Indépendant, 79 décisions | −0,47 | −0,47 | −0,49 ± 0,19 | 0 |
+| Partiel, 12 instants | 1,04 | 0,21 | 0,96 ± 0,37 | 7,20 |
+| Partiel, 24 instants | 4,56 | 4,19 | 4,84 ± 0,43 | 9,46 |
+| Partiel, après rupture | 8,77 | 8,93 | 9,18 ± 0,31 | 11,56 |
+| Copies, 12 instants | 6,58 | 3,11 | 6,43 ± 0,28 | 14,95 |
+| Copies, 24 instants | 13,19 | 11,32 | 13,12 ± 0,64 | 17,60 |
+| Copies, après rupture | 17,39 | 16,57 | 17,35 ± 0,29 | 19,52 |
+
+Critère E14p atteint 4/5. Gain partiel à 24 supplémentaire face
+à la longue par graine : 0,713 / 0,608 / 0,725 / 0,700 / 0,510
+point. La graine 80893 échoue à AR 0 par hausse de MSE de 1,60 %
+sur négatifs. L'union ne surpasse pas systématiquement la courte.
+E14o reste en échec. Il s'agit d'une estimation du déplacement à
+un pas à partir d'indices bruités contemporains. Pas de vidéo ni
+d'encodeur appris, un seul changement persistant, pas de mesure
+énergétique. Garder les témoins. E14q proposé : tester une correction
+réversible face aux alertes erronées et aux dépendances temporaires.
+Comparer à la décision irréversible aux mêmes dates, mesurer la MSE
+après retour à l'indépendance et le maintien du gain en régime stable.
