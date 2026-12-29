@@ -27,13 +27,16 @@ def scene(seed, stream, n, mode):
     x = normal((n, 2))
     v = normal((n, 8, 2)) * (5 if mode == "motion" else 1)
     group = rng.integers(len(TRIOS), size=n)
-    rho = {"copies": 1., "partial": .7}.get(mode, 0.)
+    rho = {"copies": 1., "serial_copies": 1., "partial": .7}.get(mode, 0.)
     share = rho * MEMBERS[group, None, :, None]
     noise = normal((n, 8, 5, 2))
-    if mode == "serial":
+    shared = normal((n, 8, 1, 2))
+    if mode in ("serial", "serial_copies"):
         for i in range(1, 8):
             noise[:, i] = .85 * noise[:, i-1] + np.sqrt(1-.85**2) * noise[:, i]
-    noise = np.sqrt(share)*normal((n, 8, 1, 2)) + np.sqrt(1-share)*noise
+            if mode == "serial_copies":
+                shared[:, i] = .85 * shared[:, i-1] + np.sqrt(1-.85**2) * shared[:, i]
+    noise = np.sqrt(share)*shared + np.sqrt(1-share)*noise
     obs = v[:, :, None] + sigma * noise
     return x, obs, p, (x[:, None] + v) @ ENC, group
 
@@ -54,7 +57,7 @@ def evaluate(data, mode, k, threshold, model):
     x, obs, p, targets, group = data
     score, guess = detect(obs[:, :k], p)
     alert = score < threshold
-    positive = mode in ("copies", "partial")
+    positive = mode in ("copies", "partial", "serial_copies")
     masks = {"base": np.zeros_like(p), "detected": MEMBERS[guess] & alert[:, None],
              "oracle": MEMBERS[group] * positive}
     y = targets[:, k-1]
