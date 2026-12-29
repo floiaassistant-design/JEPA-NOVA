@@ -4267,3 +4267,38 @@ partiel sans perte face à la précision, indépendant dégradation <=2 %
 face à la précision, variance totale prédite >=50 % de la cible,
 CPU total hors imports <=30 s. Surprise descriptive. Rapporter écarts
 appariés et dispersion entre graines. Aucun réglage après mesure.
+
+
+### E14i — détection sans retour après rupture, 29 décembre 2026
+
+E14g/h échouent sans historique représentatif. Hypothèse : une baisse
+des distances entre observations simultanées permet de repérer trois
+sources devenues dépendantes sans accès à la vitesse vraie. Même tâche
+2D et projection fixe que E14h. Cinq sources, écarts types uniformes
+[0,7, 1,3], 48 erreurs antérieures indépendantes pour la précision.
+Huit instants après rupture, vitesses normales indépendantes communes
+aux capteurs, cible au dernier instant disponible x+v. Fenêtres
+préfixes 1, 4 (primaire), 8. Début de fenêtre connu, aucun retour.
+Comparer ridge de précision E14h, même ridge avec division par trois
+des poids du triplet détecté, et oracle du groupe (diagnostic).
+Un seul ridge, pénalité 1, entraîné sur 4096 scènes indépendantes.
+Pour chaque triplet prendre la moyenne sur les trois paires, les axes
+et le temps des écarts quadratiques divisés par la somme des deux
+variances historiques. Alerte sur le minimum sous le quantile 1 %
+des minima de 4096 scènes de calibration indépendantes par fenêtre.
+Pas d'apprentissage du seuil sur test.
+
+Graines 73121–73125, SeedSequence [graine, flux], flux 0 entraînement,
+1 calibration et 2–6 tests de 2048 scènes chacun : indépendant,
+mouvement commun ×5 sans copies, triplet aléatoire partageant 100 %
+puis 70 % de la variance de bruit, enfin sans copies avec bruit AR(1)
+stationnaire de coefficient 0,85 indépendant entre capteurs (stress).
+Mesurer MSE, réduction relative appariée, alerte par scène et triplet
+exact sur toutes les scènes positives, variance prédite / cible.
+Critère à quatre instants sur >=4/5 graines : fausses alertes <=2 %
+et hausse MSE <=1 % dans les deux témoins sans copies hors stress,
+copies complètes gain >=10 % et identification exacte >=85 %,
+partiel gain >=3 %, ratio de variance >=0,5 hors stress.
+CPU total hors imports <=30 s. Signaler séparément si ces mêmes
+conditions passent dès un instant. Stress et huit instants descriptifs.
+Aucun ajustement après mesure. Pas de preuve sur flux réel ou continu.
