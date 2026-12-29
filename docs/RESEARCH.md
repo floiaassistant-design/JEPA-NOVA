@@ -4383,3 +4383,59 @@ quatre derniers en moyenne sur les trois AR. Exiger >=4/5 et
 CPU <=30 s. Rapporter écarts appariés par graine, alertes et
 identification. Pas de conclusion sur une rupture plus récente
 que douze instants ni sur la généralisation hors générateur.
+
+
+### E14m — alertes en flux et rupture inconnue, 29 décembre 2026
+
+Hypothèse : confirmer le même triplet trois fenêtres consécutives
+réduit le risque cumulé de fausse alerte face au détecteur E14l
+instantané, sans trop retarder la première identification correcte.
+Fenêtre glissante 12, pas 1, même score de différences relatives
+et seuil E14l (flux 1 et 2, 2048 négatifs chacun, AR 0 et 0,85).
+Pas de nouveau prédicteur : isoler le détecteur, sans mesure de MSE.
+Cinq capteurs 2D et précisions historiques E14k. Graines 77561–77565,
+SeedSequence [graine, flux], flux 10+3i+j pour AR 0 / 0,5 / 0,95
+et indépendant / partiel / copies, 512 flux par cellule, 96 instants.
+Rupture uniforme indices 24 à 55 inclus (base zéro), inconnue du
+détecteur. À partir de la rupture, le triplet aléatoire partage
+70 % ou 100 % de la variance des innovations gaussiennes. Conserver
+l'état AR précédent, donc dépendance du bruit progressive si AR élevé.
+Aucun changement sur témoins. 85 décisions par flux, démarrage sans
+confirmation antérieure. Confirmation valable seulement tant que
+les trois dernières détections concordent au-dessus du niveau requis.
+
+Mesurer par AR le risque d'au moins une alerte sur flux négatif et
+la fréquence par décision. Sur flux positifs, rapporter alertes avant
+rupture, identification exacte du triplet dans les 12 et 24 premières
+observations touchées, médiane et P90 du rang de première détection
+correcte (première observation = 1, absences codées 25 sur horizon 24).
+Une alerte incorrecte ne bloque pas la suite. Critère sur >=4/5
+graines pour chaque AR simultanément : confirmation à trois ramène
+le risque cumulé à <=10 %, sans hausse face au témoin simple,
+identification à 24 >=90 % partiel et >=98 % copies, retard médian
+supplémentaire <=4 observations dans les deux cas. CPU <=30 s hors
+imports. Comparaison appariée, pas de réajustement après mesure.
+
+
+### E14n — calibration par flux, 29 décembre 2026
+
+Hypothèse : une fenêtre de 18 observations avec seuil calibré sur
+le minimum d'un flux négatif entier contrôle le risque cumulé tout
+en préservant la détection partielle à 24. Générateur, taille des
+tests, flux 10–18 et métriques E14m, nouvelles graines 78671–78675.
+Bras appariés : E14m confirmé trois fois (référence, calibration
+E14l inchangée), fenêtre 12 puis 18 sans confirmation avec calibration
+par flux. Pour chaque largeur, score de différences relatives
+inchangé, seuil = minimum des quantiles empiriques 6 % des minima
+par flux, séparément sur 1024 flux négatifs AR 0 et 1024 AR 0,85
+(flux 3 et 4). Aucun accès à AR en test. Surveillance dès la première
+fenêtre complète, 85 ou 79 décisions sur 96 instants. Les bras ont
+donc des durées de surveillance et des coûts de calibration différents.
+
+Critère du bras 18 sur >=4/5 graines, chaque AR simultanément :
+risque cumulé <=10 %, identification exacte à 24 >=90 % partiel
+et >=98 % copies, délai médian supplémentaire <=4 face à E14m
+confirmé dans les deux cas. Appliquer les mêmes bornes au bras 12
+descriptif. CPU <=30 s hors imports. Comparer les gains de risque
+et les délais sans réajuster après mesure. Pas de garantie pour
+une durée indéfinie, ni de conclusion sur la MSE.
