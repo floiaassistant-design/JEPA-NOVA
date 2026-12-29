@@ -4439,3 +4439,35 @@ confirmé dans les deux cas. Appliquer les mêmes bornes au bras 12
 descriptif. CPU <=30 s hors imports. Comparer les gains de risque
 et les délais sans réajuster après mesure. Pas de garantie pour
 une durée indéfinie, ni de conclusion sur la MSE.
+
+
+### E14o — première alerte et deux fenêtres, 29 décembre 2026
+
+Hypothèse : combiner les minima normalisés sur 12 et 18 observations
+accélère la première alerte correcte sans compromettre la fiabilité
+à 24 observations. Reprendre E14m/n, graines 79781–79785, mêmes
+flux 10–18, 512 séries de 96 observations par cellule, AR 0 / 0,5 /
+0,95, rupture aléatoire aux indices 24–55. Décisions identiques aux
+indices 17–95 inclus pour tous les bras. Pas de retour ni d'accès
+à la date du changement. Comparer fenêtres courte, longue et union.
+Pour chaque largeur calibrer comme E14n sur les dates communes :
+minimum des quantiles 6 % des minima par série (flux 3, 4, AR 0
+et 0,85, 1024 séries négatives chacun). Diviser les scores par
+ce seuil. Pour l'union, recalculer la même statistique sur le
+minimum conjoint normalisé des deux fenêtres sur les mêmes séries.
+Alerte si score inférieur au seuil. Triplet du minimum, priorité
+à la fenêtre longue en cas d'égalité, puis au plus petit indice.
+
+Préserver les métriques E14m, y compris les détections après erreur.
+Pour le critère bloquant ne retenir que la première alerte du flux.
+Succès si elle survient après le début du changement (première
+observation incluse), au bon triplet, au plus tard au rang 24.
+Rapporter aussi succès à 12, alertes prématurées, premier triplet
+erroné aux rangs 1–24, absences à 24, médiane des rangs avec échecs
+codés 25. Par graine, dans chacun des trois régimes AR : risque
+sur flux négatif <=10 %, première alerte correcte à 24 >=85 % en
+partiel et >=95 % en copies, perte <=2 points face à la longue sur
+ces deux taux. Exiger aussi un gain moyen sur les trois AR >=10
+points en partiel à 12 face à la longue. Succès si >=4/5 graines
+et CPU total <=30 s hors imports. Aucun ajustement après mesure.
+Aucune revendication sur la MSE ou une surveillance illimitée.
