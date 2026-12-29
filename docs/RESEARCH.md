@@ -4302,3 +4302,25 @@ partiel gain >=3 %, ratio de variance >=0,5 hors stress.
 CPU total hors imports <=30 s. Signaler séparément si ces mêmes
 conditions passent dès un instant. Stress et huit instants descriptifs.
 Aucun ajustement après mesure. Pas de preuve sur flux réel ou continu.
+
+
+### E14j — contrôle de la persistance, 29 décembre 2026
+
+Hypothèse distincte : calibrer sur un mélange de persistances peut
+réduire les fausses alertes AR sans perdre la détection des copies
+complètes. Mesurer le prix en sensibilité partielle, sans requalifier
+E14i. Générateur et ridge E14i identiques, quatre instants uniquement.
+Graines 74231–74235, flux 0 entraînement, 1 calibration indépendante,
+2–6 mêmes régimes de test E14i (2048 chacun), flux 7 calibration
+AR(1) à 0,85. 4096 scènes par flux de calibration et entraînement.
+Comparer seuil E14i (quantile 1 % indépendant) et seuil prudent
+(quantile 1 % du mélange équilibré indépendant et AR), à modèle égal.
+Test additionnel flux 8 : mêmes copies complètes avec bruit persistant
+AR(1) 0,85 sur les facteurs communs et individuels.
+Critère prudent pour >=4/5 graines : dans chacun des trois témoins
+négatifs <=2,5 % d'alertes et hausse MSE <=1 % face au ridge seul,
+dans chacun des deux régimes de copies complètes identification exacte
+>=85 % et réduction MSE >=10 %. Partiel diagnostic obligatoire
+(gain et identification). Ratio variance >=0,5 partout, CPU <=30 s.
+Ce test de robustesse suppose le régime AR connu en calibration,
+sans accès à l'étiquette du régime du test. Aucun réglage après mesure.
