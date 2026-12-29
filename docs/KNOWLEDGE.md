@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 17 décembre 2026, jusqu'à E14g (mesure locale) inclus.**
+**Dernière revue documentaire : 29 décembre 2026, jusqu'à E14h (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -42,6 +42,7 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E14f, [rapport local](../reports/e14f_local_summary.json) | Après inversion : exponentielle 92,67 %, cumulative 10,81 %, fenêtre 92,33 % ; après retours différés 92,43 %, risque sélectif 2,27 %. Deux variantes passent 5/5. | Exponentielle préférée comme témoin (4 scalaires hors file), mais risque 70,85 % pendant transition différée. Retour externe nécessaire, aucune intégration. |
 
 | E14g, [rapport local](../reports/e14g_local_summary.json) | Copies : seuil 83,49 % vs indépendance 76,20 % ; Brier 0,12822 vs 0,18298 ; risque à couverture 70 % 11,70 vs 12,68 %. Deux variantes passent 5/5. | Seuil préféré comme témoin. Dépendance nouvelle non détectée ; historique vérifié requis, estimation par paires quadratique, aucune intégration. |
+| E14h, [rapport local](../reports/e14h_local_summary.json) | MSE copies −19,69 % face à la précision seule, partiel −12,07 %, critères 5/5. | Aucun gain utile en surprise. Caractéristiques synthétiques, projection fixe, historique vérifié. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -92,7 +93,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14g local, 17 décembre 2026 ; deux variantes passent 5/5, seuil préféré comme témoin. Trois tests locaux réussis, scores CI non reproduits. E14f : PR 99 fusionnée après CI verte.
+- Dernier résultat revu : E14h local, 29 décembre 2026. Double exécution identique, trois tests locaux. E14g fusionnée (PR 100, contrôles verts).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E14h, retour à la prédiction latente avec sources dépendantes et fiabilité causale, nouveau générateur et comparaison à un prédicteur brut. Fixer critères et graines avant mesure. Vérifier les PR ouvertes.
+- Prochaine piste : E14i, détection de redondance soudaine sans vérité courante. Contrôler les fausses alertes sur mouvement commun. Fixer protocole et nouvelles graines avant calcul.
