@@ -15,14 +15,16 @@ SEEDS = range(77561, 77566)
 WINDOW = 12
 
 
-def streams(seed, stream, n, ar, share, *, return_target=False):
+def streams(seed, stream, n, ar, share, *, return_target=False, onset_stop=56, duration=None):
     rng = np.random.default_rng([seed, stream])
     normal = rng.standard_normal
     sigma = rng.uniform(.7, 1.3, (n, 1, 5, 1))
     p = weights(sigma * normal((n, 48, 5, 2)))[0]
     group = rng.integers(len(MEMBERS), size=n)
-    onset = rng.integers(24, 56, size=n)
+    onset = rng.integers(24, onset_stop, size=n)
     active = np.arange(96)[None, :] >= onset[:, None]
+    if duration is not None:
+        active &= np.arange(96)[None, :] < onset[:, None] + duration
     rho = share * (active[:, :, None] & MEMBERS[group, None, :])[..., None]
     noise = (np.sqrt(1-rho)*normal((n, 96, 5, 2))
              + np.sqrt(rho)*normal((n, 96, 1, 2)))

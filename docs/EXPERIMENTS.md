@@ -7025,3 +7025,39 @@ d'encodeur appris, un seul changement persistant, pas de mesure
 réversible face aux alertes erronées et aux dépendances temporaires.
 Comparer à la décision irréversible aux mêmes dates, mesurer la MSE
 après retour à l'indépendance et le maintien du gain en régime stable.
+
+
+### E14q — récupération après changement, 29 décembre 2026
+
+[Protocole](RESEARCH.md) e998eae12bb0308b6051175c87f40c239f6f9b07 · [mesures par graine](../reports/e14q_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 15,930 s CPU hors imports, pic RSS
+115 048 Kio. Quatre coefficients ridge et trois seuils. Rejeu exact
+E14p/q par graine, 32 tests locaux E14h–q. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_reversible14.py`.
+
+Réduction de MSE (%) face au même ridge sans correction, moyenne
+sur trois AR puis cinq graines ± écart type entre graines pour le
+maintien six. Négatif = surcroît d'erreur. Rang 1 = première
+observation avec innovations communes. Arrêt après le rang 24.
+
+| Régime et rang | Définitif | Instantané | Maintien six |
+|---|---:|---:|---:|
+| Indépendant, 79 décisions | −0,43 | −0,04 | −0,09 ± 0,04 |
+| Partiel arrêté, 25–36 | −15,26 | −3,03 | −8,65 ± 0,68 |
+| Partiel arrêté, 37–48 | −19,41 | −0,03 | −0,21 ± 0,07 |
+| Partiel arrêté, 25–48 | −17,14 | −1,52 | −4,45 ± 0,41 |
+| Partiel continu, 25–48 | 11,68 | 9,48 | 10,76 ± 0,57 |
+| Copies arrêtées, 25–36 | −13,49 | −6,81 | −12,06 ± 1,15 |
+| Copies arrêtées, 37–48 | −19,91 | −0,05 | −1,25 ± 0,13 |
+| Copies arrêtées, 25–48 | −16,28 | −3,32 | −6,53 ± 0,67 |
+| Copies continues, 25–48 | 20,52 | 20,82 | 20,82 ± 0,46 |
+
+Maintien six 5/5, instantané 1/5 (perte excessive en partiel
+continu). Aux rangs 37–48 après arrêt, maintien actif sur 0,93 %
+des décisions partielles et 5,49 % des copies. Les fenêtres du
+détecteur peuvent renouveler une alerte après l'arrêt. Le maintien
+borne la durée depuis la dernière alerte, pas depuis la rupture.
+Le bras réversible permet aussi de remplacer le triplet. Effets
+de remplacement et d'expiration non isolés face au définitif.
+Pas de média réel. Suite : isoler le poids entre deux alertes,
+à calendrier de remplacement et expiration inchangé.

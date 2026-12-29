@@ -4532,3 +4532,24 @@ positif en moyenne sur les trois AR, aux rangs 25–48, avantage
 perte <=2 points en persistant. Aux rangs 37–48 après arrêt,
 part corrigée moyenne <=10 % pour chaque type. Comparer aussi
 le bras instantané à titre descriptif. Aucun réglage après mesure.
+
+
+### E14r — atténuation entre deux alertes, 29 décembre 2026
+
+Hypothèse : réduire progressivement le poids de la correction
+améliore la récupération face au maintien six, en conservant
+le bénéfice sur erreurs persistantes. Même protocole E14q, mêmes
+tailles et indices de flux, graines disjointes 82911–82915.
+Même dernier triplet, remplacement sur nouvelle alerte. Diviseur
+1 + 2 × 2^(-d/2) aux âges d=0 à 5 depuis la dernière alerte,
+puis 1. Demi-vie deux décisions fixée sans recherche. Comparer
+aux diviseurs 3 sur six décisions, 3 sur la seule décision
+courante et 1 sans correction. Mesurer MSE et gain aux rangs
+25–36, 37–48, 25–48, négatifs sur les 79 décisions.
+
+Succès si >=4/5 graines et CPU <=30 s hors imports. Par graine :
+sur les rangs 25–48 en moyenne sur les trois AR, pour chacun des
+deux types, avantage >=1 point de gain après arrêt et perte <=0,5
+point en continu face au maintien six. Sur négatifs, dégradation
+<=0,5 % face au ridge seul pour chaque AR. Aucun réglage après
+mesure. Évaluer les compromis même en cas d'échec.
