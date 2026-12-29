@@ -6888,3 +6888,33 @@ pour tous et trois sources touchées. Pas de validation sur médias
 réels. Garder comme témoin, aucune intégration. E14m proposé :
 décaler le début de la rupture dans la fenêtre et mesurer le délai
 de détection ainsi que les fausses alertes sur fenêtres glissantes.
+
+
+### E14m — rupture en flux, 29 décembre 2026
+
+[Protocole](RESEARCH.md) ea602f12e8a7487a77240bb5596ef3db1fd9f595 · [mesures par graine](../reports/e14m_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 3,724 s CPU hors imports, pic RSS
+71 884 Kio. Détecteur sans poids entraînés, un seuil. Rejeu exact
+par graine et 19 tests locaux E14h–m. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_stream14.py`.
+
+Moyennes sur cinq graines, alerte simple puis confirmation par trois.
+Risque = flux négatifs avec au moins une alerte sur 85 décisions,
+± écart type entre graines pour la confirmation. Délai = moyenne
+des médianes de rang, première observation touchée comptée 1.
+Identification correcte au moins une fois en 24 observations.
+
+| AR | Risque (%) | Partiel à 24 (%) | Délai partiel | Délai copies |
+|---:|---:|---:|---:|---:|
+| 0 | 40,23 / 15,59 ± 2,36 | 97,23 / 92,81 | 10,6 / 12,8 | 8 / 10 |
+| 0,50 | 17,85 / 5,04 ± 0,42 | 97,70 / 92,03 | 10,3 / 12,9 | 7,8 / 9,8 |
+| 0,95 | 11,68 / 2,54 ± 0,77 | 97,46 / 91,99 | 10,2 / 12,6 | 7 / 9 |
+
+Échec 0/5. À AR 0, le risque confirmé dépasse 10 % sur chaque
+graine malgré seulement 0,51 % d'alertes par décision. Sur copies,
+100 % identifiées à 24 pour les deux bras. Sur partiel, confirmation
+à 12 dans seulement 45,23 à 49,73 % des cas. Fenêtres fortement
+chevauchantes, trois confirmations ne sont pas trois preuves
+indépendantes. Aucune mesure de qualité des prédictions ou de
+l'effet d'une première alerte erronée bloquante. Suite : calibrer
+directement sur les minima par flux, durée de surveillance fixe.

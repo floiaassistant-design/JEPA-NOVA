@@ -4415,3 +4415,27 @@ le risque cumulé à <=10 %, sans hausse face au témoin simple,
 identification à 24 >=90 % partiel et >=98 % copies, retard médian
 supplémentaire <=4 observations dans les deux cas. CPU <=30 s hors
 imports. Comparaison appariée, pas de réajustement après mesure.
+
+
+### E14n — calibration par flux, 29 décembre 2026
+
+Hypothèse : une fenêtre de 18 observations avec seuil calibré sur
+le minimum d'un flux négatif entier contrôle le risque cumulé tout
+en préservant la détection partielle à 24. Générateur, taille des
+tests, flux 10–18 et métriques E14m, nouvelles graines 78671–78675.
+Bras appariés : E14m confirmé trois fois (référence, calibration
+E14l inchangée), fenêtre 12 puis 18 sans confirmation avec calibration
+par flux. Pour chaque largeur, score de différences relatives
+inchangé, seuil = minimum des quantiles empiriques 6 % des minima
+par flux, séparément sur 1024 flux négatifs AR 0 et 1024 AR 0,85
+(flux 3 et 4). Aucun accès à AR en test. Surveillance dès la première
+fenêtre complète, 85 ou 79 décisions sur 96 instants. Les bras ont
+donc des durées de surveillance et des coûts de calibration différents.
+
+Critère du bras 18 sur >=4/5 graines, chaque AR simultanément :
+risque cumulé <=10 %, identification exacte à 24 >=90 % partiel
+et >=98 % copies, délai médian supplémentaire <=4 face à E14m
+confirmé dans les deux cas. Appliquer les mêmes bornes au bras 12
+descriptif. CPU <=30 s hors imports. Comparer les gains de risque
+et les délais sans réajuster après mesure. Pas de garantie pour
+une durée indéfinie, ni de conclusion sur la MSE.
