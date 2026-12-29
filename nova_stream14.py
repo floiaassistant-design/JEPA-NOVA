@@ -15,7 +15,7 @@ SEEDS = range(77561, 77566)
 WINDOW = 12
 
 
-def streams(seed, stream, n, ar, share):
+def streams(seed, stream, n, ar, share, *, return_target=False):
     rng = np.random.default_rng([seed, stream])
     normal = rng.standard_normal
     sigma = rng.uniform(.7, 1.3, (n, 1, 5, 1))
@@ -30,7 +30,10 @@ def streams(seed, stream, n, ar, share):
         scale = np.sqrt(1-ar**2)
         for t in range(1, 96):
             noise[:, t] = ar*noise[:, t-1] + scale*noise[:, t]
-    obs = normal((n, 96, 1, 2)) + sigma*noise
+    velocity = normal((n, 96, 1, 2))
+    obs = velocity + sigma*noise
+    if return_target:
+        return obs, p, onset, group, velocity[:, :, 0]
     return obs, p, onset, group
 
 
