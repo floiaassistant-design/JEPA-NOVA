@@ -4500,3 +4500,35 @@ chaque AR perte négative <=1 %, gain à 24 >=3 % partiel et
 d'au moins 0,5 point en moyenne sur les trois AR. Rapporter aussi
 la comparaison à la courte. Pas de requalification d'E14o, aucune
 conclusion sur vidéo réelle ou représentation apprise.
+
+
+### E14q — correction réversible, 29 décembre 2026
+
+Hypothèse : une correction expirant après six décisions sans alerte
+réduit le coût d'une erreur devenue obsolète, tout en préservant
+le gain E14p face à une dépendance durable. Fixer ridge, calibration,
+détecteur union et calendrier E14p. Graines 81901–81905, flux 0
+apprentissage 4096, 3/4 calibration 1024 chacun, 10–18 tests 512
+par cellule. AR 0 / 0,5 / 0,95, négatif, partiel ou copies.
+Indices de début uniformes 24–47 inclus pour ménager deux périodes
+de 24 observations. Paire de séries positives partageant tous les
+tirages : innovations communes persistantes ou arrêt après 24
+observations, sans réinitialiser le bruit AR. La dépendance
+résiduelle peut donc persister après arrêt des innovations communes.
+
+Comparer aucune correction, première alerte définitive, alerte
+courante seulement et dernière alerte valable six décisions
+(déclenchement inclus, puis cinq, remplacement immédiat sur alerte).
+Diviser les poids du triplet actif par trois. Absence de cible
+et de dates de changement dans les décisions. MSE par coordonnée,
+gain face à aucune correction, fraction des décisions corrigées.
+Mesurer négatifs sur 79 décisions, positifs aux rangs 1–24, 25–36,
+37–48 et 25–48. Mêmes instants pour les deux scénarios.
+
+Critère du maintien six sur >=4/5 graines, CPU <=30 s hors imports :
+pour chaque AR dégradation négative <=0,5 %, et pour chaque type
+positif en moyenne sur les trois AR, aux rangs 25–48, avantage
+>=5 points de gain sur la correction définitive après arrêt et
+perte <=2 points en persistant. Aux rangs 37–48 après arrêt,
+part corrigée moyenne <=10 % pour chaque type. Comparer aussi
+le bras instantané à titre descriptif. Aucun réglage après mesure.
