@@ -4324,3 +4324,43 @@ dans chacun des deux régimes de copies complètes identification exacte
 (gain et identification). Ratio variance >=0,5 partout, CPU <=30 s.
 Ce test de robustesse suppose le régime AR connu en calibration,
 sans accès à l'étiquette du régime du test. Aucun réglage après mesure.
+
+
+### E14k — différences temporelles à budget égal, 29 décembre 2026
+
+Hypothèse : comparer les variations des écarts entre capteurs,
+normalisées par la dispersion des dix paires de la scène, réduit
+l'effet de la persistance inconnue et retrouve une partie des
+triplets partiels. Reprendre E14i/j (cinq capteurs, historique de
+48 erreurs indépendantes, 16 coefficients ridge, division par trois
+des poids du triplet signalé, projection fixe). Fenêtre alignée
+de quatre instants primaire et douze descriptive, mêmes préfixes.
+Même coefficient AR stationnaire pour tous les bruits actuels,
+y compris commun, historique indépendant. Aucun retour actuel.
+
+Graines 75341–75345, SeedSequence [graine, flux]. Flux 0 :
+4096 scènes indépendantes, apprentissage au premier instant.
+Flux 1 et 2 : 2048 scènes négatives chacun, AR 0 et 0,85,
+calibration commune aux bras (quantile 1 % des minima du mélange
+par bras et fenêtre). Tests 2048 scènes par cellule, flux
+10+3i+j pour AR i dans [0, 0,50, 0,95] (trois valeurs), et j
+dans [indépendant entre sources, triplet partageant 70 %, 100 %
+de variance]. Tests appariés, aucune persistance fournie au modèle.
+Comparer score brut E14j, brut relatif, différences relatives
+(candidat) et moyenne des deux scores relatifs (diagnostic).
+Score par paire = écart quadratique moyen sur axes et temps divisé
+par somme des variances historiques. Variante différences sur
+incréments successifs. Relatif = diviser par la moyenne des dix
+scores de paires avant agrégation en triplets. Mesurer alertes,
+triplet exact sur toutes les scènes positives, MSE et gain relatif
+face au ridge de précision seul, ratio variance prédite / cible.
+
+Succès opérationnel sur >=4/5 graines à quatre instants : pour
+chaque persistance, fausses alertes <=2,5 %, dégradation MSE
+négative <=1 %, copies complètes identification >=85 % et gain
+>=10 %, partielles identification >=20 % et gain >=3 %, ratio
+de variance >=0,5 partout. CPU global <=30 s hors imports.
+Attribuer un bénéfice propre aux différences seulement si le candidat
+passe et gagne au moins 1 point de gain MSE partiel moyen sur les
+trois persistances face au brut relatif sur >=4/5 graines.
+Ne pas substituer un autre bras ni la fenêtre longue au primaire.
