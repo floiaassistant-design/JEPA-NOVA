@@ -7061,3 +7061,42 @@ Le bras réversible permet aussi de remplacer le triplet. Effets
 de remplacement et d'expiration non isolés face au définitif.
 Pas de média réel. Suite : isoler le poids entre deux alertes,
 à calendrier de remplacement et expiration inchangé.
+
+
+### E14r — atténuation progressive, 29 décembre 2026
+
+[Protocole](RESEARCH.md) 900968de099dabc117b1059454948e92799e6f31 · [mesures par graine](../reports/e14r_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 12,566 s CPU hors imports, pic RSS
+115 012 Kio. Quatre coefficients ridge et trois seuils. Rejeu exact
+par graine et 34 tests locaux E14h–r. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_decay14.py`.
+
+Réduction relative de MSE (%) face au même ridge sans correction,
+moyenne sur trois AR puis cinq graines ± écart type entre graines
+pour l'atténuation. Négatif = surcroît d'erreur. Comparaisons
+appariées sur les nouvelles graines, distinctes de celles d'E14q.
+
+| Régime et rang | Instantané | Maintien six | Atténuation |
+|---|---:|---:|---:|
+| Indépendant, 79 décisions | −0,03 | −0,07 | −0,04 ± 0,01 |
+| Partiel arrêté, 25–36 | −2,80 | −8,25 | −3,76 ± 0,29 |
+| Partiel arrêté, 37–48 | −0,03 | −0,25 | −0,08 ± 0,04 |
+| Partiel arrêté, 25–48 | −1,41 | −4,24 | −1,88 ± 0,16 |
+| Partiel continu, 25–48 | 9,63 | 11,00 | 10,84 ± 0,61 |
+| Copies arrêtées, 25–36 | −6,44 | −11,75 | −7,53 ± 0,73 |
+| Copies arrêtées, 37–48 | −0,05 | −1,31 | −0,25 ± 0,08 |
+| Copies arrêtées, 25–48 | −3,16 | −6,44 | −3,77 ± 0,42 |
+| Copies continues, 25–48 | 20,65 | 20,65 | 20,65 ± 0,21 |
+
+Critères atteints 5/5. Après arrêt, gain supplémentaire face au
+maintien six de 2,20 à 2,54 points en partiel et de 2,62 à 2,74
+points en copies selon la graine. Perte de 0,08 à 0,27 point en
+partiel continu. Le bras instantané récupère plus vite mais protège
+moins en partiel continu. L'atténuation ne détecte pas elle-même
+la fin de la dépendance. Chaque nouvelle alerte restaure la force
+maximale. Une seule durée de perturbation et un seul triplet par
+flux. Aucun apprentissage continu des paramètres, aucune intégration
+au modèle multimodal. E14s proposé : changer de triplet à mi-flux,
+avec un ou deux membres communs aux groupes, mesurer le délai
+de réattribution, les pénalités sur les capteurs redevenus fiables
+et la MSE. Conserver les témoins instantané, maintien et atténuation.
