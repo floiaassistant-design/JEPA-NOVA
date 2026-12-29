@@ -4240,3 +4240,30 @@ jamais observée. Tests de permutation, indépendance de la cible
 courante, corrélation des erreurs et séparation des graines.
 État théorique : 5 sommes, 10 cooccurrences, 1 effectif, hors
 tampons ; calcul batch historique dans ce banc. Aucun déploiement.
+
+
+### E14h — prévision de mouvement, protocole du 29 décembre 2026
+
+Hypothèse : corriger les dépendances historiques réduit l'erreur
+sur un futur continu au-delà de la seule fiabilité individuelle.
+Banc synthétique de caractéristiques, sans pixels ni son réel.
+Position et vitesse 2D gaussiennes indépendantes, futur à un pas
+x+v encodé par projection orthonormale fixe vers quatre dimensions.
+Cinq estimations de vitesse (3 visuelles, 2 acoustiques, axes
+communs), bruit gaussien d'écart type uniforme entre 0,7 et 1,3
+par source et scène. Sur trois sources tirées au hasard, fraction
+de variance du bruit commune 0 / 1 / 0,7 / 1 sans préavis.
+48 erreurs passées vérifiées, indépendantes dans le dernier cas.
+Aucune cible courante en entrée. Comparer ridge (pénalité 1)
+sur concaténation brute et sur vitesse agrégée par moyenne,
+précision inverse de la variance et même précision divisée par
+1+nombre de corrélations historiques >=0,5. Position toujours fournie.
+Témoin analytique x+moyenne, ablation x seul. Entraînement indépendant
+4096 scènes sans copies, tests distincts 2048 par régime, graines
+72011 à 72015, sous-flux SeedSequence 0 à 4. Mesurer MSE latente,
+dispersion des prédictions et coût. Succès sur au moins 4/5 graines :
+copies, réduction relative >=10 % face au brut ET à la précision seule,
+partiel sans perte face à la précision, indépendant dégradation <=2 %
+face à la précision, variance totale prédite >=50 % de la cible,
+CPU total hors imports <=30 s. Surprise descriptive. Rapporter écarts
+appariés et dispersion entre graines. Aucun réglage après mesure.
