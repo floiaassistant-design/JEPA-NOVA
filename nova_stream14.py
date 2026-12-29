@@ -34,13 +34,13 @@ def streams(seed, stream, n, ar, share):
     return obs, p, onset, group
 
 
-def rolling(obs, p):
+def rolling(obs, p, window=WINDOW):
     """E14k increments score, via prefix sums of pair energies."""
     change = np.diff(obs, axis=1)
     delta = change[:, :, LEFT] - change[:, :, RIGHT]
     energy = np.square(delta).sum(-1)
     prefix = np.pad(energy.cumsum(1), ((0, 0), (1, 0), (0, 0)))
-    span = WINDOW-1
+    span = window-1
     ratios = (prefix[:, span:] - prefix[:, :-span]) / (1/p[:, LEFT] + 1/p[:, RIGHT])[:, None]
     avg = ratios.mean(-1, keepdims=True)
     relative = np.divide(ratios, avg, out=np.ones_like(ratios), where=avg > 0)
@@ -57,11 +57,11 @@ def confirm(labels, length):
     return output
 
 
-def metrics(labels, onset, group, positive):
+def metrics(labels, onset, group, positive, window=WINDOW):
     alarm = labels >= 0
     if not positive:
         return dict(any_alert=float(alarm.any(1).mean()), rate=float(alarm.mean()))
-    age = np.arange(labels.shape[1])[None, :] + WINDOW - onset[:, None]
+    age = np.arange(labels.shape[1])[None, :] + window - onset[:, None]
     correct = (labels == group[:, None]) & (age > 0) & (age <= 24)
     delay = np.where(correct, age, 25).min(1)
     return dict(pre=float((alarm & (age <= 0)).any(1).mean()),

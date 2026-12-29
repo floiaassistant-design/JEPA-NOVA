@@ -6918,3 +6918,44 @@ chevauchantes, trois confirmations ne sont pas trois preuves
 indépendantes. Aucune mesure de qualité des prédictions ou de
 l'effet d'une première alerte erronée bloquante. Suite : calibrer
 directement sur les minima par flux, durée de surveillance fixe.
+
+
+### E14n — calibration par flux, 29 décembre 2026
+
+[Protocole](RESEARCH.md) 34f9b369f1b9f579161773f3be74eab28bdf1f80 · [mesures par graine](../reports/e14n_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 6,996 s CPU hors imports, pic RSS
+100 320 Kio. Aucun poids entraîné, trois seuils. Rejeu exact des
+résultats par graine E14m/n, 21 tests locaux E14h–n. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_flux14.py`.
+
+Moyennes appariées sur cinq nouvelles graines. Risque = au moins
+une fausse alerte par flux négatif de 96 observations. Partiel =
+triplet correctement signalé au moins une fois dans les 12 ou 24
+premières observations touchées. Délai = moyenne des médianes de
+rang. Dispersion = écart type entre graines.
+
+| AR | Méthode | Risque (%) | Partiel à 12 (%) | Partiel à 24 (%) | Délai partiel | Délai copies |
+|---:|---|---:|---:|---:|---:|---:|
+| 0 | Confirmation | 18,55 ± 3,14 | 46,95 | 91,84 ± 1,01 | 13 | 10 |
+| 0 | Flux 12 | 5,86 ± 1,13 | 51,37 | 83,55 ± 2,13 | 12,4 | 8,8 |
+| 0 | Flux 18 | 6,17 ± 1,48 | 16,95 | 91,09 ± 1,37 | 15,7 | 11 |
+| 0,50 | Confirmation | 6,41 ± 1,22 | 49,38 | 94,02 ± 1,45 | 12,8 | 9,4 |
+| 0,50 | Flux 12 | 1,64 ± 0,75 | 50,94 | 84,69 ± 1,18 | 12,4 | 8,4 |
+| 0,50 | Flux 18 | 2,07 ± 0,98 | 16,80 | 94,30 ± 1,64 | 15,4 | 11 |
+| 0,95 | Confirmation | 3,01 ± 0,82 | 52,19 | 93,75 ± 0,95 | 12 | 9 |
+| 0,95 | Flux 12 | 0,35 ± 0,16 | 50,35 | 83,91 ± 2,31 | 12,6 | 8 |
+| 0,95 | Flux 18 | 0,70 ± 0,64 | 14,77 | 94,22 ± 1,11 | 15,4 | 11 |
+
+Échec du critère primaire 3/5 pour Flux 18, minimum requis 4/5.
+À AR 0, graines 78673 et 78675 respectivement 460 et 459 succès sur
+512 à 24 (89,84 et 89,65 %, minimum 90 %). Autres bornes respectées.
+Confirmation et Flux 12 : 0/5. Copies identifiées à 24 dans 100 %
+des flux testés pour les trois bras. Le risque diminue mais le délai
+et la sensibilité précoce restent problématiques. La comparaison
+change conjointement la calibration et la règle de confirmation.
+Flux 18 observe six décisions de moins que Flux 12. Aucune garantie
+sur horizon illimité, pas d'évaluation de la première décision seule,
+de MSE ou de médias réels. Pas d'intégration ni de réglage sur ces
+graines. E14o proposé : comparer une décision unique et deux fenêtres
+combinées sur les mêmes dates, avec seuil commun calibré sur le
+minimum conjoint par flux. Mesurer aussi la première alerte erronée.
