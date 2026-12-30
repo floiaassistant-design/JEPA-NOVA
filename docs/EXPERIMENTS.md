@@ -8385,3 +8385,58 @@ combinaison 0,635 / 1,313. Budget CPU relatif principal respecté
 preuve de supériorité de vitesse. Aucun gain énergétique revendiqué.
 
 E18b proposé, non lancé : tester la localisation et la réassociation avec les règles gelées sur séquences réelles annotées inédites. Vérifier les droits, la disponibilité des boîtes et la compatibilité du détecteur. Distinguer erreurs d'extraction et d'identité. E1v-k reste à confirmer.
+
+
+## E18b–d • 30 décembre 2026 • Premier suivi sur trois aperçus réels
+
+[Protocole E18b/c](E18b-c.md) (891600115be60c1f8f098056e3285d8a2b8e0cc0) puis
+[contrôle exploratoire E18d](E18d.md) (343fc5131ef08fb246d8b7a8c5b78f11e4685758)
+après les premiers résultats. [Rapport complet](../reports/e18b_local_summary.json)
+et [reproduction](VISUAL.md). Annotations ponctuelles maison, pas de boîtes
+certifiées. Quatre pistes, cinq observations corrélées par piste, aucune
+graine ni optimisation sur les contrôles. Les valeurs par piste illustrent
+la dispersion, sans intervalle fiable de généralisation.
+
+E18b. Détecteur original sur images entières à résolution native, 0/20
+repères à 12 px. Son hypothèse géométrique est inadaptée. Sur les deux
+vestes recadrées manuellement, la décision forcée par apparence est
+correcte 10/10 contre 5/10 pour l'ordre fixe, mais 0/10 acceptée.
+Cinq paires seulement, chacune présentée dans les deux ordres.
+Aucun échange réel des positions.
+
+E18c. Erreur moyenne en pixels et nombre à 12 px inclus après initialisation.
+
+| Piste | Copie | Figé | Adaptatif |
+|---|---:|---:|---:|
+| Casque (développement) | 124,20 · 0/5 | 12,64 · 3/5 | 14,63 · 3/5 |
+| Col (contrôle) | 92,98 · 0/5 | 3,28 · 5/5 | 0,68 · 5/5 |
+| Veste brune (contrôle) | 3,00 · 5/5 | 5,14 · 4/5 | 4,30 · 4/5 |
+| Veste verte (contrôle) | 19,55 · 0/5 | 18,16 · 0/5 | 10,63 · 3/5 |
+| Ensemble | 59,93 · 5/20 | 9,81 · 12/20 | 7,56 · 15/20 |
+
+Les deux variantes battent la copie en moyenne. La copie gagne sur la
+veste peu mobile. Tout le gain adaptatif en nombre sur le figé vient de
+la veste verte. Le casque se dégrade en distance. Le suivi local impose
+une réponse même en cas de perte. Il requiert une initialisation manuelle.
+Sur les deux suivis, 10/10 associations correctes et acceptées, avec
+risque de circularité car le suivi sélectionne déjà par ressemblance.
+
+E18d. Rayonnages fixes seuls, 10/10 correctes et acceptées aussi.
+Aux coordonnées initiales des vestes maintenues fixes, 8/10 forcées
+correctes et 2/10 acceptées, toutes deux correctes. Décalages des
+annotations futures de six pixels gauche/droite/haut/bas, respectivement
+10/0/10/10 bonnes réponses forcées sur dix et 4/0/0/0 acceptations.
+Le décor suffit sur les zones témoins. Sa contribution exacte dans les
+cadrages des vestes reste inconnue. La sensibilité au cadrage interdit
+de conclure à une reconnaissance robuste. Conserver le suivi adaptatif
+comme option expérimentale distincte du détecteur.
+
+CPU local Linux, Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6.
+0,161 s processus Python hors imports, 0,594 s enfants dont décodage,
+pic Python 26 716 Kio hors enfants. Sur 155 mises à jour par variante,
+55,5 ms figé et 51,8 ms adaptatif, hors initialisation et décodage.
+Mesure unique indicative, sans gain de vitesse ou d'énergie établi.
+Zéro paramètre entraîné, 144 flottants par gabarit. Deux passages finaux
+identiques hors ressources, mesures communes à E18b/c reproduites.
+
+E18e proposé. Sur une nouvelle scène avec permutation spatiale réelle, comparer fond masqué, fond seul et image entière à centres identiques. Mesurer aussi la dérive lors d'une occlusion. E1v-k reste à confirmer.

@@ -87,3 +87,27 @@ python -m unittest discover -s tests
 
 Les deux premières commandes émettent les rapports JSON sur la sortie
 standard. Les temps et la mémoire dépendent de la machine.
+
+
+## Suivi initialisé sur vidéo réelle • E18b à E18d
+
+Télécharger les trois GIF du [protocole](E18b-c.md) dans le répertoire
+courant en conservant leurs noms et l'extension .gif. Le script vérifie
+les empreintes SHA-256 et lit les images successivement. Sous Linux
+avec FFmpeg sur le PATH et NumPy installé, exécuter
+
+```bash
+OPENBLAS_NUM_THREADS=1 python nova_real18.py > replay18b.json
+```
+
+LocalTrack prend une image grise et un point (x,y) à 24 pixels au moins
+du bord. Appeler step à chaque image de même taille. alpha=0 fige le
+gabarit, alpha=0.25 adapte la signature normalisée. Recherche sur 441
+positions au maximum. Le modèle occupe 576 octets par piste hors
+coordonnées, objets Python et tableaux temporaires. Le banc associe
+ensuite les régions avec describe et mirror_scores de nova_visual.
+Les coordonnées de nova_visual sont en ordre inverse (y,x).
+
+[Résultats et limites](EXPERIMENTS.md) · [Contrôle de cadrage](E18d.md).
+Le module expérimental ne modifie pas Tracker. Il ne valide ni une
+détection autonome ni la reprise d'identité après disparition.
