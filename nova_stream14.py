@@ -15,7 +15,7 @@ SEEDS = range(77561, 77566)
 WINDOW = 12
 
 
-def streams(seed, stream, n, ar, share, *, return_target=False, onset_stop=56, duration=None):
+def streams(seed, stream, n, ar, share, *, return_target=False, onset_stop=56, duration=None, overlap=None):
     rng = np.random.default_rng([seed, stream])
     normal = rng.standard_normal
     sigma = rng.uniform(.7, 1.3, (n, 1, 5, 1))
@@ -26,6 +26,16 @@ def streams(seed, stream, n, ar, share, *, return_target=False, onset_stop=56, d
     if duration is not None:
         active &= np.arange(96)[None, :] < onset[:, None] + duration
     rho = share * (active[:, :, None] & MEMBERS[group, None, :])[..., None]
+    if overlap is not None:
+        if overlap not in (1, 2) or duration is not None or not return_target:
+            raise ValueError("switch requires overlap 1 or 2, targets and no duration")
+        counts = MEMBERS.astype(int) @ MEMBERS.T
+        choices = np.where(counts == overlap)[1].reshape(len(MEMBERS), -1)
+        switch = np.random.default_rng([seed, stream, 14, overlap])
+        new = choices[group, switch.integers(choices.shape[1], size=n)]
+        after = np.arange(96)[None, :] >= onset[:, None] + 24
+        rho = np.where(after[..., None, None], share*MEMBERS[new, None, :, None], rho)
+        group = (group, new)
     noise = (np.sqrt(1-rho)*normal((n, 96, 5, 2))
              + np.sqrt(rho)*normal((n, 96, 1, 2)))
     if ar:

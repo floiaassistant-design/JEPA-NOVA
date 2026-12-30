@@ -7100,3 +7100,42 @@ au modèle multimodal. E14s proposé : changer de triplet à mi-flux,
 avec un ou deux membres communs aux groupes, mesurer le délai
 de réattribution, les pénalités sur les capteurs redevenus fiables
 et la MSE. Conserver les témoins instantané, maintien et atténuation.
+
+
+### E14s — transfert de dépendance, 30 décembre 2026
+
+[Protocole préalable](https://github.com/floiaassistant-design/JEPA-NOVA/blob/749685db7ad3d4efc8c3db0003b28c4dcc45cd36/docs/E14s.md) repris dans RESEARCH.md · [mesures](../reports/e14s_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 14,625 s CPU hors imports, pic RSS
+115 068 Kio, quatre coefficients ridge et trois seuils.
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_switch14.py`.
+Premier lancement interrompu (masque sur la pénalité scalaire du témoin,
+corrigée à zéro). Deux exécutions complètes identiques par graine.
+33 tests locaux sur les dix modules E14 importés ou modifiés.
+
+Réduction de MSE (%) face au ridge sur 24 décisions, moyennes sur
+AR puis graines ± écart type échantillon. Dernières colonnes en %
+des flux ayant eu au moins une alerte exacte aux rangs indiqués.
+
+| Partage et membres communs | Instantané | Six | Atténué | ≤12 | ≤24 |
+|---|---:|---:|---:|---:|---:|
+| Partiel 1 | 2,10 | −2,05 | 0,74 ± 0,55 | 45,20 | 90,43 |
+| Partiel 2 | 4,71 | 5,11 | 5,56 ± 0,27 | 49,74 | 91,41 |
+| Copies 1 | 6,39 | 3,27 | 4,66 ± 0,50 | 100 | 100 |
+| Copies 2 | 15,36 | 15,42 | 15,42 ± 0,82 | 100 | 100 |
+
+Rang moyen plafonné à 25 dans le même ordre : 14,83 / 13,98 /
+8,92 / 8,05. Pénalité brute moyenne des sortants, six vers atténué
+(%) : 16,26 → 11,90 / 18,32 → 14,33 / 21,88 → 20,00 /
+19,55 → 19,34. Ne mesure pas le poids après normalisation.
+Négatifs sur 79 décisions : gain atténué −0,053 %.
+
+Seuil atteint 4/5. Graine 83923, partiel 1 : gain −0,049 %.
+Avec un seul membre commun, gains atténués aux rangs 1–12 puis
+13–24 de −5,94 puis +7,43 % (partiel), −8,84 puis +18,10 %
+(copies). L'instantané fait mieux sur 24 décisions dans ces deux
+cas. Le retard est partagé par les bras, sa contribution causale
+reste à isoler. Pas de sélection de bras sur ces données.
+Simulation uniquement, une seule transition, mémoire AR conservée,
+aucune validation de bout en bout de JEPA.
+
+E14t : isoler le retard du détecteur de la mémoire de correction. Comparer à une attribution parfaite dès la bascule et à une remise à zéro à la date vraie, témoins diagnostiques inaccessibles en production. Mesurer aussi la stabilité après la première alerte sur de nouvelles graines.

@@ -4553,3 +4553,27 @@ deux types, avantage >=1 point de gain après arrêt et perte <=0,5
 point en continu face au maintien six. Sur négatifs, dégradation
 <=0,5 % face au ridge seul pour chaque AR. Aucun réglage après
 mesure. Évaluer les compromis même en cas d'échec.
+
+
+### E14s — transfert de dépendance, 30 décembre 2026
+
+Hypothèse : l'atténuation réduit la pénalisation des sortants sans
+sacrifier la précision face au maintien six. E14r inchangé sauf
+graines 83921–83925 et changement de triplet après 24 décisions.
+À bruit commun et tirages initiaux identiques, choisir uniformément
+un autre triplet avec un ou deux membres communs (tirage indépendant).
+Conserver la mémoire AR. Réutiliser les négatifs, tailles, indices,
+régression, calibration et quatre bras E14r sur ces nouvelles graines.
+Aucune information de transition fournie aux bras.
+
+Sur les 24 décisions suivant la bascule, relever le premier rang
+d'alerte exacte du nouveau groupe (25 si absent), taux à 12 et 24,
+MSE et gain relatif au ridge seul, réduction moyenne de précision
+brute des sortants (1 − inverse du diviseur). Détail par demi-période.
+Par type et recouvrement, moyenne uniforme des trois AR sur les
+24 décisions : gain atténué positif, perte au plus 0,5 point de gain
+face au maintien et réduction brute des sortants strictement moindre.
+Négatifs : perte au plus 0,5 % par AR face au ridge sur 79 décisions.
+Succès si 4 graines sur 5 au moins et CPU hors imports ≤30 s.
+Aucun réglage après mesure. Le délai mesure une première alerte,
+pas la stabilité de la réattribution.
