@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E15c (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E15f (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -60,6 +60,9 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E15a, [rapport](../reports/e15a_local_summary.json) | PCA visuelle et corrections E14, 5/5. Gain latent persistant 9,50 % en partiel et 20,13 % en copies. | Transition conditionnée par des mesures du déplacement à venir, une tache simulée. |
 | E15b, [rapport](../reports/e15b_local_summary.json) | Passé seul, 5/5. Gain latent 16,38 % face à la vision. | Surcoût physique de 58,31 % sans inertie face au mouvement nul. |
 | E15c, [rapport](../reports/e15c_local_summary.json) | 0/5. Mouvement visuel ajouté aux capteurs corrigés : gain physique 3,53 %, perte latente 0,76 %. | Conserver les deux références selon la cible. |
+| E15d, [rapport](../reports/e15d_local_summary.json) | Croisement 5/5, gain latent 1,77 %. | Deux vues diagnostiques uniquement. |
+| E15e, [rapport](../reports/e15e_local_summary.json) | 0/5. Translation améliorée mais erreur latente +4,70 % face à la fusion. | Cible intermédiaire écartée. |
+| E15f, [rapport](../reports/e15f_local_summary.json) | Direct 5/5, gain latent 1,63 % face aux capteurs. | Couche ×2,5, transfert à vérifier. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -110,7 +113,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E15c local, 30 décembre 2026. E15a fusionné (PR 110).
+- Dernier résultat revu : E15f local, 30 décembre 2026. E15b/c fusionnés (PR 111).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E15d proposé : isoler le bruit de position partagé. Comparer à bruit marginal égal une vue commune et deux vues bruitées indépendamment de la même scène pour le calcul du mouvement et du latent courant. Témoin diagnostique uniquement. Mesurer covariance des erreurs et effet sur la prévision sur graines inédites. Conserver les capteurs corrigés comme référence latente. Aucune sélection sur les graines E15b/c.
+- Prochaine piste : E15g proposé : geler E15f et tester le transfert sans réentraînement à plusieurs niveaux de bruit visuel et lors des virages. Comparer les erreurs et le temps de prédiction apparié face aux capteurs dédiés et à la fusion compacte. Ne pas adopter le modèle plus lourd avant cette comparaison.
