@@ -7805,3 +7805,68 @@ des erreurs, le calcul sur le reste est descriptif. Le maximum pair
 La concentration n'établit pas à elle seule une cause universelle.
 
 E16j proposé : relire E1v-j/k puis évaluer un repli vers la persistance juste après une coupe observée. Fixer un montage indépendant à cadrage égal, avec contrôles sans coupe, éclairage, panoramiques et changements brusques. Mesurer l'erreur de prédiction et les fausses alertes, sans demander d'anticiper une coupe future. Ne pas régler sur GlassBlowing2.
+
+
+### E16j — repli après coupe, 30 décembre 2026
+
+[Protocole avant mesure](E16j.md) (commit 0f5d455f0eff90a4012bc186338e56a83b1f74e3) · [mesures](../reports/e16j_local_summary.json).
+`python nova_cut16.py DOSSIER` avec les cinq clips E16a–c et la
+verrerie E16f. Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6-0+deb13u1.
+CPU Python hors décodage 15,736 s dont 1,271 s pour l'ensemble des
+détecteurs, pic RSS Python 77 192 Kio. Pour j/k, aucun paramètre
+appris, métriques identiques au rejeu, 96 tests locaux. Gains relatifs
+de MSE face au mélange E16e, moyenne ± écart type entre graines.
+Port NumPy des règles de cut_history.py et cut_similarity.py, seuils
+gelés, pas de vérification bit à bit PyTorch. Mesures de détection
+sur les transitions ayant une cible suivante. Le coût inclut le
+calcul des témoins, pas une mesure de latence en production.
+
+Échec 0/5 sur la prédiction après raccord uniquement. Les trois
+détecteurs trouvent les 115 coupes simulées. Hors raccords, 1315
+alertes pour l'hybride et le centré contre zéro avec décalages.
+Sur 1200 décisions par contrôle, le décalé ne déclenche jamais.
+Le centré déclenche 1200 fois sur panoramique et 1200 sur inversion.
+Le décalage évite ces fausses alertes à cadrage égal. Sur les
+textures simulées, la persistance augmente pourtant la MSE après
+coupe de 44,79 ± 0,51 %. Détection correcte et bénéfice de
+prédiction sont deux critères distincts.
+
+Diagnostic sur sources réutilisées, 64×48 pour tous les plans.
+Les chiffres de verrerie ne sont pas directement comparables à
+E16i en 64×36. Gains de la règle décalée face au mélange :
+
+| Séquence | Raccords détectés | Autres alertes | Gain après raccord | Gain global |
+|---|---:|---:|---:|---:|
+| Montage, 638 prévisions | 17/19 | 0 | 83,38 % | 6,76 % |
+| Verrerie paire | 1/1 | 0 | 94,00 % | 19,20 % |
+| Verrerie impaire | 1/1 | 0 | 94,56 % | 18,44 % |
+
+Les deux phases concernent une même coupe. Sur le montage réel,
+les deux autres règles retrouvent 19/19, sans alerte supplémentaire.
+Les raccords ajoutés sont connus, les transitions internes ne sont
+pas annotées exhaustivement. La règle réagit après observation du
+nouveau plan. La prévision de l'image de coupe elle-même reste dans
+les métriques globales si elle est dans la fenêtre évaluable.
+
+### E16k — même coupe et futurs divergents, 30 décembre 2026
+
+[Protocole après E16j](E16k.md) (commit 3457588a7d41a0ad18ecaf28e71a00ea6303c1c0) · [mesures](../reports/e16k_local_summary.json).
+`python nova_postcut16.py`. CPU 1,202 s, pic RSS 27 904 Kio.
+Diagnostic réussi 5/5. Les 160 raccords sont détectés sur les deux
+versions de texture. Gain du repli face au mélange selon la cible :
+
+| Pixels par pas | Texture initiale | Texture lissée |
+|---|---:|---:|
+| 0 | 100 % | 100 % |
+| 1 | −14,65 ± 1,32 % | +37,69 ± 1,01 % |
+| 2 | −45,82 ± 1,14 % | −15,96 ± 1,21 % |
+| 4 | −38,75 ± 0,15 % | −34,16 ± 1,31 % |
+
+À deux pixels sur texture initiale, MSE du flou spatial 0,05695,
+du mélange 0,06511 et de la persistance 0,09494. Le lissage peut
+réduire la MSE même si la direction est sans rapport avec le futur.
+Le gain à vitesse nulle est mécanique. Les observations jusqu'à la
+coupe sont identiques pour les quatre futurs. On ne peut pas inférer
+lequel a été tiré. Ne pas activer le repli systématique.
+
+E16l proposé : tester après détection une prédiction d'incertitude à partir du seul nouveau plan (persistance et flou spatial fixe), avec erreur de contours et MSE, face au mélange et au repli. Utiliser de nouvelles scènes et inclure mouvements rapides et images statiques. Ne pas choisir d'après la vitesse future. E1v-k reste à confirmer sur sources réelles indépendantes.
