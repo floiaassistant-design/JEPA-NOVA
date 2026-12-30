@@ -8112,3 +8112,47 @@ perd contre la variation de vitesse seule partout. Ne pas l'activer
 ni ajuster sa force sur ces données déjà examinées.
 
 E16u proposé : changer d'hypothèse. Isoler sur scènes synthétiques l'effet des occultations et des objets qui traversent la grille. Comparer les vecteurs au même endroit et le long de la trajectoire estimée, à vitesse constante, avec témoin sans occultation. Aucune optimisation sur les quatre clips Intel. E1v-k reste à confirmer.
+
+
+### E16u et E16v — 30 décembre 2026, suivi et occultation
+
+[Protocole E16u](E16u.md) (8f86b1f3d784cae08668eb32df44c24aab1abeff) · [rapport](../reports/e16u_local_summary.json).
+[Protocole E16v](E16v.md) (616bdf2c89f44ce99e243abf97aef12fd3d30150) · [rapport](../reports/e16v_local_summary.json).
+OPENBLAS_NUM_THREADS=1, python nova_follow16.py puis python
+nova_follow16.py --masked. Deux passages identiques hors ressources.
+CPU processus hors imports et pic RSS Linux : 2,118 s et 27 976 Kio,
+puis 3,286 s et 28 652 Kio. Aucun entraînement.
+
+**E16u — 0/5 au critère conjoint.** 240 scènes appariées, mêmes
+textures et mêmes deux dernières images pour les deux trajectoires.
+Faux changements cumulés sur les cinq graines. Seuls les blocs
+contenant l'objet et dont le mouvement récent est correctement
+estimé entrent dans le diagnostic. Ce filtre exploite le simulateur.
+
+| Visibilité | Évalués / visibles | Fixe | Suivi | Signe opposé |
+|---|---:|---:|---:|---:|
+| Sans barre | 1 421 / 2 746 | 149 | 38 | 238 |
+| Avec barre | 1 268 / 2 746 | 174 | 179 | 325 |
+
+Sans barre, 10,49 % → 2,67 % de fausses alertes. Avec barre,
+13,72 % → 14,12 %. Couverture respective 51,75 % et 46,18 %.
+Tous les demi-tours retenus sont détectés par tous les bras.
+Le retour exact à la même image rend ce contrôle facile. Les
+couvertures varient entre conditions, les blocs sont corrélés.
+
+**E16v — 0/5.** Fausses alertes avec barre, même sélection que
+dans E16u. Le masque réel est fourni, le masque témoin est décalé.
+
+| Pixels par pas | Évalués | Fixe | Suivi | Masque réel | Masque témoin |
+|---|---:|---:|---:|---:|---:|
+| 1 | 448 | 22 | 8 | 5 | 7 |
+| 2 | 435 | 63 | 51 | 69 | 62 |
+| 3 | 385 | 89 | 120 | 132 | 134 |
+
+À trois pixels, retirer la barre des comparaisons antérieures
+dégrade le suivi, malgré un rappel inchangé. Cela ne permet pas
+de trancher entre manque de correspondances et mélange de textures.
+Ne pas activer le suivi ou le masque par défaut. Aucun gain de
+prévision vidéo réelle démontré.
+
+E16w proposé : distinguer perte de texture visible et mélange objet/fond. Sur nouvelles scènes, mesurer le support commun des trois images le long du trajet réel et tester une abstention selon la marge entre les deux meilleures correspondances, avec couverture et rappel. Garder la vérité terrain hors décision. E1v-k reste à confirmer.
