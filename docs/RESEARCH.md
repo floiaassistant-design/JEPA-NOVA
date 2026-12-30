@@ -5326,3 +5326,52 @@ cumul, et avantage relatif face au cumul supérieur d'au moins
 5 points à celui obtenu après permutation. Le contrôle teste
 l'ordre, pas la détection d'un événement inattendu. Aucune vidéo
 réelle dans ce test. Les observations sont fournies après chaque essai.
+
+
+### E16q — transfert sans réglage de la mémoire, 30 décembre 2026
+
+Hypothèse : la calibration avec oubli E16p gelée exploite une
+régularité temporelle sur vidéos inédites et bat aussi le cumul.
+Quatre clips disponibles et décodables de [Intel IoT DevKit,
+sample-videos](https://github.com/intel-iot-devkit/sample-videos/tree/master)
+([CC BY 4.0](https://github.com/intel-iot-devkit/sample-videos/blob/master/LICENSE)).
+bottle-detection.mp4, car-detection.mp4, people-detection.mp4,
+person-bicycle-car-detection.mp4. Empreintes dans nova_real_gain16.py.
+Aucune redistribution. Premières 288 images contiguës de chacun,
+cadence native, FFmpeg area gris 64×48 comme E16n, centre 32×48.
+Pas d'exclusion de scènes ou de remise à zéro sur alerte. Décompte
+des alertes E16j décalées uniquement descriptif.
+
+96 triplets disjoints par clip. Nouvelle mémoire par clip et par
+permutation, jamais entre groupes d'un même flux. Prévoir C avec
+A et B et les seuls retours antérieurs. Réutiliser E16p avec oubli
+0,9 et ses témoins : cumul, demi-gain, E16n, E16e, copie. MSE
+normalisée, gain moyen, six premiers essais et reste séparément.
+Permutation des triplets complets (104111 à 104115), comparer la
+moyenne des cinq MSE permutées à la MSE chronologique. Les
+permutations ne sont pas des sources supplémentaires.
+
+Succès si ≥3/4 clips et CPU hors décodage ≤15 s. Par clip :
+MSE ordonnée avec oubli au moins 2 % sous E16e, E16n et cumul,
+et au moins 1 % sous sa propre moyenne permutée. Égalité à zéro
+non comptée comme victoire. Résultats par clip, sans pondération
+par énergie entre clips. Vérifier la stabilité des bras fixes et
+rejouer. Analyse exploratoire, vidéos d'un même dépôt, pas de
+conclusion sur l'indépendance des prises ni la généralisation.
+
+### E16r — marge théorique sur les quatre extraits E16q, 30 décembre 2026
+
+Diagnostic après consultation d'E16q. Hypothèse : un seul gain
+par image, même choisi après accès à la cible, laisse moins de
+2 % de réduction possible face à E16n sur au moins 3/4 clips.
+Si confirmé, arrêter le réglage de la mémoire scalaire bornée
+pour ce banc. CPU hors décodage ≤10 s. Aucun résultat prédictif.
+
+Même entrée, résidu D = E16n − B et cible Y = C − B, sans
+permutation. Calculer a posteriori le minimum de MSE de B+gD
+avec g dans [0,1] par clip, triplet puis bloc 8×8. Projection
+g = clip(somme(DY)/somme(D²),0,1), g=0 si D nul. Vérifier
+l'emboîtement des minima et la référence E16n avec E16q.
+Rapporter en plus la fraction des triplets sans résidu et celle
+des gains optimaux saturés à 1 parmi les triplets actifs. Usage
+diagnostique exclusif, aucune réinjection des coefficients.

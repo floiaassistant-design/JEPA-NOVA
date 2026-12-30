@@ -8006,3 +8006,60 @@ Régimes imposés, une permutation par graine, pas de test réel ni
 d'intégration au modèle par défaut.
 
 E16q proposé : tester le transfert de la mémoire E16p gelée sur des séquences réelles continues inédites, avec et sans permutation des triplets, contre E16e, E16n et cumul. Mesurer aussi le coût des débuts de séquence. Ne pas régler sur les clips connus. E1v-k reste à confirmer.
+
+
+### E16q et E16r — 30 décembre 2026, transfert et marge de la mémoire
+
+[Protocole E16q](E16q.md) (c8155f62bf4626aec8eaf488cc476a067e27386e) · [rapport](../reports/e16q_local_summary.json).
+[Protocole E16r](E16r.md) (e1839b9447ca1387058e8e54189a5192c95d63d3) · [rapport](../reports/e16r_local_summary.json).
+Avec OPENBLAS_NUM_THREADS=1, python nova_real_gain16.py DOSSIER puis
+python nova_ceiling16.py DOSSIER. Fichiers Intel IoT DevKit sous
+leurs noms originaux (liens et licence dans le protocole). Gris
+64×48 redimensionné sans conservation du rapport d'aspect. Versions
+FFmpeg, Python et NumPy dans le rapport E16q. Deux exécutions par
+expérience, résultats identiques hors ressources. CPU processus
+hors décodage et pic RSS Linux : 1,247 s et 46 088 Kio pour E16q,
+1,405 s et 39 428 Kio pour E16r. Ces mesures incluent les témoins
+et ne représentent pas le coût marginal de la mémoire.
+
+**E16q — 0/4.** 1 152 images, 384 triplets. Aucun signal du
+détecteur décalé, sans garantie d'absence de coupe. Les quatre
+bras fixes sont stables à la permutation. Écart de MSE de l'oubli
+chronologique par rapport à chaque témoin, en %, négatif favorable.
+Dernière colonne : comparaison au même algorithme après permutation.
+
+| Clip | E16e | Local E16n | Cumul | Permuté |
+|---|---:|---:|---:|---:|
+| bottle | −14,13 | +0,03 | −0,02 | −0,19 |
+| car | −31,45 | +4,38 | +0,58 | +1,82 |
+| people | −7,08 | +3,82 | +1,99 | +1,87 |
+| person-bicycle-car | −53,67 | +0,33 | −0,12 | −10,42 |
+
+L'oubli bat le mélange E16e mais perd contre E16n sur les quatre
+extraits. Sur les six premiers triplets, écart face à E16n compris
+entre −0,33 % et 0 %, puis +0,03 à +4,38 % sur les 90 suivants.
+Les débuts ont une erreur de copie très faible. Le gain moyen après
+ces six essais vaut 0,896 à 0,984, très proche du bras local sur
+certaines sources. L'avantage chronologique sur person-bicycle-car
+ne suffit pas à battre E16n. Ne pas intégrer l'oubli par défaut.
+Cadences et contenus différents, même dépôt, corrélations possibles.
+
+**E16r — 2/4, hypothèse non confirmée.** Réduction maximale de MSE
+en % face à E16n, avec connaissance de la cible. Dernières colonnes :
+D nul et proportion de gains saturés parmi les triplets actifs.
+
+| Clip | Par clip | Par image | Par bloc | Inactifs | Saturés |
+|---|---:|---:|---:|---:|---:|
+| bottle | 0,000 | 0,132 | 0,746 | 30,21 | 50,75 |
+| car | 0,087 | 8,208 | 9,973 | 54,17 | 56,82 |
+| people | 0,000 | 4,106 | 5,261 | 40,63 | 63,16 |
+| person-bicycle-car | 0,000 | 0,178 | 0,737 | 10,42 | 80,23 |
+
+MSE E16n reproduite à moins de 2 × 10⁻¹⁹ près. Une constante par
+clip laisse très peu de marge. La projection par image laisse une
+marge sur deux clips sans prouver qu'elle soit prévisible. Le
+plafond ne vaut que pour la réduction du résidu E16n par un gain
+entre 0 et 1. D nul ne signifie pas nécessairement image immobile.
+Aucune cible n'a été utilisée pour régler E16q.
+
+E16s proposé : expliquer les pertes ponctuelles sur les quatre clips désormais connus. Comparer les erreurs par quartile de cohérence entre deux déplacements successifs observés avant la cible, contre une séparation par simple amplitude. Contrôler les blocs sans déplacement et les images répétées. Ne pas régler l'oubli sur ces extraits. Réserver de nouvelles sources pour toute validation. E1v-k reste à confirmer.
