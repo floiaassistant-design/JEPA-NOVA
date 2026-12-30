@@ -4936,3 +4936,28 @@ strictes et résultats par tiers temporel. Unité de validation : clip,
 pas triplet. Succès exploratoire si gain local ≥2 % sur le clip
 réservé à h=3, perte ≤1 % à h=1 et CPU de calcul total ≤30 s hors
 décodage. Aucun réglage après mesure. Pas de validation E15.
+
+
+### E16b — demi-pixels, 30 décembre 2026
+
+Hypothèse : affiner le déplacement par bloc à un demi-pixel réduit
+la MSE de prévision à un pas face au déplacement entier sans coût
+important en précision à trois pas. Fleur et lapin E16a réservés
+au développement. Deux nouveaux tests MDN dont seuls les métadonnées
+et aperçus ont été examinés. Pas d'entraînement ni réglage après test.
+Sources non redistribuées, vérifiées par empreinte dans le script.
+
+- [bug_video_640.mp4](https://github.com/mdn/shared-assets/blob/37a0345c926d16c18525f739d20f1361b48c2f39/videos/learn/bug_video_640.mp4), 30 images/s. [Origine Pexels déclarée par le contributeur MDN](https://github.com/mdn/shared-assets/pull/59), [licence Pexels](https://www.pexels.com/license/). Prise originale non identifiée séparément.
+- [video.mp4](https://github.com/mdn/dom-examples/blob/482bdd4e805ba5f683d3817af531b8250d179e3f/canvas/chroma-keying/media/video.mp4), renommer green.mp4, 60000/1001 images/s. [Licence CC0 du dépôt MDN](https://github.com/mdn/dom-examples/blob/482bdd4e805ba5f683d3817af531b8250d179e3f/LICENSE). Auteur de la prise non vérifié séparément.
+
+Même protocole E16a, tous les triplets, pas h=1 et 3 en images
+(et non en temps égal). Largeur 64, hauteur 36 et 38 respectivement,
+région centrale 48×24. Après recherche entière ±3, essayer les huit
+voisins à demi-pixel du gagnant local dans les limites ±3. Égalités
+en faveur de l'entier, puis axes avant diagonales. Interpolation
+bilinéaire à l'estimation et à la prévision. Mêmes témoins E16a.
+Mesurer MSE, MAE, victoires et gains par tiers, gain relatif au local
+entier et à la persistance. Succès si sur chacun des deux clips,
+gain ≥2 % sur l'entier à h=1, perte ≤1 % sur l'entier à h=3, perte
+≤1 % sur la persistance à h=1 et CPU total hors décodage ≤30 s.
+Unité de comparaison : clip. Pas de validation du modèle E15.

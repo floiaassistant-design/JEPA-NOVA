@@ -18,8 +18,8 @@ OFFSETS = sorted(((y, x) for y in range(-3, 4) for x in range(-3, 4)),
                  key=lambda p: p[0]**2+p[1]**2)
 
 
-def decode(path):
-    height, count, digest = CLIPS[path.name]
+def decode(path, clips=CLIPS):
+    height, count, digest = clips[path.name]
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError("Unexpected video content")
     raw = subprocess.check_output([
@@ -31,12 +31,12 @@ def decode(path):
 
 
 def crop(frame, dy=0, dx=0):
-    h = 24 if len(frame) == 36 else 32
+    h = 24 if len(frame) in (36, 38) else 32
     y = (len(frame)-h)//2+dy
     return frame[y:y+h, 8+dx:56+dx]
 
 
-def predict(previous, current):
+def predict(previous, current, *, refine=None):
     # Signed int32 prevents wraparound. One motion per output block.
     still = crop(current)
     costs = []
@@ -48,13 +48,16 @@ def predict(previous, current):
     offsets = np.asarray(OFFSETS)[costs.argmin(0)].repeat(8, 0).repeat(8, 1)
     y, x = np.indices(still.shape)
     local = current[y+(len(current)-len(still))//2+offsets[..., 0], x+8+offsets[..., 1]]
-    return dict(still=still, global_shift=crop(current, *common), local=local)
+    out = dict(still=still, global_shift=crop(current, *common), local=local)
+    if refine is not None:
+        out["half"] = refine(previous, current, offsets)
+    return out
 
 
-def evaluate(frames, h):
+def evaluate(frames, h, *, refine=None):
     errors = {}
     for t in range(h, len(frames)-h):
-        predictions = predict(frames[t-h], frames[t])
+        predictions = predict(frames[t-h], frames[t], refine=refine)
         target = crop(frames[t+h])
         for name, image in predictions.items():
             delta = (image-target)/255.

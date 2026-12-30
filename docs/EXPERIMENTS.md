@@ -7547,3 +7547,41 @@ seul, aucune généralisation établie. Ces méthodes déterministes
 ne valident ni le modèle latent E15 ni une combinaison audiovisuelle.
 
 E16b proposé : tester l'hypothèse de quantification du mouvement à court horizon par une estimation sous-pixel et interpolation bilinéaire. Préenregistrer une comparaison à la persistance et aux deux témoins E16a sur de nouvelles sources réelles autorisées. Les deux clips E16a deviennent des données de développement. Ne pas ajuster sur un futur test.
+
+
+### E16b — demi-pixels sur deux nouvelles vidéos, 30 décembre 2026
+
+[Protocole et sources](E16b.md) (commit 0873e0849b3d77ba9f8ba898334d284dc14f1054)
+· [mesures](../reports/e16b_local_summary.json) · [anciens clips](../reports/e16b_development.json).
+Placer les deux MP4 sous les noms indiqués puis lancer
+`python nova_half16.py DOSSIER`. Python 3.12.16, NumPy 2.3.5,
+FFmpeg 7.1.6-0+deb13u1. Empreintes contrôlées. CPU Python
+6,145 s hors décodage, pic RSS Python 44 428 Kio. Aucun paramètre
+appris, calcul déterministe. 72 tests locaux. Rejeu exact des
+métriques E16a puis deux évaluations E16b identiques.
+
+Réduction relative de MSE (%) face à la persistance pour les trois
+premières méthodes. Dernière colonne face au local entier seul.
+
+| Clip et pas | Triplets | Global | Entier | Demi-pixel | Gain sur entier |
+|---|---:|---:|---:|---:|---:|
+| Insecte 1 | 201 | 0,00 | −3,67 | −5,31 | −1,58 |
+| Insecte 3 | 197 | 0,00 | −18,86 | −15,28 | +3,01 |
+| Fond vert 1 | 1463 | +68,03 | +69,68 | +78,69 | +29,72 |
+| Fond vert 3 | 1459 | +45,00 | +43,58 | +48,97 | +9,55 |
+
+Échec du critère conjoint sur l'insecte à un pas. Les signes face
+à la persistance se retrouvent dans les trois tiers de chaque clip.
+Ne pas agréger les triplets chevauchants comme des essais indépendants.
+Un pas dure environ 33 ms pour l'insecte et 17 ms sur fond vert.
+Contenu et cadence diffèrent, le mécanisme de l'écart reste ouvert.
+Pas de validation de l'architecture apprise E15.
+
+Après le test, relecture descriptive des anciens clips par
+`evaluate(frames, h, refine=refine)` avec decode de nova_video16.
+Sur le lapin le gain face à la persistance devient +7,02 % à un
+pas et +34,89 % à trois, contre −25,60 % et +19,92 % en entier.
+Sur la fleur +1,99 % et −7,12 %. Ce retour sur des clips connus
+ne constitue pas une confirmation indépendante.
+
+E16c proposé : tester si une vérification sur un pas passé permet de choisir entre persistance et demi-pixel sans accéder au futur. Mesurer le retard et le coût, comparer aux témoins fixes et contrôler la cadence. Utiliser les quatre clips connus en développement uniquement et réserver de nouvelles sources avant toute conclusion de transfert.
