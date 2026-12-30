@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16m (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16n (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -80,6 +80,7 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E16k, [rapport](../reports/e16k_local_summary.json) | 5/5, effet du mouvement et des détails après coupe. | Futurs indiscernables au temps de décision. |
 | E16l, [rapport](../reports/e16l_local_summary.json) | 5/5 synthétique pour cinq hypothèses. | Moyenne lissée, perte sur les plans fixes. |
 | E16m, [rapport](../reports/e16m_local_summary.json) | 0/5 sources sur montage réel connu. | Conserver le défaut, 17/19 raccords repérés. |
+| E16n, [rapport](../reports/e16n_local_summary.json) | Bedroom −2,24 % MSE face à E16e au deuxième pas, 13/20. | Critère manqué sur les cinq contrôles connus. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -130,7 +131,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16l/m locaux, 30 décembre 2026. E16j/k fusionnés (PR 121).
+- Dernier résultat revu : E16n local, 30 décembre 2026. E16l/m fusionnés (PR 122).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16n proposé : mesurer sur de nouvelles vidéos continues la différence entre le premier et le deuxième pas après raccord imposé. Tester si le premier déplacement observé permet de choisir une amplitude au deuxième pas, contre persistance et E16e, sans regarder la cible. E1v-k reste à confirmer sur sources réelles indépendantes.
+- Prochaine piste : E16o proposé : sur translations synthétiques à vitesse constante, arrêt et inversion après un même passé, séparer précision du recalage et continuité du mouvement. Comparer les poids E16n gelés à E16e et à la translation seule, avec analyse des blocs aux frontières. Réserver d'autres sources réelles avant toute généralisation. E1v-k reste à confirmer.
