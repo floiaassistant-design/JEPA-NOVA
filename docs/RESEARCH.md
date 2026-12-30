@@ -5477,3 +5477,52 @@ alertes au moins 20 % sous suivi ordinaire et faux masque, témoins
 positifs, rappel de demi-tour au plus 2 points sous suivi ordinaire.
 Détail aux autres vitesses. Aucun réglage, aucune conclusion de
 transfert réel ni d'amélioration de la couverture.
+
+
+### E16w — abstention selon la marge, 30 décembre 2026
+
+Hypothèse : une faible séparation entre les deux meilleures
+correspondances signale les faux changements du suivi E16u.
+Nouvelles graines 106131 à 106135, 48 scènes par graine, mêmes
+directions, vitesses, barre et demi-tours appariés qu'E16u.
+Dans chaque recherche de bloc, marge (coût 2 − coût 1)/coût 2
+ou zéro si deux coûts nuls. Accepter si les deux marges (récente
+et antérieure suivie) sont ≥0,15. Témoins sans abstention et
+marge récente seule. Aucun masque ni mouvement réel en entrée.
+
+Évaluer sur TOUS les blocs contenant un pixel visible de l'objet
+en C, puis séparément sur le sous-ensemble E16u où le déplacement
+récent est exact. Mesurer couverture, taux de fausses alertes
+par décision rendue en translation et rappel des demi-tours parmi
+tous les blocs (abstention = omission). Compter aussi les vrais
+positifs et les alertes sur fond seul. Décrire la translation par
+fraction de bloc occupée par l'objet en C (≤ ou > moitié) et
+perte ou non de pixels de l'objet le long du trajet réel de C
+vers B et A. Cette annotation est réservée au bilan.
+
+Succès si ≥4/5 graines et CPU hors imports ≤20 s. Par graine
+avec barre, tous blocs visibles : couverture ≥70 % dans les deux
+situations, taux de fausses alertes réduit d'au moins 25 % face
+au suivi sans abstention (taux initial positif), rappel global
+au plus 5 points sous ce témoin. Rapporter sans barre et par
+vitesse. Aucun entraînement, aucune validation vidéo réelle.
+
+### E16x — confirmation spatiale, 30 décembre 2026
+
+Hypothèse après E16w : plusieurs blocs voisins avec déplacements
+opposés concordants peuvent confirmer un demi-tour au niveau de
+la scène, malgré les échecs aux bords. Nouvelles graines 107141 à
+107145, 48 scènes par graine, mêmes paires, vitesses et barre
+qu'E16w. Grille complète, sans masque, un seul objet sur fond fixe.
+Aucune abstention. L'unité devient la scène, pas le bloc.
+
+Comparer : une alerte E16u suivie quelconque, une inversion exacte
+(u = −v, v non nul), deux blocs quelconques en inversion exacte,
+et deux blocs horizontalement ou verticalement adjacents en inversion
+exacte avec même v non nul. Contrôle : scène fixe B,B,B. Mesurer
+fausses alertes en translation et au repos, rappel en demi-tour,
+détail par vitesse. Succès si ≥4/5 graines et CPU ≤20 s. Pour
+chaque visibilité par graine, règle adjacente : ≤5 % de fausses
+alertes en translation, aucune au repos et ≥90 % de rappel. Rapporter
+si l'adjacence apporte quelque chose au-delà du nombre. Aucune
+revendication de suivi d'identité ni de prédiction avant l'événement.

@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16v (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16x (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -89,6 +89,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E16t, [rapport](../reports/e16t_local_summary.json) | 0/4 pour l’atténuation vectorielle. | Conserver E16n, séparer fréquence et coût. |
 | E16u, [rapport](../reports/e16u_local_summary.json) | 0/5 conjoint. Sans barre 149 → 38 fausses alertes, avec barre 174 → 179. | Couverture partielle. |
 | E16v, [rapport](../reports/e16v_local_summary.json) | 0/5. À trois pixels, masque fourni 132 contre 120. | Diagnostic synthétique seulement. |
+| E16w, [rapport](../reports/e16w_local_summary.json) | 0/5. Avec barre, perte de rappel de 13,49 points. | Abstention rejetée. |
+| E16x, [rapport](../reports/e16x_local_summary.json) | 5/5, 237/240 avec barre pour deux voisines, 240/240 pour deux quelconques. | Retour exact simulé, détection de scène. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -139,7 +141,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16u/v locaux, 30 décembre 2026. E16s/t fusionnés (PR 126).
+- Dernier résultat revu : E16w/x locaux, 30 décembre 2026. E16u/v fusionnés (PR 127).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16w proposé : distinguer perte de texture visible et mélange objet/fond. Sur nouvelles scènes, mesurer le support commun des trois images le long du trajet réel et tester une abstention selon la marge entre les deux meilleures correspondances, avec couverture et rappel. Garder la vérité terrain hors décision. E1v-k reste à confirmer.
+- Prochaine piste : E16y proposé : tester la règle des deux inversions E16x gelée avec retour non exact, amplitudes différentes et bruit indépendant par image. Inclure arrêt et traversée de deux objets sans demi-tour. Comparer les règles sans modifier les seuils. Réserver des vidéos inédites avant généralisation. E1v-k reste à confirmer.

@@ -8156,3 +8156,60 @@ Ne pas activer le suivi ou le masque par défaut. Aucun gain de
 prévision vidéo réelle démontré.
 
 E16w proposé : distinguer perte de texture visible et mélange objet/fond. Sur nouvelles scènes, mesurer le support commun des trois images le long du trajet réel et tester une abstention selon la marge entre les deux meilleures correspondances, avec couverture et rappel. Garder la vérité terrain hors décision. E1v-k reste à confirmer.
+
+
+### E16w et E16x — 30 décembre 2026, abstention et détection de scène
+
+[Protocole E16w](E16w.md) (00d3f45274b851feeedfb2c2c4bcccbfe43076cc) · [rapport](../reports/e16w_local_summary.json).
+[Protocole E16x](E16x.md) (15c9a3e3f459f2a0b8aeec2026be710be7244397) · [rapport](../reports/e16x_local_summary.json).
+OPENBLAS_NUM_THREADS=1, python nova_margin16.py puis python
+nova_neighbors16.py. Deux passages identiques hors ressources.
+CPU processus hors imports et pic RSS Linux : 1,933 s et 27 136 Kio
+puis 1,938 s et 26 524 Kio. Pas d'entraînement.
+
+**E16w — 0/5.** 240 scènes appariées. Comptages cumulés sur tous
+les blocs contenant une partie visible de l'objet en C. Fausses
+alertes rapportées aux décisions rendues en translation. Rappel
+rapporté à tous les blocs visibles en demi-tour, abstentions comprises.
+
+| Barre | Règle | Fausses alertes / décisions | Décisions en demi-tour | Rappel |
+|---|---|---:|---:|---:|
+| Non | Toujours | 120/2757 | 2757 | 53,28 % |
+| Non | Récente | 61/2617 | 2617 | 49,95 % |
+| Non | Deux marges | 37/2533 | 2550 | 48,17 % |
+| Oui | Toujours | 401/2757 | 2757 | 52,77 % |
+| Oui | Récente | 202/2424 | 2424 | 42,66 % |
+| Oui | Deux marges | 73/2204 | 2313 | 39,28 % |
+
+Avec barre, deux marges : couverture 79,94 % et 83,90 %, faux
+positifs 14,54 → 3,31 %, perte de rappel 13,49 points contre 5
+autorisés. Le rappel initial sur les seuls déplacements récents
+exacts atteint 1279/1280, ce qui explique l'écart avec E16u.
+Sur fond seul en C, 30 → 9 alertes sur 3003 blocs de translation.
+Sans abstention, lorsque l'objet est majoritaire avec barre,
+99/455 fausses alertes si des pixels visibles en C étaient masqués
+en A ou B, contre 2/349 sinon. Objet minoritaire : 139/612 contre
+161/1341. Les deux facteurs semblent intervenir, sans isolation
+causale. Ne pas adopter la règle d'abstention.
+
+**E16x — 5/5.** Autres graines, 240 scènes, chaque fois avec
+et sans barre. Détection après le mouvement, grille complète.
+Chaque cellule indique fausses alertes en translation puis
+demi-tours détectés, sur 240 par situation. Zéro alerte au repos.
+
+| Règle | Sans barre | Avec barre |
+|---|---:|---:|
+| Changement quelconque | 100 / 240 | 174 / 240 |
+| Une inversion exacte | 0 / 240 | 3 / 240 |
+| Deux inversions quelconques | 0 / 240 | 0 / 240 |
+| Deux voisines concordantes | 0 / 240 | 0 / 237 |
+
+Les trois omissions de la règle adjacente arrivent à trois pixels
+par pas. L'adjacence n'apporte rien ici. Retenir deux inversions
+comme témoin simple pour le prochain essai. E16x juge la scène
+entière, sans localisation ni identité, donc son rappel ne se
+compare pas directement à E16w. Un seul objet, déplacement entier
+et retour C,B,C exact : répétition artificielle très favorable.
+Aucune intégration par défaut ni validation sur vidéo réelle.
+
+E16y proposé : tester la règle des deux inversions E16x gelée avec retour non exact, amplitudes différentes et bruit indépendant par image. Inclure arrêt et traversée de deux objets sans demi-tour. Comparer les règles sans modifier les seuils. Réserver des vidéos inédites avant généralisation. E1v-k reste à confirmer.
