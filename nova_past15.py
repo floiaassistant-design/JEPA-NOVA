@@ -20,9 +20,13 @@ def advance(v, rho, rng):
     return rho*mean + np.sqrt(1-rho*rho)*rng.normal(size=v.shape), sign != 0
 
 
-def observe(pos, encoder, rng):
+def observe(pos, encoder, rng, sigma=.25):
+    pixels = render(pos) + rng.normal(0, sigma, (*pos.shape[:-1], 144))
+    return project(pixels, encoder)
+
+
+def project(pixels, encoder):
     mean, basis = encoder
-    pixels = render(pos) + rng.normal(0, .25, (*pos.shape[:-1], 144))
     z = (pixels-mean) @ basis
     phase = z @ (basis.T @ PHASE) + mean @ PHASE
     return z, np.angle(phase)*6/np.pi

@@ -4804,3 +4804,54 @@ Par graine : gain latent moyen ≥1 % face aux capteurs dédiés et au
 témoin de même taille, gain positif face à la fusion. Au moins 4/5
 et CPU hors imports ≤30 s. Aucun réglage. En cas d'échec suspendre
 les variantes sur ce banc et privilégier une comparaison de transfert.
+
+
+### E15g — transfert visuel et coût, 30 décembre 2026
+
+Hypothèse : le gain d'E15f résiste au changement de bruit et aux
+virages avec un coût de prédiction acceptable. Reconstituer une fois
+les cinq modèles E15f (93011–93015) et leurs seuils, les figer sans
+adaptation. Nouveaux tests 94021–94025 appariés par indice, neuf
+cellules et effectifs E15f, mêmes trajectoires et mêmes tirages de
+bruit pour σ pixel 0,10 / 0,25 / 0,50. Références capteurs dédiés et
+fusion compacte. MSE latente globale, sur virages à venir et hors
+virages, rang effectif. Uniquement les mesures achevées. Agréger
+les gains relatifs par moyenne uniforme des neuf cellules, puis
+par graine. Les niveaux de bruit sont appariés.
+
+Temps CPU de la seule prédiction latente à entrées préparées, lots
+de 96 observations, y compris produits et projections propres à
+chaque bras. Après échauffement, médiane de neuf blocs de 30 appels
+par bras en ordre tournant, sur le même lot par graine à σ=0,25
+(première cellule). Hors perception, correction commune et simulation.
+
+Critère par graine à chaque σ : gain global ≥1 % face aux capteurs
+et positif face à la fusion, perte sur virages ≤2 % face à chacun,
+rang du direct ≥4 par cellule. Coût direct ≤2 fois celui des capteurs.
+Succès si ≥4/5 et CPU total hors imports ≤30 s. Conserver les échecs
+par critère et par niveau. Aucun ajustement. Simulations uniquement.
+
+
+### E15h — choix entre les deux prédicteurs compacts, 30 décembre 2026
+
+Nouvelle hypothèse exploratoire issue de E15g : utiliser la vitesse
+visuelle seulement sur les images assez propres permet d'approcher
+le meilleur bras compact sans connaître le bruit réel. Modèles et
+calibration E15f gelés. Nouvelles graines test 95031–95035, mêmes
+neuf cellules et effectifs. σ inédits 0,07 / 0,15 / 0,22 / 0,32 /
+0,45 appariés. Estimation sur les deux images passées par médiane
+des valeurs absolues des détails diagonaux de Haar 2×2 disjoints,
+divisée par 0,67449. Aucune étiquette de bruit en entrée. Fusion
+compacte si estimation <0,20 (seuil heuristique après E15g), sinon
+capteurs corrigés dédiés. Deux jeux de poids, une seule prédiction
+par exemple. Mesurer aussi la fraction de choix, MSE globale et
+virages. Comparer les temps CPU en lots de 96 (comme E15g, niveau
+0,22, première cellule), estimation et aiguillage inclus, entrées
+visuelles et capteurs déjà préparés pour tous les bras.
+
+Par graine : gain moyen face aux capteurs ≥0,3 % sur les cinq niveaux
+et gain positif face à la fusion. À chaque niveau perte ≤0,5 % face
+au meilleur bras fixe sur l'ensemble des pas et ≤2 % sur virages
+(moyenne des rapports par cellule contre chacun des bras). Temps
+≤2 fois les capteurs. Succès si ≥4/5 et CPU total ≤30 s hors imports.
+Ne pas retoucher le seuil après observation. Pas de vidéo réelle.
