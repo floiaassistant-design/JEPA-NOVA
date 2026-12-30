@@ -136,15 +136,19 @@ TRUTH = {23: [[119, 138], [323, 141]], 24: [[106, 138], [311, 141]],
          81: [[72, 139], [342, 135]], 82: [[58, 139], [327, 135]]}
 
 
-def conveyor():
+def decode_conveyor(indices):
     path = Path('fruit-and-vegetable-detection.gif')
     if hashlib.sha256(path.read_bytes()).hexdigest() != (
             'e4cd631701146c47a012edf4376a8e9911fec1978b928cc9693ec77ad9ab7a18'):
         raise ValueError('Unexpected GIF')
     data = subprocess.check_output(['ffmpeg', '-v', 'error', '-threads', '1', '-i', str(path),
-                                    '-vf', r'select=between(n\,23\,25)+eq(n\,53)+between(n\,80\,82),scale=384:216',
+                                    '-vf', 'select=' + '+'.join(rf'eq(n\,{i})' for i in indices) + ',scale=384:216',
                                     '-fps_mode', 'passthrough', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'])
-    rgb = dict(zip([23, 24, 25, 53, 80, 81, 82], np.frombuffer(data, np.uint8).reshape(7, 216, 384, 3)))
+    return dict(zip(indices, np.frombuffer(data, np.uint8).reshape(len(indices), 216, 384, 3)))
+
+
+def conveyor():
+    rgb = decode_conveyor([23, 24, 25, 53, 80, 81, 82])
     points = {t: detect(rgb[t], rgb[53]) for t in TRUTH}
     hits = {t: {k: dict(xy=p.tolist(), hit=hit(p, TRUTH[t])) for k, p in row.items()}
             for t, row in points.items()}

@@ -5770,3 +5770,7 @@ E18h n'améliore pas le compte. Une ombre peut assombrir plusieurs canaux à la 
 ## E18j–n • 30 décembre 2026
 
 [Plan E18j–m](E18j-m.md) déposé avant calcul, puis [E18n](E18n.md) défini localement après E18l et avant le test de rotation, publié avec les mesures. [Journal](EXPERIMENTS.md). Pour E18n, les six mêmes épisodes de chaque graine sont rendus avec et sans rotation. Aucun apprentissage ni sélection de modèle sur ces données. Seule la rotation est isolée par appariement. Les changements simultanés de taille et de motif entre lots appellent une ablation.
+
+## 30 décembre 2026 • E18o–t
+
+[Plan factoriel et rotations](E18o-r.md) puis [transfert réel](E18s.md) enregistrés avant scores. La sensibilité à la hauteur sur E18s motive [E18t](E18t.md), figé avant mesure sur six vues adjacentes. Aucune variante promue par défaut. [Journal](EXPERIMENTS.md) · [Reproduction](VISUAL.md).
