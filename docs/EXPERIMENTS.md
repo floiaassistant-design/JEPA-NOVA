@@ -7913,3 +7913,44 @@ pure qui bénéficie de la sélection des raccords. Aucun changement
 par défaut, aucune optimisation sur ce montage.
 
 E16n proposé : mesurer sur de nouvelles vidéos continues la différence entre le premier et le deuxième pas après raccord imposé. Tester si le premier déplacement observé permet de choisir une amplitude au deuxième pas, contre persistance et E16e, sans regarder la cible. E1v-k reste à confirmer sur sources réelles indépendantes.
+
+
+### E16n — 30 décembre 2026, deuxième pas après raccord connu
+
+[Protocole](E16n.md) (0a5cdfef7daed948145ecfebf1676b3757ba69a1) · [rapport local](../reports/e16n_local_summary.json).
+OPENBLAS_NUM_THREADS=1 python nova_second16.py DOSSIER, avec les cinq
+clips E16m à la racine et les JPEG originaux de SAM2 sous bedroom/.
+Empreintes contrôlées avant décodage. Deux passages identiques hors
+ressources. 0,347 s CPU Python hors décodage pour 120 triplets,
+54 644 Kio de pic RSS Python. Aucun paramètre entraîné. Chaque début
+de triplet simule l'entrée dans un nouveau plan. Aucun détecteur
+ni image du plan précédent. La première cible B devient observable
+avant la prévision de C. Le poids module le mélange d'images, pas
+la longueur géométrique du vecteur.
+
+Écart MSE locale face aux témoins en %, négatif favorable.
+Victoires strictes par triplet face au mélange fixe.
+
+| Source | Copie B | E16e | Translation seule | Poids global | Victoires |
+|---|---:|---:|---:|---:|---:|
+| Bedroom (nouvelle) | −34,77 | −2,24 | +0,48 | −20,10 | 13/20 |
+| flower | −10,37 | +0,75 | −3,43 | −9,49 | 1/20 |
+| rabbit320 | −22,05 | +6,07 | −21,79 | +4,27 | 9/20 |
+| bug | −9,35 | +0,26 | −7,44 | −5,39 | 4/20 |
+| green | +0,08 | +0,46 | −0,15 | +0,22 | 4/20 |
+| friday | −10,09 | −0,74 | −17,39 | −6,52 | 9/20 |
+
+Critère atteint sur Bedroom. Copie A→B puis B→C : MSE 0,003020
+puis 0,002947. Au second pas, MSE locale 0,001922 contre 0,001966
+pour E16e, erreur de gradient −0,95 %. Poids moyen 0,200. La
+translation seule fait légèrement mieux en MSE mais moins bien en
+MAE et gradient. Sensibilité exploratoire après mesure : retirer
+tour à tour un triplet des deux séries de MSE puis recalculer
+1 − moyenne locale / moyenne E16e donne un gain de 0,91 à 3,23 %,
+positif 20/20, ≥2 % dans 15/20. Ce n'est pas un intervalle de confiance.
+Une seule scène nouvelle, dépendance temporelle, aucune garantie
+de continuité même si le recalage explique le passé. Aucun des
+cinq contrôles connus n'atteint le critère complet. Garder E16e
+comme référence, sans modifier la prédiction par défaut.
+
+E16o proposé : sur translations synthétiques à vitesse constante, arrêt et inversion après un même passé, séparer précision du recalage et continuité du mouvement. Comparer les poids E16n gelés à E16e et à la translation seule, avec analyse des blocs aux frontières. Réserver d'autres sources réelles avant toute généralisation. E1v-k reste à confirmer.
