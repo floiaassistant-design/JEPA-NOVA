@@ -5526,3 +5526,55 @@ chaque visibilité par graine, règle adjacente : ≤5 % de fausses
 alertes en translation, aucune au repos et ≥90 % de rappel. Rapporter
 si l'adjacence apporte quelque chose au-delà du nombre. Aucune
 revendication de suivi d'identité ni de prédiction avant l'événement.
+
+
+### E16y, E16z, E17a, E17b, E17c — cinq expériences, 30 décembre 2026
+
+Enregistrement commun avant toute mesure. Détection après trois
+images, sans identité, entraînement ni prédiction du futur.
+E16x gelé (deux inversions exactes quelconques), contrôle une
+inversion exacte, deux variantes sur le même champ entier suivi :
+deux blocs avec angle entre u et v ≥135° (produit scalaire négatif
+et deux fois son carré ≥ produit des normes au carré), puis même
+condition avec répétition du même couple (u,v) sur deux blocs.
+Pas d'exigence de voisinage. Aucune vérité terrain dans les votes.
+
+Par expérience : cinq graines consécutives à partir de la graine
+indiquée. 48 scènes par graine (4 directions cardinales × 3 vitesses
+initiales de 1 à 3 × 4 répétitions). Fond 48×64, rectangle 18×22,
+textures uniformes indépendantes [32,223], centre en B près de
+(24,32), décalage indépendant ±2 sur chaque axe. Retour d'amplitude
+différente des deux autres valeurs possibles en alternance.
+Comparer pour chaque scène retour, poursuite à la même vitesse
+finale en valeur absolue et arrêt en B. Partager A et B et la
+réalisation du bruit entre les trois issues. Bruit gaussien
+indépendant entre instants, arrondi et écrêté. Rapporter les
+détections par issue, graine et règle. Réussite d'une expérience
+si ≥4/5 graines et CPU processus hors imports ≤15 s. Par graine :
+≥90 % de retours détectés, ≤5 % de faux positifs séparément en
+poursuite et arrêt pour la règle désignée, plus conditions ci-dessous.
+
+1. E16y (108151) : la règle exacte E16x résiste-t-elle au retour
+   d'amplitude différente ? Témoin apparié de retour exact à
+   détecter aussi dans ≥90 % des cas. Sans bruit.
+2. E16z (108161) : l'angle récupère-t-il les retours de vitesse
+   différente ? Sans bruit. Exiger aussi un gain de rappel ≥20
+   points face à E16x sur ces nouvelles scènes.
+3. E17a (108171) : stabilité de l'angle à des bruits d'écart-type
+   8 et 24 niveaux de gris. Même champ de bruit multiplié, témoin
+   sans bruit. Critères à chaque niveau, perte de rappel ≤5 points
+   face au propre témoin à chaque niveau.
+4. E17b (108181) : l'angle distingue-t-il le croisement du demi-tour ?
+   Ajouter un second rectangle passant au premier plan, en sens
+   inverse à vitesse 3, centre en B décalé de 1 pixel vers l'avant
+   du premier et latéralement de ±8 pixels. Les centres projetés
+   échangent leur ordre entre B et C en poursuite. Sans bruit.
+   Rapporter aussi le témoin sans second objet.
+5. E17c (108191) : la répétition du couple de vecteurs élimine-t-elle
+   les erreurs parasites sur des scènes inédites combinant croisement,
+   bruit 16 et barre grise 127 de 5 pixels centrée en B, perpendiculaire
+   au mouvement ? Critères pour la répétition, avec strictement moins
+   de faux positifs cumulés que l'angle et perte de rappel ≤5 points.
+
+Dans chaque cas, les issues appariées ne sont pas indépendantes.
+Les scènes sont simulées, sans validation vidéo réelle.

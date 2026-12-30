@@ -1,0 +1,177 @@
+{
+  "experiment": "E16y",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_seconds": 1.8121981520000001,
+  "peak_kib": 29140,
+  "trained_parameters": 0,
+  "trials": [
+    {
+      "seed": 108151,
+      "scenes": 48,
+      "results": {
+        "variable": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          }
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 108152,
+      "scenes": 48,
+      "results": {
+        "variable": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          }
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 108153,
+      "scenes": 48,
+      "results": {
+        "variable": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          }
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 108154,
+      "scenes": 48,
+      "results": {
+        "variable": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          }
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 108155,
+      "scenes": 48,
+      "results": {
+        "variable": {
+          "reverse": {
+            "turn": 0,
+            "forward": 1,
+            "stop": 0,
+            "exact": 48
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0,
+            "exact": 48
+          }
+        }
+      },
+      "success": false
+    }
+  ],
+  "count": 0,
+  "passed": false
+}

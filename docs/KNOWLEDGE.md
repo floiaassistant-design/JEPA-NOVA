@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16x (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E17c (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -91,6 +91,11 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E16v, [rapport](../reports/e16v_local_summary.json) | 0/5. À trois pixels, masque fourni 132 contre 120. | Diagnostic synthétique seulement. |
 | E16w, [rapport](../reports/e16w_local_summary.json) | 0/5. Avec barre, perte de rappel de 13,49 points. | Abstention rejetée. |
 | E16x, [rapport](../reports/e16x_local_summary.json) | 5/5, 237/240 avec barre pour deux voisines, 240/240 pour deux quelconques. | Retour exact simulé, détection de scène. |
+| E16y, [rapport](../reports/e16y_local_summary.json) | 0/5. Retour exact 240/240, vitesse modifiée 0/240. | Simulation, détection de scène. |
+| E16z, [rapport](../reports/e16z_local_summary.json) | 5/5. Angle 240/240, zéro fausse alerte. | Simulation, détection de scène. |
+| E17a, [rapport](../reports/e17a_local_summary.json) | 5/5. Même bilan avec bruit 8 et 24. | Simulation, détection de scène. |
+| E17b, [rapport](../reports/e17b_local_summary.json) | 1/5. Croisement 214/240, neuf fausses alertes. | Simulation, détection de scène. |
+| E17c, [rapport](../reports/e17c_local_summary.json) | 0/5. Paire répétée 127/240 contre 177/240 pour l'angle. | Simulation, détection de scène. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -141,7 +146,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16w/x locaux, 30 décembre 2026. E16u/v fusionnés (PR 127).
+- Dernier résultat revu : E16y à E17c locaux, 30 décembre 2026. E16w/x fusionnés (PR 128).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16y proposé : tester la règle des deux inversions E16x gelée avec retour non exact, amplitudes différentes et bruit indépendant par image. Inclure arrêt et traversée de deux objets sans demi-tour. Comparer les règles sans modifier les seuils. Réserver des vidéos inédites avant généralisation. E1v-k reste à confirmer.
+- Prochaine piste : E17d proposé, non lancé : isoler le rôle de la superposition des objets en faisant varier leur séparation latérale à mouvement et texture appariés. Comparer les votes gelés avant toute nouvelle règle. Réserver des vidéos inédites pour le transfert. E1v-k reste à confirmer.

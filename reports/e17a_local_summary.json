@@ -1,0 +1,377 @@
+{
+  "experiment": "E17a",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_seconds": 3.1511794230000003,
+  "peak_kib": 29300,
+  "trained_parameters": 0,
+  "trials": [
+    {
+      "seed": 108171,
+      "scenes": 48,
+      "results": {
+        "noise0": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise8": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise24": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        }
+      },
+      "success": true
+    },
+    {
+      "seed": 108172,
+      "scenes": 48,
+      "results": {
+        "noise0": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise8": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise24": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        }
+      },
+      "success": true
+    },
+    {
+      "seed": 108173,
+      "scenes": 48,
+      "results": {
+        "noise0": {
+          "reverse": {
+            "turn": 0,
+            "forward": 1,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise8": {
+          "reverse": {
+            "turn": 0,
+            "forward": 1,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise24": {
+          "reverse": {
+            "turn": 0,
+            "forward": 1,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        }
+      },
+      "success": true
+    },
+    {
+      "seed": 108174,
+      "scenes": 48,
+      "results": {
+        "noise0": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise8": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise24": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        }
+      },
+      "success": true
+    },
+    {
+      "seed": 108175,
+      "scenes": 48,
+      "results": {
+        "noise0": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise8": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        },
+        "noise24": {
+          "reverse": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "two": {
+            "turn": 0,
+            "forward": 0,
+            "stop": 0
+          },
+          "angle": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          },
+          "pair": {
+            "turn": 48,
+            "forward": 0,
+            "stop": 0
+          }
+        }
+      },
+      "success": true
+    }
+  ],
+  "count": 5,
+  "passed": true
+}
