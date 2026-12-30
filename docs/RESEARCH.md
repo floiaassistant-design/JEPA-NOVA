@@ -4961,3 +4961,30 @@ entier et à la persistance. Succès si sur chacun des deux clips,
 gain ≥2 % sur l'entier à h=1, perte ≤1 % sur l'entier à h=3, perte
 ≤1 % sur la persistance à h=1 et CPU total hors décodage ≤30 s.
 Unité de comparaison : clip. Pas de validation du modèle E15.
+
+
+### E16c — retour différé, 30 décembre 2026
+
+Hypothèse : sélectionner par bloc la méthode ayant mieux prédit
+l'image présente limite les pertes du demi-pixel face à la persistance.
+Développement sur les quatre clips E16a/b, pas de réglage. Test
+exploratoire sur [friday.mp4](https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/cc0-videos/friday.mp4) (MDN interactive-examples,
+répertoire cc0-videos, [licence du dépôt](https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/LICENSE)).
+Aperçu examiné avant E16b, aucun score antérieur. Média non
+redistribué. 185 images à 30 Hz. Un seul clip réservé, même diffuseur,
+aucune généralisation. Pas de vidéo supplémentaire choisie après test.
+
+Réduction et blocs E16b. Ramener le fond vert à 29,97 Hz en
+gardant une image sur deux à partir de la première. Autres clips
+inchangés (29,97 ou 30 Hz). Pour h=1,3 et t de 2h à N−h−1,
+comparer les deux prévisions émises en t−h pour t (MSE locale
+sur blocs 8×8). En t choisir pour t+h le demi-pixel seulement
+en cas de victoire stricte, sinon persistance. Retard h images.
+Comparer aux deux bras fixes, choix global selon la même règle,
+mélange fixe 50/50 et oracle local a posteriori exclu des décisions.
+Mesurer MSE, MAE, fréquence d'activation, accord avec l'oracle
+sur blocs sans égalité, coût de sélection et temps total CPU.
+Critère sur friday : à chaque horizon perte ≤1 % face à chacun des
+deux bras fixes, gain ≥1 % face à au moins un des deux à chaque
+horizon. CPU total hors décodage ≤30 s. Calcul déterministe sans
+entraînement. Aucun changement de seuil après mesure.
