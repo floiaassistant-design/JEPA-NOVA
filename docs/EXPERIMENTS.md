@@ -7635,3 +7635,63 @@ quatre clips déjà étudiés, un seul réservé, horizons corrélés.
 Pas de validation de l'architecture apprise E15.
 
 E16d proposé : fixer le mélange égal comme témoin sur de nouvelles sources indépendantes avant toute optimisation. Mesurer aussi erreur absolue et préservation des contours pour distinguer lissage et prédiction utile. Garder les cinq clips E16a–c pour le développement. Ne pas adopter le choix binaire sur le dernier pas.
+
+
+### E16d — contours et lissage, 30 décembre 2026
+
+[Protocole et sources](E16d.md) (commit 27f3bb37e382b79ae7c705469bf9a9a85573f94c) · [mesures](../reports/e16d_local_summary.json).
+`python nova_edges16.py DOSSIER` avec les quatre fichiers d'origine.
+Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6-0+deb13u1. Pour d et e,
+aucun paramètre appris, CPU Python hors décodage, pic RSS Python
+hors processus FFmpeg. Métriques identiques au rejeu. 81 tests locaux
+après les deux essais. Le changement de calcul des déplacements en e
+reproduit les métriques de d à l'identique.
+
+Échec 2/4, seuil 3/4 dont bear. CPU 0,776 s, pic RSS 46 584 Kio.
+Gains à une image du mélange face à la persistance en %, sauf TV
+(variation totale de la prévision divisée par celle de la cible).
+
+| Clip | Prévisions | MSE | MAE | MAE gradients | TV |
+|---|---:|---:|---:|---:|---:|
+| bear | 80 | 27,43 | 7,33 | 5,25 | 97,26 % |
+| svc-L1T2 | 6 | 0 | 0 | 0 | 100,25 % |
+| film_grain | 8 | −0,05 | −0,09 | 0,03 | 100,01 % |
+| show_existing_frame | 8 | 22,41 | 12,47 | 7,13 | 95,11 % |
+
+Sur bear, réduction de MAE des gradients de 50,26 % face au flou
+spatial et de 4,68 % face au demi-pixel. Sur les seules arêtes
+changeantes, gain de 11,46 % face à la persistance mais perte de
+3,75 % face au demi-pixel. À trois pas, TV de 87,22 % sur bear
+et 77,42 % sur show_existing_frame. Un lissage reste possible.
+Les trois vecteurs AV1 sont très courts et les triplets se chevauchent.
+Les gradients signés ne sont pas une mesure perceptuelle complète.
+
+### E16e — direction, 30 décembre 2026
+
+[Protocole après E16d](E16e.md) (commit cf734fee0a75ab15369f9208f2962ad52198d1e0) · [mesures](../reports/e16e_local_summary.json).
+`python nova_direction16.py DOSSIER` sur les neuf fichiers des
+protocoles a–d. CPU 8,656 s, pic RSS 173 392 Kio pour l'évaluation
+en lot. Déplacements estimés uniquement sur les deux premières
+images du triplet. Contrôle descriptif réussi sur 8/9 clips connus.
+À un pas le mélange orienté bat les deux témoins directionnels
+en MSE et MAE de gradients sur tous sauf svc-L1T2 (aucun bloc
+déplacé, égalité). Gains de MAE des gradients à un pas en % :
+
+| Clip | Face à l'inversion | Face au symétrique | Blocs déplacés |
+|---|---:|---:|---:|
+| Fleur | 0,75 | 0,21 | 5 |
+| Lapin | 14,45 | 5,37 | 3015 |
+| Insecte | 3,14 | 0,74 | 77 |
+| Fond vert | 27,61 | 13,24 | 6784 |
+| Friday | 3,56 | 1,21 | 237 |
+| bear | 13,47 | 5,09 | 562 |
+| svc-L1T2 | 0 | 0 | 0 |
+| film_grain | 0,37 | 0,11 | 2 |
+| show_existing_frame | 15,59 | 6,45 | 131 |
+
+Le sens estimé aide sur ces clips. Le contrôle ne démontre ni
+l'absence de flou ni la supériorité générale sur la persistance.
+Deux succès reposent sur cinq et deux blocs déplacés. Aucun
+nouvel échantillon indépendant en e, aucune validation JEPA E15.
+
+E16f proposé : évaluer la prédiction de contours sur des séquences indépendantes plus longues avec mouvement varié, en fixant à l'avance une analyse par activité observée dans le passé. Comparer aux témoins orienté, symétrique, persistance et demi-pixel, conserver les scènes peu mobiles sans les écarter. Ne pas optimiser sur les neuf clips.

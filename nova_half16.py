@@ -24,7 +24,7 @@ def interpolate(frame, y, x, dy, dx):
     return (frame[y, x]+frame[y+dy, x]+frame[y, x+dx]+frame[y+dy, x+dx])*.25
 
 
-def refine(previous, current, offsets):
+def half_steps(previous, current, offsets):
     still = crop(current)
     y, x = np.indices(still.shape)
     y += (len(current)-len(still))//2+offsets[..., 0]
@@ -38,7 +38,19 @@ def refine(previous, current, offsets):
         cost[outside] = np.inf
         costs.append(cost)
     best = np.asarray(STEPS)[np.argmin(costs, axis=0)].repeat(8, 0).repeat(8, 1)
-    return interpolate(current, y, x, best[..., 0], best[..., 1])
+    return 2*offsets+best
+
+
+def warp(current, steps):
+    y, x = np.indices(steps.shape[:2])
+    dy, dx = steps[..., 0], steps[..., 1]
+    y += (len(current)-len(steps))//2 + dy//2
+    x += 8 + dx//2
+    return interpolate(current, y, x, dy % 2, dx % 2)
+
+
+def refine(previous, current, offsets):
+    return warp(current, half_steps(previous, current, offsets))
 
 
 def run(folder):
