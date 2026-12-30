@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16c (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16e (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -70,6 +70,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E16a, [rapport](../reports/e16a_local_summary.json) | Lapin réel, gain local 19,92 % à trois images mais perte 25,60 % à une image. | Critère conjoint manqué. Un seul clip test, références sans apprentissage. |
 | E16b, [rapport](../reports/e16b_local_summary.json) | Demi-pixel à un pas face à la persistance : +78,69 % sur fond vert et −5,31 % sur insecte. | Critère conjoint manqué. Cadences différentes. |
 | E16c, [rapport](../reports/e16c_local_summary.json) | Échec de la sélection locale sur Friday aux deux horizons. Mélange égal meilleur que les deux bras fixes en MSE dans 9/10 cas exploratoires. | Un seul clip réservé, avantage moins net en erreur absolue. |
+| E16d, [rapport](../reports/e16d_local_summary.json) | 2/4, critère manqué. Sur bear, erreur de gradient −5,25 % face à la persistance. | Trois clips très courts, lissage possible. |
+| E16e, [rapport](../reports/e16e_local_summary.json) | Sens estimé supérieur aux témoins inversé et symétrique sur 8/9 clips. | Diagnostic sur clips connus, peu de blocs mobiles sur certains. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -120,7 +122,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16c local, 30 décembre 2026. E16b fusionné (PR 116).
+- Dernier résultat revu : E16e local, 30 décembre 2026. E16c fusionné (PR 117).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16d proposé : fixer le mélange égal comme témoin sur de nouvelles sources indépendantes avant toute optimisation. Mesurer aussi erreur absolue et préservation des contours pour distinguer lissage et prédiction utile. Garder les cinq clips E16a–c pour le développement. Ne pas adopter le choix binaire sur le dernier pas.
+- Prochaine piste : E16f proposé : évaluer la prédiction de contours sur des séquences indépendantes plus longues avec mouvement varié, en fixant à l'avance une analyse par activité observée dans le passé. Comparer aux témoins orienté, symétrique, persistance et demi-pixel, conserver les scènes peu mobiles sans les écarter. Ne pas optimiser sur les neuf clips.

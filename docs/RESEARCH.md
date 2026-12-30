@@ -4988,3 +4988,55 @@ Critère sur friday : à chaque horizon perte ≤1 % face à chacun des
 deux bras fixes, gain ≥1 % face à au moins un des deux à chaque
 horizon. CPU total hors décodage ≤30 s. Calcul déterministe sans
 entraînement. Aucun changement de seuil après mesure.
+
+
+### E16d — contours et lissage, 30 décembre 2026
+
+Hypothèse : le mélange égal E16c améliore la prévision y compris
+les contours face à une image inchangée et à un simple lissage.
+Nouveaux extraits Chromium, premières images et métadonnées vues,
+aucune mesure préalable. [Inventaire](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/media/test/data/README.md).
+Pas de redistribution. [Licence Chromium](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/LICENSE) pour
+[bear-320x240.webm](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/media/test/data/bear-320x240.webm)
+(82 images, 29,97 Hz, pas de mention particulière dans l'inventaire).
+[Licence AOM](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/media/test/data/licenses/AOM-LICENSE)
+indiquée dans l'inventaire pour les trois vecteurs AV1 à 30 Hz :
+[av1-svc-L1T2.ivf](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/media/test/data/av1-svc-L1T2.ivf), [av1-film_grain.ivf](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/media/test/data/av1-film_grain.ivf), [av1-show_existing_frame.ivf](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/media/test/data/av1-show_existing_frame.ivf).
+8, 10 et 10 images respectivement. Écarter allintra (3 Hz et
+scène similaire). Les cinq clips E16a–c ne participent pas au test.
+
+E16b à largeur 64, hauteurs 48, 36, 52 et 44 respectivement.
+Centre 48×24 si hauteur 36, sinon 48×32. Triplets t−h,t,t+h,
+h=1 et 3 dès t=h, sans délai de sélection. Persistance, demi-pixel,
+moyenne arithmétique fixe et flou spatial seul (filtre séparable
+[1,2,1]/4 appliqué à l'image courante avant découpage).
+MSE, MAE, erreur absolue des différences signées horizontales et
+verticales (MAE des gradients), rapport de variation totale à la
+cible. Mesurer aussi la MAE sur arêtes changeantes définies pour
+l'évaluation seule par |gradient cible − gradient courant| ≥ 8/255.
+
+Critère exploratoire par clip à h=1 : MSE du mélange inférieure aux
+deux prédicteurs dont il est issu et au flou, MAE et MAE des gradients
+inférieures à la persistance et au flou, variation totale ≥95 % de
+la cible. Succès si au moins trois clips sur quatre dont bear et
+CPU hors décodage ≤30 s. h=3 descriptif vu la brièveté. Aucun
+apprentissage, aucun réglage après mesure. Pas de généralisation.
+
+
+### E16e — direction du mouvement, 30 décembre 2026
+
+Diagnostic après E16d, sans nouveau test indépendant. Sur les neuf
+clips connus E16a–d, mêmes hauteurs et cadences que E16c/d, tous les
+triplets E16b. Conserver les décalages estimés au demi-pixel, inverser
+uniquement leur signe au moment de la lecture dans l'image courante.
+Mélanger chaque prévision à parts égales avec la persistance.
+Comparer également à la moyenne des deux mélanges (témoin symétrique,
+mêmes amplitudes et aucun sens privilégié). Ne jamais lire la cible
+avant la prévision. Mêmes métriques E16d. Compter les blocs mobiles.
+
+Hypothèse descriptive à un pas : le mélange orienté bat le mélange
+inversé et le symétrique en MSE et MAE de gradients sur ≥6/9 clips,
+égalités comptées comme non-succès, CPU hors décodage ≤30 s.
+Trois pas descriptifs. Aucun réglage. Inverser le signe conserve
+les coefficients d'interpolation à permutation près mais change les
+pixels échantillonnés. Ce contrôle n'isole pas tous les effets du flou.
