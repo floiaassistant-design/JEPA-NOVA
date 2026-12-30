@@ -5766,3 +5766,7 @@ Les colonnes actives fusionnent en une région après le croisement. Hypothèse 
 # E18i • Contrôle du sens de variation
 
 E18h n'améliore pas le compte. Une ombre peut assombrir plusieurs canaux à la fois. Tester, sur les mêmes images déjà mesurées, le remplacement de la valeur absolue par un écart signé positif (au moins un canal RGB augmente de 35 ou plus). Sans filtrage de densité. Même fonction regions, mêmes seuils, même masque absolu pour les signatures, seul le positionnement change. Comparer à E18f, objectif ≥5/6 et publier les quatre images annexes. Risque connu de perdre une cible sombre sur fond clair. Dernière variante sur cette scène, exploratoire.
+
+## E18j–n • 30 décembre 2026
+
+[Plan E18j–m](E18j-m.md) déposé avant calcul, puis [E18n](E18n.md) défini localement après E18l et avant le test de rotation, publié avec les mesures. [Journal](EXPERIMENTS.md). Pour E18n, les six mêmes épisodes de chaque graine sont rendus avec et sans rotation. Aucun apprentissage ni sélection de modèle sur ces données. Seule la rotation est isolée par appariement. Les changements simultanés de taille et de motif entre lots appellent une ablation.

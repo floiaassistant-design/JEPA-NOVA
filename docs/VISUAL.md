@@ -130,3 +130,16 @@ Pour une caméra fixe et un fond vide connu, la fonction
 l'initialisation du test d'interruption. L'association automatique
 peut s'abstenir même avec deux centres corrects.
 [Protocole](E18e-g.md) · [Résultats](EXPERIMENTS.md).
+
+## Transfert et réassociation • E18j–n
+
+Placer [bottle-detection.gif](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/bottle-detection.gif) à la racine (Intel IoT DevKit, CC BY 4.0). Linux, FFmpeg et NumPy comme ci-dessus. Le banc vérifie l'empreinte et n'écrit aucun média.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python nova_transfer18.py > replay18j.json
+python -m unittest discover -s tests -p test_transfer18.py
+```
+
+[Rapport](../reports/e18j_local_summary.json) · [Protocole](E18j-m.md) · [Rotation](E18n.md).
+Dans les compteurs d'association, une catégorie absente vaut zéro. hold et predict sont des moyennes par décision acceptée en pixels, absentes si aucune décision. Pondérer par correct + wrong. empty_bridge compte les régions parasites. Le banc utilise des carrés éloignés des bords et un calendrier imposé. Il conserve les images pour comparaison hors ligne. La fenêtre locale suppose 30 px de marge et des canaux identiques. Elle n'est pas activée dans Tracker.
+En E18m, success vaut null aux images 30 et 33 après correction des annotations (bouteilles en cours de retrait). Voir journal.

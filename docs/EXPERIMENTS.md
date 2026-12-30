@@ -8496,3 +8496,38 @@ hors ressources, mesures antérieures reproduites. Pas d'estimation
 sont des corrections sur données déjà observées.
 
 E18j proposé. Geler les deux détecteurs par différence et tester leur transfert sur fond clair avec cible sombre et sur fond sombre avec cible claire, caméra fixe, référence vide. Réserver un croisement où la voie ne suffit plus. E1v-k reste à confirmer.
+
+## 30 décembre 2026 • E18j–n, transfert et identité
+
+[Protocole initial](E18j-m.md) · [Contre-épreuve](E18n.md) · [Mesures par graine et par image](../reports/e18j_local_summary.json) · [Reproduction](VISUAL.md)
+
+E18j–k. Chaque cellule donne les paires réussies sur 60, sauf la ligne vide (fausses régions sur 120 images). Résultats identiques pour les cinq graines.
+
+| Scène | Absolu 35 | Positif 35 | Absolu 70 |
+|---|---:|---:|---:|
+| Sombre propre |60|0|60|
+| Claire propre |60|60|60|
+| Sombre avec bande |0|0|60|
+| Claire avec bande |0|60|60|
+| Sombre faible |60|0|0|
+| Claire faible |60|60|0|
+| Bande seule |120|0|0|
+
+Les deux hypothèses ciblées passent. Le seuil 70 écarte mécaniquement le parasite de 45 et les objets de contraste 50. Une élévation de seuil ne résout donc pas la séparation générale. Les intervalles d'intensité sont disjoints par construction. Aucun changement dans le prototype.
+
+E18l et n. Comptes correctes / erronées / abstentions sur le total, aucune paire perdue. Les deux témoins géométriques ont les mêmes totaux mais choisissent des permutations opposées.
+
+| Lot | Ordre ou vitesse | Fenêtre large | Locale |
+|---|---:|---:|---:|
+| E18l motifs fixes |30/30/0|0/0/60|60/0/0|
+| E18l motifs identiques |30/30/0|0/0/60|0/0/60|
+| E18n stables |15/15/0|0/0/30|19/0/11|
+| E18n tournés |15/15/0|0/0/30|0/0/30|
+
+E18l passe, y compris le contrôle ambigu (identité physique indécidable). Mêmes motifs 6×6 que la grille, aucun bruit, deux positions symétriques et interruption imposée. Sur 60 décisions locales, prévoir par déplacement moyen réduit l'erreur de 20,03 à 10,72 px contre maintien. Le centre arrondi vers le bas décale les carrés pairs d'un pixel. La vitesse moyenne est favorable aux traversées, nulle au rebond. Les témoins géométriques, erreurs d'identité comprises, donnent 80,01 px par maintien, 80,01 (ordre) et 80,71 (vitesse) par extrapolation.
+
+E18n échoue sur le total (19 < 30). Sur 6 scènes stables par graine, 3, 4, 4, 6, 2 réussites. La rotation appariée fait disparaître les 19 décisions. Sur ces seuls 19 cas stables acceptés, maintien 20 px, prédiction 8,42 px (moyenne pondérée par les décisions). Témoins sur 60, 80 px dans les deux modes. L'écart entre E18l et n stables ne sépare pas texture et échelle. Pas de comparaison à couverture égale ni d'estimation de fiabilité réelle.
+
+E18m. Sur les huit vues avec bouteilles, absolu 35, positif 35 et absolu 70 donnent respectivement 0, 0 et 2 succès. Correction après calcul et inspection à 384×216, les bouteilles sont encore en mouvement en 30 et partiellement visibles en 33. Le comptage initial de 2, 0 et 1 vues avec faux positifs est invalide. Conserver les coordonnées avec succès nul (JSON null, non évalué) sur ces deux vues. Aucune fausse région sur les deux vues réellement vides 36 et 39. Le contrôle prévu sur quatre vues est incomplet. Aucun ne passe. Le seuil 70 fournit deux régions sur les huit vues mais leurs hauteurs dérivent dès l'image 6 en présence des mains. Le positif ne produit aucune région. Les vues sans bouteilles peuvent contenir des changements d'ombre. Référence future et cadrage manuel, une vidéo nouvelle dans cette série, même fournisseur. Aucun test de réidentification réelle ici.
+
+Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Une exécution complète, hors imports, 8,56 s CPU Python et 0,31 s FFmpeg, pics RSS séparés 43 020 et 43 056 Kio. Deux exécutions complètes identiques hors ressources, en plus des essais j–m. Zéro paramètre entraîné. Pas de consommation électrique mesurée. E18o proposé, voir mémoire.
