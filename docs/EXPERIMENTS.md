@@ -7695,3 +7695,56 @@ Deux succès reposent sur cinq et deux blocs déplacés. Aucun
 nouvel échantillon indépendant en e, aucune validation JEPA E15.
 
 E16f proposé : évaluer la prédiction de contours sur des séquences indépendantes plus longues avec mouvement varié, en fixant à l'avance une analyse par activité observée dans le passé. Comparer aux témoins orienté, symétrique, persistance et demi-pixel, conserver les scènes peu mobiles sans les écarter. Ne pas optimiser sur les neuf clips.
+
+
+### E16f — activité et contours sur deux vidéos, 30 décembre 2026
+
+[Protocole avant mesure et sources](E16f.md) (commit bd9e31caec81ada26b6878388eb39b9892529c33)
+· [résultats par strate](../reports/e16f_local_summary.json).
+`python nova_activity16.py DOSSIER`. Placer les deux fichiers
+Chromium originaux dans le même dossier. Python 3.12.16, NumPy
+2.3.5 et FFmpeg 7.1.6-0+deb13u1 pour E16f/g. Calculs déterministes
+sans paramètres appris. CPU Python hors décodage 2,326 s, pic RSS
+Python hors FFmpeg 67 384 Kio. Les deux expériences ont reproduit
+les métriques à l'identique au rejeu. 85 tests locaux.
+
+Échec 0/2. Gains relatifs du mélange orienté face à la persistance
+en %, positifs si meilleurs. Contours = MAE des gradients signés.
+TV = variation totale de la prévision rapportée à la cible.
+
+| Scène | Hz | Pas | Triplets | Gain MSE | Gain contours | TV |
+|---|---:|---:|---:|---:|---:|---:|
+| Sphérique | 30 | 1 | 199 | 29,78 | −0,06 | 97,76 % |
+| Sphérique | 30 | 3 | 195 | 33,90 | 5,91 | 96,04 % |
+| Verrerie | 30 | 1 | 58 | −29,31 | −8,21 | 98,94 % |
+| Verrerie | 30 | 3 | 54 | −10,56 | 2,56 | 97,16 % |
+| Verrerie | 60 | 1 | 118 | −7,23 | −6,06 | 99,27 % |
+| Verrerie | 60 | 3 | 114 | −22,89 | −5,26 | 98,53 % |
+
+À 30 Hz et un pas, gain de contours face au symétrique +5,69 %
+puis −2,08 %, face au demi-pixel +14,50 % puis +11,15 %.
+Sur la vidéo sphérique seule la comparaison des contours à la
+persistance échoue. Pour les groupes zéro/faible/fort définis
+sur le passé, 83/43/73 décisions sphériques et 0/45/13 en verrerie.
+En forte activité, gains MSE +37,25 % et −121,93 % respectivement.
+La fraction de blocs déplacés ne suffit donc pas à prévoir le
+signe du gain ici. Peu de décisions et fenêtres chevauchantes,
+deux formats particuliers et un seul extrait par scène. Le test
+ne mesure pas la qualité HDR perçue ni le modèle appris E15.
+
+### E16g — contrôle de cadence, 30 décembre 2026
+
+[Protocole après E16f](E16g.md) (commit 55ac604d63fd34a96f7ed5d1c3f56abe41797138)
+· [résultats](../reports/e16g_local_summary.json).
+`python nova_phase16.py DOSSIER`. CPU 0,602 s, pic RSS 49 340 Kio.
+Diagnostic sur la même verrerie. À 33,3 ms, surcoût MSE du mélange
+face à la persistance de 29,31 % sur les images paires et de 26,26 %
+sur les impaires. Surcoût contours 8,21 % et 8,20 %. Aucune paire
+adjacente strictement identique après réduction. En natif à deux
+pas, surcoût MSE 27,79 %, contours 8,20 %. Les 116 décisions sont
+exactement la réunion des deux lots de 58, vérification pondérée
+pour toutes les méthodes à 1e−12 près. La phase de décimation ne
+suffit pas à expliquer la perte. Ce n'est pas une réplication
+indépendante ni une preuve de cause.
+
+E16h proposé : isoler le rôle des changements de luminosité et des déplacements incohérents entre blocs sur les clips connus. Définir les indicateurs uniquement à partir du passé, comparer à des témoins à trajectoire et éclairage contrôlés avant tout nouveau test indépendant. Ne pas adopter le mélange fixe par défaut.

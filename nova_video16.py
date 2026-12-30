@@ -31,7 +31,7 @@ def decode(path, clips=CLIPS):
 
 
 def crop(frame, dy=0, dx=0):
-    h = 24 if len(frame) in (36, 38) else 32
+    h = 24 if len(frame) in (32, 36, 38) else 32
     y = (len(frame)-h)//2+dy
     return frame[y:y+h, 8+dx:56+dx]
 
