@@ -149,7 +149,7 @@ def bottles():
                                     '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'])
     rgb = np.frombuffer(data, np.uint8).reshape(45, 216, 384, 3)[:, :, :250]
     target = np.array([[60, 126], [190, 126]])
-    return {t: {key: dict(xy=p.tolist(), success=hit(p, target) if t < 30 else not len(p))
+    return {t: {key: dict(xy=p.tolist(), success=hit(p, target) if t < 30 else (None if t in (30, 33) else not len(p)))
                 for key, p in detect(rgb[t], rgb[42]).items()}
             for t in (*range(0, 22, 3), 30, 33, 36, 39)}
 

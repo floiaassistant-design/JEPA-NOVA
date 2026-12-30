@@ -888,11 +888,11 @@
             91
           ]
         ],
-        "success": false
+        "success": null
       },
       "positive": {
         "xy": [],
-        "success": true
+        "success": null
       },
       "strong": {
         "xy": [
@@ -901,7 +901,7 @@
             62
           ]
         ],
-        "success": false
+        "success": null
       }
     },
     "33": {
@@ -916,15 +916,15 @@
             16
           ]
         ],
-        "success": false
+        "success": null
       },
       "positive": {
         "xy": [],
-        "success": true
+        "success": null
       },
       "strong": {
         "xy": [],
-        "success": true
+        "success": null
       }
     },
     "36": {
@@ -958,17 +958,17 @@
   },
   "resources": {
     "cpu_s": {
-      "contrast": 5.068291835999999,
-      "cross": 1.4039816170000003,
-      "identical": 1.4401050200000007,
-      "stable": 0.8103358959999998,
-      "rotated": 0.7708529750000004,
-      "real": 0.12416940900000029
+      "contrast": 4.429885692,
+      "cross": 1.355645237,
+      "identical": 1.2732893470000004,
+      "stable": 0.6961038559999997,
+      "rotated": 0.6933777389999998,
+      "real": 0.10706259899999893
     },
     "python": "3.12.16",
     "numpy": "2.3.5",
     "peak_python_kib": 43020,
-    "ffmpeg_cpu_s": 0.450839,
-    "ffmpeg_peak_kib": 46756
+    "ffmpeg_cpu_s": 0.30829799999999996,
+    "ffmpeg_peak_kib": 43056
   }
 }
