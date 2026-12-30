@@ -8334,3 +8334,54 @@ et 1 024 abstentions. À coût d’erreur unitaire, équilibre à
 226/1 024 par abstention. Conserver les deux témoins. Prochain
 jalon proposé : mesurer la localisation puis l’apport conjoint
 du mouvement et de l’apparence sur les mêmes séquences.
+
+
+### E17n et E18a — 30 décembre 2026, assemblage visuel
+
+[Protocole avant mesure](PHASE1.md) (9d175ee0caf8158d546e0d1106d5be16bbc0836d) · [Prototype et reproduction](VISUAL.md).
+Deux passages par banc, scores par graine et décisions identiques
+hors ressources. NumPy CPU, un thread OpenBLAS. Pas de paramètres
+entraînés. Les deux rapports contiennent les versions et les graines.
+
+**[E17n](../reports/e17n_local_summary.json) — 5/5, fragilité confirmée.**
+320 paires, 640 issues. Décalages 0/1/2 pixels : bonnes associations
+forcées 6×6 466/479/354, miroir 560/538/391. Mode sélectif :
+390/390, 10/11 et zéro décision (précision indéfinie), chaque
+fois sur 640 issues possibles. Le décalage coupe 12 ou 24 pixels
+par objet et ajoute du noir. Il ne supprime aucun objet entier.
+CPU 0,229 s, pic RSS processus Linux 32 124 Kio.
+
+**[E18a](../reports/e18a_local_summary.json) — 0/5 au critère conjoint.**
+Le détecteur voit uniquement les pixels. Les objets initialement
+rangés gauche/droite s'approchent sans se croiser avant le trou.
+Aucune étiquette ni position future dans le suivi. Critère de
+localisation appliqué au retour. Pour les deux lots, 40 objets
+absents sur 1 280 attendus, tous programmés, aucune perte supplémentaire.
+Sur les 600 paires détectées par lot, la combinaison échange les
+identités 68 puis 136 fois contre 84 puis 72 pour l'apparence.
+Rendement combiné moins apparence : +2,50 points (seuil +3,
+atteint 2/5), puis −10 points sur contrôle (plancher −3, 0/5).
+Le mouvement aide surtout les clones sur le premier lot (112
+contre 80 bonnes réponses) et pénalise les motifs proches sur
+le contrôle (95 contre 149). Les résultats forcés et sélectifs
+sont détaillés dans le [bilan](VISUAL.md). En classant après mesure
+par marge, les 300 premières réponses de chaque mode visuel sont
+correctes sur chaque lot. Ce classement rétrospectif n'est pas
+une politique en ligne.
+
+Erreur moyenne par identité en pixels sur les paires détectées,
+affectation forcée, erreurs d'identité comprises. Copie → prévision :
+apparence 10,06 → 8,22 puis 9,10 → 7,12. Combinaison 8,79 → 6,78
+puis 14,17 → 12,79. Cette mesure dépend de l'association et de la
+dynamique favorable du simulateur. Pas de gain universel de fusion.
+
+CPU du banc complet 4,572 s hors imports, pic RSS 34 480 Kio
+(y compris données et évaluateur). Sur le lot principal, moyennes
+des cinq médianes / p95 muraux par séquence de dix images : position
+0,451 / 0,863 ms, vitesse 0,442 / 0,919, apparence 0,612 / 1,238,
+combinaison 0,580 / 1,030. Sur contrôle, apparence 0,633 / 1,361,
+combinaison 0,635 / 1,313. Budget CPU relatif principal respecté
+5/5 aux deux passages. Mesures successives non randomisées, sans
+preuve de supériorité de vitesse. Aucun gain énergétique revendiqué.
+
+E18b proposé, non lancé : tester la localisation et la réassociation avec les règles gelées sur séquences réelles annotées inédites. Vérifier les droits, la disponibilité des boîtes et la compatibilité du détecteur. Distinguer erreurs d'extraction et d'identité. E1v-k reste à confirmer.

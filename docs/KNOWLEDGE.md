@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E17m (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E18a (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -106,6 +106,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E17k, [rapport](../reports/e17k_local_summary.json) | 5/5. Clones : 50 % forcé, abstention totale. | Réassociation synthétique, objets isolés. |
 | E17l, [rapport](../reports/e17l_local_summary.json) | 5/5. 739 décisions correctes sur 739, couverture 57,73 %. | Réassociation synthétique, objets isolés. |
 | E17m, [rapport](../reports/e17m_local_summary.json) | 0/5. 254/256 correctes, couverture 20 %. | Réassociation synthétique, objets isolés. |
+| E17n, [rapport](../reports/e17n_local_summary.json) | 5/5, zéro réponse sélective à deux pixels de décalage. | Fenêtres synthétiques. |
+| E18a, [rapport](../reports/e18a_local_summary.json) | 0/5. Combinaison +2,50 points puis −10 face à apparence. | [Prototype](VISUAL.md) : garder apparence sélective. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -156,9 +158,9 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-[Bilan après la PR 130](BILAN-E17m.md) : privilégier une comparaison de bout en bout entre mouvement, apparence et combinaison. E17n reste la première étape. Les seuils de coût de l’abstention sont rétrospectifs.
+[Bilan après la PR 130](BILAN-E17m.md) : privilégier une comparaison de bout en bout entre mouvement, apparence et combinaison. E17n et E18a sont exécutés. Les seuils de coût de l’abstention sont rétrospectifs.
 
-- Dernier résultat revu : E17d à E17m locaux, 30 décembre 2026. E16y–E17c fusionnés (PR 129).
+- Dernier résultat revu : E17n et E18a locaux, 30 décembre 2026. Bilan fusionné (PR 131).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E17n proposé, non lancé : mesurer le coût des erreurs de localisation des objets, en décalant les fenêtres après disparition sur de nouvelles graines. Comparer les règles 6×6 et miroir gelées, avec couverture, précision conditionnelle et rendement. Réserver des vidéos inédites avant généralisation. E1v-k reste à confirmer.
+- Prochaine piste : E18b proposé, non lancé : tester la localisation et la réassociation avec les règles gelées sur séquences réelles annotées inédites. Vérifier les droits, la disponibilité des boîtes et la compatibilité du détecteur. Distinguer erreurs d'extraction et d'identité. E1v-k reste à confirmer.

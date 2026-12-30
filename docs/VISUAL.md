@@ -1,0 +1,89 @@
+# Phase 1 · Retrouver deux objets après une disparition
+
+[Protocole](PHASE1.md) · [Localisation](../reports/e17n_local_summary.json) · [Comparaison](../reports/e18a_local_summary.json) · [Journal](EXPERIMENTS.md)
+
+Le [prototype](../nova_visual.py) reçoit des images grises une par une.
+Il conserve les positions des deux dernières observations complètes
+et une signature de 36 valeurs par objet. Après un intervalle sans
+paire complète, il propose une association, peut s'abstenir et
+extrapole les positions d'un pas. Aucun entraînement, réseau ou GPU.
+Ce module analytique est un témoin pour une future JEPA.
+
+## Démonstration CPU
+
+Depuis la racine du dépôt, avec Python et NumPy, utiliser un nom
+de sortie libre pour la séquence de démonstration.
+
+```bash
+python nova_bench18.py --demo exemple.npy
+python nova_visual.py exemple.npy
+python nova_visual.py exemple.npy --mode combined
+```
+
+La démonstration utilise une graine séparée (42). Deux carrés
+arrivent en sens opposés, disparaissent sept images et échangent
+leurs côtés. Sur la dernière ligne, le mode par défaut affiche
+`matched`, `forced_swap=1` et les prochaines positions proposées
+[11, 70] et [11, 10] en coordonnées (ligne, colonne).
+Les identités de référence sont gauche puis droite juste avant le trou.
+
+Pour un flux, instancier `Tracker()` et appeler `step(image)`
+sur chaque matrice uint8 2D. La CLI accepte un fichier NumPy
+de forme (temps, hauteur, largeur). Les états sont :
+
+- `observing` : observation de deux régions.
+- `missing` : paire incomplète. Après 16 images manquantes
+  consécutives, la mémoire expire au pas suivant (`expired`).
+- `matched` : les positions ordonnées et la prévision sont acceptées.
+- `abstain` : les champs `forced_*` ne sont que l'hypothèse
+  forcée utilisée pour l'évaluation. Ne pas l'utiliser comme décision.
+
+Le suivi est réinitialisé après une réassociation ou une abstention.
+Un épisode demande deux vues séparées avant disparition pour utiliser
+la vitesse. Aucun maintien d'identité sur plusieurs disparitions.
+La signature miroir compare les deux affectations possibles. Le mode
+`combined` donne un bonus fixe au choix du mouvement. Les modes
+`position` et `motion` sont des témoins sans abstention volontaire.
+La prévision prolonge le déplacement moyen pendant le trou.
+
+## Résultat réservé
+
+Bonnes associations des deux objets, y compris les échecs de
+détection au dénominateur. Chaque lot comprend 640 séquences,
+dont 40 avec un objet volontairement absent au retour.
+
+| Règle forcée | Mouvement informatif | Mouvement sans avantage |
+|---|---:|---:|
+| Même côté | 297 | 299 |
+| Vitesse constante | 449 | 301 |
+| Apparence miroir | 516 | 528 |
+| Combinaison | 532 | 464 |
+
+La **combinaison échoue au critère de transfert**. Le mode par
+défaut utilise l'apparence avec abstention. Il accepte 270 et 274
+associations, toutes correctes sur ces deux lots. Soit 544 bonnes
+réponses pour 1 280 séquences, 656 abstentions et 80 retours incomplets.
+Sur les mêmes lots, la combinaison sélective accepte 371 et 351 cas
+dont 355 et 323 corrects. Le meilleur compromis dépend du coût des
+erreurs. Aucun taux de fiabilité réel n'est déduit de ces essais.
+
+## Limites et reproduction
+
+Deux carrés clairs de taille connue, sans chevauchement aux instants
+observés, sur fond sombre. Le détecteur recherche des groupes de
+colonnes lumineuses. Un objet caché et une détection manquée ne sont
+pas distingués par le prototype. Les textures synthétiques suivent
+la grille du descripteur. Le mouvement après retour est favorable à
+l'extrapolation. Il reste à tester des régions réelles annotées avant
+toute généralisation. Les temps incluent le décodage zlib en mémoire,
+sans capture caméra, décodage vidéo usuel ni dépense électrique mesurée.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_window17.py
+python nova_bench18.py
+python -m unittest discover -s tests
+```
+
+Les deux premières commandes émettent les rapports JSON sur la sortie
+standard. Les temps et la mémoire dépendent de la machine.
