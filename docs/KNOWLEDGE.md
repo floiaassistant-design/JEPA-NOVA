@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E15j (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16a (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -67,6 +67,7 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E15h, [rapport](../reports/e15h_local_summary.json) | 0/5. Gain 0,66 % sur les capteurs, coût ×7,51. | Sélection par paire trop coûteuse. |
 | E15i, [rapport](../reports/e15i_local_summary.json) | 2/5 puis 4/5, coût instable. | Pas de gain propre de mémoire à bruit très contrasté. |
 | E15j, [rapport](../reports/e15j_local_summary.json) | 0/5 deux fois, gain de 0,033 % face à l’instantané. | Meilleur accord au seuil, gain prédictif insuffisant. |
+| E16a, [rapport](../reports/e16a_local_summary.json) | Lapin réel, gain local 19,92 % à trois images mais perte 25,60 % à une image. | Critère conjoint manqué. Un seul clip test, références sans apprentissage. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -117,7 +118,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E15j local, 30 décembre 2026. E15g/h fusionnés (PR 113).
+- Dernier résultat revu : E16a local, 30 décembre 2026. E15i/j fusionnés (PR 114).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16a proposé : préparer un banc de prévision visuelle sur des vidéos réelles indépendantes, avec provenance, licence et séparation par source vérifiées. Mesurer d'abord persistance et vitesse visuelle constante. Les cinq capteurs simulés ne sont pas disponibles sur une vidéo ordinaire. Ne pas les reconstruire à partir du futur ni présenter un changement de tâche comme une validation E15. Suspendre les réglages de sélection E15 sur la tache unique.
+- Prochaine piste : E16b proposé : tester l'hypothèse de quantification du mouvement à court horizon par une estimation sous-pixel et interpolation bilinéaire. Préenregistrer une comparaison à la persistance et aux deux témoins E16a sur de nouvelles sources réelles autorisées. Les deux clips E16a deviennent des données de développement. Ne pas ajuster sur un futur test.
