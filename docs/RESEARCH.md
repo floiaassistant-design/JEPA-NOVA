@@ -5040,3 +5040,50 @@ inversé et le symétrique en MSE et MAE de gradients sur ≥6/9 clips,
 Trois pas descriptifs. Aucun réglage. Inverser le signe conserve
 les coefficients d'interpolation à permutation près mais change les
 pixels échantillonnés. Ce contrôle n'isole pas tous les effets du flou.
+
+
+### E16f — activité passée et transfert, 30 décembre 2026
+
+Hypothèse : le mélange orienté E16e améliore les contours à un pas
+sur deux sources plus longues, y compris face au témoin symétrique.
+Fichiers de test Chromium, sans recouvrement connu avec E16a–e.
+Aperçus et métadonnées consultés, aucune mesure préalable.
+[Inventaire et provenance](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/media/test/data/README.md),
+[licence générale du dépôt](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/LICENSE). Analyse locale de
+ces fichiers de test uniquement, sans redistribution. Le dépôt ne
+documente pas de licence individuelle des prises originales.
+- [spherical_frag.mp4](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/media/test/data/spherical_frag.mp4)
+  201 images à 30 Hz, vidéo équirectangulaire stéréo, moitié haute
+  seule après réduction à 64×64, donc 64×32.
+- [glass-blowing2-dolby-vision-profile-8-1-frag.mp4](https://github.com/chromium/chromium/blob/4e4d00cbd95899585772ea8cb3674bd5501bab30/media/test/data/glass-blowing2-dolby-vision-profile-8-1-frag.mp4)
+  extrait de démonstration Dolby GlassBlowing2, 120 images à 60 Hz
+  en 64×36, conserver les indices pairs pour 30 Hz. Luminance codée
+  convertie en gris par FFmpeg sans rendu HDR perceptuel. Décrire
+  également les 120 images natives à part, sans les compter deux fois.
+
+Même décodage E16a (empreintes dans le script), centre 48×24,
+triplets h=1 et 3, pas de glissement 1. Tous les bras E16e plus
+demi-pixel seul. Mesures E16d sur chaque clip entier puis selon la
+fraction des blocs 8×8 déplacés estimée à partir des deux images
+déjà vues : zéro, >0 à 25 % inclus, >25 %. Aucun tri par cible.
+Signaler les groupes vides. Unité de comparaison : clip, aucune
+inférence statistique sur les fenêtres chevauchantes.
+
+Succès si à h=1 à 30 Hz, sur chacun des deux clips, mélange strictement
+meilleur en MSE et MAE de gradients que persistance et symétrique,
+perte ≤1 % en MAE de gradients face au demi-pixel, variation totale
+≥95 % de la cible. CPU total hors décodage ≤30 s. Trois pas et
+strates descriptifs. Aucun apprentissage ni réglage après mesure.
+
+
+### E16g — phase de décimation, 30 décembre 2026
+
+Diagnostic après E16f, même vidéo GlassBlowing2. Hypothèse :
+la perte de MSE face à la persistance à un pas à 30 Hz persiste
+sur les images impaires (indices commençant à zéro). Comparer sans
+réglage les deux phases et le traitement natif 60 Hz h=2 à même
+durée de prévision. Vérifier l'identité des erreurs moyennes par
+pondération des effectifs. Les deux phases se partagent les mêmes
+événements, pas de test indépendant. Mesurer aussi la fraction
+de paires adjacentes strictement identiques après réduction et les
+erreurs des contours. CPU hors décodage ≤15 s.
