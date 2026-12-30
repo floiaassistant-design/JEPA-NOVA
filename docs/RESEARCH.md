@@ -4577,3 +4577,57 @@ Négatifs : perte au plus 0,5 % par AR face au ridge sur 79 décisions.
 Succès si 4 graines sur 5 au moins et CPU hors imports ≤30 s.
 Aucun réglage après mesure. Le délai mesure une première alerte,
 pas la stabilité de la réattribution.
+
+
+### E14t — mémoire et attente de réattribution, 30 décembre 2026
+
+Hypothèse : avec un seul membre commun, avant la première alerte
+correcte, le coût de l'attente sans correction dépasse celui de la
+mémoire héritée. Graines 84931–84935, flux, effectifs, calibration,
+ridge, seuils et fenêtres E14s inchangés. Comparaison appariée
+aux rangs 1–12, 13–24 et 1–24 après transfert, négatifs sur 79 pas.
+Gain en % de MSE face au ridge seul. Bras successifs :
+
+- A : atténuation E14r.
+- B : vider sa mémoire au changement, sans toucher aux alertes
+  (y compris celle du pas courant) ni aux fenêtres du détecteur.
+- C : aucune correction avant la première alerte exacte après
+  changement, puis A. À partir de cette alerte A et B coïncident.
+- D : triplet exact, diviseur 3 avant cette alerte, puis A.
+- E : triplet exact et diviseur 3 en continu après changement.
+
+B à E utilisent la vérité simulée, uniquement pour le diagnostic.
+B−A isole la mémoire héritée, C−B le retrait des corrections
+erronées avant détection, D−C le bénéfice de corriger pendant
+l'attente, E−D le remplacement des corrections ultérieures.
+Sans détection, attente sur toute la fenêtre. E n'est pas une borne
+optimale. Mesurer aussi la fraction de flux avec alerte exacte
+au plus tard au rang 19 et, parmi eux, avec le bon triplet encore
+sélectionné aux cinq pas suivants sans interruption (état six,
+pas nécessairement nouvelle alerte), et avec une alerte concurrente.
+
+Critère par graine : moyenne uniforme des trois AR aux rangs 1–12,
+pour partiel 1 et copies 1 séparément, D−C strictement positif et
+supérieur à |B−A| d'au moins 2 points. Sur négatifs A perd au plus
+0,5 % par AR. Succès si au moins 4/5 et CPU hors imports ≤30 s.
+Deux membres communs descriptifs. Aucun ajustement après mesure.
+
+
+### E14u — contrôle de cohérence récente, 30 décembre 2026
+
+Hypothèse : sans connaître la bascule, suspendre une correction
+si le groupe retenu n'est plus cohérent sur les quatre dernières
+observations réduit le coût initial à un membre commun sans trop
+perdre à deux. E14l n'est pas réouvert comme détecteur court :
+seul le poids courant est modifié, jamais l'état ni les alertes.
+Score rolling E14m fenêtre 4 du triplet actif, diviseur E14r si
+score < 0,8 (énergie relative au moins 20 % sous la moyenne),
+sinon 1. Seuil heuristique fixé avant mesure. Référence E14r,
+instantané descriptif. Même banc E14s, graines 85941–85945.
+
+MSE et gain face au ridge sur 1–12, 13–24 et 1–24, fraction des
+corrections suspendues. Négatifs sur 79 pas. Par graine, moyenne
+sur trois AR, pour partiel et copies séparément : gain supplémentaire
+face à E14r ≥2 points sur 1–12 à un membre commun, perte ≤1 point
+sur 1–24 à deux membres communs. Sur négatifs perte ≤0,5 % face au
+ridge par AR. Succès si ≥4/5 et CPU hors imports ≤30 s. Aucun réglage.
