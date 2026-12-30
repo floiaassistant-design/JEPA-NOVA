@@ -156,6 +156,8 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
+[Bilan après la PR 130](BILAN-E17m.md) : privilégier une comparaison de bout en bout entre mouvement, apparence et combinaison. E17n reste la première étape. Les seuils de coût de l’abstention sont rétrospectifs.
+
 - Dernier résultat revu : E17d à E17m locaux, 30 décembre 2026. E16y–E17c fusionnés (PR 129).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.

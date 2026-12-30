@@ -5647,3 +5647,10 @@ et précision conditionnelle. Nouvelles paires pour chaque test.
   éclairage E17f et bande E17h ensemble. Seuils inchangés, exiger
   couverture ≥40 % et précision conditionnelle ≥90 %. Rapporter
   le détail par groupe pour E17l/m. Aucune correction sur le banc.
+
+
+### Orientation après E17m — 30 décembre 2026
+
+Le [bilan](BILAN-E17m.md) propose un jalon d’intégration visuelle.
+E17n reste à préenregistrer. Aucun score sur un nouveau lot et
+aucun changement de seuil ou de comportement par défaut.

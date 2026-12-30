@@ -1,5 +1,7 @@
 # JEPA-NOVA
 
+**[Bilan scientifique au 30 décembre 2026](docs/BILAN-E17m.md)** · Résultats jusqu’à E17m, limites et prochain prototype visuel.
+
 Laboratoire expérimental de recherche sur les architectures prédictives à embeddings joints (JEPA), multimodales et sobres en calcul.
 
 **État : prototype 0.1, aucune découverte revendiquée.** Première expérience : prédire la représentation d'une image future à partir d'une image courante et d'une commande discrète de déplacement. Les commandes catégorielles ne constituent pas encore un véritable modèle de langage.
