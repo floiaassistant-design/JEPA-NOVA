@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 29 décembre 2026, jusqu'à E14r (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E14s (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -53,6 +53,7 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E14p, [rapport](../reports/e14p_local_summary.json) | 4/5, union à 24 : MSE −4,84 % partiel, −13,12 % copies face au ridge seul. | Indépendant +0,49 % d'erreur. Correction irréversible, déplacement synthétique. |
 | E14q, [rapport](../reports/e14q_local_summary.json) | Maintien six 5/5, instantané 1/5. Après arrêt partiel, surcoût MSE 4,45 % vs 17,14 % définitif. | Renouvellement possible après arrêt, récupération retardée. |
 | E14r, [rapport](../reports/e14r_local_summary.json) | Atténuation 5/5. Après arrêt partiel, surcoût 1,88 % vs 4,24 % maintien. Gain en continu 10,84 % vs 11,00 %. | Un seul triplet, durée fixe, simulations. Instantané préférable pour la seule récupération. |
+| E14s, [rapport](../reports/e14s_local_summary.json) | Transfert 4/5. Un seul membre commun, partiel : gain 0,74 %, instantané 2,10 %. | Surcoût initial 5,94 %, première alerte ne garantit pas la stabilité. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -103,7 +104,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14r local, 29 décembre 2026. Rejeu E14q/r identique, 34 tests locaux E14h–r. E14o/p fusionnées (PR 105).
+- Dernier résultat revu : E14s local, 30 décembre 2026. Rejeu identique. E14q/r fusionnées (PR 106).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E14s, changer de triplet en cours de flux (un ou deux capteurs en commun sur cinq), mesurer délai de réattribution et MSE. Nouvelles graines et protocole préalable.
+- Prochaine piste : E14t : isoler le retard du détecteur de la mémoire de correction. Comparer à une attribution parfaite dès la bascule et à une remise à zéro à la date vraie, témoins diagnostiques inaccessibles en production. Mesurer aussi la stabilité après la première alerte sur de nouvelles graines.
