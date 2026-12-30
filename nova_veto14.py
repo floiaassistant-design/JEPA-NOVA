@@ -32,6 +32,10 @@ def evaluate(data, limits, model, positive):
         windows = dict(full=full, early=full & (age < 12), late=full & (age >= 12))
     else:
         windows = dict(full=np.ones_like(active))
+    return score_windows(obs, p, target, model, arms, active, veto, windows)
+
+
+def score_windows(obs, p, target, model, arms, active, veto, windows):
     result = {}
     for arm, divisor in arms.items():
         pred = combine(obs[:, 17:], p[:, None]/divisor) @ model

@@ -7197,3 +7197,37 @@ La suspension agit uniquement sur la décision présente. Le surcoût
 initial persiste en partiel 1. À deux membres, perte mesurable.
 Un seul transfert simulé, pas de validation multimodale.
 E14v : tester sans réajuster E14u sur dépendance persistante, arrêt et durées variables. Vérifier si le coût en régime stable justifie ce contrôle avant intégration.
+
+
+### E14v — durée et arrêt, 30 décembre 2026
+
+[Protocole préalable](https://github.com/floiaassistant-design/JEPA-NOVA/blob/ae3f7fde90d5773222cbb4eb3ddaccbedcfb302c/docs/E14v.md) · [mesures par graine](../reports/e14v_local_summary.json).
+Python 3.12.16, NumPy 2.3.5. Quatre coefficients ridge, trois
+seuils calibrés et seuil court 0,8 inchangé. CPU hors imports
+17,233 s, pic RSS 115 072 Kio. Rejeu identique par graine,
+41 tests locaux. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_duration14.py`.
+
+Réduction de MSE (%) face au ridge sur douze décisions après arrêt
+ou aux mêmes dates en persistant. Moyennes uniformes sur trois AR,
+trois durées et cinq graines. Écart contrôle moins atténuation en
+points ± écart type échantillon entre graines.
+
+| Régime | Instantané | Atténuation | Contrôle court | Écart |
+|---|---:|---:|---:|---:|
+| Partiel arrêté | −2,50 | −3,56 | −2,20 | +1,36 ± 0,23 |
+| Copies arrêtées | −6,47 | −7,58 | −3,97 | +3,61 ± 0,34 |
+| Partiel persistant | 8,91 | 10,03 | 9,48 | −0,55 ± 0,07 |
+| Copies persistantes | 20,03 | 20,03 | 20,03 | ≈0,00 |
+
+Écarts par durée (12 / 24 / 36), dans le même ordre :
++1,13 / +1,68 / +1,28, puis +4,10 / +3,66 / +3,07,
+puis −0,46 / −0,55 / −0,64 et enfin moins de 0,001 point
+en valeur absolue. Sur négatifs, gain moyen du contrôle −0,037 %.
+Critères atteints 5/5. Après arrêt le contrôle réduit le dommage
+mais reste moins bon que le ridge seul. En partiel persistant,
+la suspension coûte de la précision. Ni temps exact de retour
+à la normale ni bénéfice en tâche multimodale mesurés. Conserver
+les deux variantes pour la comparaison suivante.
+
+E15a proposé : clore les réglages E14 et tester une première intégration du contrôle dans une prédiction latente sur scènes synthétiques. Encoder des images de mouvement avec un petit encodeur appris puis gelé, fournir cinq estimations de déplacement bruitées et comparer ridge, atténuation et contrôle à encodeur et prédicteur identiques. Mesurer aussi erreur physique et dispersion latente, inclure une référence sans action, réserver des scènes et graines inédites. Ne pas assimiler cinq capteurs simulés à cinq modalités.

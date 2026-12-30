@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E14u (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E14v (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -56,6 +56,7 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E14s, [rapport](../reports/e14s_local_summary.json) | Transfert 4/5. Un seul membre commun, partiel : gain 0,74 %, instantané 2,10 %. | Surcoût initial 5,94 %, première alerte ne garantit pas la stabilité. |
 | E14t, [rapport](../reports/e14t_local_summary.json) | Diagnostic 3/5. En partiel 1, vider apporte 0,56 point, suspendre ensuite 6,62 points. | Témoins avec vérité simulée. |
 | E14u, [rapport](../reports/e14u_local_summary.json) | Contrôle court 5/5, +4,83 points en partiel 1 aux rangs 1–12. | Surcoût résiduel, perte à deux membres communs. |
+| E14v, [rapport](../reports/e14v_local_summary.json) | 5/5. Après arrêt, contrôle vs atténuation +1,36 point en partiel et +3,61 en copies. | Partiel persistant −0,55 point. Après arrêt, le ridge seul reste meilleur. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -106,7 +107,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14u local, 30 décembre 2026. E14s fusionné (PR 107).
+- Dernier résultat revu : E14v local, 30 décembre 2026. E14t/u fusionnés (PR 108).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E14v : tester sans réajuster E14u sur dépendance persistante, arrêt et durées variables. Vérifier si le coût en régime stable justifie ce contrôle avant intégration.
+- Prochaine piste : E15a proposé : clore les réglages E14 et tester une première intégration du contrôle dans une prédiction latente sur scènes synthétiques. Encoder des images de mouvement avec un petit encodeur appris puis gelé, fournir cinq estimations de déplacement bruitées et comparer ridge, atténuation et contrôle à encodeur et prédicteur identiques. Mesurer aussi erreur physique et dispersion latente, inclure une référence sans action, réserver des scènes et graines inédites. Ne pas assimiler cinq capteurs simulés à cinq modalités.
