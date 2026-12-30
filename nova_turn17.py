@@ -40,9 +40,9 @@ def draw(image, texture, center):
     image[y:y+18, x:x+22] = texture
 
 
-def scene(rng, direction, speed, rep, conditions, exact=False):
+def scene(rng, direction, speed, rep, conditions, exact=False, *, separation=8):
     d = np.array(direction)
-    lateral = np.array([-d[1], d[0]])*(8 if rep < 2 else -8)
+    lateral = np.array([-d[1], d[0]])*(separation if rep < 2 else -separation)
     end = [s for s in (1, 2, 3) if s != speed][rep % 2]
     center = np.array([24, 32])+rng.integers(-2, 3, 2)
     bg = rng.integers(32, 224, (48, 64), dtype=np.int32)
