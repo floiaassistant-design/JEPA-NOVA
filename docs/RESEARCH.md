@@ -5087,3 +5087,55 @@ pondération des effectifs. Les deux phases se partagent les mêmes
 événements, pas de test indépendant. Mesurer aussi la fraction
 de paires adjacentes strictement identiques après réduction et les
 erreurs des contours. CPU hors décodage ≤15 s.
+
+
+### E16h — lumière et cohérence spatiale, 30 décembre 2026
+
+Hypothèse : une variation uniforme d'éclairage peut créer de faux
+déplacements. Aligner la moyenne de l'image précédente sur celle
+de l'image courante avant la recherche E16b doit les réduire sans
+modifier la cible ni dégrader sensiblement le mouvement régulier.
+Aucun écrêtage après alignement, moyenne sur l'image entière.
+Prévision à un pas par mélange égal E16e, témoin persistance.
+
+Graines 98051–98055, 32 textures par graine, 36×64, intensités
+entières uniformes de 48 à 207, lissage binomial 3×3 et arrondi.
+Sur une même image courante, croiser trois mouvements horizontaux
+(statique, ±1 pixel uniforme, ±1 pixel en sens contraires de part
+et d'autre de la colonne 32) avec deux éclairages de la seule
+image passée (inchangé ou ±24, signes aléatoires). Pour les deux
+mouvements non nuls, évaluer la poursuite et le retournement
+avec passé strictement identique. Décalages circulaires par moitié
+dans le cas opposé. Mesurer MSE, erreur absolue des gradients,
+erreur de vecteur, part de blocs déplacés. Indicateurs causaux :
+valeur absolue du saut moyen et moyenne des distances euclidiennes
+entre vecteurs de blocs voisins (horizontal et vertical), en pixels.
+
+Succès si ≥4/5 graines et CPU hors décodage ≤30 s. Sur statique
+éclairé réduire les faux mouvements d'au moins 20 points. Sur
+translation éclairée poursuivie réduire la MSE d'au moins 10 %,
+sur translation stable poursuivie perte ≤1 %. Sur mouvements
+opposés poursuivis, décrire séparément le coût des frontières.
+Aucun réglage. Diagnostic descriptif sur les onze clips connus
+aux cadences proches de 30 Hz (E16e/f), pas de test indépendant.
+Séparer les cas de saut ≥4 niveaux et de désaccord ≥0,5 pixel
+avant correction. Conserver les cas sans activité et les effectifs.
+Ne pas assimiler association et cause sur ces clips.
+
+
+### E16i — concentration de la perte en verrerie, 30 décembre 2026
+
+Après observation d'E16h (une décision représente 96,87 % du
+surcoût net en phase paire), diagnostic descriptif sur le même clip,
+pas un test indépendant. Hypothèse : une même transition domine
+aussi la phase impaire. À horizon 33,3 ms, conserver toutes les
+prévisions des deux phases et les index natifs à partir de zéro.
+Par phase mesurer la contribution du plus grand excès de MSE
+mélange moins persistance au surcoût net et à la somme des seuls
+excès positifs, le gain sur les autres décisions, l'écart absolu
+moyen entre images successives, les deux indicateurs E16h et les
+erreurs des bras. Vérifier si les fenêtres passées des deux maxima
+couvrent une même transition native et si chaque maximum explique
+plus de la moitié de la perte nette. Examiner visuellement la
+transition. Aucun changement de modèle, aucun retrait du résultat
+principal ni ajustement de seuil. CPU hors décodage ≤10 s.

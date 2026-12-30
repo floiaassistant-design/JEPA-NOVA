@@ -7748,3 +7748,60 @@ suffit pas à expliquer la perte. Ce n'est pas une réplication
 indépendante ni une preuve de cause.
 
 E16h proposé : isoler le rôle des changements de luminosité et des déplacements incohérents entre blocs sur les clips connus. Définir les indicateurs uniquement à partir du passé, comparer à des témoins à trajectoire et éclairage contrôlés avant tout nouveau test indépendant. Ne pas adopter le mélange fixe par défaut.
+
+
+### E16h — lumière et cohérence spatiale, 30 décembre 2026
+
+[Protocole préalable](E16h.md) (commit f57859c0c39a01a23766ff2715755d72518e43e1) · [mesures](../reports/e16h_local_summary.json).
+`python nova_light16.py DOSSIER` sur les onze clips E16a–f.
+Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6-0+deb13u1. Pour h et i,
+aucun paramètre appris, CPU Python hors décodage et pic RSS Python
+hors processus FFmpeg. Métriques identiques au rejeu. 90 tests locaux.
+Un test numérique utilise une tolérance pour la différence de moyennes
+(23,999999999999986 au lieu de 24). Critères expérimentaux inchangés.
+
+E16h : 11,038 s, 46 476 Kio. Succès synthétique 5/5, moyennes
+± écart type échantillon entre graines. Sur 160 textures immobiles
+éclairées, 46,04 ± 1,84 % des blocs déclarés en mouvement avant
+alignement contre zéro après. Dans cette simulation le décalage
+additif est exactement récupérable par construction. Gain de MSE
+sur translation éclairée poursuivie 30,70 ± 1,44 %, variation nulle
+sans changement de lumière. Même passé et demi-tour : perte de
+5,86 ± 0,45 %. L'alignement ne résout pas l'imprévisibilité du futur.
+Deux directions opposées poursuivies et éclairage modifié : gain
+25,06 ± 1,75 %, MSE corrigée 0,001365 dans les deux colonnes de
+blocs adjacentes à la séparation contre 0,000772 ailleurs. La
+discontinuité circulaire entre moitiés limite l'interprétation.
+
+Diagnostic sur 1 854 décisions connues, incidence de la correction
+sur la MSE face au mélange brut : huit clips dégradés, deux inchangés
+et un amélioré (show_existing_frame, +0,10 %). Notamment surcoût
+de 1,26 % en verrerie et 2,23 % sur la vidéo sphérique. Sur 38
+décisions avec saut ≥4 niveaux, surcoût agrégé de 0,41 %, contre
+0,94 % sur les 1 816 autres. Désaccord ≥0,5 pixel sur 407 décisions,
+dont 341 sur fond vert. Ces agrégats par décision sont dominés par
+certains clips. Aucun diagnostic causal sur vidéos. Ne pas activer
+la correction de lumière par défaut.
+
+### E16i — un événement dominant, 30 décembre 2026
+
+[Protocole après E16h](E16i.md) (commit 51ff8af379c6eae02f26f7f7fe7f838e3bed52a2) · [détail par décision](../reports/e16i_local_summary.json).
+`python nova_event16.py DOSSIER` sur GlassBlowing2 (E16f).
+CPU 0,475 s, pic RSS 27 280 Kio. Comparaison mélange brut contre
+persistance à 33,3 ms. Indices natifs à partir de zéro.
+
+| Phase | Prévision maximale en excès | Part nette | Part des excès positifs | Surcoût intégral | Surcoût des 57 autres |
+|---|---|---:|---:|---:|---:|
+| Paire | 0,2 vers 4 | 96,87 % | 92,47 % | 29,31 % | 0,93 % |
+| Impaire | 1,3 vers 5 | 94,60 % | 91,47 % | 26,26 % | 1,44 % |
+
+Les maxima couvrent la même coupe visible entre indices 1 et 2 :
+gros plan du four puis plan large. Écart absolu moyen entre ces
+deux images 52,92 niveaux, médiane des 119 écarts 1,14. Tous les
+blocs produisent un déplacement aux deux maxima. La prévision
+évaluée survient après la coupe. Le tableau conserve l'intégralité
+des erreurs, le calcul sur le reste est descriptif. Le maximum pair
+était déjà repéré dans E16h. Les deux phases ne sont pas indépendantes.
+La concentration n'établit pas à elle seule une cause universelle.
+
+E16j proposé : relire E1v-j/k puis évaluer un repli vers la persistance juste après une coupe observée. Fixer un montage indépendant à cadrage égal, avec contrôles sans coupe, éclairage, panoramiques et changements brusques. Mesurer l'erreur de prédiction et les fausses alertes, sans demander d'anticiper une coupe future. Ne pas régler sur GlassBlowing2.
