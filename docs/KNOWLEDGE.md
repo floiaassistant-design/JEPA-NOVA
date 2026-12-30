@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E18n (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E18t (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -162,8 +162,10 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 [Bilan après la PR 130](BILAN-E17m.md) : privilégier une comparaison de bout en bout entre mouvement, apparence et combinaison. E17n et E18a sont exécutés. Les seuils de coût de l’abstention sont rétrospectifs.
 
-- Dernier résultat revu : E18j–n locaux, 30 décembre 2026. E18e–i fusionnés (PR 134).
+- Dernier résultat revu : E18o–t locaux, 30 décembre 2026. E18j–n fusionnés (PR 135).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
 - [E18j–n](E18j-m.md) · [rotation](E18n.md) · [rapport](../reports/e18j_local_summary.json). Le positif manque les objets sombres. Le seuil 70 rejette la bande et le faible contraste. Sur les bouteilles avec mains, au mieux 2/8, deux contrôles vides invalidés après inspection. La fenêtre locale passe de 60/60 sur motifs alignés à 19/30 sur motifs stables décalés de la grille, 0/30 après rotation (abstentions). Garder les témoins, aucun changement par défaut. Phase 1 ouverte.
-- E18o proposé. Isoler taille et texture par plan factoriel apparié, puis comparer la correction par rotations discrètes au miroir seul sur des orientations inédites avec contrôles ambigus. Mesurer les fausses associations et le surcoût. Pour la détection, étudier la cohérence temporelle face aux mains sur une nouvelle scène avec référence antérieure et annotations vérifiées. Ne pas régler les seuils sur E18m. E1v-k reste à confirmer.
+- [E18o–r](E18o-r.md) · [rapport o–s](../reports/e18o_local_summary.json). Le recadrage récupère les deux lots de petits objets sur masques propres. Huit symétries réussissent les quarts de tour mais perdent les distinctions d'orientation et échouent aux angles intermédiaires bruités. Coût du score ×7,25 face au miroir.
+- [Tapis E18s](E18s.md) · [E18t](E18t.md) · [rapport](../reports/e18t_local_summary.json). Au mieux 2/6 sur le premier lot. Moyenne pondérée 6/6 contre 2/6 mi-hauteur sur vues adjacentes, sensible au seuil. Aucune promotion. Phase 1 ouverte.
+- E18u proposé. Geler les trois estimateurs verticaux et les confronter à une autre scène annotée, y compris les dégradations par objet et la prévision. Pour l'apparence, séparer bruit et angle sur motifs appariés avant toute nouvelle transformation. Réserver un croisement réel sans avantage de voie. E1v-k reste à confirmer.

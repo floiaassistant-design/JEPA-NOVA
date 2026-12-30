@@ -143,3 +143,17 @@ python -m unittest discover -s tests -p test_transfer18.py
 [Rapport](../reports/e18j_local_summary.json) · [Protocole](E18j-m.md) · [Rotation](E18n.md).
 Dans les compteurs d'association, une catégorie absente vaut zéro. hold et predict sont des moyennes par décision acceptée en pixels, absentes si aucune décision. Pondérer par correct + wrong. empty_bridge compte les régions parasites. Le banc utilise des carrés éloignés des bords et un calendrier imposé. Il conserve les images pour comparaison hors ligne. La fenêtre locale suppose 30 px de marge et des canaux identiques. Elle n'est pas activée dans Tracker.
 En E18m, success vaut null aux images 30 et 33 après correction des annotations (bouteilles en cours de retrait). Voir journal.
+
+## Orientation et tapis roulant • E18o–t
+
+Placer [fruit-and-vegetable-detection.gif](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/fruit-and-vegetable-detection.gif) à la racine (Intel IoT DevKit, CC BY 4.0). Même environnement Linux, vérification SHA-256 intégrée.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_orientation18.py > replay18o.json
+python nova_height18.py > replay18t.json
+python -m unittest discover -s tests -p test_orientation18.py
+```
+
+[Rapport o–s](../reports/e18o_local_summary.json) · [Rapport t](../reports/e18t_local_summary.json).
+fixed = fenêtre 60, crop = masque et miroir, d4 = masque et huit symétries. Compteur absent = zéro. Dans choices, 0 garde l'ordre, 1 permute, null signifie abstention et missing perte. Les deux régions doivent être séparées en x. Le recadrage inclut les pixels parasites de chaque moitié et reste expérimental. Les scripts ne modifient pas Tracker.

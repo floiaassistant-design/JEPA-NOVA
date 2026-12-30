@@ -8531,3 +8531,37 @@ E18n échoue sur le total (19 < 30). Sur 6 scènes stables par graine, 3, 4, 4, 
 E18m. Sur les huit vues avec bouteilles, absolu 35, positif 35 et absolu 70 donnent respectivement 0, 0 et 2 succès. Correction après calcul et inspection à 384×216, les bouteilles sont encore en mouvement en 30 et partiellement visibles en 33. Le comptage initial de 2, 0 et 1 vues avec faux positifs est invalide. Conserver les coordonnées avec succès nul (JSON null, non évalué) sur ces deux vues. Aucune fausse région sur les deux vues réellement vides 36 et 39. Le contrôle prévu sur quatre vues est incomplet. Aucun ne passe. Le seuil 70 fournit deux régions sur les huit vues mais leurs hauteurs dérivent dès l'image 6 en présence des mains. Le positif ne produit aucune région. Les vues sans bouteilles peuvent contenir des changements d'ombre. Référence future et cadrage manuel, une vidéo nouvelle dans cette série, même fournisseur. Aucun test de réidentification réelle ici.
 
 Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Une exécution complète, hors imports, 8,56 s CPU Python et 0,31 s FFmpeg, pics RSS séparés 43 020 et 43 056 Kio. Deux exécutions complètes identiques hors ressources, en plus des essais j–m. Zéro paramètre entraîné. Pas de consommation électrique mesurée. E18o proposé, voir mémoire.
+
+## 30 décembre 2026 • E18o–t, recadrage et transfert sur tapis
+
+[Protocole o–r](E18o-r.md) · [E18s](E18s.md) · [E18t](E18t.md) · [Rapport o–s](../reports/e18o_local_summary.json) · [Rapport t](../reports/e18t_local_summary.json)
+
+**E18o et p.** Sur 60 paires par case, à 36, 60 et 78 px, la fenêtre fixe donne respectivement 0, 60 et 60 bonnes décisions, pour les grilles comme pour les vagues. À 36 px les 60 échecs par famille sont des abstentions. Le recadrage sur masque donne 60/60 partout. Les deux critères passent. Compatible avec une dilution par le fond, sans isoler la contribution du rééchantillonnage. Seuls trois côtés multiples de six et des masques propres ont été testés. Pas de changement d'échelle pendant le trou. Ces essais ne répliquent pas exactement E18n.
+
+**E18q et r.** Deux scores sur la même grille recadrée. Comptes correctes / fausses / abstentions, aucune perte. Une ligne regroupe cinq graines de douze, les angles d'une série réutilisent les mêmes motifs.
+
+| Série et angle | Miroir | D4 |
+|---|---:|---:|
+| q stable |60/0/0|60/0/0|
+| q 90° |1/0/59|60/0/0|
+| q 180° |1/0/59|60/0/0|
+| q 270° |0/0/60|60/0/0|
+| r 15° bruité |44/0/16|45/0/15|
+| r 30° bruité |1/1/58|5/1/54|
+| r 45° bruité |0/0/60|3/0/57|
+
+E18q passe. D4 s'abstient sur les 60 paires identiques et les 60 paires de jumeaux tournés, ainsi que sur les 60 jumeaux bruités de r. Le miroir retrouve les 60 jumeaux tournés de chaque série quand leur orientation est conservée. L'invariance supprime donc aussi de l'information utile. E18r échoue à chaque angle. Bonnes décisions D4 par graine à 15° de 7 à 12, à 30° de 0 à 3, à 45° de 0 à 2. Angle et bruit changent entre q et r. La cause exacte de la perte ne peut être séparée entre séries. Sur 960 comparaisons synthétiques par méthode, temps CPU cumulé du score recadré 16,2 ms miroir contre 117,5 ms D4 (×7,25), hors extraction. Ordre fixe d'exécution, pas un benchmark de latence.
+
+**E18s.** Tapis Intel inédit dans cette série. La référence 53 est future pour le premier passage et passée pour le second. L'image 0 contient déjà un bord de pomme. Absolu 35, positif 35, absolu 70 donnent 2, 0 et 2 paires à 12 px sur six. Tous échouent. En ordre x, sur quatre centres futurs, l'erreur moyenne passe de 18,00 à 14,44 px (absolu 35) et de 13,79 à 8,40 px (70). Les critères moyens de prévision passent pour ces deux méthodes mais l'absolu 35 atteint 36 px sur l'orange, et le positif ne fournit aucune prévision complète. Comparaisons première→dernière, une bonne décision et une abstention pour la fenêtre fixe, deux bonnes pour chaque méthode recadrée comme pour l'ordre x. Aucune preuve de maintien d'identité après croisement.
+
+**E18t.** Six vues supplémentaires de la même vidéo. Nombre de paires correctes sur six et erreur verticale absolue moyenne sur douze points.
+
+| Estimateur | 8 px | 12 px | 16 px | Erreur verticale |
+|---|---:|---:|---:|---:|
+| Mi-hauteur |2|2|4|7,42 px|
+| Moyenne pondérée |4|6|6|4,50 px|
+| Médiane pondérée |4|5|6|4,25 px|
+
+La médiane passe le critère principal, pas celui de préférence à la moyenne. À 12 px le résultat change pour un seul centre près du seuil. Les coordonnées sont manuelles et approximatives. Le gain sur le brocoli masque une dégradation pour le chou-fleur. Pas de validation indépendante ni d'usage par défaut.
+
+**Ressources.** Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6, zéro paramètre entraîné. Une passe o–s puis t, 7,943 + 0,035 s CPU Python, 0,254 + 0,350 s FFmpeg. Pics séparés maximaux Python 33 800 Kio et FFmpeg 41 524 Kio. Trois passes o–s dont une après mutualisation du décodage, deux t, scores identiques hors ressources, environ 24,01 s CPU cumulé des bancs hors imports, tests et CI. Pas de mesure électrique. Suite E18u proposée dans KNOWLEDGE.
