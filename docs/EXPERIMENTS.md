@@ -7139,3 +7139,61 @@ Simulation uniquement, une seule transition, mémoire AR conservée,
 aucune validation de bout en bout de JEPA.
 
 E14t : isoler le retard du détecteur de la mémoire de correction. Comparer à une attribution parfaite dès la bascule et à une remise à zéro à la date vraie, témoins diagnostiques inaccessibles en production. Mesurer aussi la stabilité après la première alerte sur de nouvelles graines.
+
+
+### E14t — diagnostic du transfert, 30 décembre 2026
+
+[Protocole](https://github.com/floiaassistant-design/JEPA-NOVA/blob/8599c7ff36f8442fcafc6fc944a5d4acc227943a/docs/E14t.md) · [rapport](../reports/e14t_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 19,789 s CPU hors imports, pic RSS
+116 192 Kio. Quatre coefficients ridge, trois seuils. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_attribution14.py`.
+
+Échec 3/5 (partiel 1, graines 84932 et 84934). Décomposition
+appariée du gain relatif au ridge aux rangs 1–12 en points,
+moyenne sur AR puis graines ± écart type échantillon.
+
+| Partage et membres communs | Vider B−A | Suspendre C−B | Combler attente D−C | Ensuite E−D |
+|---|---:|---:|---:|---:|
+| Partiel 1 | 0,56 ± 0,06 | 6,62 ± 0,52 | 3,06 ± 1,06 | −0,01 |
+| Copies 1 | 0,00 ± 0,00 | 13,76 ± 0,30 | 4,78 ± 0,57 | 0,00 |
+| Partiel 2 | −0,17 ± 0,05 | −0,39 ± 0,50 | 8,35 ± 0,58 | 0,00 |
+| Copies 2 | 0,00 ± 0,00 | −2,98 ± 0,33 | 9,05 ± 0,32 | 0,00 |
+
+Première alerte exacte au plus tard au rang 19 en partiel :
+6 419 et 6 524 sur 7 680 avec un et deux membres communs,
+dont 11 et 20 avec alerte concurrente aux cinq pas suivants.
+Copies : 7 680/7 680 dans chaque cas, zéro et trois concurrences.
+La stabilité sur cinq pas est mécanique sans concurrence (maintien
+six), elle ne prouve pas une détection répétée. En partiel 1,
+l'avantage moyen de D−C sur |B−A| ne garantit pas la marge par
+graine. Les plus grands écarts à un membre viennent de C−B :
+après remise à zéro, les alertes inexactes et leur prolongation
+restent coûteuses. À deux membres, elles peuvent rester utiles.
+B–E utilisent la vérité simulée, aucune politique déployable déduite.
+
+### E14u — contrôle court, 30 décembre 2026
+
+[Protocole](https://github.com/floiaassistant-design/JEPA-NOVA/blob/640cab9e3e595e152519f7a3f21cecf3e305ec65/docs/E14u.md) · [rapport](../reports/e14u_local_summary.json).
+Même environnement et paramètres appris, seuil fixe supplémentaire
+0,8. CPU 18,528 s hors imports, pic RSS 115 104 Kio.
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_veto14.py`.
+38 tests locaux. Résultats par graine reproduits pour les deux essais.
+
+Gain de MSE (%) face au ridge sur les nouvelles graines.
+Écart apparié face à l'atténuation ± écart type entre graines.
+Suspensions parmi les décisions actives, effectifs regroupés.
+
+| Cas et rangs | Instantané | Atténué | Contrôle court | Écart | Suspensions |
+|---|---:|---:|---:|---:|---:|
+| Partiel 1, 1–12 | −2,72 | −6,32 | −1,49 | +4,83 ± 0,58 | 66,02 % |
+| Copies 1, 1–12 | −5,31 | −8,85 | 2,73 | +11,57 ± 0,60 | 53,91 % |
+| Partiel 1, 1–24 | 2,42 | 1,10 | 3,29 | +2,19 ± 0,28 | 31,61 % |
+| Copies 1, 1–24 | 6,19 | 4,43 | 10,19 | +5,76 ± 0,30 | 26,93 % |
+| Partiel 2, 1–24 | 4,97 | 5,80 | 5,40 | −0,40 ± 0,10 | 23,93 % |
+| Copies 2, 1–24 | 14,77 | 14,81 | 14,35 | −0,46 ± 0,22 | 13,65 % |
+
+Critères atteints 5/5. Sur négatifs, gain moyen −0,032 %.
+La suspension agit uniquement sur la décision présente. Le surcoût
+initial persiste en partiel 1. À deux membres, perte mesurable.
+Un seul transfert simulé, pas de validation multimodale.
+E14v : tester sans réajuster E14u sur dépendance persistante, arrêt et durées variables. Vérifier si le coût en régime stable justifie ce contrôle avant intégration.

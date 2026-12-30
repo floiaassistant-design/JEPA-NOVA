@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E14s (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E14u (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -54,6 +54,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E14q, [rapport](../reports/e14q_local_summary.json) | Maintien six 5/5, instantané 1/5. Après arrêt partiel, surcoût MSE 4,45 % vs 17,14 % définitif. | Renouvellement possible après arrêt, récupération retardée. |
 | E14r, [rapport](../reports/e14r_local_summary.json) | Atténuation 5/5. Après arrêt partiel, surcoût 1,88 % vs 4,24 % maintien. Gain en continu 10,84 % vs 11,00 %. | Un seul triplet, durée fixe, simulations. Instantané préférable pour la seule récupération. |
 | E14s, [rapport](../reports/e14s_local_summary.json) | Transfert 4/5. Un seul membre commun, partiel : gain 0,74 %, instantané 2,10 %. | Surcoût initial 5,94 %, première alerte ne garantit pas la stabilité. |
+| E14t, [rapport](../reports/e14t_local_summary.json) | Diagnostic 3/5. En partiel 1, vider apporte 0,56 point, suspendre ensuite 6,62 points. | Témoins avec vérité simulée. |
+| E14u, [rapport](../reports/e14u_local_summary.json) | Contrôle court 5/5, +4,83 points en partiel 1 aux rangs 1–12. | Surcoût résiduel, perte à deux membres communs. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -104,7 +106,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E14s local, 30 décembre 2026. Rejeu identique. E14q/r fusionnées (PR 106).
+- Dernier résultat revu : E14u local, 30 décembre 2026. E14s fusionné (PR 107).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E14t : isoler le retard du détecteur de la mémoire de correction. Comparer à une attribution parfaite dès la bascule et à une remise à zéro à la date vraie, témoins diagnostiques inaccessibles en production. Mesurer aussi la stabilité après la première alerte sur de nouvelles graines.
+- Prochaine piste : E14v : tester sans réajuster E14u sur dépendance persistante, arrêt et durées variables. Vérifier si le coût en régime stable justifie ce contrôle avant intégration.
