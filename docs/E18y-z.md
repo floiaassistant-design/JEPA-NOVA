@@ -1,0 +1,7 @@
+# E18y–z • Contre-épreuves après les bons résultats polaires
+
+Les sinusoïdes sont continues et parfaitement centrées. Aucune modification du descripteur. Vérifier si le gain survit à un changement de famille visuelle et à des centres imparfaits.
+
+**E18y.** Réutiliser quatre extraits fixes de 48×48 du [tapis E18s](E18s.md) aux centres manuels des images 23 et 81, gris BT.601 arrondi, sans segmentation des objets. Les six paires non ordonnées, deux permutations, graines 1081–1085. Tourner indépendamment chaque extrait au retour (angle uniforme), échantillonnage au plus proche avec prolongement du bord. Dans une seconde condition, décaler le contenu après rotation de 5 pixels dans une direction cardinale indépendante par objet, même angle. Contraste artificiel 120–240 sur fond 60 pour conserver le masque carré, bruit entier ±8 comme E18w, apparié. Comparer D4 et polaire. Par condition exiger >30/60, au moins 15 bonnes décisions de plus que D4 et ≤3 erreurs, détailler par paire. Ce sont des textures réelles transformées artificiellement, pas des trajectoires réelles.
+
+**E18z.** Rejouer sans transformation les deux paires du tapis 23→25, 80→82 et la paire de voitures 28→31 (E18u). Références vides et détection absolue 35 inchangées. Gris arrondi, mêmes boîtes pour les deux méthodes. Tester si le polaire conserve au moins autant de bonnes décisions que D4 sans erreur. Témoin ordre x 3/3 par construction, scènes déjà utilisées sans permutation, aucune validation de croisement. Ne pas modifier le prototype à partir de ces trois comparaisons.
