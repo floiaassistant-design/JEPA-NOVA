@@ -8440,3 +8440,59 @@ Zéro paramètre entraîné, 144 flottants par gabarit. Deux passages finaux
 identiques hors ressources, mesures communes à E18b/c reproduites.
 
 E18e proposé. Sur une nouvelle scène avec permutation spatiale réelle, comparer fond masqué, fond seul et image entière à centres identiques. Mesurer aussi la dérive lors d'une occlusion. E1v-k reste à confirmer.
+
+
+## E18e–i • 30 décembre 2026 • Un croisement réel, deux voies distinctes
+
+[Rapport](../reports/e18e_local_summary.json) · [reproduction](VISUAL.md).
+Protocoles successifs enregistrés avant chaque série sur la branche de recherche.
+
+- [E18e–g](E18e-g.md) f715c374a5d57ee91171b4eb86ee5095232bdfd4
+- [E18h](E18h.md) a6b18458e0c9601612f413c598822bcd7f9c5d66
+- [E18i](E18i.md) a071c49ec5231586117e27428e7dd3d723283a90
+
+E18e. Sur les trois paires manuelles, vue entière et masque donnent
+chacun 3 décisions forcées correctes, dont une seule acceptée. Pas de
+gain du masque selon le critère annoncé. Le fond seul donne une bonne
+réponse forcée et deux erreurs acceptées. Le remplissage gris des
+bords tronqués peut fournir un indice de position. Copier l'ordre
+vertical échoue 3/3, conserver la voie horizontale réussit 3/3.
+Ces paires proches décrivent un événement unique.
+
+E18f, h, i. Succès si exactement deux régions et deux erreurs ≤12 px.
+Tri horizontal pour évaluer la localisation dans ces voies séparées.
+Les décisions d'apparence reçoivent les régions triées verticalement.
+
+| Localisation | Six principales | Quatre annexes | Paires disponibles | Acceptées sur vue entière |
+|---|---:|---:|---:|---:|
+| Écart absolu | 3/6 | 1/4 | 0/3 | 0/3 |
+| Avec densité | 3/6 | 1/4 | 1/3 | 0/3 |
+| Écart positif | 6/6 | 3/4 | 3/3 | 0/3 |
+
+La projection brute fusionne les deux pistes en 209–211. La densité
+les sépare en 211 mais avec 26,87 px d'erreur sur la rouge. La variante
+positive franchit le seuil de 5/6 après examen des échecs. Seul échec
+annexe en 203 à 12,04 px, indiscernable du seuil à la précision des
+annotations. Le rôle exact des ombres reste hypothétique. L'écart positif
+peut perdre toute cible plus sombre sur les trois canaux. Avec ces
+centres, les décisions forcées sont correctes 2/3 en vue entière et
+3/3 avec masque, mais toutes s'abstiennent aux seuils gelés. Conserver
+la variante pour réplication, sans remplacer le détecteur par défaut.
+
+E18g. Après démarrage manuel, distances moyennes sur six points au
+retour avec LocalTrack adaptatif. Sans interruption 8,29 px (6/6),
+avec trois images de décor vide 8,24 px (6/6), avec gel complet
+pendant ces images 17,26 px (3/6). Le gel échoue, surtout sur la
+voiture claire. La différence de 0,05 px ne démontre aucun bénéfice
+de la coupure. Pas de mesure pendant la disparition, ni d'occultation
+naturelle. Cette expérience est distincte du détecteur automatique.
+
+Linux, Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Analyse 0,102 s CPU
+sur les images sélectionnées, Python 0,123 s hors imports, enfant
+FFmpeg 0,535 s, pic Python 30 824 Kio hors FFmpeg. Zéro paramètre
+entraîné, aucune graine nécessaire. Deux exécutions finales identiques
+hors ressources, mesures antérieures reproduites. Pas d'estimation
+énergétique, de débit caméra ou d'incertitude inter-scènes. E18h et i
+sont des corrections sur données déjà observées.
+
+E18j proposé. Geler les deux détecteurs par différence et tester leur transfert sur fond clair avec cible sombre et sur fond sombre avec cible claire, caméra fixe, référence vide. Réserver un croisement où la voie ne suffit plus. E1v-k reste à confirmer.

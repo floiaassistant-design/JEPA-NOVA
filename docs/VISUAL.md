@@ -111,3 +111,22 @@ Les coordonnées de nova_visual sont en ordre inverse (y,x).
 [Résultats et limites](EXPERIMENTS.md) · [Contrôle de cadrage](E18d.md).
 Le module expérimental ne modifie pas Tracker. Il ne valide ni une
 détection autonome ni la reprise d'identité après disparition.
+
+
+## Croisement de voitures • E18e–i
+
+Placer [car-detection.mp4](https://github.com/intel-iot-devkit/sample-videos/blob/master/car-detection.mp4)
+à la racine (Intel IoT DevKit, CC BY 4.0). Même environnement Linux que
+pour E18b. Le script contrôle le SHA-256 et charge onze images RGB.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python nova_cross18.py > replay18e.json
+```
+
+Pour une caméra fixe et un fond vide connu, la fonction
+`regions(foreground(rgb, empty, positive=True))` extrait des points
+(x,y) sans les annotations. Les seuils en pixels ciblent ce cadrage
+384×216. Les annotations servent à évaluer, au contrôle manuel et à
+l'initialisation du test d'interruption. L'association automatique
+peut s'abstenir même avec deux centres corrects.
+[Protocole](E18e-g.md) · [Résultats](EXPERIMENTS.md).

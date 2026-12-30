@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E18d (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E18i (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -109,6 +109,7 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E17n, [rapport](../reports/e17n_local_summary.json) | 5/5, zéro réponse sélective à deux pixels de décalage. | Fenêtres synthétiques. |
 | E18a, [rapport](../reports/e18a_local_summary.json) | 0/5. Combinaison +2,50 points puis −10 face à apparence. | [Prototype](VISUAL.md) : garder apparence sélective. |
 | E18b–d, [rapport](../reports/e18b_local_summary.json) | Détection 0/20, suivi adaptatif initialisé 15/20 à 12 px contre copie 5/20. Décor seul également accepté 10/10. | Garder le suivi en option. Identité non démontrée. |
+| E18e–i, [rapport](../reports/e18e_local_summary.json) | Écart positif 6/6 + 3/4 sur un croisement, associations automatiques acceptées 0/3. Densité et gel en échec. | Exiger un test de transfert, fond vide nécessaire. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -161,7 +162,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 [Bilan après la PR 130](BILAN-E17m.md) : privilégier une comparaison de bout en bout entre mouvement, apparence et combinaison. E17n et E18a sont exécutés. Les seuils de coût de l’abstention sont rétrospectifs.
 
-- Dernier résultat revu : E18b–d locaux, 30 décembre 2026. E17n/E18a fusionnés (PR 132).
+- Dernier résultat revu : E18e–i locaux, 30 décembre 2026. E18b–d fusionnés (PR 133).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E18e proposé. Sur une nouvelle scène avec permutation spatiale réelle, comparer fond masqué, fond seul et image entière à centres identiques. Mesurer aussi la dérive lors d'une occlusion. E1v-k reste à confirmer.
+- Prochaine piste : E18j proposé. Geler les deux détecteurs par différence et tester leur transfert sur fond clair avec cible sombre et sur fond sombre avec cible claire, caméra fixe, référence vide. Réserver un croisement où la voie ne suffit plus. E1v-k reste à confirmer.
