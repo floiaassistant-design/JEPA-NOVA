@@ -7585,3 +7585,53 @@ Sur la fleur +1,99 % et −7,12 %. Ce retour sur des clips connus
 ne constitue pas une confirmation indépendante.
 
 E16c proposé : tester si une vérification sur un pas passé permet de choisir entre persistance et demi-pixel sans accéder au futur. Mesurer le retard et le coût, comparer aux témoins fixes et contrôler la cadence. Utiliser les quatre clips connus en développement uniquement et réserver de nouvelles sources avant toute conclusion de transfert.
+
+
+### E16c — sélection sur erreur passée, 30 décembre 2026
+
+[Protocole préalable](E16c.md) (commit dc934d1fe2782728ba26d0f88f5942cbc6bbc1ee)
+· [mesures](../reports/e16c_local_summary.json). Placer les cinq
+clips locaux d'E16a/b/c dans un dossier et lancer
+`python nova_feedback16.py DOSSIER` (option `--development` pour
+exclure friday). Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6-0+deb13u1.
+CPU Python hors décodage 8,208 s, dont 0,216 s pour comparer les
+erreurs des blocs et choisir la sortie. Pic RSS Python 43 412 Kio.
+Aucun paramètre appris. 76 tests locaux dont remplacement du futur.
+Deux exécutions complètes identiques hors chronométrage. La partie
+développement reproduit aussi la première exécution sans friday.
+
+Gains de MSE du choix local face aux références fixes et du mélange
+égal face aux mêmes références, en %. Positif = réduction d'erreur.
+Cadences proches de 30 Hz. Les fenêtres communes excluent les débuts
+sans retour disponible. Les chiffres ne se comparent donc pas
+directement aux scores précédents, notamment sur le fond vert décimé.
+
+| Clip et pas | Choix / persistance | Choix / demi-pixel | Mélange / persistance | Mélange / demi-pixel |
+|---|---:|---:|---:|---:|
+| Fleur 1 | 1,18 | 0,00 | 2,12 | 0,95 |
+| Fleur 3 | 0,08 | 3,31 | 1,69 | 4,87 |
+| Lapin 1 | 4,30 | −2,96 | 24,11 | 18,36 |
+| Lapin 3 | 28,42 | −10,29 | 39,40 | 6,63 |
+| Insecte 1 | −4,86 | 0,44 | 4,64 | 9,46 |
+| Insecte 3 | −8,99 | 5,02 | 6,54 | 18,56 |
+| Fond vert 1 | 67,80 | −19,63 | 58,21 | −55,24 |
+| Fond vert 3 | 1,89 | −4,80 | 21,11 | 15,73 |
+| Friday 1 | −2,58 | 3,52 | 2,50 | 8,30 |
+| Friday 3 | −2,05 | −3,12 | 14,13 | 13,24 |
+
+Échec aux deux horizons sur Friday (182 et 176 prévisions). Retour
+disponible après 33 ou 100 ms. Le choix local active le mouvement
+sur 1,19 % et 12,03 % des blocs. Accord avec le meilleur bras
+a posteriori sur les blocs sans égalité : 67,27 % et 49,13 %.
+L'accord ne pondère pas l'amplitude des erreurs.
+
+Constat exploratoire sur le témoin prévu : le mélange égal bat
+simultanément les deux références fixes en MSE dans neuf des dix
+couples clip-horizon, mais seulement six en erreur absolue moyenne.
+Sur Friday, gain en erreur absolue face à la persistance −0,025 %
+à un pas et +3,557 % à trois. Sur fond vert à un pas il augmente
+la MSE de 55,24 % face au demi-pixel. Pas de conclusion générale :
+quatre clips déjà étudiés, un seul réservé, horizons corrélés.
+Pas de validation de l'architecture apprise E15.
+
+E16d proposé : fixer le mélange égal comme témoin sur de nouvelles sources indépendantes avant toute optimisation. Mesurer aussi erreur absolue et préservation des contours pour distinguer lissage et prédiction utile. Garder les cinq clips E16a–c pour le développement. Ne pas adopter le choix binaire sur le dernier pas.

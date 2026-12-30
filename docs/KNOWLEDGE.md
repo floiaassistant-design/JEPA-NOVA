@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16b (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16c (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -69,6 +69,7 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E15j, [rapport](../reports/e15j_local_summary.json) | 0/5 deux fois, gain de 0,033 % face à l’instantané. | Meilleur accord au seuil, gain prédictif insuffisant. |
 | E16a, [rapport](../reports/e16a_local_summary.json) | Lapin réel, gain local 19,92 % à trois images mais perte 25,60 % à une image. | Critère conjoint manqué. Un seul clip test, références sans apprentissage. |
 | E16b, [rapport](../reports/e16b_local_summary.json) | Demi-pixel à un pas face à la persistance : +78,69 % sur fond vert et −5,31 % sur insecte. | Critère conjoint manqué. Cadences différentes. |
+| E16c, [rapport](../reports/e16c_local_summary.json) | Échec de la sélection locale sur Friday aux deux horizons. Mélange égal meilleur que les deux bras fixes en MSE dans 9/10 cas exploratoires. | Un seul clip réservé, avantage moins net en erreur absolue. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -119,7 +120,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16b local, 30 décembre 2026. E16a fusionné (PR 115).
+- Dernier résultat revu : E16c local, 30 décembre 2026. E16b fusionné (PR 116).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16c proposé : tester si une vérification sur un pas passé permet de choisir entre persistance et demi-pixel sans accéder au futur. Mesurer le retard et le coût, comparer aux témoins fixes et contrôler la cadence. Utiliser les quatre clips connus en développement uniquement et réserver de nouvelles sources avant toute conclusion de transfert.
+- Prochaine piste : E16d proposé : fixer le mélange égal comme témoin sur de nouvelles sources indépendantes avant toute optimisation. Mesurer aussi erreur absolue et préservation des contours pour distinguer lissage et prédiction utile. Garder les cinq clips E16a–c pour le développement. Ne pas adopter le choix binaire sur le dernier pas.
