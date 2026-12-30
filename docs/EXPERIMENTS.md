@@ -8324,3 +8324,13 @@ identiques peuvent subir des transformations différentes, contrairement
 les témoins, aucune modification par défaut ni validation réelle.
 
 E17n proposé, non lancé : mesurer le coût des erreurs de localisation des objets, en décalant les fenêtres après disparition sur de nouvelles graines. Comparer les règles 6×6 et miroir gelées, avec couverture, précision conditionnelle et rendement. Réserver des vidéos inédites avant généralisation. E1v-k reste à confirmer.
+
+
+### Revue après E17m — 30 décembre 2026
+
+[Bilan scientifique](BILAN-E17m.md). Aucune nouvelle expérience.
+Sur E17m, miroir forcé : 228 erreurs. Mode sélectif : 2 erreurs
+et 1 024 abstentions. À coût d’erreur unitaire, équilibre à
+226/1 024 par abstention. Conserver les deux témoins. Prochain
+jalon proposé : mesurer la localisation puis l’apport conjoint
+du mouvement et de l’apparence sur les mêmes séquences.
