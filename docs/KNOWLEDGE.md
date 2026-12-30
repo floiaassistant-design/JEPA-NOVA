@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E15a (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E15c (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -58,6 +58,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E14u, [rapport](../reports/e14u_local_summary.json) | Contrôle court 5/5, +4,83 points en partiel 1 aux rangs 1–12. | Surcoût résiduel, perte à deux membres communs. |
 | E14v, [rapport](../reports/e14v_local_summary.json) | 5/5. Après arrêt, contrôle vs atténuation +1,36 point en partiel et +3,61 en copies. | Partiel persistant −0,55 point. Après arrêt, le ridge seul reste meilleur. |
 | E15a, [rapport](../reports/e15a_local_summary.json) | PCA visuelle et corrections E14, 5/5. Gain latent persistant 9,50 % en partiel et 20,13 % en copies. | Transition conditionnée par des mesures du déplacement à venir, une tache simulée. |
+| E15b, [rapport](../reports/e15b_local_summary.json) | Passé seul, 5/5. Gain latent 16,38 % face à la vision. | Surcoût physique de 58,31 % sans inertie face au mouvement nul. |
+| E15c, [rapport](../reports/e15c_local_summary.json) | 0/5. Mouvement visuel ajouté aux capteurs corrigés : gain physique 3,53 %, perte latente 0,76 %. | Conserver les deux références selon la cible. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -108,7 +110,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E15a local, 30 décembre 2026. E14v fusionné (PR 109).
+- Dernier résultat revu : E15c local, 30 décembre 2026. E15a fusionné (PR 110).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E15b : passer à une prévision strictement temporelle. À l’instant t, n’utiliser que les images jusqu’à t et les mesures de déplacements terminés. Introduire une inertie et des changements de direction, comparer persistance, vitesse constante, vision seule et fusion à horizon identique, avec contrôle sans inertie. Vérifier l’absence de fuite en remplaçant le futur. Réserver les vidéos réelles à un test indépendant avec provenance et licences vérifiées.
+- Prochaine piste : E15d proposé : isoler le bruit de position partagé. Comparer à bruit marginal égal une vue commune et deux vues bruitées indépendamment de la même scène pour le calcul du mouvement et du latent courant. Témoin diagnostique uniquement. Mesurer covariance des erreurs et effet sur la prévision sur graines inédites. Conserver les capteurs corrigés comme référence latente. Aucune sélection sur les graines E15b/c.

@@ -7278,3 +7278,62 @@ sans entraînement conjoint avec le prédicteur. Pas de vidéo réelle,
 de reconstruction de pixels ni de validation générale multimodale.
 
 E15b : passer à une prévision strictement temporelle. À l’instant t, n’utiliser que les images jusqu’à t et les mesures de déplacements terminés. Introduire une inertie et des changements de direction, comparer persistance, vitesse constante, vision seule et fusion à horizon identique, avec contrôle sans inertie. Vérifier l’absence de fuite en remplaçant le futur. Réserver les vidéos réelles à un test indépendant avec provenance et licences vérifiées.
+
+
+### E15b — anticipation à un pas, 30 décembre 2026
+
+[Protocole préalable](https://github.com/floiaassistant-design/JEPA-NOVA/blob/a3092c06646ee7a38a74ef125955438ac904e4ad/docs/E15b.md) · [rapport](../reports/e15b_local_summary.json).
+Python 3.12.16, NumPy 2.3.5, 13,258 s CPU hors imports, pic RSS
+157 124 Kio. Reproduction avec OPENBLAS_NUM_THREADS=1 et
+OMP_NUM_THREADS=1 : `python nova_past15.py`. Le code réutilise
+fit E15a pour sa PCA seulement, ses prédicteurs sont jetés.
+Chaîne fusion : 144+1728 coefficients PCA, 8 pour le mouvement,
+864 pour la prévision, trois seuils calibrés et un fixe.
+Flux 160/161 d'apprentissage et 162/163 (avec indice de cellule)
+pour dynamique et bruit visuel test. Images aux positions après
+les pas t−1 et t, historique des capteurs jusqu'à t inclus.
+Cible après t+1. Remplacer mesures et positions futures laisse les
+sorties passées inchangées. Le début de perturbation sert à choisir
+les rangs évalués. Aucun accès aux étiquettes de virage.
+
+Critères atteints 5/5. Gain de MSE latente de la fusion corrigée,
+moyenne des rapports par cellule puis graines ± écart type échantillon
+entre graines. Un gain positif indique une réduction d'erreur.
+
+| Référence avec inertie | Gain (%) |
+|---|---:|
+| Vision apprise | 16,38 ± 0,27 |
+| Vitesse constante avec prédicteur commun | 59,20 ± 0,53 |
+| Translation directe à vitesse constante | 58,70 ± 0,23 |
+| Fusion sans correction | 0,91 ± 0,09 |
+| Mouvement des capteurs sans correction | 0,34 ± 0,19 |
+
+Gain physique face à la vision 35,89 ± 0,49 %. Rang prédit minimal
+9,00 sur 12. MSE latente moyenne fusion 0,07080, dont 0,11152 sur
+virages et 0,06634 hors virages. Sur virages, rester à la position
+estimée fait mieux (0,08951). Sans inertie, erreur physique 58,31 %
+plus haute que le déplacement nul. Le modèle appris avec inertie
+extrapole même quand c'est inutile. La vitesse visuelle constante
+est sensible au bruit. Tous les bras appris utilisent l'image
+courante pour le latent, même quand les capteurs seuls fournissent
+le mouvement. La comparaison à ces derniers confondait deux effets.
+
+### E15c — ablation du mouvement visuel, 30 décembre 2026
+
+[Protocole fixé après E15b](https://github.com/floiaassistant-design/JEPA-NOVA/blob/cd3b91e472b5f17dcd6e22bfca65bf2df6b7daf9/docs/E15c.md) · [rapport](../reports/e15c_local_summary.json).
+Même environnement, `python nova_past15.py --ablation` avec les
+mêmes variables. 10,900 s CPU hors imports, pic RSS 158 700 Kio.
+Deux régressions latentes témoins supplémentaires de 864 coefficients
+chacune. 49 tests locaux et rejeux identiques par graine pour b et c.
+
+Échec 0/5, toujours sur le gain latent. À correction égale, fusion
+face aux capteurs avec prédicteur dédié : gain physique +3,53 ± 0,17 %
+mais gain latent −0,76 ± 0,12 %. Avec prédicteur commun, gain latent
+−0,86 ± 0,11 %. Face à la vision avec prédicteur dédié, gain latent
++14,56 ± 0,34 %. Ajouter la vitesse visuelle ne se justifie donc
+pas ici pour la seule prévision latente. Résultats synthétiques,
+une tache périodique, pas de média réel ni de généralisation établie.
+Hypothèse non vérifiée : la même image bruitée fournit la position
+et une partie de la vitesse, ce qui pourrait amplifier l'erreur.
+
+E15d proposé : isoler le bruit de position partagé. Comparer à bruit marginal égal une vue commune et deux vues bruitées indépendamment de la même scène pour le calcul du mouvement et du latent courant. Témoin diagnostique uniquement. Mesurer covariance des erreurs et effet sur la prévision sur graines inédites. Conserver les capteurs corrigés comme référence latente. Aucune sélection sur les graines E15b/c.
