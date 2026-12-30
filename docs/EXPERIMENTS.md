@@ -7231,3 +7231,50 @@ la suspension coûte de la précision. Ni temps exact de retour
 les deux variantes pour la comparaison suivante.
 
 E15a proposé : clore les réglages E14 et tester une première intégration du contrôle dans une prédiction latente sur scènes synthétiques. Encoder des images de mouvement avec un petit encodeur appris puis gelé, fournir cinq estimations de déplacement bruitées et comparer ridge, atténuation et contrôle à encodeur et prédicteur identiques. Mesurer aussi erreur physique et dispersion latente, inclure une référence sans action, réserver des scènes et graines inédites. Ne pas assimiler cinq capteurs simulés à cinq modalités.
+
+
+### E15a — premier couplage visuel des corrections E14, 30 décembre 2026
+
+[Protocole préalable](https://github.com/floiaassistant-design/JEPA-NOVA/blob/2c965cfe4279a17f834aa742cbc4fb4dc71f1d5a/docs/E15a.md) · [mesures par graine](../reports/e15a_local_summary.json).
+Python 3.12.16, NumPy 2.3.5. Reproduction :
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python nova_latent15.py`.
+CPU hors imports 10,819 s, pic RSS 156 668 Kio. Premier lancement
+interrompu avant mesure par incompatibilité des dimensions scène et
+temps. Aplatissement commun vérifié par test. Deux exécutions complètes
+identiques par graine et 45 tests locaux. 2 740 coefficients stockés
+pour la chaîne principale (moyenne 144, base PCA 1 728, mouvement 4,
+prédicteur 864), trois seuils calibrés et un seuil fixe. Témoin sans
+action séparé de 144 coefficients. Flux 150 et 151 pour apprentissage
+visuel et transitions, 152 avec indice de flux pour les positions test.
+Les positions et vitesses vraies sont appariées entre persistance et
+transfert. Aucune optimisation sur les résultats.
+
+Gains relatifs de MSE (%) face au même prédicteur alimenté par
+le ridge sans correction, moyennes sur trois AR puis cinq graines.
+Écart type échantillon entre graines pour le contrôle court E14u.
+La dernière colonne concerne le déplacement et non le latent.
+
+| Régime simulé | Latent E14r | Latent E14u | Déplacement E14u |
+|---|---:|---:|---:|
+| Indépendant | −0,05 | −0,05 ± 0,03 | −0,06 |
+| Partiel persistant | 10,08 | 9,50 ± 1,25 | 10,16 |
+| Copies persistantes | 20,13 | 20,13 ± 0,57 | 21,31 |
+| Partiel transféré | 0,08 | 2,10 ± 0,92 | 2,35 |
+| Copies transférées | 3,85 | 9,41 ± 0,62 | 9,96 |
+
+Critères atteints 5/5. Selon le régime, réduction latente moyenne
+de 65,86 à 80,05 % face au prédicteur privé de déplacement, et
+de 96,35 à 97,88 % face à la permutation des images courantes.
+Rangs effectifs minimaux cible 9,68 et prédiction 9,54 sur 12,
+ratio de variance minimal 95,62 %. Aucune preuve de supériorité
+universelle du contrôle court : l'atténuation seule conserve un
+avantage en partiel persistant et le ridge seul sur négatifs.
+
+La tache unique est rendue à partir de positions simulées.
+La prédiction reçoit à t cinq mesures bruitées du déplacement
+t → t+1. C'est une transition conditionnelle, pas une anticipation
+à partir du seul passé. L'encodeur PCA apprend la variance visuelle,
+sans entraînement conjoint avec le prédicteur. Pas de vidéo réelle,
+de reconstruction de pixels ni de validation générale multimodale.
+
+E15b : passer à une prévision strictement temporelle. À l’instant t, n’utiliser que les images jusqu’à t et les mesures de déplacements terminés. Introduire une inertie et des changements de direction, comparer persistance, vitesse constante, vision seule et fusion à horizon identique, avec contrôle sans inertie. Vérifier l’absence de fuite en remplaçant le futur. Réserver les vidéos réelles à un test indépendant avec provenance et licences vérifiées.

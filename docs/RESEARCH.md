@@ -4652,3 +4652,38 @@ persistant. Sur négatifs, perte ≤0,5 % face au ridge par AR.
 Succès si ≥4/5 et CPU hors imports ≤30 s. Les fenêtres appariées
 ne sont pas des répétitions indépendantes. Examiner les durées
 séparément même si la moyenne satisfait les critères.
+
+
+### E15a — transfert des corrections dans un prédicteur latent, 30 décembre 2026
+
+Hypothèse : une meilleure estimation du déplacement réduit aussi
+l'erreur sur la représentation future d'une image. Graines inédites
+87961–87965. Images 12×12 périodiques, une tache gaussienne σ=1,2.
+Centres initiaux uniformes, trajectoires intégrant les déplacements
+E14 multipliés par 0,7 pixel. Encodeur PCA centré à 12 composantes
+appris sur 2048 images indépendantes puis gelé. Sur 8192 transitions
+indépendantes, apprendre par ridge (λ=1) un prédicteur du latent
+suivant à partir du latent courant et de ses produits avec dx, dy,
+dx², dy², dx·dy. Déplacement estimé par ridge E14p, appris sur
+4096 exemples, capteurs indépendants pendant l'apprentissage.
+Même prédicteur pour tous les bras. Témoin sans action régressé
+sur le latent seul, persistance, vrai déplacement diagnostique et
+contrôle par permutation circulaire des scènes courantes entre flux.
+
+Test E14s, 128 flux par cellule, calibration 1024, mêmes indices et
+AR. Partage partiel et copies persistants, transfert avec un membre
+commun, négatifs indépendants. Mesurer aux rangs 25–48 pour tous
+(début fictif sur négatifs). MSE latente et physique par coordonnée,
+variance latente et rang effectif par rapport de participation.
+Moyennes uniformes des gains relatifs par AR pour chaque graine.
+
+Succès si ≥4/5 et CPU hors imports ≤30 s. Pour chaque graine :
+sur les deux types persistants, contrôle E14u vs ridge seul ≥2 %
+de réduction de MSE latente et gain physique positif. Sur les deux
+transferts, perte latente ≤1 % face au ridge. Sur négatifs perte
+≤0,5 % face au ridge. Dans chaque régime, gain latent ≥10 % face
+au témoin sans action et à la permutation, rang effectif cible et
+prédit ≥4 et variance prédite ≥50 % de la cible. Atténuation E14r
+descriptive. Aucun réglage après mesure. Les cinq capteurs simulés
+sont des estimations disponibles avant la cible, pas des modalités
+indépendantes ni un mouvement inféré des pixels. Aucun média réel.
