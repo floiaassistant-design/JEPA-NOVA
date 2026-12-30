@@ -8213,3 +8213,49 @@ et retour C,B,C exact : répétition artificielle très favorable.
 Aucune intégration par défaut ni validation sur vidéo réelle.
 
 E16y proposé : tester la règle des deux inversions E16x gelée avec retour non exact, amplitudes différentes et bruit indépendant par image. Inclure arrêt et traversée de deux objets sans demi-tour. Comparer les règles sans modifier les seuils. Réserver des vidéos inédites avant généralisation. E1v-k reste à confirmer.
+
+
+### E16y à E17c — 30 décembre 2026, cinq tests de demi-tour
+
+[Protocoles communs](E16y-E17c.md) (e5b2e5fb636f2a07638765aca0f799b1b0912c44), enregistrés
+avant les mesures. Rapports : [E16y](../reports/e16y_local_summary.json), [E16z](../reports/e16z_local_summary.json), [E17a](../reports/e17a_local_summary.json), [E17b](../reports/e17b_local_summary.json), [E17c](../reports/e17c_local_summary.json).
+OPENBLAS_NUM_THREADS=1 python nova_turn17.py E16y, puis remplacer
+l'identifiant par E16z, E17a, E17b ou E17c. Deux passages identiques
+par graine hors ressources. Python et NumPy dans les rapports.
+Aucun entraînement. CPU processus hors imports et pic RSS Linux.
+
+Chaque ligne principale porte sur 240 scènes de base, cinq graines
+de 48 scènes. Chaque issue est évaluée séparément sur ces mêmes
+scènes. Les trois nombres comptent les alertes sur 240 demi-tours,
+240 poursuites et 240 arrêts. Seule la première colonne d'alertes
+correspond à de vraies détections. Décision après trois images.
+
+| Test et règle principale | Demi-tour | Poursuite | Arrêt | Graines validées | CPU s | Kio |
+|---|---:|---:|---:|---:|---:|---:|
+| E16y, deux inversions exactes | 0 | 0 | 0 | 0/5 | 1,812 | 29 140 |
+| E16z, angle | 240 | 0 | 0 | 5/5 | 1,157 | 29 068 |
+| E17a, angle, bruit 24 | 240 | 0 | 0 | 5/5 | 3,151 | 29 300 |
+| E17b, angle, croisement | 214 | 7 | 2 | 1/5 | 2,372 | 29 128 |
+| E17c, paire répétée, cumul | 127 | 2 | 0 | 0/5 | 1,427 | 29 340 |
+
+- E16y : le témoin de retour exact conserve 240/240. La condition
+  u = −v impose la même amplitude et rejette même un mouvement
+  correctement estimé si la vitesse change.
+- E16z : sur de nouvelles graines, deux inversions à 135° ou plus
+  récupèrent les 240 événements contre zéro pour le témoin E16x.
+  Les trajectoires réelles simulées restent axiales, le seuil
+  angulaire lui-même n'est pas validé sur des virages obliques.
+- E17a : résultats identiques à 0, 8 et 24 niveaux de bruit.
+  Textures fortement contrastées, aucune compression ni caméra mobile.
+- E17b : témoin solo 240/0/0. Avec second objet, rappel de 89,17 %,
+  sous les 90 % visés. Répéter le même couple donne 210/2/2.
+  Un vote de scène peut venir de l'autre objet, sans identification.
+- E17c : face à l'angle seul (177/45/17), exiger deux couples
+  identiques supprime 60 des 62 fausses alertes nettes mais perd
+  50 détections, soit 20,83 points de rappel. La barre, le bruit
+  et le croisement sont combinés, sans attribution causale isolée.
+
+Conserver l'angle comme témoin. Aucune modification par défaut,
+aucune mesure sur vidéo réelle ni prédiction avant le demi-tour.
+
+E17d proposé, non lancé : isoler le rôle de la superposition des objets en faisant varier leur séparation latérale à mouvement et texture appariés. Comparer les votes gelés avant toute nouvelle règle. Réserver des vidéos inédites pour le transfert. E1v-k reste à confirmer.
