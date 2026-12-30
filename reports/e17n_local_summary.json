@@ -1,0 +1,357 @@
+{
+  "experiment": "E17n",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_seconds": 0.22889599,
+  "peak_kib": 32124,
+  "trained_parameters": 0,
+  "trials": [
+    {
+      "seed": 110301,
+      "results": [
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.5,
+            "raw": 0.7265625,
+            "12": 0.7265625,
+            "6": 0.734375,
+            "mirror": 0.875,
+            "rows": 0.6796875,
+            "3": 0.75
+          },
+          "accepted": 77,
+          "correct": 77,
+          "coverage": 0.6015625,
+          "yield_rate": 0.6015625,
+          "precision": 1.0,
+          "offset": 0,
+          "cropped_objects": 0,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 0
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.5234375,
+            "raw": 0.7421875,
+            "12": 0.75,
+            "6": 0.7734375,
+            "mirror": 0.828125,
+            "rows": 0.65625,
+            "3": 0.7421875
+          },
+          "accepted": 2,
+          "correct": 2,
+          "coverage": 0.015625,
+          "yield_rate": 0.015625,
+          "precision": 1.0,
+          "offset": 1,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 12
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.53125,
+            "raw": 0.5546875,
+            "12": 0.5546875,
+            "6": 0.5625,
+            "mirror": 0.6171875,
+            "rows": 0.4765625,
+            "3": 0.6328125
+          },
+          "accepted": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "yield_rate": 0.0,
+          "precision": null,
+          "offset": 2,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 24
+        }
+      ],
+      "success": true
+    },
+    {
+      "seed": 110302,
+      "results": [
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.5,
+            "raw": 0.7578125,
+            "12": 0.75,
+            "6": 0.7734375,
+            "mirror": 0.875,
+            "rows": 0.640625,
+            "3": 0.7890625
+          },
+          "accepted": 80,
+          "correct": 80,
+          "coverage": 0.625,
+          "yield_rate": 0.625,
+          "precision": 1.0,
+          "offset": 0,
+          "cropped_objects": 0,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 0
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.484375,
+            "raw": 0.7734375,
+            "12": 0.765625,
+            "6": 0.765625,
+            "mirror": 0.8359375,
+            "rows": 0.6171875,
+            "3": 0.7421875
+          },
+          "accepted": 2,
+          "correct": 2,
+          "coverage": 0.015625,
+          "yield_rate": 0.015625,
+          "precision": 1.0,
+          "offset": 1,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 12
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.4609375,
+            "raw": 0.5,
+            "12": 0.515625,
+            "6": 0.53125,
+            "mirror": 0.609375,
+            "rows": 0.375,
+            "3": 0.6171875
+          },
+          "accepted": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "yield_rate": 0.0,
+          "precision": null,
+          "offset": 2,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 24
+        }
+      ],
+      "success": true
+    },
+    {
+      "seed": 110303,
+      "results": [
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.5,
+            "raw": 0.7109375,
+            "12": 0.7109375,
+            "6": 0.6953125,
+            "mirror": 0.875,
+            "rows": 0.6640625,
+            "3": 0.8125
+          },
+          "accepted": 83,
+          "correct": 83,
+          "coverage": 0.6484375,
+          "yield_rate": 0.6484375,
+          "precision": 1.0,
+          "offset": 0,
+          "cropped_objects": 0,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 0
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.5234375,
+            "raw": 0.71875,
+            "12": 0.71875,
+            "6": 0.7421875,
+            "mirror": 0.8515625,
+            "rows": 0.6640625,
+            "3": 0.71875
+          },
+          "accepted": 4,
+          "correct": 4,
+          "coverage": 0.03125,
+          "yield_rate": 0.03125,
+          "precision": 1.0,
+          "offset": 1,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 12
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.4765625,
+            "raw": 0.609375,
+            "12": 0.6015625,
+            "6": 0.6171875,
+            "mirror": 0.671875,
+            "rows": 0.4921875,
+            "3": 0.6328125
+          },
+          "accepted": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "yield_rate": 0.0,
+          "precision": null,
+          "offset": 2,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 24
+        }
+      ],
+      "success": true
+    },
+    {
+      "seed": 110304,
+      "results": [
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.5078125,
+            "raw": 0.7421875,
+            "12": 0.734375,
+            "6": 0.734375,
+            "mirror": 0.875,
+            "rows": 0.65625,
+            "3": 0.75
+          },
+          "accepted": 74,
+          "correct": 74,
+          "coverage": 0.578125,
+          "yield_rate": 0.578125,
+          "precision": 1.0,
+          "offset": 0,
+          "cropped_objects": 0,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 0
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.4921875,
+            "raw": 0.734375,
+            "12": 0.7265625,
+            "6": 0.7109375,
+            "mirror": 0.828125,
+            "rows": 0.6484375,
+            "3": 0.6875
+          },
+          "accepted": 2,
+          "correct": 1,
+          "coverage": 0.015625,
+          "yield_rate": 0.0078125,
+          "precision": 0.5,
+          "offset": 1,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 12
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.4765625,
+            "raw": 0.5546875,
+            "12": 0.5546875,
+            "6": 0.5859375,
+            "mirror": 0.6171875,
+            "rows": 0.46875,
+            "3": 0.6328125
+          },
+          "accepted": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "yield_rate": 0.0,
+          "precision": null,
+          "offset": 2,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 24
+        }
+      ],
+      "success": true
+    },
+    {
+      "seed": 110305,
+      "results": [
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.5078125,
+            "raw": 0.703125,
+            "12": 0.703125,
+            "6": 0.703125,
+            "mirror": 0.875,
+            "rows": 0.625,
+            "3": 0.8046875
+          },
+          "accepted": 76,
+          "correct": 76,
+          "coverage": 0.59375,
+          "yield_rate": 0.59375,
+          "precision": 1.0,
+          "offset": 0,
+          "cropped_objects": 0,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 0
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.5078125,
+            "raw": 0.7421875,
+            "12": 0.7421875,
+            "6": 0.75,
+            "mirror": 0.859375,
+            "rows": 0.6171875,
+            "3": 0.71875
+          },
+          "accepted": 1,
+          "correct": 1,
+          "coverage": 0.0078125,
+          "yield_rate": 0.0078125,
+          "precision": 1.0,
+          "offset": 1,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 12
+        },
+        {
+          "n": 128,
+          "accuracy": {
+            "mean": 0.5234375,
+            "raw": 0.5,
+            "12": 0.5078125,
+            "6": 0.46875,
+            "mirror": 0.5390625,
+            "rows": 0.4375,
+            "3": 0.625
+          },
+          "accepted": 0,
+          "correct": 0,
+          "coverage": 0.0,
+          "yield_rate": 0.0,
+          "precision": null,
+          "offset": 2,
+          "cropped_objects": 256,
+          "missing_objects": 0,
+          "lost_pixels_per_object": 24
+        }
+      ],
+      "success": true
+    }
+  ],
+  "count": 5,
+  "passed": true
+}

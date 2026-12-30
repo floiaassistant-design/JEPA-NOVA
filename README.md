@@ -1,5 +1,7 @@
 # JEPA-NOVA
 
+**[Phase 1 · Prototype visuel exécutable](docs/VISUAL.md)** · Réassociation et prévision à un pas sur scènes simulées, E17n et E18a.
+
 **[Bilan scientifique au 30 décembre 2026](docs/BILAN-E17m.md)** · Résultats jusqu’à E17m, limites et prochain prototype visuel.
 
 Laboratoire expérimental de recherche sur les architectures prédictives à embeddings joints (JEPA), multimodales et sobres en calcul.
