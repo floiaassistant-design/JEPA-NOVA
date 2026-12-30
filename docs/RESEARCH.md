@@ -5139,3 +5139,60 @@ couvrent une même transition native et si chaque maximum explique
 plus de la moitié de la perte nette. Examiner visuellement la
 transition. Aucun changement de modèle, aucun retrait du résultat
 principal ni ajustement de seuil. CPU hors décodage ≤10 s.
+
+
+### E16j — repli après coupe observée, 30 décembre 2026
+
+Hypothèse : la règle décalée E1v-j réduit l'erreur juste après une
+coupe sans confondre panoramique et changement de scène. Transcrire
+en NumPy les seuils gelés de cut_history.detectors (hybrid), puis
+cut_similarity.similarity (corrélation <0,5). Comparer sans filtre,
+filtre centré et décalé ±2, tous deux sur la même zone 20×28 de
+l'image courante 24×32. Le passé est seul décalé. Images 48×64
+réduites 2×2 pour la détection. Alerte en t sur le passage t−1 à t :
+repli sur l'image t uniquement pour prédire t+1. Sinon mélange E16e.
+Pas d'apprentissage, aucune optimisation sur la verrerie.
+
+Test synthétique indépendant, graines 99061–99065, 24 textures
+uniformes entières [32,223] de taille 24×32 par graine agrandies
+×2. Montage de plans de 12 images, vitesse horizontale ±2 pixels
+par pas, 23 raccords par graine. Contrôles indépendants sans coupe
+par texture : statique, saut de lumière +30, panoramique 4 pixels
+par pas, inversion soudaine de +4 à −4 (pas 6), décalages circulaires.
+Mesurer rappel et fausses alertes, MSE du mélange, persistance et
+replis aux pas après coupe et ailleurs. Par graine, règle décalée :
+rappel ≥90 %, taux de fausses alertes ≤1 % sur chaque contrôle,
+gain de MSE ≥20 % sur le mélange immédiatement après raccord et
+perte ≤1 % ailleurs sur montage. Succès si ≥4/5 et CPU hors décodage
+≤30 s. Ne pas compter comme erreur de détection la prévision d'une
+coupe future ni retirer ces prévisions du bilan global.
+
+Diagnostic distinct, nouveau montage de sources déjà vues E16a–c,
+sans prétendre à une validation sur sources inédites : 4 tours en
+ordre fleur, lapin, insecte, fond vert, Friday, 32 images par plan
+(indices 0–127 sans répétition par source, fond vert décimé ×2),
+même redimensionnement 64×48 pour tous. Seules les 19 jonctions
+ajoutées sont annotées, les autres alertes restent non qualifiées.
+Verrerie E16f aux deux phases 30 Hz, seule coupe annotée entre les
+images natives 1 et 2. Mesurer aussi le coût du détecteur.
+
+
+### E16k — mouvement après coupe, 30 décembre 2026
+
+Diagnostic après E16j. Hypothèse : sans modifier la coupe ni
+l'alerte, la persistance gagne sur un nouveau plan fixe, mais perd
+sur une translation de deux pixels. Des textures très détaillées
+peuvent favoriser le lissage par mélange même quand le mouvement
+vient du plan précédent. Nouvelles graines 100071–100075.
+32 couples indépendants par graine, mêmes textures E16j.
+Comparer les mêmes couples à résolution initiale et après deux
+passes de lissage binomial 3×3 circulaire arrondi. Pour chaque
+paire, ne changer que la cible : translation horizontale de 0, 1,
+2 ou 4 pixels de signe aléatoire commun. Même détection décalée
+sur les deux premières images. Rapporter rappel, MSE du mélange,
+du repli, de la persistance, du flou spatial 3×3 E16d et du mélange
+symétrique. Sur textures initiales, succès si le repli réduit la
+MSE à vitesse nulle et la dégrade à deux pixels sur ≥4/5 graines,
+CPU ≤15 s hors imports. Vérifier l'hypothèse de lissage à titre
+descriptif. Aucune vitesse future fournie aux prédicteurs, pas de
+choix de règle d'après le test. Aucune validation indépendante réelle.
