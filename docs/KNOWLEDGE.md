@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16g (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16i (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -74,6 +74,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E16e, [rapport](../reports/e16e_local_summary.json) | Sens estimé supérieur aux témoins inversé et symétrique sur 8/9 clips. | Diagnostic sur clips connus, peu de blocs mobiles sur certains. |
 | E16f, [rapport](../reports/e16f_local_summary.json) | 0/2. À 30 Hz et un pas, gain MSE +29,78 % puis −29,31 %. | Activité forte insuffisante pour décider. |
 | E16g, [rapport](../reports/e16g_local_summary.json) | Verrerie à 33 ms : perte sur les deux phases de décimation. | Diagnostic sur même extrait. |
+| E16h, [rapport](../reports/e16h_local_summary.json) | Synthétique 5/5, correction de lumière défavorable sur 8 des 11 clips. | Ne pas activer par défaut. |
+| E16i, [rapport](../reports/e16i_local_summary.json) | Une coupe concentre 96,87 % et 94,60 % du surcoût net en verrerie. | Deux phases du même événement. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -124,7 +126,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16g local, 30 décembre 2026. E16d/e fusionnés (PR 118).
+- Dernier résultat revu : E16i local, 30 décembre 2026. E16f/g fusionnés (PR 119).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16h proposé : isoler le rôle des changements de luminosité et des déplacements incohérents entre blocs sur les clips connus. Définir les indicateurs uniquement à partir du passé, comparer à des témoins à trajectoire et éclairage contrôlés avant tout nouveau test indépendant. Ne pas adopter le mélange fixe par défaut.
+- Prochaine piste : E16j proposé : relire E1v-j/k puis évaluer un repli vers la persistance juste après une coupe observée. Fixer un montage indépendant à cadrage égal, avec contrôles sans coupe, éclairage, panoramiques et changements brusques. Mesurer l'erreur de prédiction et les fausses alertes, sans demander d'anticiper une coupe future. Ne pas régler sur GlassBlowing2.
