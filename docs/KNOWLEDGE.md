@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16k (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16m (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -78,6 +78,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E16i, [rapport](../reports/e16i_local_summary.json) | Une coupe concentre 96,87 % et 94,60 % du surcoût net en verrerie. | Deux phases du même événement. |
 | E16j, [rapport](../reports/e16j_local_summary.json) | Repli 0/5 malgré 115/115 coupes simulées. Gain global 6,76 % sur montage connu. | Détecteur décalé candidat, sans repli systématique. |
 | E16k, [rapport](../reports/e16k_local_summary.json) | 5/5, effet du mouvement et des détails après coupe. | Futurs indiscernables au temps de décision. |
+| E16l, [rapport](../reports/e16l_local_summary.json) | 5/5 synthétique pour cinq hypothèses. | Moyenne lissée, perte sur les plans fixes. |
+| E16m, [rapport](../reports/e16m_local_summary.json) | 0/5 sources sur montage réel connu. | Conserver le défaut, 17/19 raccords repérés. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -128,7 +130,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16k local, 30 décembre 2026. E16h/i fusionnés (PR 120).
+- Dernier résultat revu : E16l/m locaux, 30 décembre 2026. E16j/k fusionnés (PR 121).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16l proposé : tester après détection une prédiction d'incertitude à partir du seul nouveau plan (persistance et flou spatial fixe), avec erreur de contours et MSE, face au mélange et au repli. Utiliser de nouvelles scènes et inclure mouvements rapides et images statiques. Ne pas choisir d'après la vitesse future. E1v-k reste à confirmer sur sources réelles indépendantes.
+- Prochaine piste : E16n proposé : mesurer sur de nouvelles vidéos continues la différence entre le premier et le deuxième pas après raccord imposé. Tester si le premier déplacement observé permet de choisir une amplitude au deuxième pas, contre persistance et E16e, sans regarder la cible. E1v-k reste à confirmer sur sources réelles indépendantes.
