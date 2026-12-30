@@ -7510,3 +7510,40 @@ de bruit n'est pas l'optimalité pour l'erreur future. Conserver
 le bras capteurs compact, sans activer la mémoire.
 
 E16a proposé : préparer un banc de prévision visuelle sur des vidéos réelles indépendantes, avec provenance, licence et séparation par source vérifiées. Mesurer d'abord persistance et vitesse visuelle constante. Les cinq capteurs simulés ne sont pas disponibles sur une vidéo ordinaire. Ne pas les reconstruire à partir du futur ni présenter un changement de tâche comme une validation E15. Suspendre les réglages de sélection E15 sur la tache unique.
+
+
+### E16a — deux références sur vidéos réelles, 30 décembre 2026
+
+[Protocole préalable et sources MDN](E16a.md) (commit bfa51a417bae306ad2aeb7b035925072ad120a90)
+· [mesures](../reports/e16a_local_summary.json). Télécharger les
+deux fichiers originaux via les liens du protocole dans un même
+dossier, conserver leur nom, puis exécuter
+`python nova_video16.py DOSSIER` (option `--development` pour
+la fleur seule). Les SHA-256 sont vérifiés dans le script.
+Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6-0+deb13u1. Aucun
+paramètre appris. CPU Python 0,950 s hors décodage, pic RSS
+Python 28 776 Kio hors processus FFmpeg. 69 tests locaux dont
+quatre spécifiques. Deux exécutions complètes aux métriques
+identiques. Aucun ajustement entre développement et test.
+
+Gains de MSE face à la persistance, négatif si dégradation.
+La dernière colonne donne la proportion de triplets où le mouvement
+local bat strictement la persistance.
+
+| Clip | Horizon | Triplets | Global | Local | Victoires |
+|---|---:|---:|---:|---:|---:|
+| Fleur, développement | 1 | 148 | 0 % | −0,03 % | 0 % |
+| Fleur, développement | 3 | 144 | 0 % | −8,70 % | 0 % |
+| Lapin, test | 1 | 232 | −28,96 % | −25,60 % | 24,14 % |
+| Lapin, test | 3 | 228 | +15,34 % | +19,92 % | 62,28 % |
+
+Échec du critère conjoint sur le lapin (30 images/s). À 100 ms,
+MSE locale 0,003757 contre 0,004691, gains par tiers +7,88 %,
++24,21 % et +24,80 %. À 33 ms, 0,001374 contre 0,001094,
+perte sur les trois tiers. L'arrondi au pixel entier à faible
+résolution est une hypothèse explicative non isolée. Les triplets
+se chevauchent. Un seul clip réservé, deux scènes courtes, centre
+seul, aucune généralisation établie. Ces méthodes déterministes
+ne valident ni le modèle latent E15 ni une combinaison audiovisuelle.
+
+E16b proposé : tester l'hypothèse de quantification du mouvement à court horizon par une estimation sous-pixel et interpolation bilinéaire. Préenregistrer une comparaison à la persistance et aux deux témoins E16a sur de nouvelles sources réelles autorisées. Les deux clips E16a deviennent des données de développement. Ne pas ajuster sur un futur test.
