@@ -8063,3 +8063,52 @@ entre 0 et 1. D nul ne signifie pas nécessairement image immobile.
 Aucune cible n'a été utilisée pour régler E16q.
 
 E16s proposé : expliquer les pertes ponctuelles sur les quatre clips désormais connus. Comparer les erreurs par quartile de cohérence entre deux déplacements successifs observés avant la cible, contre une séparation par simple amplitude. Contrôler les blocs sans déplacement et les images répétées. Ne pas régler l'oubli sur ces extraits. Réserver de nouvelles sources pour toute validation. E1v-k reste à confirmer.
+
+
+### E16s et E16t — 30 décembre 2026, classement et coût des erreurs
+
+[Protocole E16s](E16s.md) (b35f9fd5a287dbcb8866c9a6bd0295c3bb0f2c0b) · [rapport](../reports/e16s_local_summary.json).
+[Protocole E16t](E16t.md) (9507508bc0483605a7ebe663453f4d015be2e00c) · [rapport](../reports/e16t_local_summary.json).
+OPENBLAS_NUM_THREADS=1, python nova_consistency16.py DOSSIER puis
+python nova_attenuate16.py DOSSIER, quatre fichiers Intel E16q.
+Deux exécutions identiques hors ressources. CPU processus hors
+décodage et pic RSS Linux : 2,161 s et 34 332 Kio puis 1,663 s
+et 39 944 Kio. Aucun entraînement.
+
+**E16s — 2/4.** 72 quadruplets par vidéo, 24 blocs par quadruplet,
+aucune répétition exacte d'image adjacente. 1 254 blocs actifs
+sur 6 912, dont 119 où E16n perd contre la copie. Les autres
+blocs ont un déplacement courant nul. AUC pour détecter ces pertes,
+puis fréquence de perte aux quartiles extrêmes de discordance.
+
+| Clip | Pertes / actifs | Vecteurs | Amplitude | Variation de vitesse | Q1 → Q4 |
+|---|---:|---:|---:|---:|---:|
+| bottle | 35/153 | 0,690 | 0,521 | 0,610 | 8,70 → 41,69 % |
+| car | 31/547 | 0,706 | 0,592 | 0,632 | 1,46 → 10,24 % |
+| people | 29/235 | 0,700 | 0,481 | 0,684 | 6,56 → 24,72 % |
+| person-bicycle-car | 24/319 | 0,609 | 0,481 | 0,672 | 2,41 → 8,56 % |
+
+Car et person-bicycle-car manquent les dix points d'écart. Sur
+ce dernier, avec deux déplacements non nuls, l'amplitude passe
+devant la discordance (0,668 contre 0,588, seulement huit pertes).
+Les blocs sont corrélés et la comparaison à position fixe peut
+concerner deux objets différents.
+
+**E16t — 0/4.** Écarts de MSE de l'atténuation vectorielle,
+négatif favorable. Dernière colonne : blocs améliorés et dégradés
+face à E16n. Les 72 cibles diffèrent du découpage E16q.
+
+| Clip | vs E16n | vs E16e | vs variation de vitesse | Améliorés / dégradés |
+|---|---:|---:|---:|---:|
+| bottle | +2,04 % | −9,37 % | +0,43 % | 45 / 62 |
+| car | −1,92 % | −36,61 % | +0,26 % | 134 / 341 |
+| people | +2,70 % | −5,41 % | +1,42 % | 51 / 123 |
+| person-bicycle-car | +10,74 % | −50,81 % | +7,17 % | 41 / 195 |
+
+Sur car, les gains cumulés de MSE par bloc (0,06806) dépassent
+les coûts (0,04904) malgré davantage de dégradations. L'AUC
+ne mesure ni l'ampleur ni le coût des erreurs. La règle vectorielle
+perd contre la variation de vitesse seule partout. Ne pas l'activer
+ni ajuster sa force sur ces données déjà examinées.
+
+E16u proposé : changer d'hypothèse. Isoler sur scènes synthétiques l'effet des occultations et des objets qui traversent la grille. Comparer les vecteurs au même endroit et le long de la trajectoire estimée, à vitesse constante, avec témoin sans occultation. Aucune optimisation sur les quatre clips Intel. E1v-k reste à confirmer.

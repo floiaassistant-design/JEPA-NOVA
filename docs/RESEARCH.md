@@ -5375,3 +5375,51 @@ l'emboîtement des minima et la référence E16n avec E16q.
 Rapporter en plus la fraction des triplets sans résidu et celle
 des gains optimaux saturés à 1 parmi les triplets actifs. Usage
 diagnostique exclusif, aucune réinjection des coefficients.
+
+
+### E16s — deux déplacements successifs, 30 décembre 2026
+
+Diagnostic sur les quatre extraits Intel déjà examinés en [E16q](E16q.md),
+mêmes fichiers, empreintes et décodage. Hypothèse : une variation
+relative du vecteur local repère mieux les cas où E16n perd contre
+la copie que l'amplitude seule. E16f comptait les blocs mobiles,
+E16q ajustait un scalaire après retour. Ici aucun ajustement.
+
+72 quadruplets disjoints A,B,C,D par clip. Vecteurs E16b u (A,B)
+et v (B,C) au même bloc 8×8. Mesure de discordance
+||v−u||²/(||v||²+||u||²), zéro si les deux sont nuls.
+Témoin amplitude ||v||², ablation sans direction
+(||v||−||u||)²/(||v||²+||u||²). Arrondir les scores à 10 décimales.
+Prévision E16n de D depuis B,C. Sur blocs où E16n diffère de
+la copie, comparer les scores pour détecter MSE locale strictement
+supérieure à la MSE copie. AUC avec demi-crédit aux égalités,
+quartiles croissants de taille égale (ex æquo partagés au prorata),
+fréquence de perte, MSE locale, copie et E16e. Décrire séparément
+les blocs à v nul, les répétitions exactes entre images décodées
+successives et le sous-ensemble actif avec u non nul. Aucune
+exclusion selon D. Scores par bloc, pas de suivi d'identité.
+
+Succès si ≥3/4 clips et CPU hors décodage ≤15 s. Par clip :
+≥20 actifs dont ≥5 pertes et ≥5 autres, AUC discordance ≥0,60
+et ≥0,05 au-dessus de l'amplitude, fréquence de perte supérieure
+d'au moins 10 points au dernier quartile face au premier. Déterministe,
+sans entraînement. Analyses descriptives sur blocs corrélés, sans
+réglage de seuil de décision ni validation indépendante.
+
+### E16t — coût de l'atténuation, 30 décembre 2026
+
+Diagnostic après consultation d'E16s sur les mêmes quadruplets.
+Une fréquence de pertes élevée ne garantit pas que les pertes
+soient coûteuses. Hypothèse : réduire progressivement le déplacement
+lorsque les vecteurs divergent réduit la MSE globale. Pour chaque
+bloc, prévoir copie + (E16n − copie)/(1 + discordance E16s).
+Aucune statistique future ou inter-images pour choisir le gain.
+Témoins : copie, E16e, E16n, formule identique avec variation de
+vitesse seule et gain constant 1/2 appliqué au résidu E16n.
+
+Mesurer MSE et MAE globales, sommes des améliorations et des
+dégradations de MSE par bloc face à E16n, décomptes stricts.
+Succès si ≥3/4 clips et CPU hors décodage ≤15 s. Par clip :
+MSE ≥2 % sous E16n et E16e, strictement sous variation de vitesse
+seule, MAE au plus 1 % au-dessus d'E16n. Déterministe, pas de
+réglage, même banc connu, aucune validation indépendante.
