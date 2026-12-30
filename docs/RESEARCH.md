@@ -5774,3 +5774,7 @@ E18h n'améliore pas le compte. Une ombre peut assombrir plusieurs canaux à la 
 ## 30 décembre 2026 • E18o–t
 
 [Plan factoriel et rotations](E18o-r.md) puis [transfert réel](E18s.md) enregistrés avant scores. La sensibilité à la hauteur sur E18s motive [E18t](E18t.md), figé avant mesure sur six vues adjacentes. Aucune variante promue par défaut. [Journal](EXPERIMENTS.md) · [Reproduction](VISUAL.md).
+
+## 30 décembre 2026 • E18u–z
+
+[Hauteur et bruit](E18u-v.md), [polaire](E18w-x.md) et [contre-épreuves](E18y-z.md). Chaque plan a été enregistré avant sa série. E18v motive w, x expose la perte des coins et y change la famille de textures. Aucun changement de seuil, aucune promotion. [Résultats et coûts](EXPERIMENTS.md). Éviter de retester ces lots pour sélectionner des variantes. Le prochain essai doit porter sur une association réellement ambiguë avec protocole indépendant.

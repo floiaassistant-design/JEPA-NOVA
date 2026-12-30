@@ -157,3 +157,17 @@ python -m unittest discover -s tests -p test_orientation18.py
 
 [Rapport o–s](../reports/e18o_local_summary.json) · [Rapport t](../reports/e18t_local_summary.json).
 fixed = fenêtre 60, crop = masque et miroir, d4 = masque et huit symétries. Compteur absent = zéro. Dans choices, 0 garde l'ordre, 1 permute, null signifie abstention et missing perte. Les deux régions doivent être séparées en x. Le recadrage inclut les pixels parasites de chaque moitié et reste expérimental. Les scripts ne modifient pas Tracker.
+
+## Transfert et symétries • E18u–z
+
+Placer à la racine les GIF Intel IoT DevKit [bolt-multi-size-detection.gif](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/bolt-multi-size-detection.gif), [car-detection.gif](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/car-detection.gif) et [fruit-and-vegetable-detection.gif](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/fruit-and-vegetable-detection.gif), [CC BY 4.0](https://github.com/intel-iot-devkit/sample-videos/blob/master/LICENSE). Linux, FFmpeg et NumPy comme précédemment. Empreintes contrôlées. Le banc polaire synthétique peut être exécuté seul sans GIF.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_ablation18.py > replay18u.json
+python nova_polar18.py > replay18w.json
+python nova_texture18.py > replay18y.json
+python -m unittest discover -s tests -p test_polar18.py
+```
+
+[Rapport u–v](../reports/e18u_local_summary.json) · [w–x](../reports/e18w_local_summary.json) · [y–z](../reports/e18y_local_summary.json). Compteur absent = zéro. En w–x les graines 881–885 désignent w et 981–985 x. Les durées de timings sont en ns, views et pairs sont des comptes. En z, 0 garde l'ordre x, 1 inverse, null indique une abstention. Aucun changement du Tracker.

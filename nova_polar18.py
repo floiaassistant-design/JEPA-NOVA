@@ -46,12 +46,13 @@ def circular_scores(old, new):
     return np.array([best.trace(), best[:, ::-1].trace()])*.5
 
 
-def observe(frame, times):
-    mask = foreground(frame, EMPTY)
+def observe(frame, times, gray=None, empty=EMPTY):
+    mask = foreground(frame, empty)
     points = regions(mask)
     if len(points) != 2:
         return None
-    gray = frame[:, :, 0]  # replicated grayscale
+    if gray is None:
+        gray = frame[:, :, 0]  # replicated grayscale
     out = {}
     for key, extract in [('d4', adaptive), ('polar', polar)]:
         tic = time.process_time_ns()
