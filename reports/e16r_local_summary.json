@@ -1,0 +1,49 @@
+{
+  "experiment": "E16r",
+  "hindsight_only": true,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_seconds": 1.404864431,
+  "trained_parameters": 0,
+  "peak_kib": 39428,
+  "results": {
+    "bottle-detection.mp4": {
+      "local": 1.4369711411223687e-05,
+      "clip": 1.4369711411223687e-05,
+      "frame": 1.4350743934544431e-05,
+      "block": 1.4262463853673506e-05,
+      "inactive_fraction": 0.30208333333333337,
+      "saturated_active": 0.5074626865671642,
+      "limited": true
+    },
+    "car-detection.mp4": {
+      "local": 0.0006291538350650734,
+      "clip": 0.0006286041782195296,
+      "frame": 0.0005775132863869211,
+      "block": 0.0005664074962190298,
+      "inactive_fraction": 0.5416666666666667,
+      "saturated_active": 0.5681818181818182,
+      "limited": false
+    },
+    "people-detection.mp4": {
+      "local": 0.00014930062814596712,
+      "clip": 0.00014930062814596712,
+      "frame": 0.00014317026489585896,
+      "block": 0.00014144615713216398,
+      "inactive_fraction": 0.40625,
+      "saturated_active": 0.631578947368421,
+      "limited": false
+    },
+    "person-bicycle-car-detection.mp4": {
+      "local": 9.411807215730374e-05,
+      "clip": 9.411807215730374e-05,
+      "frame": 9.395011246957691e-05,
+      "block": 9.34248425493044e-05,
+      "inactive_fraction": 0.10416666666666663,
+      "saturated_active": 0.8023255813953488,
+      "limited": true
+    }
+  },
+  "count": 2,
+  "passed": false
+}
