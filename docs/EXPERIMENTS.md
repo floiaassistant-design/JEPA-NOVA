@@ -7954,3 +7954,55 @@ cinq contrôles connus n'atteint le critère complet. Garder E16e
 comme référence, sans modifier la prédiction par défaut.
 
 E16o proposé : sur translations synthétiques à vitesse constante, arrêt et inversion après un même passé, séparer précision du recalage et continuité du mouvement. Comparer les poids E16n gelés à E16e et à la translation seule, avec analyse des blocs aux frontières. Réserver d'autres sources réelles avant toute généralisation. E1v-k reste à confirmer.
+
+
+### E16o et E16p — 30 décembre 2026, mouvement et mémoire
+
+[Protocole E16o](E16o.md) (7b0c093b74bd8dd3033e88a41c9aee292e875796) · [rapport](../reports/e16o_local_summary.json).
+[Protocole E16p](E16p.md) (638920456028e3b025514f5388865afa277e7c1e) · [rapport](../reports/e16p_local_summary.json).
+Rejouer avec OPENBLAS_NUM_THREADS=1, python nova_motion16.py puis
+python nova_gain16.py. Deux passages locaux par expérience, métriques
+par graine identiques hors ressources. CPU processus hors imports et
+pic RSS Linux. Pas d'entraînement hors ligne. E16o : 0,655 s et
+26 652 Kio. E16p : 2,240 s et 33 104 Kio, incluant la simulation,
+le stockage pour permutation et les témoins.
+
+**E16o** — 5/5, 240 scènes et 720 issues appariées. Moyennes
+des MSE globales par graine. Les régions sont définies sur B.
+
+| Issue | Copie | Mélange E16e | Translation | Local E16n | Écart local / E16e |
+|---|---:|---:|---:|---:|---:|
+| Poursuite | 0,026798 | 0,012763 | 0,010173 | 0,009481 | −25,72 % |
+| Arrêt | 0 | 0,005723 | 0,022891 | 0,017001 | +197,08 % |
+| Retour | 0,026814 | 0,021753 | 0,028138 | 0,025827 | +18,73 % |
+
+Poids moyen intérieur 1,000, mixte 0,271. En poursuite, réduction
+de MSE face à E16e de 84,43 % à l'intérieur et 7,33 % aux bords.
+Un bloc intérieur sur B peut être découvert sur C. La reconstruction
+du passé ne renseigne pas sur un changement arbitraire. Seuil de
+poursuite à égalité E16n/E16e de 68,44 à 71,68 % selon la graine,
+seulement pour ces textures, vitesses et parts égales arrêt/retour.
+
+**E16p** — 4/5, 960 triplets simulés réutilisés pour le témoin
+permuté. Deux scalaires évolutifs U,V pour la règle avec oubli.
+Les lignes donnent les moyennes des MSE, scénarios appariés.
+
+| Ordre | Oubli | Cumul | Demi-gain | E16n | E16e | Copie |
+|---|---:|---:|---:|---:|---:|---:|
+| Régimes | 0,012516 | 0,013457 | 0,013744 | 0,015524 | 0,013410 | 0,020430 |
+| Permuté | 0,013582 | 0,013485 | 0,013744 | 0,015524 | 0,013410 | 0,020430 |
+
+Dans l'ordre, −6,67 % face à E16e, −19,37 % face à E16n, −6,99 %
+face au cumul. Graine 103102 : −4,74 % face à E16e, insuffisant
+au seuil de 5 %. Avantage supplémentaire face au cumul lié à l'ordre
+de 6,03 à 10,24 points selon la graine. Après permutation l'oubli
+perd 1,28 % face à E16e. Sur les six premiers essais de chacun
+des trois groupes après bascule, l'oubli perd aussi face à E16e
+en moyenne sur les graines (MSE 0,016834 / 0,015396 / 0,016145
+contre 0,014074 / 0,013316 / 0,013090). La mémoire suit une
+régularité de population après retour, sans anticiper la rupture.
+Le gain est un coefficient de régression, pas une probabilité.
+Régimes imposés, une permutation par graine, pas de test réel ni
+d'intégration au modèle par défaut.
+
+E16q proposé : tester le transfert de la mémoire E16p gelée sur des séquences réelles continues inédites, avec et sans permutation des triplets, contre E16e, E16n et cumul. Mesurer aussi le coût des débuts de séquence. Ne pas régler sur les clips connus. E1v-k reste à confirmer.

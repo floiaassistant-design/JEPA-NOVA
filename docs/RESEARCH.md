@@ -5272,3 +5272,57 @@ sans perte de plus de 2 % sur les gradients face à E16e et
 victoire stricte MSE face à E16e sur ≥12/20. Rapporter séparément
 l'ablation spatiale. Déterministe, pas de graines ; triplets
 corrélés, cadences non harmonisées, aucune généralisation.
+
+
+### E16o — recalage et poursuite, 30 décembre 2026
+
+Hypothèse : un bon recalage augmente la confiance E16n mais ne
+suffit pas à prévoir la poursuite. À passé A,B identique, exposer
+exactement la même sortie aux trois cibles : poursuite (B+d),
+arrêt (B) et retour (A). Les notations B+d désignent un déplacement
+de l'objet seul. Pas de choix selon C. E16n gelé, copie, mélange
+E16e, translation entière estimée, poids spatial moyen. Sans apprentissage.
+
+Graines 102091 à 102095, 48 scènes par graine : 4 directions
+cardinales × 3 amplitudes entières (1,2,3) × 4 répétitions.
+Fond et objet indépendants uniformes entiers [32,223], 48×64,
+rectangle 18×22 dont le coin dans B varie sur y=13..17, x=17..25.
+Régions définies sur B seul : blocs 8×8 intérieurs entièrement
+occupés, mixtes (frontière) ou vides. Évaluer dans le centre 32×48.
+MSE en unités 0–1 par pixel, globalement et par région (cumul des
+carrés divisé par effectif), poids moyen, MAE globale. Rapporter
+aussi la fréquence de poursuite où E16n et E16e s'égalisent en MSE
+si les deux autres issues sont équiprobables (interpolation affine,
+aucun ajustement).
+
+Diagnostic confirmé si ≥4/5 graines et CPU hors imports ≤10 s :
+poids intérieur ≥0,90 et supérieur de ≥0,10 au poids frontière,
+MSE globale locale au moins 5 % sous E16e en poursuite et au moins
+5 % au-dessus dans chacun des deux autres cas. Un succès confirme
+un compromis, pas un prédicteur universel. Les trois cibles d'une
+scène ne sont pas indépendantes.
+
+### E16p — mémoire de fiabilité du mouvement, 30 décembre 2026
+
+Hypothèse : si les issues persistent statistiquement entre scènes,
+une mémoire de deux scalaires peut réduire les excès E16o. À la
+différence d'E16c (sélection binaire par bloc), estimer un gain
+commun sur le résidu local. Émettre B + g D, D = E16n − B,
+g = clip(U/V,0,1), initial 0,5 si V nul. Après révélation de C,
+U ← 0,9 U + moyenne(D × (C−B)), V ← 0,9 V + moyenne(D²),
+U et V initialement nuls. Aucun accès aux étiquettes ni aux
+changements de régime. Comparer à cumul sans oubli, g=0,5 fixe,
+E16n, E16e, copie. Pas de réglage, ni de remise à zéro entre régimes.
+
+Graines 103101 à 103105, 192 scènes E16o indépendantes par graine
+(direction et vitesse uniformes indépendantes). Quatre groupes de
+48 : probabilité de poursuite 90 %, 10 %, 90 %, 10 %, sinon arrêt
+ou retour à parts égales. Témoin négatif : permutation uniforme
+des paires scène-issue complètes, mémoire réinitialisée au départ.
+MSE globale, gain moyen et MSE par groupe et sur les six premières
+scènes de chaque groupe. Succès sur ≥4/5 et CPU hors imports ≤15 s :
+par graine MSE ordonnée au moins 5 % sous E16e, E16n, demi-gain et
+cumul, et avantage relatif face au cumul supérieur d'au moins
+5 points à celui obtenu après permutation. Le contrôle teste
+l'ordre, pas la détection d'un événement inattendu. Aucune vidéo
+réelle dans ce test. Les observations sont fournies après chaque essai.
