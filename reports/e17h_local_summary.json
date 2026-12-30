@@ -1,0 +1,212 @@
+{
+  "experiment": "E17h",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_seconds": 0.193222902,
+  "peak_kib": 35652,
+  "trained_parameters": 0,
+  "trials": [
+    {
+      "seed": 109241,
+      "overall": {
+        "n": 256,
+        "accuracy": {
+          "mean": 0.421875,
+          "raw": 1.0,
+          "12": 1.0,
+          "6": 1.0,
+          "mirror": 1.0,
+          "rows": 1.0,
+          "3": 0.98828125
+        },
+        "accepted": 256,
+        "correct": 256,
+        "coverage": 1.0,
+        "yield_rate": 1.0,
+        "precision": 1.0
+      },
+      "groups": {
+        "distinct": {
+          "n": 256,
+          "accuracy": {
+            "mean": 0.421875,
+            "raw": 1.0,
+            "12": 1.0,
+            "6": 1.0,
+            "mirror": 1.0,
+            "rows": 1.0,
+            "3": 0.98828125
+          },
+          "accepted": 256,
+          "correct": 256,
+          "coverage": 1.0,
+          "yield_rate": 1.0,
+          "precision": 1.0
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 109242,
+      "overall": {
+        "n": 256,
+        "accuracy": {
+          "mean": 0.46875,
+          "raw": 1.0,
+          "12": 1.0,
+          "6": 1.0,
+          "mirror": 1.0,
+          "rows": 1.0,
+          "3": 1.0
+        },
+        "accepted": 256,
+        "correct": 256,
+        "coverage": 1.0,
+        "yield_rate": 1.0,
+        "precision": 1.0
+      },
+      "groups": {
+        "distinct": {
+          "n": 256,
+          "accuracy": {
+            "mean": 0.46875,
+            "raw": 1.0,
+            "12": 1.0,
+            "6": 1.0,
+            "mirror": 1.0,
+            "rows": 1.0,
+            "3": 1.0
+          },
+          "accepted": 256,
+          "correct": 256,
+          "coverage": 1.0,
+          "yield_rate": 1.0,
+          "precision": 1.0
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 109243,
+      "overall": {
+        "n": 256,
+        "accuracy": {
+          "mean": 0.54296875,
+          "raw": 1.0,
+          "12": 1.0,
+          "6": 1.0,
+          "mirror": 1.0,
+          "rows": 1.0,
+          "3": 1.0
+        },
+        "accepted": 256,
+        "correct": 256,
+        "coverage": 1.0,
+        "yield_rate": 1.0,
+        "precision": 1.0
+      },
+      "groups": {
+        "distinct": {
+          "n": 256,
+          "accuracy": {
+            "mean": 0.54296875,
+            "raw": 1.0,
+            "12": 1.0,
+            "6": 1.0,
+            "mirror": 1.0,
+            "rows": 1.0,
+            "3": 1.0
+          },
+          "accepted": 256,
+          "correct": 256,
+          "coverage": 1.0,
+          "yield_rate": 1.0,
+          "precision": 1.0
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 109244,
+      "overall": {
+        "n": 256,
+        "accuracy": {
+          "mean": 0.50390625,
+          "raw": 1.0,
+          "12": 1.0,
+          "6": 1.0,
+          "mirror": 1.0,
+          "rows": 1.0,
+          "3": 1.0
+        },
+        "accepted": 256,
+        "correct": 256,
+        "coverage": 1.0,
+        "yield_rate": 1.0,
+        "precision": 1.0
+      },
+      "groups": {
+        "distinct": {
+          "n": 256,
+          "accuracy": {
+            "mean": 0.50390625,
+            "raw": 1.0,
+            "12": 1.0,
+            "6": 1.0,
+            "mirror": 1.0,
+            "rows": 1.0,
+            "3": 1.0
+          },
+          "accepted": 256,
+          "correct": 256,
+          "coverage": 1.0,
+          "yield_rate": 1.0,
+          "precision": 1.0
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 109245,
+      "overall": {
+        "n": 256,
+        "accuracy": {
+          "mean": 0.52734375,
+          "raw": 1.0,
+          "12": 1.0,
+          "6": 1.0,
+          "mirror": 1.0,
+          "rows": 1.0,
+          "3": 0.984375
+        },
+        "accepted": 256,
+        "correct": 256,
+        "coverage": 1.0,
+        "yield_rate": 1.0,
+        "precision": 1.0
+      },
+      "groups": {
+        "distinct": {
+          "n": 256,
+          "accuracy": {
+            "mean": 0.52734375,
+            "raw": 1.0,
+            "12": 1.0,
+            "6": 1.0,
+            "mirror": 1.0,
+            "rows": 1.0,
+            "3": 0.984375
+          },
+          "accepted": 256,
+          "correct": 256,
+          "coverage": 1.0,
+          "yield_rate": 1.0,
+          "precision": 1.0
+        }
+      },
+      "success": false
+    }
+  ],
+  "count": 0,
+  "passed": false
+}

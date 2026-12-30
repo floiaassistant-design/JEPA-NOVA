@@ -8259,3 +8259,68 @@ Conserver l'angle comme témoin. Aucune modification par défaut,
 aucune mesure sur vidéo réelle ni prédiction avant le demi-tour.
 
 E17d proposé, non lancé : isoler le rôle de la superposition des objets en faisant varier leur séparation latérale à mouvement et texture appariés. Comparer les votes gelés avant toute nouvelle règle. Réserver des vidéos inédites pour le transfert. E1v-k reste à confirmer.
+
+
+### E17d à E17m — 30 décembre 2026, séparation et réassociation
+
+[Protocoles communs](E17d-E17m.md) (dd045ece8117b6f98e7c8b12cc8121728a5417b2). Exécuter
+OPENBLAS_NUM_THREADS=1 python nova_identity17.py E17d puis remplacer
+l'identifiant par la ligne voulue. Deux passages identiques hors
+ressources par graine. Cinq graines par expérience. CPU processus
+hors imports et pic RSS Linux, incluant la simulation et les témoins.
+Total premier passage 6,17 s CPU. Aucun entraînement.
+
+| Rapport | Résultat et critère | CPU s | Kio |
+|---|---|---:|---:|
+| [E17d](../reports/e17d_local_summary.json) | 0/5. À 12 pixels, 240 retours détectés mais 35 fausses alertes en poursuite. | 4,244 | 29384 |
+| [E17e](../reports/e17e_local_summary.json) | 5/5. Grille 6×6 à 100 % contre 50,39 % pour la moyenne. | 0,155 | 35676 |
+| [E17f](../reports/e17f_local_summary.json) | 0/5. Éclairage : égalité à 100 % avec la MSE brute. | 0,166 | 35672 |
+| [E17g](../reports/e17g_local_summary.json) | 5/5. Grille 3×3 à 99,14 % sous bruit. | 0,212 | 35672 |
+| [E17h](../reports/e17h_local_summary.json) | 0/5. Bande cachée : égalité à 100 % avec la grille 6×6. | 0,193 | 35652 |
+| [E17i](../reports/e17i_local_summary.json) | 5/5. Miroir à 100 % contre 42,58 % sans réflexion. | 0,230 | 35664 |
+| [E17j](../reports/e17j_local_summary.json) | 0/5. Motifs proches : écart 7,58 points, seuil 10. | 0,226 | 35800 |
+| [E17k](../reports/e17k_local_summary.json) | 5/5. Clones : 50 % forcé, abstention totale. | 0,169 | 35660 |
+| [E17l](../reports/e17l_local_summary.json) | 5/5. 739 décisions correctes sur 739, couverture 57,73 %. | 0,215 | 35792 |
+| [E17m](../reports/e17m_local_summary.json) | 0/5. 254/256 correctes, couverture 20 %. | 0,359 | 35808 |
+
+**E17d.** Scènes horizontales appariées, 240 cas par issue. Alertes
+du vote angulaire sur demi-tour / poursuite / arrêt : 1/2/0 à
+écart nul, 170/22/1 à 6 pixels, 240/35/8 à 12, 240/0/0 en solo.
+L'écart augmente le rappel mais ne garantit pas la spécificité.
+Le vote ne localise pas l'objet ayant causé l'alerte.
+
+**E17e à E17k.** Chaque expérience compte 640 paires et 1 280
+issues équilibrées. La position et la poursuite forcées produisent
+50 % par construction. L'extraction est facilitée par deux carrés
+isolés de taille connue sur fond noir. La grille 6×6 correspond
+exactement à la résolution de création des motifs. E17e : la MSE
+brute atteint aussi 100 %. E17f et E17h : aucun avantage mesurable
+contre un témoin déjà au plafond. E17g : 9 valeurs contre 36,
+99,14 % contre 100 %, sans mesure de coût isolée du descripteur.
+E17i : la réflexion correspond au changement simulé. E17j :
+97,97 % contre 90,39 %, gain sous les dix points exigés. E17k :
+les deux suites sont identiques pixel par pixel entre mondes, le
+contrôle vérifie que la règle sait s'abstenir. Aucune reconstruction
+de la trajectoire cachée.
+
+**E17l et E17m.** Résultats cumulés, 320 issues par groupe.
+Bonnes décisions / décisions rendues. Les abstentions ne sont
+pas comptées comme bonnes réponses.
+
+| Groupe | E17l | E17m |
+|---|---:|---:|
+| Distincts | 320/320 | 99/99 |
+| Proches | 99/99 | 41/41 |
+| Clones | 0 décision | 1/3 |
+| Réfléchis | 320/320 | 113/113 |
+
+E17l : miroir forcé 86,80 %, sélectif 100 % conditionnel, rendement
+739/1280 (57,73 %). E17m : miroir forcé 82,19 %, sélectif 99,22 %
+conditionnel, rendement 254/1280 (19,84 %). Les deux erreurs
+sélectives concernent les clones. Dans E17m les motifs de base
+identiques peuvent subir des transformations différentes, contrairement
+à E17k. Couverture par graine entre 42/256 et 60/256, toujours sous
+40 %. Le seuil rejette aussi de nombreux cas résolubles. Conserver
+les témoins, aucune modification par défaut ni validation réelle.
+
+E17n proposé, non lancé : mesurer le coût des erreurs de localisation des objets, en décalant les fenêtres après disparition sur de nouvelles graines. Comparer les règles 6×6 et miroir gelées, avec couverture, précision conditionnelle et rendement. Réserver des vidéos inédites avant généralisation. E1v-k reste à confirmer.

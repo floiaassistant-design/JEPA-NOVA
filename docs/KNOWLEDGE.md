@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E17c (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E17m (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -96,6 +96,16 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E17a, [rapport](../reports/e17a_local_summary.json) | 5/5. Même bilan avec bruit 8 et 24. | Simulation, détection de scène. |
 | E17b, [rapport](../reports/e17b_local_summary.json) | 1/5. Croisement 214/240, neuf fausses alertes. | Simulation, détection de scène. |
 | E17c, [rapport](../reports/e17c_local_summary.json) | 0/5. Paire répétée 127/240 contre 177/240 pour l'angle. | Simulation, détection de scène. |
+| E17d, [rapport](../reports/e17d_local_summary.json) | 0/5. À 12 pixels, 240 retours détectés mais 35 fausses alertes en poursuite. | Simulation, décision de scène. |
+| E17e, [rapport](../reports/e17e_local_summary.json) | 5/5. Grille 6×6 à 100 % contre 50,39 % pour la moyenne. | Réassociation synthétique, objets isolés. |
+| E17f, [rapport](../reports/e17f_local_summary.json) | 0/5. Éclairage : égalité à 100 % avec la MSE brute. | Réassociation synthétique, objets isolés. |
+| E17g, [rapport](../reports/e17g_local_summary.json) | 5/5. Grille 3×3 à 99,14 % sous bruit. | Réassociation synthétique, objets isolés. |
+| E17h, [rapport](../reports/e17h_local_summary.json) | 0/5. Bande cachée : égalité à 100 % avec la grille 6×6. | Réassociation synthétique, objets isolés. |
+| E17i, [rapport](../reports/e17i_local_summary.json) | 5/5. Miroir à 100 % contre 42,58 % sans réflexion. | Réassociation synthétique, objets isolés. |
+| E17j, [rapport](../reports/e17j_local_summary.json) | 0/5. Motifs proches : écart 7,58 points, seuil 10. | Réassociation synthétique, objets isolés. |
+| E17k, [rapport](../reports/e17k_local_summary.json) | 5/5. Clones : 50 % forcé, abstention totale. | Réassociation synthétique, objets isolés. |
+| E17l, [rapport](../reports/e17l_local_summary.json) | 5/5. 739 décisions correctes sur 739, couverture 57,73 %. | Réassociation synthétique, objets isolés. |
+| E17m, [rapport](../reports/e17m_local_summary.json) | 0/5. 254/256 correctes, couverture 20 %. | Réassociation synthétique, objets isolés. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -146,7 +156,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16y à E17c locaux, 30 décembre 2026. E16w/x fusionnés (PR 128).
+- Dernier résultat revu : E17d à E17m locaux, 30 décembre 2026. E16y–E17c fusionnés (PR 129).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E17d proposé, non lancé : isoler le rôle de la superposition des objets en faisant varier leur séparation latérale à mouvement et texture appariés. Comparer les votes gelés avant toute nouvelle règle. Réserver des vidéos inédites pour le transfert. E1v-k reste à confirmer.
+- Prochaine piste : E17n proposé, non lancé : mesurer le coût des erreurs de localisation des objets, en décalant les fenêtres après disparition sur de nouvelles graines. Comparer les règles 6×6 et miroir gelées, avec couverture, précision conditionnelle et rendement. Réserver des vidéos inédites avant généralisation. E1v-k reste à confirmer.

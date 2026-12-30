@@ -5578,3 +5578,72 @@ poursuite et arrêt pour la règle désignée, plus conditions ci-dessous.
 
 Dans chaque cas, les issues appariées ne sont pas indépendantes.
 Les scènes sont simulées, sans validation vidéo réelle.
+
+
+### E17d à E17m — dix expériences, 30 décembre 2026
+
+Protocoles gelés ensemble avant calcul. Cinq graines consécutives
+par test, départ 109201 puis +10 par lettre. Critère atteint sur
+≥4/5 graines et CPU processus hors imports ≤20 s par expérience.
+Rapporter temps, RSS, mesures par graine et témoins. Sans apprentissage.
+Aucune intégration par défaut ni revendication de transfert réel.
+
+**E17d — séparation.** Hypothèse : la superposition explique en
+partie la perte E17b. Même simulateur E17b, mêmes votes, sans bruit,
+directions horizontales seulement, 2 sens × 3 vitesses × 8 répétitions,
+signes latéraux équilibrés. Apparier les écarts verticaux 0, 6, 12
+pixels et l'absence de second objet à tirages identiques. Mesurer
+demi-tours, poursuites et arrêts. Le rappel angulaire à 12 doit
+dépasser celui à 0 d'au moins 20 points, avec ≤5 % de fausses
+alertes par type à 12. Même à 12, recouvrement partiel possible.
+
+**E17e–m — réassociation après disparition.** Question distincte
+d'E10a (couleur) et E8w (deux hypothèses) : quel intérêt a la
+structure spatiale en gris lorsque la position est ambiguë ?
+128 paires par graine. Deux carrés 12×12 sur fond noir, rangés
+gauche/droite, approche symétrique, disparition totale, réapparition
+séparée. Chaque paire produit deux mondes de même passé : échange
+des côtés ou retour chacun de son côté. Même bruit par position.
+Seules les images avant et après le trou servent à la décision.
+Extraction par colonnes non noires. Pas de coordonnées vraies en
+entrée. Pas de suivi pendant la disparition. Les témoins position
+et poursuite forcée ont chacun 50 % par construction.
+
+Textures aléatoires de même histogramme (permutations de 36 niveaux
+80 à 180 sur grille 6×6, agrandie ×2). Bruit gaussien indépendant
+σ=4, arrondi et saturation [1,255] dans les objets. Comparer les
+deux affectations bijectives. Références : moyenne brute et MSE
+brute. Descripteurs centrés de norme unité à 12×12, 6×6 et 3×3
+par moyenne locale. Score = moyenne des deux corrélations, décision
+au plus grand score, égalité vers maintien. Précision sur les
+deux identités ensemble. Variante miroir : maximum par objet sur
+les deux orientations horizontales. Variante bandes : médiane des
+corrélations centrées par ligne à 6×6. Décision sélective : accepter
+si meilleur score miroir ≥0,6 et écart ≥0,15. Rapport de couverture
+et précision conditionnelle. Nouvelles paires pour chaque test.
+
+- E17e : la grille 6 bat la moyenne brute de ≥30 points et atteint
+  ≥95 % sans autre perturbation.
+- E17f : résistance à l'éclairage. Gains aléatoires uniformes
+  [0,55;1,25] et décalages [−35;35] par objet après disparition.
+  Grille 6 ≥95 % et ≥5 points au-dessus de la MSE brute.
+- E17g : compression sous bruit σ=36. Grille 3 ≥90 % et perte
+  ≤5 points face à 6. Comparer aussi à 12.
+- E17h : cacher quatre lignes consécutives après disparition,
+  valeur 127, début pair aléatoire par objet. Bandes ≥90 % et
+  gain ≥3 points face à 6.
+- E17i : réflexion horizontale des deux objets après disparition.
+  Miroir ≥95 % et gain ≥20 points face à 6.
+- E17j : objets proches, second motif obtenu en permutant les
+  valeurs de six cellules distinctes du premier, σ=20. Grille 6
+  ≥85 % et gain ≥10 points face à 3.
+- E17k : textures identiques, contrôle d'indiscernabilité. Toutes
+  décisions forcées à 50 % et couverture sélective ≤5 %.
+- E17l : mélange équilibré de motifs indépendants, proches, clones
+  et indépendants réfléchis, σ=20. Sélection : couverture ≥45 %,
+  précision conditionnelle ≥95 %, gain ≥10 points face à miroir
+  forcé. Compter aussi les bonnes réponses sur tous les essais.
+- E17m : transfert combiné inédit : mêmes quatre groupes, σ=28,
+  éclairage E17f et bande E17h ensemble. Seuils inchangés, exiger
+  couverture ≥40 % et précision conditionnelle ≥90 %. Rapporter
+  le détail par groupe pour E17l/m. Aucune correction sur le banc.
