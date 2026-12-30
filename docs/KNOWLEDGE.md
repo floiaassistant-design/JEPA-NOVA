@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16n (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16p (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -81,6 +81,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E16l, [rapport](../reports/e16l_local_summary.json) | 5/5 synthétique pour cinq hypothèses. | Moyenne lissée, perte sur les plans fixes. |
 | E16m, [rapport](../reports/e16m_local_summary.json) | 0/5 sources sur montage réel connu. | Conserver le défaut, 17/19 raccords repérés. |
 | E16n, [rapport](../reports/e16n_local_summary.json) | Bedroom −2,24 % MSE face à E16e au deuxième pas, 13/20. | Critère manqué sur les cinq contrôles connus. |
+| E16o, [rapport](../reports/e16o_local_summary.json) | 5/5, poursuite −25,72 % et arrêt +197,08 % face à E16e. | Le recalage ne prédit pas la rupture. |
+| E16p, [rapport](../reports/e16p_local_summary.json) | 4/5, mémoire −6,67 % face à E16e sur régimes simulés. | +1,28 % après permutation, retard aux bascules. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -131,7 +133,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16n local, 30 décembre 2026. E16l/m fusionnés (PR 122).
+- Dernier résultat revu : E16o/p locaux, 30 décembre 2026. E16n fusionné (PR 123).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16o proposé : sur translations synthétiques à vitesse constante, arrêt et inversion après un même passé, séparer précision du recalage et continuité du mouvement. Comparer les poids E16n gelés à E16e et à la translation seule, avec analyse des blocs aux frontières. Réserver d'autres sources réelles avant toute généralisation. E1v-k reste à confirmer.
+- Prochaine piste : E16q proposé : tester le transfert de la mémoire E16p gelée sur des séquences réelles continues inédites, avec et sans permutation des triplets, contre E16e, E16n et cumul. Mesurer aussi le coût des débuts de séquence. Ne pas régler sur les clips connus. E1v-k reste à confirmer.
