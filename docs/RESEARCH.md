@@ -5423,3 +5423,57 @@ Succès si ≥3/4 clips et CPU hors décodage ≤15 s. Par clip :
 MSE ≥2 % sous E16n et E16e, strictement sous variation de vitesse
 seule, MAE au plus 1 % au-dessus d'E16n. Déterministe, pas de
 réglage, même banc connu, aucune validation indépendante.
+
+
+### E16u — suivre un bloc mobile, 30 décembre 2026
+
+Hypothèse : comparer le mouvement récent à celui du même bloc
+recherché à sa position précédente réduit les faux changements de
+direction, sans masquer les vrais demi-tours. Diagnostic de mouvement
+sur pixels, distinct de l'association avec identités des séries E8–10.
+Aucun réglage sur les vidéos E16s.
+
+Graines 105121 à 105125, 48 scènes E16o par graine (4 directions,
+vitesses 1, 2 et 3, quatre répétitions). Triplets A,B,C à vitesse
+constante, et C,B,C pour le demi-tour, avec les mêmes deux dernières
+images. Doubler chaque scène avec une barre opaque grise (127) fixe
+de 5 pixels perpendiculaire au mouvement, centrée sur le centre
+entier de l'objet en B. Masque visible en C pour évaluer seulement.
+
+Recherche entière E16a ±3, blocs 8×8. Mesurer v de C vers B.
+Comparer à u de B vers A en gardant la grille fixe, en décalant
+la fenêtre de v, ou de −v (témoin de signe). Alerte si u diffère
+de v. Sur blocs comportant au moins un pixel visible de l'objet
+et v égal au vrai déplacement arrière, mesurer faux positifs en
+translation, rappel en demi-tour, couverture des blocs admissibles,
+détail par vitesse. Les blocs exclus restent comptés dans la
+couverture. Jamais de masque fourni à la recherche. CPU processus,
+pic RSS, aucun entraînement.
+
+Succès si ≥4/5 graines et CPU ≤20 s. Par graine, dans chacune
+des deux conditions de visibilité, ≥50 blocs évalués, au moins
+20 % de réduction relative des fausses alertes face au fixe et
+au signe inversé (témoins strictement positifs), rappel ≥90 %
+et au plus deux points sous le fixe. Diagnostic conditionnel,
+pas un test de prévision d'une image future.
+
+### E16v — retirer la barre du recalage antérieur, 30 décembre 2026
+
+Diagnostic après E16u. Même protocole et graines, barre présente.
+Hypothèse : comparer des pixels de l'obstacle fixe en suivant le
+bloc mobile explique une partie des fausses alertes à trois pixels.
+Conserver v, couverture et sélection E16u strictement inchangés.
+Sur la seule estimation antérieure u de la fenêtre suivie, ignorer
+les couples de pixels touchant la barre dans l'une ou l'autre image.
+Comparer les erreurs quadratiques moyennes sur les couples restants,
+écarter les candidats avec moins de 16 couples sur 64, revenir au
+calcul ordinaire si aucun candidat. Témoin : même retrait avec barre
+fictive décalée de 12 pixels sur le même axe vers les indices croissants.
+La vraie position est fournie par le simulateur, aucune détection
+automatique. Conserver le témoin suivi sans retrait et le fixe.
+
+Succès si ≥4/5 graines et CPU ≤20 s. À vitesse 3, taux de fausses
+alertes au moins 20 % sous suivi ordinaire et faux masque, témoins
+positifs, rappel de demi-tour au plus 2 points sous suivi ordinaire.
+Détail aux autres vitesses. Aucun réglage, aucune conclusion de
+transfert réel ni d'amélioration de la couverture.

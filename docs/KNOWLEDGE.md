@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16t (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E16v (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -87,6 +87,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E16r, [rapport](../reports/e16r_local_summary.json) | Marge par image sous 2 % sur 2/4 clips. | Optimum après accès à la cible, diagnostic seul. |
 | E16s, [rapport](../reports/e16s_local_summary.json) | 2/4 pour le classement des pertes locales. | Blocs fixes, changements d’objet possibles. |
 | E16t, [rapport](../reports/e16t_local_summary.json) | 0/4 pour l’atténuation vectorielle. | Conserver E16n, séparer fréquence et coût. |
+| E16u, [rapport](../reports/e16u_local_summary.json) | 0/5 conjoint. Sans barre 149 → 38 fausses alertes, avec barre 174 → 179. | Couverture partielle. |
+| E16v, [rapport](../reports/e16v_local_summary.json) | 0/5. À trois pixels, masque fourni 132 contre 120. | Diagnostic synthétique seulement. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -137,7 +139,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E16s/t locaux, 30 décembre 2026. E16q/r fusionnés (PR 125).
+- Dernier résultat revu : E16u/v locaux, 30 décembre 2026. E16s/t fusionnés (PR 126).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E16u proposé : changer d'hypothèse. Isoler sur scènes synthétiques l'effet des occultations et des objets qui traversent la grille. Comparer les vecteurs au même endroit et le long de la trajectoire estimée, à vitesse constante, avec témoin sans occultation. Aucune optimisation sur les quatre clips Intel. E1v-k reste à confirmer.
+- Prochaine piste : E16w proposé : distinguer perte de texture visible et mélange objet/fond. Sur nouvelles scènes, mesurer le support commun des trois images le long du trajet réel et tester une abstention selon la marge entre les deux meilleures correspondances, avec couverture et rappel. Garder la vérité terrain hors décision. E1v-k reste à confirmer.
