@@ -5196,3 +5196,50 @@ MSE à vitesse nulle et la dégrade à deux pixels sur ≥4/5 graines,
 CPU ≤15 s hors imports. Vérifier l'hypothèse de lissage à titre
 descriptif. Aucune vitesse future fournie aux prédicteurs, pas de
 choix de règle d'après le test. Aucune validation indépendante réelle.
+
+
+### E16l — incertitude sur le premier déplacement, 30 décembre 2026
+
+Hypothèse : une distribution sur plusieurs translations du nouveau
+plan réduit l'erreur probabiliste face à la persistance et au flou
+sans surcoût important sur les contours de sa moyenne. E16j décalé
+gelé. Après alerte, cinq images nettes : plan courant (poids 1/2)
+et ses quatre translations cardinales de 2 pixels (1/8 chacune).
+Sans alerte, mélange E16e seul dans tous les bras sauf persistance
+pure. Témoins : mélange E16e, persistance pure, repli E16j, repli
+sur flou E16k, moyenne ponctuelle des cinq hypothèses. Pas de choix
+d'après la cible. Aucun réglage de masses sur le banc E11.
+
+Graines 101081–101085. 32 paires indépendantes par graine, 48×64,
+texture E16k plus six rectangles aléatoires par image, lissage
+binomial une fois pour la moitié des paires. Cibles appariées :
+translation de 0, 1, 2, 4 pixels, chacune des huit directions de
+grille pour les vitesses non nulles (norme maximum). Moyenne
+uniforme par direction puis par vitesse puis par scène. Détail
+par vitesse, jamais de sélection du meilleur futur a posteriori.
+Mesurer score d'énergie sur image entière (distance RMS en unités
+0–1) : distance moyenne à la cible moins la demi-distance moyenne
+entre tirages indépendants. Pour les prévisions ponctuelles, distance
+RMS. Mesurer aussi MSE et MAE de gradients de la moyenne et variation
+totale relative, rappel du détecteur, ressources.
+
+Succès si ≥4/5 graines et CPU hors imports ≤30 s. Par graine :
+score d'énergie réduit d'au moins 2 % face à chacun des deux replis
+et à la moyenne ponctuelle, MSE et erreur de contours de la moyenne
+au plus 2 % au-dessus du repli flou. Rapporter séparément les pertes
+sur plans fixes et mouvements rapides. Diagnostic synthétique.
+
+### E16m — transfert descriptif sur montage E16j, 30 décembre 2026
+
+Hypothèse : les cinq options E16l gelées gardent un avantage face
+aux deux replis et à leur propre moyenne sur les premières images
+après coupe. Même montage réel connu E16j (ordre CLIPS, green une
+image sur deux, quatre blocs successifs de 32 par source entrelacés).
+Évaluer seulement les 19 raccords imposés, détecteur décalé sur
+l'historique du montage, avant de consulter la cible suivante.
+Mêmes métriques et seuils E16l sur la moyenne des raccords et sur
+au moins 4 des 5 sources d'arrivée, CPU hors décodage ≤10 s.
+Déterministe. Publier chaque source, les alertes et les échecs.
+Ni validation indépendante, ni évaluation des fausses alertes.
+
+Rectification avant mesure : CLIPS contient cinq sources, le clip glass est hors montage. Seuil de quatre sources inchangé.

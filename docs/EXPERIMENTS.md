@@ -7870,3 +7870,46 @@ coupe sont identiques pour les quatre futurs. On ne peut pas inférer
 lequel a été tiré. Ne pas activer le repli systématique.
 
 E16l proposé : tester après détection une prédiction d'incertitude à partir du seul nouveau plan (persistance et flou spatial fixe), avec erreur de contours et MSE, face au mélange et au repli. Utiliser de nouvelles scènes et inclure mouvements rapides et images statiques. Ne pas choisir d'après la vitesse future. E1v-k reste à confirmer sur sources réelles indépendantes.
+
+
+### E16l et E16m — 30 décembre 2026, incertitude après coupe
+
+[Protocole E16l](E16l.md) (89d96d2ea61b722a71dbcd003c53b44f991f6034) · [mesures](../reports/e16l_local_summary.json).
+[Protocole E16m](E16m.md) (24d321cc3cb42b57b5036ac9948d6dd7e2e6b880, effectif rectifié avant mesure) · [mesures](../reports/e16m_local_summary.json).
+
+Rejouer avec OPENBLAS_NUM_THREADS=1, python nova_uncertain16.py puis
+python nova_transfer_cut16.py DOSSIER_CLIPS (sources E16j vérifiées par
+empreinte, ffmpeg). Deux passages locaux identiques hors ressources.
+Aucun entraînement. CPU processus hors imports et décodage, pic RSS
+processus Python sous Linux. Scores énergie plus petits préférables.
+Les sorties ponctuelles sont des distributions concentrées en un point.
+
+| Banc | E16e | Copie pure | Copie si alerte | Flou si alerte | Moyenne | Distribution |
+|---|---:|---:|---:|---:|---:|---:|
+| E16l | 0,163332 | 0,154893 | 0,154893 | 0,147892 | 0,147445 | 0,109617 |
+| E16m | 0,095348 | 0,017298 | 0,026838 | 0,050891 | 0,054791 | 0,036249 |
+
+E16l : 5/5, 160/160 alertes, 1,69 s CPU, 33 232 Kio. Les 4 000
+cibles sont groupées par scène, sans indépendance entre directions.
+MSE moyenne 0,025605 contre 0,026400 pour le flou, erreur de gradient
+0,084220 contre 0,089851. Attention au lissage : variation relative
+0,532 contre 0,655. À vitesse nulle la copie est exacte et notre
+moyenne perd (MSE 0,006951, flou 0,005858). À un pixel elle perd
+encore (0,020205 contre 0,018938). À quatre pixels elle gagne
+(0,042635 contre 0,045424, copie 0,059953). Le score probabiliste
+ne garantit ni netteté de la moyenne ni identification du futur.
+
+E16m : échec global et 0/5 sources au critère complet, 0,425 s CPU,
+71 452 Kio. 17/19 raccords repérés, deux manqués vers friday.
+Énergie supérieure de 35,1 % au repli copie, malgré un gain de
+28,8 % sur le flou. Seul rabbit320 bat le repli copie en énergie,
+mais MSE supérieure de 9,82 % au flou. Globalement MSE 0,003543
+contre 0,003167 pour le flou, erreur de gradient 0,036039 contre
+0,037229. Le faible résidu de copie suggère que les déplacements
+de deux pixels reçoivent trop de masse. Cela reste une hypothèse.
+Échantillon connu, 3 ou 4 points par source, aucun raccord naturel
+annoté, aucun test de spécificité ici. Ne pas généraliser la copie
+pure qui bénéficie de la sélection des raccords. Aucun changement
+par défaut, aucune optimisation sur ce montage.
+
+E16n proposé : mesurer sur de nouvelles vidéos continues la différence entre le premier et le deuxième pas après raccord imposé. Tester si le premier déplacement observé permet de choisir une amplitude au deuxième pas, contre persistance et E16e, sans regarder la cible. E1v-k reste à confirmer sur sources réelles indépendantes.
