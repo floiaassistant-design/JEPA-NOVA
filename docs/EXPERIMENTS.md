@@ -7393,3 +7393,60 @@ capteurs simulés, aucune vidéo réelle. Les durées des trois essais
 ne comparent pas les latences d'inférence des variantes.
 
 E15g proposé : geler E15f et tester le transfert sans réentraînement à plusieurs niveaux de bruit visuel et lors des virages. Comparer les erreurs et le temps de prédiction apparié face aux capteurs dédiés et à la fusion compacte. Ne pas adopter le modèle plus lourd avant cette comparaison.
+
+
+### E15g — transfert visuel et coût, 30 décembre 2026
+
+[Protocole](https://github.com/floiaassistant-design/JEPA-NOVA/blob/f2fd47656d070e88438ed4a1b715581a0ca84203/docs/E15g.md) · [rapport](../reports/e15g_local_summary.json).
+Python 3.12.16 et NumPy 2.3.5 pour E15g/h. Rejouer chaque script
+avec OPENBLAS_NUM_THREADS=1 et OMP_NUM_THREADS=1. Les cinq jeux
+de poids sont reconstitués par les graines d'apprentissage E15f
+puis gelés. À chaque niveau de bruit, neuf cellules de 96 flux
+et 24 pas. Gains relatifs moyens par cellule puis par graine ±
+écart type échantillon entre graines. Aucun média réel.
+Les 60 tests locaux passent. Les MSE et rangs par cellule sont
+identiques au rejeu, les chronométrages varient.
+
+`python nova_transfer15.py` : 10,991 s CPU hors imports, pic RSS
+154 524 Kio. Échec 0/5. Gain latent du direct, positif si meilleur.
+
+| σ | Face aux capteurs | Face à la fusion | Virages face aux capteurs |
+|---|---:|---:|---:|
+| 0,10 | −1,86 ± 0,19 % | −3,86 ± 0,19 % | −0,26 % |
+| 0,25 | +1,57 ± 0,09 % | +2,26 ± 0,12 % | +1,03 % |
+| 0,50 | −11,58 ± 0,79 % | −8,40 ± 0,83 % | −9,46 % |
+
+Rang effectif direct minimal 8,54. La couche de 2 160 coefficients
+contre 864 conserve son avantage à bruit nominal uniquement parmi
+ces trois niveaux. CPU médian par lot de 96 en µs : capteurs 35,51,
+fusion 37,47, direct 86,09. Médiane des rapports appariés direct
+sur capteurs 2,42 (rejeux 3,36 puis 2,61 après refactorisation).
+Toutes les variantes utilisent l'image courante. La référence
+capteurs écarte seulement la vitesse extraite des images.
+
+### E15h — choix entre prédicteurs compacts, 30 décembre 2026
+
+[Protocole après E15g](https://github.com/floiaassistant-design/JEPA-NOVA/blob/1e273ffdcf019e9d9c71565b8f75aad218fa6fa5/docs/E15h.md) · [rapport](../reports/e15h_local_summary.json).
+`python nova_choice15.py` : 15,871 s CPU hors imports, pic RSS
+154 452 Kio. Deux couches de 864 coefficients conservées, projections
+de mouvement 4 et 8, seuil heuristique unique 0,20 sans ajustement.
+Le choix porte sur une paire d'images passées par prévision.
+
+| σ | Part de fusion | Gain face aux capteurs | Gain face à la fusion |
+|---|---:|---:|---:|
+| 0,07 | 100 % | +2,36 % | 0 % |
+| 0,15 | 98,48 % | +1,01 % | −0,02 % |
+| 0,22 | 22,96 % | −0,05 % | +0,18 % |
+| 0,32 | 0,09 % | ≈0 % | +1,63 % |
+| 0,45 | 0 % | 0 % | +2,67 % |
+
+Échec 0/5 sur le seul critère de coût. Gain moyen +0,66 ± 0,04 %
+face aux capteurs, +0,89 ± 0,07 % face à la fusion. CPU médian
+par lot en µs : capteurs 37,98, fusion 44,75, choix 293,78.
+Rapport médian apparié 7,51 (rejeu 7,03), plafond 2. Calcul sur
+entrées préparées, estimation et sélection incluses, hors encodage,
+préparation des paires et correction commune. Ces rapports concernent
+l'implémentation NumPy et le lot choisi, pas le système complet ni
+l'énergie consommée. Bruit constant par flux, objet unique simulé.
+
+E15i proposé : amortir l'estimation du bruit sur plusieurs pas par flux, avec un état causal et sans médiane par image. Tester des changements de bruit en cours de séquence sur de nouvelles graines. Chronométrer aussi la chaîne complète et mesurer le retard de bascule. Conserver le prédicteur compact à mouvement issu des capteurs comme référence, ne pas promouvoir E15f ou E15h.
