@@ -7337,3 +7337,59 @@ Hypothèse non vérifiée : la même image bruitée fournit la position
 et une partie de la vitesse, ce qui pourrait amplifier l'erreur.
 
 E15d proposé : isoler le bruit de position partagé. Comparer à bruit marginal égal une vue commune et deux vues bruitées indépendamment de la même scène pour le calcul du mouvement et du latent courant. Témoin diagnostique uniquement. Mesurer covariance des erreurs et effet sur la prévision sur graines inédites. Conserver les capteurs corrigés comme référence latente. Aucune sélection sur les graines E15b/c.
+
+
+### E15d — bruit partagé, 30 décembre 2026
+
+[Protocole](https://github.com/floiaassistant-design/JEPA-NOVA/blob/f06c08564894d2da3770df645cee5ff4f3a14907/docs/E15d.md) · [rapport](../reports/e15d_local_summary.json).
+Python 3.12.16 et NumPy 2.3.5 pour E15d–f. Rejouer chaque script
+avec OPENBLAS_NUM_THREADS=1 et OMP_NUM_THREADS=1. Temps CPU hors
+imports, pic RSS du processus. Chaque essai reprend les neuf cellules
+avec inertie E15c (96 flux, 24 prévisions), sans réutiliser les graines.
+Gains relatifs moyens par cellule puis par graine ± écart type
+échantillon sur cinq graines. Répétitions locales exactes par graine,
+y compris E15d après extraction des paires d'entraînement. 55 tests
+locaux. Les coûts incluent entraînement, témoins et évaluation.
+
+`python nova_shared15.py` : 7,575 s, 156 848 Kio, poids E15c gelés.
+5/5. Croiser les vues réduit la MSE latente de 1,77 ± 0,09 %,
+à MSE physique strictement identique (0,46998). Covariance moyenne
+0,05663 en partagé et 0,00093 en croisé. Face au témoin à mouvement
+issu des capteurs corrigés, perte de 0,68 % en partagé et gain de
+1,10 % en croisé. Cela montre un effet du couplage des bruits dans
+ce simulateur. La covariance seule n'est pas une preuve de médiation.
+Deux observations indépendantes de la même scène sont un diagnostic.
+
+### E15e — dissocier vitesse et translation, 30 décembre 2026
+
+[Protocole](https://github.com/floiaassistant-design/JEPA-NOVA/blob/ba968abaf0db7d66987076968b84b46c47742284/docs/E15e.md) · [rapport](../reports/e15e_local_summary.json).
+`python nova_dual15.py` : 10,804 s, 156 672 Kio. Une vue, huit
+coefficients supplémentaires pour la translation et remplacement
+du prédicteur latent à taille constante. Échec 0/5. MSE de translation
+réduite de 20,73 ± 0,36 % à vitesse physique inchangée, mais MSE
+latente accrue de 4,70 ± 0,33 % face à la fusion et 5,52 ± 0,31 %
+face aux capteurs. Ne pas retenir cette cible intermédiaire.
+
+### E15f — prédiction directe, 30 décembre 2026
+
+[Protocole](https://github.com/floiaassistant-design/JEPA-NOVA/blob/0d93517b9dd6fc27d138f894f2a1f3bb2398db30/docs/E15f.md) · [rapport](../reports/e15f_local_summary.json).
+`python nova_direct15.py` : 9,443 s, 154 276 Kio. Une vue. 5/5.
+Régression directe des 12 composantes sur 180 entrées, soit 2160
+coefficients contre 864 (+1296, ×2,5 pour cette couche seulement).
+La branche physique reste disponible séparément et n'intervient
+pas dans le calcul de la sortie latente directe.
+
+| Référence | MSE latente | Gain d'E15f (%) |
+|---|---:|---:|
+| Fusion compacte | 0,07069 | 2,36 ± 0,20 |
+| Capteurs corrigés, prédicteur dédié | 0,07017 | 1,63 ± 0,16 |
+| Même taille, vitesse visuelle remplacée par bruit | 0,07121 | 3,06 ± 0,11 |
+| Direct | 0,06903 | — |
+
+Tous les prédicteurs utilisent le latent visuel courant. Le témoin
+aléatoire contrôle la taille, sans reproduire la structure temporelle
+de la vitesse visuelle. Un seul objet synthétique et niveau de bruit,
+capteurs simulés, aucune vidéo réelle. Les durées des trois essais
+ne comparent pas les latences d'inférence des variantes.
+
+E15g proposé : geler E15f et tester le transfert sans réentraînement à plusieurs niveaux de bruit visuel et lors des virages. Comparer les erreurs et le temps de prédiction apparié face aux capteurs dédiés et à la fusion compacte. Ne pas adopter le modèle plus lourd avant cette comparaison.

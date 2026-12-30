@@ -4739,3 +4739,68 @@ pour vision et capteurs. Le contrôle principal est le bras capteurs
 corrigés avec son propre prédicteur latent. Comparaison face à la
 fusion corrigée, mêmes neuf cellules avec inertie et même agrégation.
 Succès si ≥4/5 et CPU hors imports ≤30 s. Aucun réajustement sur test.
+
+
+### E15d — bruit partagé, 30 décembre 2026
+
+Hypothèse : partager le bruit entre l'image courante et la vitesse
+visuelle pénalise la prédiction latente. Graines 90991–90995,
+neuf cellules avec inertie E15c, mêmes tailles, calibration et poids
+appris par graine puis gelés. Deux observations A et B de chaque
+image (flux 163 et 164, σ=0,25). Croiser le latent courant A ou B
+avec la vitesse visuelle calculée sur la paire temporelle A ou B.
+Comparer AA+BB à AB+BA en moyennant les MSE avant les rapports.
+Les vitesses prédites, latents et cibles restent les mêmes ensembles.
+Capteurs corrigés avec prédicteur dédié comme référence, sur A et B.
+Covariance centrée par coordonnée entre erreur circulaire de position
+courante (unités déplacement, diviser par 0,7) et erreur sur la vitesse
+suivante prévue, puis moyenne des coordonnées et des deux couplages.
+
+Par graine, moyenne uniforme sur les neuf cellules. Succès si gain
+latent croisé ≥1 % face au partagé, covariance moindre en croisé et
+écart absolu de MSE physique ≤1e−12 dans chaque cellule. Au moins
+4/5 et CPU hors imports ≤30 s. Comparaison aux capteurs descriptive.
+Aucun réglage. Deux vues uniquement comme diagnostic synthétique.
+
+
+### E15e — deux sorties sur une seule vue, 30 décembre 2026
+
+Hypothèse : dissocier vitesse physique et translation utile au
+prédicteur latent réduit le coût du bruit partagé sans seconde vue.
+Graines 92001–92005, neuf cellules avec inertie E15c, mêmes données
+d'entraînement par graine et régularisation. Garder la vitesse
+fusionnée E15c pour la sortie physique. À partir des mêmes quatre
+entrées (vitesse visuelle, capteurs), apprendre un deuxième ridge
+4×2 vers la vitesse future moins l'erreur circulaire de position
+estimée (en unités de déplacement). Entraîner un prédicteur latent
+E15c de même taille avec cette translation. La position vraie est
+réservée à la supervision synthétique et aux mesures. Une seule
+vue par instant au test, mêmes corrections E14u. Comparer à fusion
+E15c et capteurs corrigés avec prédicteur dédié. Mesurer aussi la
+MSE de translation face au déplacement depuis la position observée
+jusqu'à la cible (vitesse future moins erreur de position).
+
+Critère par graine, moyenne uniforme sur les neuf cellules :
+gain latent ≥1 % face à la fusion et ≥0,5 % face aux capteurs,
+MSE de translation moindre que si l'on utilisait la vitesse fusionnée,
+sortie physique inchangée. Succès si ≥4/5 et CPU hors imports ≤30 s.
+Aucun réglage sur les essais. Pas de vidéo réelle.
+
+
+### E15f — prédiction directe, 30 décembre 2026
+
+E15e améliorait la translation mais dégradait le latent. Nouvelle
+hypothèse : laisser la régression latente pondérer séparément les
+vitesses visuelles et capteurs, sans cible intermédiaire de translation,
+fait mieux que les capteurs corrigés. Graines inédites 93011–93015,
+une vue, mêmes neuf cellules, données et sorties physiques E15e.
+Ridge λ=1 sur les produits du latent avec les 15 monômes de degré
+0 à 2 des quatre entrées. Comparer à E15c (capteurs dédiés et fusion),
+et à un témoin de même taille remplaçant la vitesse visuelle par
+deux gaussiennes indépendantes calibrées sur l'écart type visuel
+d'entraînement (flux 165 apprentissage, 166 et indice de flux en test).
+Mesurer aussi la durée CPU et les coefficients supplémentaires.
+Par graine : gain latent moyen ≥1 % face aux capteurs dédiés et au
+témoin de même taille, gain positif face à la fusion. Au moins 4/5
+et CPU hors imports ≤30 s. Aucun réglage. En cas d'échec suspendre
+les variantes sur ce banc et privilégier une comparaison de transfert.

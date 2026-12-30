@@ -32,7 +32,7 @@ def visual_step(previous, current):
     return ((current-previous+6) % 12-6)/.7
 
 
-def train_models(seed, ablation=False):
+def training_pairs(seed):
     encoder = fit(seed)[0]
     rng = np.random.default_rng([seed, 160])
     x, obs, p, end, _ = scene(seed, 161, 8192, "independent", steps=1)
@@ -44,13 +44,23 @@ def train_models(seed, ablation=False):
     visual = visual_step(prev, current)
     sensors = combine(obs[:, 0], p)
     both = np.column_stack((visual, sensors))
-    maps = [ridge(a, future) for a in (visual, sensors, both)]
     target = encode(pos+.7*future, encoder)
+    return encoder, z, both, future, target, visual_step(pos, current)
+
+
+def fit_maps(pairs, ablation=False):
+    encoder, z, both, future, target, _ = pairs
+    visual, sensors = both[:, :2], both[:, 2:]
+    maps = [ridge(a, future) for a in (visual, sensors, both)]
     pred = ridge(features(z, both @ maps[2]), target)
     if ablation:
         return (encoder, maps, pred, ridge(features(z, visual @ maps[0]), target),
                 ridge(features(z, sensors @ maps[1]), target))
     return encoder, maps, pred
+
+
+def train_models(seed, ablation=False):
+    return fit_maps(training_pairs(seed), ablation)
 
 
 def simulate(seed, stream, n, ar, share, rho):
