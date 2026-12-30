@@ -1,0 +1,4792 @@
+{
+  "experiment": "E16w",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu_seconds": 1.9328780429999999,
+  "peak_kib": 27136,
+  "trained_parameters": 0,
+  "trials": [
+    {
+      "seed": 106131,
+      "overall": {
+        "clear": {
+          "visible": {
+            "n": 542,
+            "pixels": 19008,
+            "shared": 19008,
+            "always": {
+              "straight": 542,
+              "turns": 542,
+              "fp": 26,
+              "tp": 289,
+              "false_rate": 0.04797047970479705,
+              "recall": 0.533210332103321
+            },
+            "recent": {
+              "straight": 512,
+              "turns": 512,
+              "fp": 16,
+              "tp": 272,
+              "false_rate": 0.03125,
+              "recall": 0.5018450184501845
+            },
+            "both": {
+              "straight": 493,
+              "turns": 498,
+              "fp": 9,
+              "tp": 264,
+              "false_rate": 0.018255578093306288,
+              "recall": 0.4870848708487085
+            }
+          },
+          "exact": {
+            "n": 280,
+            "pixels": 15247,
+            "shared": 15247,
+            "always": {
+              "straight": 280,
+              "turns": 280,
+              "fp": 5,
+              "tp": 280,
+              "false_rate": 0.017857142857142856,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 268,
+              "turns": 268,
+              "fp": 2,
+              "tp": 268,
+              "false_rate": 0.007462686567164179,
+              "recall": 0.9571428571428572
+            },
+            "both": {
+              "straight": 262,
+              "turns": 262,
+              "fp": 1,
+              "tp": 262,
+              "false_rate": 0.003816793893129771,
+              "recall": 0.9357142857142857
+            }
+          },
+          "background": {
+            "n": 610,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 610,
+              "turns": 610,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.009836065573770493,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 610,
+              "turns": 610,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.009836065573770493,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 597,
+              "turns": 609,
+              "fp": 1,
+              "tp": 0,
+              "false_rate": 0.0016750418760469012,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "minor_intact": {
+            "n": 280,
+            "pixels": 4243,
+            "shared": 4243,
+            "always": {
+              "straight": 280,
+              "turns": 280,
+              "fp": 23,
+              "tp": 31,
+              "false_rate": 0.08214285714285714,
+              "recall": 0.11071428571428571
+            },
+            "recent": {
+              "straight": 259,
+              "turns": 259,
+              "fp": 14,
+              "tp": 21,
+              "false_rate": 0.05405405405405406,
+              "recall": 0.075
+            },
+            "both": {
+              "straight": 241,
+              "turns": 248,
+              "fp": 7,
+              "tp": 16,
+              "false_rate": 0.029045643153526972,
+              "recall": 0.05714285714285714
+            }
+          },
+          "major_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "major_intact": {
+            "n": 262,
+            "pixels": 14765,
+            "shared": 14765,
+            "always": {
+              "straight": 262,
+              "turns": 262,
+              "fp": 3,
+              "tp": 258,
+              "false_rate": 0.011450381679389313,
+              "recall": 0.9847328244274809
+            },
+            "recent": {
+              "straight": 253,
+              "turns": 253,
+              "fp": 2,
+              "tp": 251,
+              "false_rate": 0.007905138339920948,
+              "recall": 0.9580152671755725
+            },
+            "both": {
+              "straight": 252,
+              "turns": 250,
+              "fp": 2,
+              "tp": 248,
+              "false_rate": 0.007936507936507936,
+              "recall": 0.9465648854961832
+            }
+          }
+        },
+        "bar": {
+          "visible": {
+            "n": 542,
+            "pixels": 14208,
+            "shared": 10368,
+            "always": {
+              "straight": 542,
+              "turns": 542,
+              "fp": 91,
+              "tp": 290,
+              "false_rate": 0.16789667896678967,
+              "recall": 0.5350553505535055
+            },
+            "recent": {
+              "straight": 470,
+              "turns": 470,
+              "fp": 48,
+              "tp": 232,
+              "false_rate": 0.10212765957446808,
+              "recall": 0.4280442804428044
+            },
+            "both": {
+              "straight": 421,
+              "turns": 450,
+              "fp": 18,
+              "tp": 216,
+              "false_rate": 0.04275534441805225,
+              "recall": 0.3985239852398524
+            }
+          },
+          "exact": {
+            "n": 250,
+            "pixels": 10216,
+            "shared": 6980,
+            "always": {
+              "straight": 250,
+              "turns": 250,
+              "fp": 40,
+              "tp": 250,
+              "false_rate": 0.16,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 224,
+              "turns": 224,
+              "fp": 32,
+              "tp": 224,
+              "false_rate": 0.14285714285714285,
+              "recall": 0.896
+            },
+            "both": {
+              "straight": 191,
+              "turns": 213,
+              "fp": 9,
+              "tp": 213,
+              "false_rate": 0.04712041884816754,
+              "recall": 0.852
+            }
+          },
+          "background": {
+            "n": 610,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 610,
+              "turns": 610,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.009836065573770493,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 610,
+              "turns": 610,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.009836065573770493,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 597,
+              "turns": 609,
+              "fp": 1,
+              "tp": 0,
+              "false_rate": 0.0016750418760469012,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 102,
+            "pixels": 1849,
+            "shared": 627,
+            "always": {
+              "straight": 102,
+              "turns": 102,
+              "fp": 25,
+              "tp": 45,
+              "false_rate": 0.24509803921568626,
+              "recall": 0.4411764705882353
+            },
+            "recent": {
+              "straight": 77,
+              "turns": 77,
+              "fp": 9,
+              "tp": 27,
+              "false_rate": 0.11688311688311688,
+              "recall": 0.2647058823529412
+            },
+            "both": {
+              "straight": 66,
+              "turns": 74,
+              "fp": 2,
+              "tp": 24,
+              "false_rate": 0.030303030303030304,
+              "recall": 0.23529411764705882
+            }
+          },
+          "minor_intact": {
+            "n": 273,
+            "pixels": 4385,
+            "shared": 4385,
+            "always": {
+              "straight": 273,
+              "turns": 273,
+              "fp": 39,
+              "tp": 79,
+              "false_rate": 0.14285714285714285,
+              "recall": 0.2893772893772894
+            },
+            "recent": {
+              "straight": 236,
+              "turns": 236,
+              "fp": 15,
+              "tp": 48,
+              "false_rate": 0.0635593220338983,
+              "recall": 0.17582417582417584
+            },
+            "both": {
+              "straight": 220,
+              "turns": 226,
+              "fp": 9,
+              "tp": 42,
+              "false_rate": 0.04090909090909091,
+              "recall": 0.15384615384615385
+            }
+          },
+          "major_lost": {
+            "n": 96,
+            "pixels": 4933,
+            "shared": 2315,
+            "always": {
+              "straight": 96,
+              "turns": 96,
+              "fp": 26,
+              "tp": 96,
+              "false_rate": 0.2708333333333333,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 93,
+              "turns": 93,
+              "fp": 23,
+              "tp": 93,
+              "false_rate": 0.24731182795698925,
+              "recall": 0.96875
+            },
+            "both": {
+              "straight": 71,
+              "turns": 87,
+              "fp": 6,
+              "tp": 87,
+              "false_rate": 0.08450704225352113,
+              "recall": 0.90625
+            }
+          },
+          "major_intact": {
+            "n": 71,
+            "pixels": 3041,
+            "shared": 3041,
+            "always": {
+              "straight": 71,
+              "turns": 71,
+              "fp": 1,
+              "tp": 70,
+              "false_rate": 0.014084507042253521,
+              "recall": 0.9859154929577465
+            },
+            "recent": {
+              "straight": 64,
+              "turns": 64,
+              "fp": 1,
+              "tp": 64,
+              "false_rate": 0.015625,
+              "recall": 0.9014084507042254
+            },
+            "both": {
+              "straight": 64,
+              "turns": 63,
+              "fp": 1,
+              "tp": 63,
+              "false_rate": 0.015625,
+              "recall": 0.8873239436619719
+            }
+          }
+        }
+      },
+      "by_speed": {
+        "clear": {
+          "1": {
+            "visible": {
+              "n": 174,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 174,
+                "turns": 174,
+                "fp": 5,
+                "tp": 92,
+                "false_rate": 0.028735632183908046,
+                "recall": 0.5287356321839081
+              },
+              "recent": {
+                "straight": 165,
+                "turns": 165,
+                "fp": 4,
+                "tp": 89,
+                "false_rate": 0.024242424242424242,
+                "recall": 0.5114942528735632
+              },
+              "both": {
+                "straight": 159,
+                "turns": 158,
+                "fp": 1,
+                "tp": 85,
+                "false_rate": 0.006289308176100629,
+                "recall": 0.4885057471264368
+              }
+            },
+            "exact": {
+              "n": 90,
+              "pixels": 4987,
+              "shared": 4987,
+              "always": {
+                "straight": 90,
+                "turns": 90,
+                "fp": 1,
+                "tp": 90,
+                "false_rate": 0.011111111111111112,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 87,
+                "turns": 87,
+                "fp": 1,
+                "tp": 87,
+                "false_rate": 0.011494252873563218,
+                "recall": 0.9666666666666667
+              },
+              "both": {
+                "straight": 86,
+                "turns": 85,
+                "fp": 0,
+                "tp": 85,
+                "false_rate": 0.0,
+                "recall": 0.9444444444444444
+              }
+            },
+            "background": {
+              "n": 210,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 194,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 194,
+                "turns": 194,
+                "fp": 14,
+                "tp": 96,
+                "false_rate": 0.07216494845360824,
+                "recall": 0.4948453608247423
+              },
+              "recent": {
+                "straight": 182,
+                "turns": 182,
+                "fp": 8,
+                "tp": 88,
+                "false_rate": 0.04395604395604396,
+                "recall": 0.4536082474226804
+              },
+              "both": {
+                "straight": 176,
+                "turns": 178,
+                "fp": 5,
+                "tp": 85,
+                "false_rate": 0.028409090909090908,
+                "recall": 0.4381443298969072
+              }
+            },
+            "exact": {
+              "n": 92,
+              "pixels": 5048,
+              "shared": 5048,
+              "always": {
+                "straight": 92,
+                "turns": 92,
+                "fp": 3,
+                "tp": 92,
+                "false_rate": 0.03260869565217391,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 87,
+                "turns": 87,
+                "fp": 0,
+                "tp": 87,
+                "false_rate": 0.0,
+                "recall": 0.9456521739130435
+              },
+              "both": {
+                "straight": 86,
+                "turns": 84,
+                "fp": 0,
+                "tp": 84,
+                "false_rate": 0.0,
+                "recall": 0.9130434782608695
+              }
+            },
+            "background": {
+              "n": 190,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 190,
+                "turns": 190,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 190,
+                "turns": 190,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 190,
+                "turns": 190,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 174,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 174,
+                "turns": 174,
+                "fp": 7,
+                "tp": 101,
+                "false_rate": 0.040229885057471264,
+                "recall": 0.5804597701149425
+              },
+              "recent": {
+                "straight": 165,
+                "turns": 165,
+                "fp": 4,
+                "tp": 95,
+                "false_rate": 0.024242424242424242,
+                "recall": 0.5459770114942529
+              },
+              "both": {
+                "straight": 158,
+                "turns": 162,
+                "fp": 3,
+                "tp": 94,
+                "false_rate": 0.0189873417721519,
+                "recall": 0.5402298850574713
+              }
+            },
+            "exact": {
+              "n": 98,
+              "pixels": 5212,
+              "shared": 5212,
+              "always": {
+                "straight": 98,
+                "turns": 98,
+                "fp": 1,
+                "tp": 98,
+                "false_rate": 0.01020408163265306,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 94,
+                "turns": 94,
+                "fp": 1,
+                "tp": 94,
+                "false_rate": 0.010638297872340425,
+                "recall": 0.9591836734693877
+              },
+              "both": {
+                "straight": 90,
+                "turns": 93,
+                "fp": 1,
+                "tp": 93,
+                "false_rate": 0.011111111111111112,
+                "recall": 0.9489795918367347
+              }
+            },
+            "background": {
+              "n": 210,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 6,
+                "tp": 0,
+                "false_rate": 0.02857142857142857,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 6,
+                "tp": 0,
+                "false_rate": 0.02857142857142857,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 197,
+                "turns": 209,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.005076142131979695,
+                "recall": 0.0
+              }
+            }
+          }
+        },
+        "bar": {
+          "1": {
+            "visible": {
+              "n": 174,
+              "pixels": 4736,
+              "shared": 4096,
+              "always": {
+                "straight": 174,
+                "turns": 174,
+                "fp": 5,
+                "tp": 92,
+                "false_rate": 0.028735632183908046,
+                "recall": 0.5287356321839081
+              },
+              "recent": {
+                "straight": 163,
+                "turns": 163,
+                "fp": 2,
+                "tp": 86,
+                "false_rate": 0.012269938650306749,
+                "recall": 0.4942528735632184
+              },
+              "both": {
+                "straight": 159,
+                "turns": 157,
+                "fp": 1,
+                "tp": 81,
+                "false_rate": 0.006289308176100629,
+                "recall": 0.46551724137931033
+              }
+            },
+            "exact": {
+              "n": 90,
+              "pixels": 3569,
+              "shared": 2995,
+              "always": {
+                "straight": 90,
+                "turns": 90,
+                "fp": 2,
+                "tp": 90,
+                "false_rate": 0.022222222222222223,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 85,
+                "turns": 85,
+                "fp": 1,
+                "tp": 85,
+                "false_rate": 0.011764705882352941,
+                "recall": 0.9444444444444444
+              },
+              "both": {
+                "straight": 84,
+                "turns": 81,
+                "fp": 0,
+                "tp": 81,
+                "false_rate": 0.0,
+                "recall": 0.9
+              }
+            },
+            "background": {
+              "n": 210,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 194,
+              "pixels": 4736,
+              "shared": 3456,
+              "always": {
+                "straight": 194,
+                "turns": 194,
+                "fp": 27,
+                "tp": 96,
+                "false_rate": 0.13917525773195877,
+                "recall": 0.4948453608247423
+              },
+              "recent": {
+                "straight": 171,
+                "turns": 171,
+                "fp": 17,
+                "tp": 78,
+                "false_rate": 0.09941520467836257,
+                "recall": 0.4020618556701031
+              },
+              "both": {
+                "straight": 153,
+                "turns": 167,
+                "fp": 8,
+                "tp": 75,
+                "false_rate": 0.05228758169934641,
+                "recall": 0.3865979381443299
+              }
+            },
+            "exact": {
+              "n": 86,
+              "pixels": 3452,
+              "shared": 2308,
+              "always": {
+                "straight": 86,
+                "turns": 86,
+                "fp": 10,
+                "tp": 86,
+                "false_rate": 0.11627906976744186,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 76,
+                "turns": 76,
+                "fp": 9,
+                "tp": 76,
+                "false_rate": 0.11842105263157894,
+                "recall": 0.8837209302325582
+              },
+              "both": {
+                "straight": 63,
+                "turns": 74,
+                "fp": 2,
+                "tp": 74,
+                "false_rate": 0.031746031746031744,
+                "recall": 0.8604651162790697
+              }
+            },
+            "background": {
+              "n": 190,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 190,
+                "turns": 190,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 190,
+                "turns": 190,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 190,
+                "turns": 190,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 174,
+              "pixels": 4736,
+              "shared": 2816,
+              "always": {
+                "straight": 174,
+                "turns": 174,
+                "fp": 59,
+                "tp": 102,
+                "false_rate": 0.3390804597701149,
+                "recall": 0.5862068965517241
+              },
+              "recent": {
+                "straight": 136,
+                "turns": 136,
+                "fp": 29,
+                "tp": 68,
+                "false_rate": 0.21323529411764705,
+                "recall": 0.39080459770114945
+              },
+              "both": {
+                "straight": 109,
+                "turns": 126,
+                "fp": 9,
+                "tp": 60,
+                "false_rate": 0.08256880733944955,
+                "recall": 0.3448275862068966
+              }
+            },
+            "exact": {
+              "n": 74,
+              "pixels": 3195,
+              "shared": 1677,
+              "always": {
+                "straight": 74,
+                "turns": 74,
+                "fp": 28,
+                "tp": 74,
+                "false_rate": 0.3783783783783784,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 63,
+                "turns": 63,
+                "fp": 22,
+                "tp": 63,
+                "false_rate": 0.3492063492063492,
+                "recall": 0.8513513513513513
+              },
+              "both": {
+                "straight": 44,
+                "turns": 58,
+                "fp": 7,
+                "tp": 58,
+                "false_rate": 0.1590909090909091,
+                "recall": 0.7837837837837838
+              }
+            },
+            "background": {
+              "n": 210,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 6,
+                "tp": 0,
+                "false_rate": 0.02857142857142857,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 6,
+                "tp": 0,
+                "false_rate": 0.02857142857142857,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 197,
+                "turns": 209,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.005076142131979695,
+                "recall": 0.0
+              }
+            }
+          }
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 106132,
+      "overall": {
+        "clear": {
+          "visible": {
+            "n": 551,
+            "pixels": 19008,
+            "shared": 19008,
+            "always": {
+              "straight": 551,
+              "turns": 551,
+              "fp": 25,
+              "tp": 296,
+              "false_rate": 0.045372050816696916,
+              "recall": 0.5372050816696915
+            },
+            "recent": {
+              "straight": 526,
+              "turns": 526,
+              "fp": 9,
+              "tp": 274,
+              "false_rate": 0.017110266159695818,
+              "recall": 0.49727767695099817
+            },
+            "both": {
+              "straight": 514,
+              "turns": 516,
+              "fp": 5,
+              "tp": 269,
+              "false_rate": 0.009727626459143969,
+              "recall": 0.4882032667876588
+            }
+          },
+          "exact": {
+            "n": 285,
+            "pixels": 15399,
+            "shared": 15399,
+            "always": {
+              "straight": 285,
+              "turns": 285,
+              "fp": 6,
+              "tp": 285,
+              "false_rate": 0.021052631578947368,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 273,
+              "turns": 273,
+              "fp": 1,
+              "tp": 273,
+              "false_rate": 0.003663003663003663,
+              "recall": 0.9578947368421052
+            },
+            "both": {
+              "straight": 269,
+              "turns": 268,
+              "fp": 0,
+              "tp": 268,
+              "false_rate": 0.0,
+              "recall": 0.9403508771929825
+            }
+          },
+          "background": {
+            "n": 601,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 601,
+              "turns": 601,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.009983361064891847,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 601,
+              "turns": 601,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.009983361064891847,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 590,
+              "turns": 601,
+              "fp": 1,
+              "tp": 0,
+              "false_rate": 0.001694915254237288,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "minor_intact": {
+            "n": 297,
+            "pixels": 4527,
+            "shared": 4527,
+            "always": {
+              "straight": 297,
+              "turns": 297,
+              "fp": 25,
+              "tp": 43,
+              "false_rate": 0.08417508417508418,
+              "recall": 0.1447811447811448
+            },
+            "recent": {
+              "straight": 273,
+              "turns": 273,
+              "fp": 9,
+              "tp": 22,
+              "false_rate": 0.03296703296703297,
+              "recall": 0.07407407407407407
+            },
+            "both": {
+              "straight": 263,
+              "turns": 265,
+              "fp": 5,
+              "tp": 18,
+              "false_rate": 0.019011406844106463,
+              "recall": 0.06060606060606061
+            }
+          },
+          "major_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "major_intact": {
+            "n": 254,
+            "pixels": 14481,
+            "shared": 14481,
+            "always": {
+              "straight": 254,
+              "turns": 254,
+              "fp": 0,
+              "tp": 253,
+              "false_rate": 0.0,
+              "recall": 0.9960629921259843
+            },
+            "recent": {
+              "straight": 253,
+              "turns": 253,
+              "fp": 0,
+              "tp": 252,
+              "false_rate": 0.0,
+              "recall": 0.9921259842519685
+            },
+            "both": {
+              "straight": 251,
+              "turns": 251,
+              "fp": 0,
+              "tp": 251,
+              "false_rate": 0.0,
+              "recall": 0.9881889763779528
+            }
+          }
+        },
+        "bar": {
+          "visible": {
+            "n": 551,
+            "pixels": 14208,
+            "shared": 10368,
+            "always": {
+              "straight": 551,
+              "turns": 551,
+              "fp": 78,
+              "tp": 287,
+              "false_rate": 0.14156079854809436,
+              "recall": 0.5208711433756806
+            },
+            "recent": {
+              "straight": 482,
+              "turns": 482,
+              "fp": 34,
+              "tp": 228,
+              "false_rate": 0.07053941908713693,
+              "recall": 0.41379310344827586
+            },
+            "both": {
+              "straight": 445,
+              "turns": 465,
+              "fp": 11,
+              "tp": 215,
+              "false_rate": 0.024719101123595506,
+              "recall": 0.39019963702359345
+            }
+          },
+          "exact": {
+            "n": 248,
+            "pixels": 10218,
+            "shared": 7206,
+            "always": {
+              "straight": 248,
+              "turns": 248,
+              "fp": 26,
+              "tp": 248,
+              "false_rate": 0.10483870967741936,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 221,
+              "turns": 221,
+              "fp": 19,
+              "tp": 221,
+              "false_rate": 0.08597285067873303,
+              "recall": 0.8911290322580645
+            },
+            "both": {
+              "straight": 200,
+              "turns": 211,
+              "fp": 4,
+              "tp": 211,
+              "false_rate": 0.02,
+              "recall": 0.8508064516129032
+            }
+          },
+          "background": {
+            "n": 601,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 601,
+              "turns": 601,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.009983361064891847,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 601,
+              "turns": 601,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.009983361064891847,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 590,
+              "turns": 601,
+              "fp": 1,
+              "tp": 0,
+              "false_rate": 0.001694915254237288,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 128,
+            "pixels": 2399,
+            "shared": 973,
+            "always": {
+              "straight": 128,
+              "turns": 128,
+              "fp": 29,
+              "tp": 55,
+              "false_rate": 0.2265625,
+              "recall": 0.4296875
+            },
+            "recent": {
+              "straight": 100,
+              "turns": 100,
+              "fp": 10,
+              "tp": 31,
+              "false_rate": 0.1,
+              "recall": 0.2421875
+            },
+            "both": {
+              "straight": 88,
+              "turns": 95,
+              "fp": 3,
+              "tp": 26,
+              "false_rate": 0.03409090909090909,
+              "recall": 0.203125
+            }
+          },
+          "minor_intact": {
+            "n": 273,
+            "pixels": 4329,
+            "shared": 4329,
+            "always": {
+              "straight": 273,
+              "turns": 273,
+              "fp": 36,
+              "tp": 82,
+              "false_rate": 0.13186813186813187,
+              "recall": 0.30036630036630035
+            },
+            "recent": {
+              "straight": 235,
+              "turns": 235,
+              "fp": 11,
+              "tp": 50,
+              "false_rate": 0.04680851063829787,
+              "recall": 0.18315018315018314
+            },
+            "both": {
+              "straight": 225,
+              "turns": 229,
+              "fp": 6,
+              "tp": 48,
+              "false_rate": 0.02666666666666667,
+              "recall": 0.17582417582417584
+            }
+          },
+          "major_lost": {
+            "n": 98,
+            "pixels": 5261,
+            "shared": 2847,
+            "always": {
+              "straight": 98,
+              "turns": 98,
+              "fp": 13,
+              "tp": 98,
+              "false_rate": 0.1326530612244898,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 97,
+              "turns": 97,
+              "fp": 13,
+              "tp": 97,
+              "false_rate": 0.13402061855670103,
+              "recall": 0.9897959183673469
+            },
+            "both": {
+              "straight": 83,
+              "turns": 91,
+              "fp": 2,
+              "tp": 91,
+              "false_rate": 0.024096385542168676,
+              "recall": 0.9285714285714286
+            }
+          },
+          "major_intact": {
+            "n": 52,
+            "pixels": 2219,
+            "shared": 2219,
+            "always": {
+              "straight": 52,
+              "turns": 52,
+              "fp": 0,
+              "tp": 52,
+              "false_rate": 0.0,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 50,
+              "turns": 50,
+              "fp": 0,
+              "tp": 50,
+              "false_rate": 0.0,
+              "recall": 0.9615384615384616
+            },
+            "both": {
+              "straight": 49,
+              "turns": 50,
+              "fp": 0,
+              "tp": 50,
+              "false_rate": 0.0,
+              "recall": 0.9615384615384616
+            }
+          }
+        }
+      },
+      "by_speed": {
+        "clear": {
+          "1": {
+            "visible": {
+              "n": 185,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 185,
+                "turns": 185,
+                "fp": 10,
+                "tp": 92,
+                "false_rate": 0.05405405405405406,
+                "recall": 0.4972972972972973
+              },
+              "recent": {
+                "straight": 176,
+                "turns": 176,
+                "fp": 3,
+                "tp": 86,
+                "false_rate": 0.017045454545454544,
+                "recall": 0.4648648648648649
+              },
+              "both": {
+                "straight": 171,
+                "turns": 172,
+                "fp": 2,
+                "tp": 85,
+                "false_rate": 0.011695906432748537,
+                "recall": 0.4594594594594595
+              }
+            },
+            "exact": {
+              "n": 88,
+              "pixels": 4910,
+              "shared": 4910,
+              "always": {
+                "straight": 88,
+                "turns": 88,
+                "fp": 1,
+                "tp": 88,
+                "false_rate": 0.011363636363636364,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 86,
+                "turns": 86,
+                "fp": 0,
+                "tp": 86,
+                "false_rate": 0.0,
+                "recall": 0.9772727272727273
+              },
+              "both": {
+                "straight": 85,
+                "turns": 85,
+                "fp": 0,
+                "tp": 85,
+                "false_rate": 0.0,
+                "recall": 0.9659090909090909
+              }
+            },
+            "background": {
+              "n": 199,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 181,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 181,
+                "turns": 181,
+                "fp": 2,
+                "tp": 98,
+                "false_rate": 0.011049723756906077,
+                "recall": 0.5414364640883977
+              },
+              "recent": {
+                "straight": 177,
+                "turns": 177,
+                "fp": 2,
+                "tp": 94,
+                "false_rate": 0.011299435028248588,
+                "recall": 0.5193370165745856
+              },
+              "both": {
+                "straight": 174,
+                "turns": 176,
+                "fp": 0,
+                "tp": 93,
+                "false_rate": 0.0,
+                "recall": 0.5138121546961326
+              }
+            },
+            "exact": {
+              "n": 97,
+              "pixels": 5368,
+              "shared": 5368,
+              "always": {
+                "straight": 97,
+                "turns": 97,
+                "fp": 0,
+                "tp": 97,
+                "false_rate": 0.0,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 94,
+                "turns": 94,
+                "fp": 0,
+                "tp": 94,
+                "false_rate": 0.0,
+                "recall": 0.9690721649484536
+              },
+              "both": {
+                "straight": 94,
+                "turns": 93,
+                "fp": 0,
+                "tp": 93,
+                "false_rate": 0.0,
+                "recall": 0.9587628865979382
+              }
+            },
+            "background": {
+              "n": 203,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.0049261083743842365,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.0049261083743842365,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 199,
+                "turns": 203,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 185,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 185,
+                "turns": 185,
+                "fp": 13,
+                "tp": 106,
+                "false_rate": 0.07027027027027027,
+                "recall": 0.572972972972973
+              },
+              "recent": {
+                "straight": 173,
+                "turns": 173,
+                "fp": 4,
+                "tp": 94,
+                "false_rate": 0.023121387283236993,
+                "recall": 0.5081081081081081
+              },
+              "both": {
+                "straight": 169,
+                "turns": 168,
+                "fp": 3,
+                "tp": 91,
+                "false_rate": 0.01775147928994083,
+                "recall": 0.4918918918918919
+              }
+            },
+            "exact": {
+              "n": 100,
+              "pixels": 5121,
+              "shared": 5121,
+              "always": {
+                "straight": 100,
+                "turns": 100,
+                "fp": 5,
+                "tp": 100,
+                "false_rate": 0.05,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 93,
+                "turns": 93,
+                "fp": 1,
+                "tp": 93,
+                "false_rate": 0.010752688172043012,
+                "recall": 0.93
+              },
+              "both": {
+                "straight": 90,
+                "turns": 90,
+                "fp": 0,
+                "tp": 90,
+                "false_rate": 0.0,
+                "recall": 0.9
+              }
+            },
+            "background": {
+              "n": 199,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 5,
+                "tp": 0,
+                "false_rate": 0.02512562814070352,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 5,
+                "tp": 0,
+                "false_rate": 0.02512562814070352,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 192,
+                "turns": 199,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.005208333333333333,
+                "recall": 0.0
+              }
+            }
+          }
+        },
+        "bar": {
+          "1": {
+            "visible": {
+              "n": 185,
+              "pixels": 4736,
+              "shared": 4096,
+              "always": {
+                "straight": 185,
+                "turns": 185,
+                "fp": 13,
+                "tp": 90,
+                "false_rate": 0.07027027027027027,
+                "recall": 0.4864864864864865
+              },
+              "recent": {
+                "straight": 171,
+                "turns": 171,
+                "fp": 3,
+                "tp": 80,
+                "false_rate": 0.017543859649122806,
+                "recall": 0.43243243243243246
+              },
+              "both": {
+                "straight": 164,
+                "turns": 168,
+                "fp": 2,
+                "tp": 79,
+                "false_rate": 0.012195121951219513,
+                "recall": 0.42702702702702705
+              }
+            },
+            "exact": {
+              "n": 84,
+              "pixels": 3385,
+              "shared": 2821,
+              "always": {
+                "straight": 84,
+                "turns": 84,
+                "fp": 2,
+                "tp": 84,
+                "false_rate": 0.023809523809523808,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 80,
+                "turns": 80,
+                "fp": 0,
+                "tp": 80,
+                "false_rate": 0.0,
+                "recall": 0.9523809523809523
+              },
+              "both": {
+                "straight": 78,
+                "turns": 79,
+                "fp": 0,
+                "tp": 79,
+                "false_rate": 0.0,
+                "recall": 0.9404761904761905
+              }
+            },
+            "background": {
+              "n": 199,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 181,
+              "pixels": 4736,
+              "shared": 3456,
+              "always": {
+                "straight": 181,
+                "turns": 181,
+                "fp": 15,
+                "tp": 95,
+                "false_rate": 0.08287292817679558,
+                "recall": 0.5248618784530387
+              },
+              "recent": {
+                "straight": 161,
+                "turns": 161,
+                "fp": 7,
+                "tp": 78,
+                "false_rate": 0.043478260869565216,
+                "recall": 0.430939226519337
+              },
+              "both": {
+                "straight": 155,
+                "turns": 158,
+                "fp": 2,
+                "tp": 75,
+                "false_rate": 0.012903225806451613,
+                "recall": 0.4143646408839779
+              }
+            },
+            "exact": {
+              "n": 88,
+              "pixels": 3689,
+              "shared": 2603,
+              "always": {
+                "straight": 88,
+                "turns": 88,
+                "fp": 4,
+                "tp": 88,
+                "false_rate": 0.045454545454545456,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 77,
+                "turns": 77,
+                "fp": 4,
+                "tp": 77,
+                "false_rate": 0.05194805194805195,
+                "recall": 0.875
+              },
+              "both": {
+                "straight": 75,
+                "turns": 75,
+                "fp": 2,
+                "tp": 75,
+                "false_rate": 0.02666666666666667,
+                "recall": 0.8522727272727273
+              }
+            },
+            "background": {
+              "n": 203,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.0049261083743842365,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.0049261083743842365,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 199,
+                "turns": 203,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 185,
+              "pixels": 4736,
+              "shared": 2816,
+              "always": {
+                "straight": 185,
+                "turns": 185,
+                "fp": 50,
+                "tp": 102,
+                "false_rate": 0.2702702702702703,
+                "recall": 0.5513513513513514
+              },
+              "recent": {
+                "straight": 150,
+                "turns": 150,
+                "fp": 24,
+                "tp": 70,
+                "false_rate": 0.16,
+                "recall": 0.3783783783783784
+              },
+              "both": {
+                "straight": 126,
+                "turns": 139,
+                "fp": 7,
+                "tp": 61,
+                "false_rate": 0.05555555555555555,
+                "recall": 0.32972972972972975
+              }
+            },
+            "exact": {
+              "n": 76,
+              "pixels": 3144,
+              "shared": 1782,
+              "always": {
+                "straight": 76,
+                "turns": 76,
+                "fp": 20,
+                "tp": 76,
+                "false_rate": 0.2631578947368421,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 64,
+                "turns": 64,
+                "fp": 15,
+                "tp": 64,
+                "false_rate": 0.234375,
+                "recall": 0.8421052631578947
+              },
+              "both": {
+                "straight": 47,
+                "turns": 57,
+                "fp": 2,
+                "tp": 57,
+                "false_rate": 0.0425531914893617,
+                "recall": 0.75
+              }
+            },
+            "background": {
+              "n": 199,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 5,
+                "tp": 0,
+                "false_rate": 0.02512562814070352,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 199,
+                "turns": 199,
+                "fp": 5,
+                "tp": 0,
+                "false_rate": 0.02512562814070352,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 192,
+                "turns": 199,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.005208333333333333,
+                "recall": 0.0
+              }
+            }
+          }
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 106133,
+      "overall": {
+        "clear": {
+          "visible": {
+            "n": 537,
+            "pixels": 19008,
+            "shared": 19008,
+            "always": {
+              "straight": 537,
+              "turns": 537,
+              "fp": 22,
+              "tp": 298,
+              "false_rate": 0.040968342644320296,
+              "recall": 0.5549348230912476
+            },
+            "recent": {
+              "straight": 510,
+              "turns": 510,
+              "fp": 13,
+              "tp": 280,
+              "false_rate": 0.025490196078431372,
+              "recall": 0.521415270018622
+            },
+            "both": {
+              "straight": 496,
+              "turns": 499,
+              "fp": 7,
+              "tp": 271,
+              "false_rate": 0.014112903225806451,
+              "recall": 0.5046554934823091
+            }
+          },
+          "exact": {
+            "n": 291,
+            "pixels": 15625,
+            "shared": 15625,
+            "always": {
+              "straight": 291,
+              "turns": 291,
+              "fp": 11,
+              "tp": 291,
+              "false_rate": 0.037800687285223365,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 277,
+              "turns": 277,
+              "fp": 6,
+              "tp": 277,
+              "false_rate": 0.021660649819494584,
+              "recall": 0.9518900343642611
+            },
+            "both": {
+              "straight": 268,
+              "turns": 269,
+              "fp": 2,
+              "tp": 269,
+              "false_rate": 0.007462686567164179,
+              "recall": 0.9243986254295533
+            }
+          },
+          "background": {
+            "n": 615,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 615,
+              "turns": 615,
+              "fp": 9,
+              "tp": 0,
+              "false_rate": 0.014634146341463415,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 615,
+              "turns": 615,
+              "fp": 9,
+              "tp": 0,
+              "false_rate": 0.014634146341463415,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 608,
+              "turns": 611,
+              "fp": 5,
+              "tp": 0,
+              "false_rate": 0.008223684210526315,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "minor_intact": {
+            "n": 279,
+            "pixels": 4314,
+            "shared": 4314,
+            "always": {
+              "straight": 279,
+              "turns": 279,
+              "fp": 21,
+              "tp": 41,
+              "false_rate": 0.07526881720430108,
+              "recall": 0.14695340501792115
+            },
+            "recent": {
+              "straight": 255,
+              "turns": 255,
+              "fp": 13,
+              "tp": 26,
+              "false_rate": 0.050980392156862744,
+              "recall": 0.0931899641577061
+            },
+            "both": {
+              "straight": 242,
+              "turns": 247,
+              "fp": 7,
+              "tp": 20,
+              "false_rate": 0.028925619834710745,
+              "recall": 0.07168458781362007
+            }
+          },
+          "major_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "major_intact": {
+            "n": 258,
+            "pixels": 14694,
+            "shared": 14694,
+            "always": {
+              "straight": 258,
+              "turns": 258,
+              "fp": 1,
+              "tp": 257,
+              "false_rate": 0.003875968992248062,
+              "recall": 0.9961240310077519
+            },
+            "recent": {
+              "straight": 255,
+              "turns": 255,
+              "fp": 0,
+              "tp": 254,
+              "false_rate": 0.0,
+              "recall": 0.9844961240310077
+            },
+            "both": {
+              "straight": 254,
+              "turns": 252,
+              "fp": 0,
+              "tp": 251,
+              "false_rate": 0.0,
+              "recall": 0.9728682170542635
+            }
+          }
+        },
+        "bar": {
+          "visible": {
+            "n": 537,
+            "pixels": 14208,
+            "shared": 10368,
+            "always": {
+              "straight": 537,
+              "turns": 537,
+              "fp": 74,
+              "tp": 297,
+              "false_rate": 0.1378026070763501,
+              "recall": 0.553072625698324
+            },
+            "recent": {
+              "straight": 476,
+              "turns": 476,
+              "fp": 42,
+              "tp": 246,
+              "false_rate": 0.08823529411764706,
+              "recall": 0.4581005586592179
+            },
+            "both": {
+              "straight": 435,
+              "turns": 450,
+              "fp": 15,
+              "tp": 224,
+              "false_rate": 0.034482758620689655,
+              "recall": 0.4171322160148976
+            }
+          },
+          "exact": {
+            "n": 272,
+            "pixels": 10886,
+            "shared": 7679,
+            "always": {
+              "straight": 272,
+              "turns": 272,
+              "fp": 42,
+              "tp": 271,
+              "false_rate": 0.15441176470588236,
+              "recall": 0.9963235294117647
+            },
+            "recent": {
+              "straight": 244,
+              "turns": 244,
+              "fp": 33,
+              "tp": 243,
+              "false_rate": 0.13524590163934427,
+              "recall": 0.8933823529411765
+            },
+            "both": {
+              "straight": 210,
+              "turns": 222,
+              "fp": 9,
+              "tp": 222,
+              "false_rate": 0.04285714285714286,
+              "recall": 0.8161764705882353
+            }
+          },
+          "background": {
+            "n": 615,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 615,
+              "turns": 615,
+              "fp": 9,
+              "tp": 0,
+              "false_rate": 0.014634146341463415,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 615,
+              "turns": 615,
+              "fp": 9,
+              "tp": 0,
+              "false_rate": 0.014634146341463415,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 608,
+              "turns": 611,
+              "fp": 5,
+              "tp": 0,
+              "false_rate": 0.008223684210526315,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 125,
+            "pixels": 2374,
+            "shared": 815,
+            "always": {
+              "straight": 125,
+              "turns": 125,
+              "fp": 29,
+              "tp": 60,
+              "false_rate": 0.232,
+              "recall": 0.48
+            },
+            "recent": {
+              "straight": 98,
+              "turns": 98,
+              "fp": 13,
+              "tp": 37,
+              "false_rate": 0.1326530612244898,
+              "recall": 0.296
+            },
+            "both": {
+              "straight": 87,
+              "turns": 93,
+              "fp": 4,
+              "tp": 33,
+              "false_rate": 0.04597701149425287,
+              "recall": 0.264
+            }
+          },
+          "minor_intact": {
+            "n": 242,
+            "pixels": 3726,
+            "shared": 3726,
+            "always": {
+              "straight": 242,
+              "turns": 242,
+              "fp": 27,
+              "tp": 68,
+              "false_rate": 0.1115702479338843,
+              "recall": 0.2809917355371901
+            },
+            "recent": {
+              "straight": 210,
+              "turns": 210,
+              "fp": 12,
+              "tp": 42,
+              "false_rate": 0.05714285714285714,
+              "recall": 0.17355371900826447
+            },
+            "both": {
+              "straight": 200,
+              "turns": 202,
+              "fp": 7,
+              "tp": 37,
+              "false_rate": 0.035,
+              "recall": 0.15289256198347106
+            }
+          },
+          "major_lost": {
+            "n": 80,
+            "pixels": 4064,
+            "shared": 1783,
+            "always": {
+              "straight": 80,
+              "turns": 80,
+              "fp": 18,
+              "tp": 80,
+              "false_rate": 0.225,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 79,
+              "turns": 79,
+              "fp": 17,
+              "tp": 79,
+              "false_rate": 0.21518987341772153,
+              "recall": 0.9875
+            },
+            "both": {
+              "straight": 60,
+              "turns": 69,
+              "fp": 4,
+              "tp": 69,
+              "false_rate": 0.06666666666666667,
+              "recall": 0.8625
+            }
+          },
+          "major_intact": {
+            "n": 90,
+            "pixels": 4044,
+            "shared": 4044,
+            "always": {
+              "straight": 90,
+              "turns": 90,
+              "fp": 0,
+              "tp": 89,
+              "false_rate": 0.0,
+              "recall": 0.9888888888888889
+            },
+            "recent": {
+              "straight": 89,
+              "turns": 89,
+              "fp": 0,
+              "tp": 88,
+              "false_rate": 0.0,
+              "recall": 0.9777777777777777
+            },
+            "both": {
+              "straight": 88,
+              "turns": 86,
+              "fp": 0,
+              "tp": 85,
+              "false_rate": 0.0,
+              "recall": 0.9444444444444444
+            }
+          }
+        }
+      },
+      "by_speed": {
+        "clear": {
+          "1": {
+            "visible": {
+              "n": 181,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 181,
+                "turns": 181,
+                "fp": 1,
+                "tp": 95,
+                "false_rate": 0.0055248618784530384,
+                "recall": 0.5248618784530387
+              },
+              "recent": {
+                "straight": 174,
+                "turns": 174,
+                "fp": 0,
+                "tp": 92,
+                "false_rate": 0.0,
+                "recall": 0.5082872928176796
+              },
+              "both": {
+                "straight": 173,
+                "turns": 171,
+                "fp": 0,
+                "tp": 89,
+                "false_rate": 0.0,
+                "recall": 0.49171270718232046
+              }
+            },
+            "exact": {
+              "n": 94,
+              "pixels": 5200,
+              "shared": 5200,
+              "always": {
+                "straight": 94,
+                "turns": 94,
+                "fp": 0,
+                "tp": 94,
+                "false_rate": 0.0,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 92,
+                "turns": 92,
+                "fp": 0,
+                "tp": 92,
+                "false_rate": 0.0,
+                "recall": 0.9787234042553191
+              },
+              "both": {
+                "straight": 92,
+                "turns": 89,
+                "fp": 0,
+                "tp": 89,
+                "false_rate": 0.0,
+                "recall": 0.9468085106382979
+              }
+            },
+            "background": {
+              "n": 203,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 179,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 179,
+                "turns": 179,
+                "fp": 7,
+                "tp": 97,
+                "false_rate": 0.03910614525139665,
+                "recall": 0.5418994413407822
+              },
+              "recent": {
+                "straight": 173,
+                "turns": 173,
+                "fp": 6,
+                "tp": 93,
+                "false_rate": 0.03468208092485549,
+                "recall": 0.5195530726256983
+              },
+              "both": {
+                "straight": 164,
+                "turns": 169,
+                "fp": 2,
+                "tp": 90,
+                "false_rate": 0.012195121951219513,
+                "recall": 0.5027932960893855
+              }
+            },
+            "exact": {
+              "n": 97,
+              "pixels": 5257,
+              "shared": 5257,
+              "always": {
+                "straight": 97,
+                "turns": 97,
+                "fp": 4,
+                "tp": 97,
+                "false_rate": 0.041237113402061855,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 93,
+                "turns": 93,
+                "fp": 3,
+                "tp": 93,
+                "false_rate": 0.03225806451612903,
+                "recall": 0.9587628865979382
+              },
+              "both": {
+                "straight": 88,
+                "turns": 90,
+                "fp": 1,
+                "tp": 90,
+                "false_rate": 0.011363636363636364,
+                "recall": 0.9278350515463918
+              }
+            },
+            "background": {
+              "n": 205,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 205,
+                "turns": 205,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004878048780487805,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 205,
+                "turns": 205,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004878048780487805,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 204,
+                "turns": 204,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004901960784313725,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 177,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 177,
+                "turns": 177,
+                "fp": 14,
+                "tp": 106,
+                "false_rate": 0.07909604519774012,
+                "recall": 0.5988700564971752
+              },
+              "recent": {
+                "straight": 163,
+                "turns": 163,
+                "fp": 7,
+                "tp": 95,
+                "false_rate": 0.04294478527607362,
+                "recall": 0.536723163841808
+              },
+              "both": {
+                "straight": 159,
+                "turns": 159,
+                "fp": 5,
+                "tp": 92,
+                "false_rate": 0.031446540880503145,
+                "recall": 0.519774011299435
+              }
+            },
+            "exact": {
+              "n": 100,
+              "pixels": 5168,
+              "shared": 5168,
+              "always": {
+                "straight": 100,
+                "turns": 100,
+                "fp": 7,
+                "tp": 100,
+                "false_rate": 0.07,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 92,
+                "turns": 92,
+                "fp": 3,
+                "tp": 92,
+                "false_rate": 0.03260869565217391,
+                "recall": 0.92
+              },
+              "both": {
+                "straight": 88,
+                "turns": 90,
+                "fp": 1,
+                "tp": 90,
+                "false_rate": 0.011363636363636364,
+                "recall": 0.9
+              }
+            },
+            "background": {
+              "n": 207,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 207,
+                "turns": 207,
+                "fp": 8,
+                "tp": 0,
+                "false_rate": 0.03864734299516908,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 207,
+                "turns": 207,
+                "fp": 8,
+                "tp": 0,
+                "false_rate": 0.03864734299516908,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 201,
+                "turns": 204,
+                "fp": 4,
+                "tp": 0,
+                "false_rate": 0.01990049751243781,
+                "recall": 0.0
+              }
+            }
+          }
+        },
+        "bar": {
+          "1": {
+            "visible": {
+              "n": 181,
+              "pixels": 4736,
+              "shared": 4096,
+              "always": {
+                "straight": 181,
+                "turns": 181,
+                "fp": 4,
+                "tp": 96,
+                "false_rate": 0.022099447513812154,
+                "recall": 0.5303867403314917
+              },
+              "recent": {
+                "straight": 172,
+                "turns": 172,
+                "fp": 0,
+                "tp": 90,
+                "false_rate": 0.0,
+                "recall": 0.4972375690607735
+              },
+              "both": {
+                "straight": 171,
+                "turns": 167,
+                "fp": 0,
+                "tp": 85,
+                "false_rate": 0.0,
+                "recall": 0.4696132596685083
+              }
+            },
+            "exact": {
+              "n": 94,
+              "pixels": 3752,
+              "shared": 3162,
+              "always": {
+                "straight": 94,
+                "turns": 94,
+                "fp": 1,
+                "tp": 94,
+                "false_rate": 0.010638297872340425,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 90,
+                "turns": 90,
+                "fp": 0,
+                "tp": 90,
+                "false_rate": 0.0,
+                "recall": 0.9574468085106383
+              },
+              "both": {
+                "straight": 89,
+                "turns": 85,
+                "fp": 0,
+                "tp": 85,
+                "false_rate": 0.0,
+                "recall": 0.9042553191489362
+              }
+            },
+            "background": {
+              "n": 203,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 203,
+                "turns": 203,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 179,
+              "pixels": 4736,
+              "shared": 3456,
+              "always": {
+                "straight": 179,
+                "turns": 179,
+                "fp": 25,
+                "tp": 98,
+                "false_rate": 0.13966480446927373,
+                "recall": 0.547486033519553
+              },
+              "recent": {
+                "straight": 168,
+                "turns": 168,
+                "fp": 22,
+                "tp": 88,
+                "false_rate": 0.13095238095238096,
+                "recall": 0.49162011173184356
+              },
+              "both": {
+                "straight": 144,
+                "turns": 161,
+                "fp": 7,
+                "tp": 83,
+                "false_rate": 0.04861111111111111,
+                "recall": 0.46368715083798884
+              }
+            },
+            "exact": {
+              "n": 96,
+              "pixels": 3787,
+              "shared": 2623,
+              "always": {
+                "straight": 96,
+                "turns": 96,
+                "fp": 20,
+                "tp": 95,
+                "false_rate": 0.20833333333333334,
+                "recall": 0.9895833333333334
+              },
+              "recent": {
+                "straight": 89,
+                "turns": 89,
+                "fp": 18,
+                "tp": 88,
+                "false_rate": 0.20224719101123595,
+                "recall": 0.9166666666666666
+              },
+              "both": {
+                "straight": 70,
+                "turns": 83,
+                "fp": 5,
+                "tp": 83,
+                "false_rate": 0.07142857142857142,
+                "recall": 0.8645833333333334
+              }
+            },
+            "background": {
+              "n": 205,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 205,
+                "turns": 205,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004878048780487805,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 205,
+                "turns": 205,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004878048780487805,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 204,
+                "turns": 204,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004901960784313725,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 177,
+              "pixels": 4736,
+              "shared": 2816,
+              "always": {
+                "straight": 177,
+                "turns": 177,
+                "fp": 45,
+                "tp": 103,
+                "false_rate": 0.2542372881355932,
+                "recall": 0.5819209039548022
+              },
+              "recent": {
+                "straight": 136,
+                "turns": 136,
+                "fp": 20,
+                "tp": 68,
+                "false_rate": 0.14705882352941177,
+                "recall": 0.384180790960452
+              },
+              "both": {
+                "straight": 120,
+                "turns": 122,
+                "fp": 8,
+                "tp": 56,
+                "false_rate": 0.06666666666666667,
+                "recall": 0.3163841807909605
+              }
+            },
+            "exact": {
+              "n": 82,
+              "pixels": 3347,
+              "shared": 1894,
+              "always": {
+                "straight": 82,
+                "turns": 82,
+                "fp": 21,
+                "tp": 82,
+                "false_rate": 0.25609756097560976,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 65,
+                "turns": 65,
+                "fp": 15,
+                "tp": 65,
+                "false_rate": 0.23076923076923078,
+                "recall": 0.7926829268292683
+              },
+              "both": {
+                "straight": 51,
+                "turns": 54,
+                "fp": 4,
+                "tp": 54,
+                "false_rate": 0.0784313725490196,
+                "recall": 0.6585365853658537
+              }
+            },
+            "background": {
+              "n": 207,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 207,
+                "turns": 207,
+                "fp": 8,
+                "tp": 0,
+                "false_rate": 0.03864734299516908,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 207,
+                "turns": 207,
+                "fp": 8,
+                "tp": 0,
+                "false_rate": 0.03864734299516908,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 201,
+                "turns": 204,
+                "fp": 4,
+                "tp": 0,
+                "false_rate": 0.01990049751243781,
+                "recall": 0.0
+              }
+            }
+          }
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 106134,
+      "overall": {
+        "clear": {
+          "visible": {
+            "n": 550,
+            "pixels": 19008,
+            "shared": 19008,
+            "always": {
+              "straight": 550,
+              "turns": 550,
+              "fp": 33,
+              "tp": 300,
+              "false_rate": 0.06,
+              "recall": 0.5454545454545454
+            },
+            "recent": {
+              "straight": 517,
+              "turns": 517,
+              "fp": 17,
+              "tp": 278,
+              "false_rate": 0.03288201160541586,
+              "recall": 0.5054545454545455
+            },
+            "both": {
+              "straight": 497,
+              "turns": 505,
+              "fp": 10,
+              "tp": 266,
+              "false_rate": 0.02012072434607646,
+              "recall": 0.48363636363636364
+            }
+          },
+          "exact": {
+            "n": 287,
+            "pixels": 15213,
+            "shared": 15213,
+            "always": {
+              "straight": 287,
+              "turns": 287,
+              "fp": 12,
+              "tp": 287,
+              "false_rate": 0.041811846689895474,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 272,
+              "turns": 272,
+              "fp": 2,
+              "tp": 272,
+              "false_rate": 0.007352941176470588,
+              "recall": 0.9477351916376306
+            },
+            "both": {
+              "straight": 266,
+              "turns": 262,
+              "fp": 1,
+              "tp": 262,
+              "false_rate": 0.0037593984962406013,
+              "recall": 0.9128919860627178
+            }
+          },
+          "background": {
+            "n": 602,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 602,
+              "turns": 602,
+              "fp": 2,
+              "tp": 0,
+              "false_rate": 0.0033222591362126247,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 602,
+              "turns": 602,
+              "fp": 2,
+              "tp": 0,
+              "false_rate": 0.0033222591362126247,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 596,
+              "turns": 602,
+              "fp": 1,
+              "tp": 0,
+              "false_rate": 0.0016778523489932886,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "minor_intact": {
+            "n": 296,
+            "pixels": 4760,
+            "shared": 4760,
+            "always": {
+              "straight": 296,
+              "turns": 296,
+              "fp": 31,
+              "tp": 48,
+              "false_rate": 0.10472972972972973,
+              "recall": 0.16216216216216217
+            },
+            "recent": {
+              "straight": 266,
+              "turns": 266,
+              "fp": 17,
+              "tp": 28,
+              "false_rate": 0.06390977443609022,
+              "recall": 0.0945945945945946
+            },
+            "both": {
+              "straight": 247,
+              "turns": 257,
+              "fp": 10,
+              "tp": 19,
+              "false_rate": 0.04048582995951417,
+              "recall": 0.06418918918918919
+            }
+          },
+          "major_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "major_intact": {
+            "n": 254,
+            "pixels": 14248,
+            "shared": 14248,
+            "always": {
+              "straight": 254,
+              "turns": 254,
+              "fp": 2,
+              "tp": 252,
+              "false_rate": 0.007874015748031496,
+              "recall": 0.9921259842519685
+            },
+            "recent": {
+              "straight": 251,
+              "turns": 251,
+              "fp": 0,
+              "tp": 250,
+              "false_rate": 0.0,
+              "recall": 0.984251968503937
+            },
+            "both": {
+              "straight": 250,
+              "turns": 248,
+              "fp": 0,
+              "tp": 247,
+              "false_rate": 0.0,
+              "recall": 0.9724409448818898
+            }
+          }
+        },
+        "bar": {
+          "visible": {
+            "n": 550,
+            "pixels": 14208,
+            "shared": 10368,
+            "always": {
+              "straight": 550,
+              "turns": 550,
+              "fp": 83,
+              "tp": 297,
+              "false_rate": 0.1509090909090909,
+              "recall": 0.54
+            },
+            "recent": {
+              "straight": 485,
+              "turns": 485,
+              "fp": 47,
+              "tp": 242,
+              "false_rate": 0.09690721649484536,
+              "recall": 0.44
+            },
+            "both": {
+              "straight": 437,
+              "turns": 461,
+              "fp": 18,
+              "tp": 220,
+              "false_rate": 0.041189931350114416,
+              "recall": 0.4
+            }
+          },
+          "exact": {
+            "n": 262,
+            "pixels": 10384,
+            "shared": 7218,
+            "always": {
+              "straight": 262,
+              "turns": 262,
+              "fp": 36,
+              "tp": 262,
+              "false_rate": 0.13740458015267176,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 232,
+              "turns": 232,
+              "fp": 28,
+              "tp": 232,
+              "false_rate": 0.1206896551724138,
+              "recall": 0.8854961832061069
+            },
+            "both": {
+              "straight": 198,
+              "turns": 214,
+              "fp": 8,
+              "tp": 214,
+              "false_rate": 0.04040404040404041,
+              "recall": 0.816793893129771
+            }
+          },
+          "background": {
+            "n": 602,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 602,
+              "turns": 602,
+              "fp": 2,
+              "tp": 0,
+              "false_rate": 0.0033222591362126247,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 602,
+              "turns": 602,
+              "fp": 2,
+              "tp": 0,
+              "false_rate": 0.0033222591362126247,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 596,
+              "turns": 602,
+              "fp": 1,
+              "tp": 0,
+              "false_rate": 0.0016778523489932886,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 123,
+            "pixels": 2300,
+            "shared": 852,
+            "always": {
+              "straight": 123,
+              "turns": 123,
+              "fp": 22,
+              "tp": 55,
+              "false_rate": 0.17886178861788618,
+              "recall": 0.44715447154471544
+            },
+            "recent": {
+              "straight": 95,
+              "turns": 95,
+              "fp": 11,
+              "tp": 33,
+              "false_rate": 0.11578947368421053,
+              "recall": 0.2682926829268293
+            },
+            "both": {
+              "straight": 84,
+              "turns": 88,
+              "fp": 3,
+              "tp": 27,
+              "false_rate": 0.03571428571428571,
+              "recall": 0.21951219512195122
+            }
+          },
+          "minor_intact": {
+            "n": 265,
+            "pixels": 4282,
+            "shared": 4282,
+            "always": {
+              "straight": 265,
+              "turns": 265,
+              "fp": 39,
+              "tp": 81,
+              "false_rate": 0.1471698113207547,
+              "recall": 0.30566037735849055
+            },
+            "recent": {
+              "straight": 229,
+              "turns": 229,
+              "fp": 15,
+              "tp": 49,
+              "false_rate": 0.06550218340611354,
+              "recall": 0.18490566037735848
+            },
+            "both": {
+              "straight": 218,
+              "turns": 221,
+              "fp": 10,
+              "tp": 42,
+              "false_rate": 0.045871559633027525,
+              "recall": 0.15849056603773584
+            }
+          },
+          "major_lost": {
+            "n": 86,
+            "pixels": 4248,
+            "shared": 1856,
+            "always": {
+              "straight": 86,
+              "turns": 86,
+              "fp": 22,
+              "tp": 86,
+              "false_rate": 0.2558139534883721,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 85,
+              "turns": 85,
+              "fp": 21,
+              "tp": 85,
+              "false_rate": 0.24705882352941178,
+              "recall": 0.9883720930232558
+            },
+            "both": {
+              "straight": 61,
+              "turns": 77,
+              "fp": 5,
+              "tp": 77,
+              "false_rate": 0.08196721311475409,
+              "recall": 0.8953488372093024
+            }
+          },
+          "major_intact": {
+            "n": 76,
+            "pixels": 3378,
+            "shared": 3378,
+            "always": {
+              "straight": 76,
+              "turns": 76,
+              "fp": 0,
+              "tp": 75,
+              "false_rate": 0.0,
+              "recall": 0.9868421052631579
+            },
+            "recent": {
+              "straight": 76,
+              "turns": 76,
+              "fp": 0,
+              "tp": 75,
+              "false_rate": 0.0,
+              "recall": 0.9868421052631579
+            },
+            "both": {
+              "straight": 74,
+              "turns": 75,
+              "fp": 0,
+              "tp": 74,
+              "false_rate": 0.0,
+              "recall": 0.9736842105263158
+            }
+          }
+        }
+      },
+      "by_speed": {
+        "clear": {
+          "1": {
+            "visible": {
+              "n": 174,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 174,
+                "turns": 174,
+                "fp": 5,
+                "tp": 95,
+                "false_rate": 0.028735632183908046,
+                "recall": 0.5459770114942529
+              },
+              "recent": {
+                "straight": 165,
+                "turns": 165,
+                "fp": 1,
+                "tp": 88,
+                "false_rate": 0.006060606060606061,
+                "recall": 0.5057471264367817
+              },
+              "both": {
+                "straight": 162,
+                "turns": 163,
+                "fp": 1,
+                "tp": 86,
+                "false_rate": 0.006172839506172839,
+                "recall": 0.4942528735632184
+              }
+            },
+            "exact": {
+              "n": 91,
+              "pixels": 4957,
+              "shared": 4957,
+              "always": {
+                "straight": 91,
+                "turns": 91,
+                "fp": 3,
+                "tp": 91,
+                "false_rate": 0.03296703296703297,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 87,
+                "turns": 87,
+                "fp": 0,
+                "tp": 87,
+                "false_rate": 0.0,
+                "recall": 0.9560439560439561
+              },
+              "both": {
+                "straight": 87,
+                "turns": 86,
+                "fp": 0,
+                "tp": 86,
+                "false_rate": 0.0,
+                "recall": 0.945054945054945
+              }
+            },
+            "background": {
+              "n": 210,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 192,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 192,
+                "turns": 192,
+                "fp": 14,
+                "tp": 98,
+                "false_rate": 0.07291666666666667,
+                "recall": 0.5104166666666666
+              },
+              "recent": {
+                "straight": 181,
+                "turns": 181,
+                "fp": 8,
+                "tp": 92,
+                "false_rate": 0.04419889502762431,
+                "recall": 0.4791666666666667
+              },
+              "both": {
+                "straight": 171,
+                "turns": 177,
+                "fp": 3,
+                "tp": 88,
+                "false_rate": 0.017543859649122806,
+                "recall": 0.4583333333333333
+              }
+            },
+            "exact": {
+              "n": 98,
+              "pixels": 5146,
+              "shared": 5146,
+              "always": {
+                "straight": 98,
+                "turns": 98,
+                "fp": 5,
+                "tp": 98,
+                "false_rate": 0.05102040816326531,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 92,
+                "turns": 92,
+                "fp": 0,
+                "tp": 92,
+                "false_rate": 0.0,
+                "recall": 0.9387755102040817
+              },
+              "both": {
+                "straight": 90,
+                "turns": 88,
+                "fp": 0,
+                "tp": 88,
+                "false_rate": 0.0,
+                "recall": 0.8979591836734694
+              }
+            },
+            "background": {
+              "n": 192,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 192,
+                "turns": 192,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 192,
+                "turns": 192,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 191,
+                "turns": 192,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 184,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 184,
+                "turns": 184,
+                "fp": 14,
+                "tp": 107,
+                "false_rate": 0.07608695652173914,
+                "recall": 0.5815217391304348
+              },
+              "recent": {
+                "straight": 171,
+                "turns": 171,
+                "fp": 8,
+                "tp": 98,
+                "false_rate": 0.04678362573099415,
+                "recall": 0.532608695652174
+              },
+              "both": {
+                "straight": 164,
+                "turns": 165,
+                "fp": 6,
+                "tp": 92,
+                "false_rate": 0.036585365853658534,
+                "recall": 0.5
+              }
+            },
+            "exact": {
+              "n": 98,
+              "pixels": 5110,
+              "shared": 5110,
+              "always": {
+                "straight": 98,
+                "turns": 98,
+                "fp": 4,
+                "tp": 98,
+                "false_rate": 0.04081632653061224,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 93,
+                "turns": 93,
+                "fp": 2,
+                "tp": 93,
+                "false_rate": 0.021505376344086023,
+                "recall": 0.9489795918367347
+              },
+              "both": {
+                "straight": 89,
+                "turns": 88,
+                "fp": 1,
+                "tp": 88,
+                "false_rate": 0.011235955056179775,
+                "recall": 0.8979591836734694
+              }
+            },
+            "background": {
+              "n": 200,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 200,
+                "turns": 200,
+                "fp": 2,
+                "tp": 0,
+                "false_rate": 0.01,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 200,
+                "turns": 200,
+                "fp": 2,
+                "tp": 0,
+                "false_rate": 0.01,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 195,
+                "turns": 200,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.005128205128205128,
+                "recall": 0.0
+              }
+            }
+          }
+        },
+        "bar": {
+          "1": {
+            "visible": {
+              "n": 174,
+              "pixels": 4736,
+              "shared": 4096,
+              "always": {
+                "straight": 174,
+                "turns": 174,
+                "fp": 8,
+                "tp": 95,
+                "false_rate": 0.04597701149425287,
+                "recall": 0.5459770114942529
+              },
+              "recent": {
+                "straight": 163,
+                "turns": 163,
+                "fp": 2,
+                "tp": 88,
+                "false_rate": 0.012269938650306749,
+                "recall": 0.5057471264367817
+              },
+              "both": {
+                "straight": 162,
+                "turns": 160,
+                "fp": 2,
+                "tp": 86,
+                "false_rate": 0.012345679012345678,
+                "recall": 0.4942528735632184
+              }
+            },
+            "exact": {
+              "n": 91,
+              "pixels": 3577,
+              "shared": 3017,
+              "always": {
+                "straight": 91,
+                "turns": 91,
+                "fp": 3,
+                "tp": 91,
+                "false_rate": 0.03296703296703297,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 86,
+                "turns": 86,
+                "fp": 0,
+                "tp": 86,
+                "false_rate": 0.0,
+                "recall": 0.945054945054945
+              },
+              "both": {
+                "straight": 86,
+                "turns": 85,
+                "fp": 0,
+                "tp": 85,
+                "false_rate": 0.0,
+                "recall": 0.9340659340659341
+              }
+            },
+            "background": {
+              "n": 210,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 210,
+                "turns": 210,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 192,
+              "pixels": 4736,
+              "shared": 3456,
+              "always": {
+                "straight": 192,
+                "turns": 192,
+                "fp": 24,
+                "tp": 97,
+                "false_rate": 0.125,
+                "recall": 0.5052083333333334
+              },
+              "recent": {
+                "straight": 175,
+                "turns": 175,
+                "fp": 17,
+                "tp": 82,
+                "false_rate": 0.09714285714285714,
+                "recall": 0.4270833333333333
+              },
+              "both": {
+                "straight": 155,
+                "turns": 167,
+                "fp": 7,
+                "tp": 75,
+                "false_rate": 0.04516129032258064,
+                "recall": 0.390625
+              }
+            },
+            "exact": {
+              "n": 93,
+              "pixels": 3636,
+              "shared": 2528,
+              "always": {
+                "straight": 93,
+                "turns": 93,
+                "fp": 12,
+                "tp": 93,
+                "false_rate": 0.12903225806451613,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 81,
+                "turns": 81,
+                "fp": 9,
+                "tp": 81,
+                "false_rate": 0.1111111111111111,
+                "recall": 0.8709677419354839
+              },
+              "both": {
+                "straight": 70,
+                "turns": 74,
+                "fp": 4,
+                "tp": 74,
+                "false_rate": 0.05714285714285714,
+                "recall": 0.7956989247311828
+              }
+            },
+            "background": {
+              "n": 192,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 192,
+                "turns": 192,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 192,
+                "turns": 192,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 191,
+                "turns": 192,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 184,
+              "pixels": 4736,
+              "shared": 2816,
+              "always": {
+                "straight": 184,
+                "turns": 184,
+                "fp": 51,
+                "tp": 105,
+                "false_rate": 0.27717391304347827,
+                "recall": 0.5706521739130435
+              },
+              "recent": {
+                "straight": 147,
+                "turns": 147,
+                "fp": 28,
+                "tp": 72,
+                "false_rate": 0.19047619047619047,
+                "recall": 0.391304347826087
+              },
+              "both": {
+                "straight": 120,
+                "turns": 134,
+                "fp": 9,
+                "tp": 59,
+                "false_rate": 0.075,
+                "recall": 0.32065217391304346
+              }
+            },
+            "exact": {
+              "n": 78,
+              "pixels": 3171,
+              "shared": 1673,
+              "always": {
+                "straight": 78,
+                "turns": 78,
+                "fp": 21,
+                "tp": 78,
+                "false_rate": 0.2692307692307692,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 65,
+                "turns": 65,
+                "fp": 19,
+                "tp": 65,
+                "false_rate": 0.2923076923076923,
+                "recall": 0.8333333333333334
+              },
+              "both": {
+                "straight": 42,
+                "turns": 55,
+                "fp": 4,
+                "tp": 55,
+                "false_rate": 0.09523809523809523,
+                "recall": 0.7051282051282052
+              }
+            },
+            "background": {
+              "n": 200,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 200,
+                "turns": 200,
+                "fp": 2,
+                "tp": 0,
+                "false_rate": 0.01,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 200,
+                "turns": 200,
+                "fp": 2,
+                "tp": 0,
+                "false_rate": 0.01,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 195,
+                "turns": 200,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.005128205128205128,
+                "recall": 0.0
+              }
+            }
+          }
+        }
+      },
+      "success": false
+    },
+    {
+      "seed": 106135,
+      "overall": {
+        "clear": {
+          "visible": {
+            "n": 577,
+            "pixels": 19008,
+            "shared": 19008,
+            "always": {
+              "straight": 577,
+              "turns": 577,
+              "fp": 14,
+              "tp": 286,
+              "false_rate": 0.024263431542461005,
+              "recall": 0.49566724436741766
+            },
+            "recent": {
+              "straight": 552,
+              "turns": 552,
+              "fp": 6,
+              "tp": 273,
+              "false_rate": 0.010869565217391304,
+              "recall": 0.4731369150779896
+            },
+            "both": {
+              "straight": 533,
+              "turns": 532,
+              "fp": 6,
+              "tp": 258,
+              "false_rate": 0.01125703564727955,
+              "recall": 0.44714038128249567
+            }
+          },
+          "exact": {
+            "n": 279,
+            "pixels": 15137,
+            "shared": 15137,
+            "always": {
+              "straight": 279,
+              "turns": 279,
+              "fp": 6,
+              "tp": 279,
+              "false_rate": 0.021505376344086023,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 270,
+              "turns": 270,
+              "fp": 1,
+              "tp": 270,
+              "false_rate": 0.003703703703703704,
+              "recall": 0.967741935483871
+            },
+            "both": {
+              "straight": 260,
+              "turns": 258,
+              "fp": 1,
+              "tp": 258,
+              "false_rate": 0.0038461538461538464,
+              "recall": 0.9247311827956989
+            }
+          },
+          "background": {
+            "n": 575,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 575,
+              "turns": 575,
+              "fp": 7,
+              "tp": 0,
+              "false_rate": 0.01217391304347826,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 574,
+              "turns": 574,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.010452961672473868,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 565,
+              "turns": 573,
+              "fp": 1,
+              "tp": 0,
+              "false_rate": 0.0017699115044247787,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "minor_intact": {
+            "n": 325,
+            "pixels": 4674,
+            "shared": 4674,
+            "always": {
+              "straight": 325,
+              "turns": 325,
+              "fp": 13,
+              "tp": 36,
+              "false_rate": 0.04,
+              "recall": 0.11076923076923077
+            },
+            "recent": {
+              "straight": 305,
+              "turns": 305,
+              "fp": 5,
+              "tp": 26,
+              "false_rate": 0.01639344262295082,
+              "recall": 0.08
+            },
+            "both": {
+              "straight": 288,
+              "turns": 290,
+              "fp": 5,
+              "tp": 16,
+              "false_rate": 0.017361111111111112,
+              "recall": 0.04923076923076923
+            }
+          },
+          "major_lost": {
+            "n": 0,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "recent": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            },
+            "both": {
+              "straight": 0,
+              "turns": 0,
+              "fp": 0,
+              "tp": 0,
+              "false_rate": null,
+              "recall": null
+            }
+          },
+          "major_intact": {
+            "n": 252,
+            "pixels": 14334,
+            "shared": 14334,
+            "always": {
+              "straight": 252,
+              "turns": 252,
+              "fp": 1,
+              "tp": 250,
+              "false_rate": 0.003968253968253968,
+              "recall": 0.9920634920634921
+            },
+            "recent": {
+              "straight": 247,
+              "turns": 247,
+              "fp": 1,
+              "tp": 247,
+              "false_rate": 0.004048582995951417,
+              "recall": 0.9801587301587301
+            },
+            "both": {
+              "straight": 245,
+              "turns": 242,
+              "fp": 1,
+              "tp": 242,
+              "false_rate": 0.004081632653061225,
+              "recall": 0.9603174603174603
+            }
+          }
+        },
+        "bar": {
+          "visible": {
+            "n": 577,
+            "pixels": 14208,
+            "shared": 10368,
+            "always": {
+              "straight": 577,
+              "turns": 577,
+              "fp": 75,
+              "tp": 284,
+              "false_rate": 0.12998266897746968,
+              "recall": 0.49220103986135183
+            },
+            "recent": {
+              "straight": 511,
+              "turns": 511,
+              "fp": 31,
+              "tp": 228,
+              "false_rate": 0.060665362035225046,
+              "recall": 0.3951473136915078
+            },
+            "both": {
+              "straight": 466,
+              "turns": 487,
+              "fp": 11,
+              "tp": 208,
+              "false_rate": 0.023605150214592276,
+              "recall": 0.36048526863084923
+            }
+          },
+          "exact": {
+            "n": 248,
+            "pixels": 10208,
+            "shared": 7241,
+            "always": {
+              "straight": 248,
+              "turns": 248,
+              "fp": 33,
+              "tp": 248,
+              "false_rate": 0.13306451612903225,
+              "recall": 1.0
+            },
+            "recent": {
+              "straight": 220,
+              "turns": 220,
+              "fp": 20,
+              "tp": 220,
+              "false_rate": 0.09090909090909091,
+              "recall": 0.8870967741935484
+            },
+            "both": {
+              "straight": 188,
+              "turns": 206,
+              "fp": 4,
+              "tp": 206,
+              "false_rate": 0.02127659574468085,
+              "recall": 0.8306451612903226
+            }
+          },
+          "background": {
+            "n": 575,
+            "pixels": 0,
+            "shared": 0,
+            "always": {
+              "straight": 575,
+              "turns": 575,
+              "fp": 7,
+              "tp": 0,
+              "false_rate": 0.01217391304347826,
+              "recall": 0.0
+            },
+            "recent": {
+              "straight": 574,
+              "turns": 574,
+              "fp": 6,
+              "tp": 0,
+              "false_rate": 0.010452961672473868,
+              "recall": 0.0
+            },
+            "both": {
+              "straight": 565,
+              "turns": 573,
+              "fp": 1,
+              "tp": 0,
+              "false_rate": 0.0017699115044247787,
+              "recall": 0.0
+            }
+          },
+          "minor_lost": {
+            "n": 134,
+            "pixels": 2441,
+            "shared": 965,
+            "always": {
+              "straight": 134,
+              "turns": 134,
+              "fp": 34,
+              "tp": 58,
+              "false_rate": 0.2537313432835821,
+              "recall": 0.43283582089552236
+            },
+            "recent": {
+              "straight": 95,
+              "turns": 95,
+              "fp": 5,
+              "tp": 22,
+              "false_rate": 0.05263157894736842,
+              "recall": 0.16417910447761194
+            },
+            "both": {
+              "straight": 91,
+              "turns": 93,
+              "fp": 1,
+              "tp": 21,
+              "false_rate": 0.01098901098901099,
+              "recall": 0.15671641791044777
+            }
+          },
+          "minor_intact": {
+            "n": 288,
+            "pixels": 4197,
+            "shared": 4197,
+            "always": {
+              "straight": 288,
+              "turns": 288,
+              "fp": 20,
+              "tp": 73,
+              "false_rate": 0.06944444444444445,
+              "recall": 0.2534722222222222
+            },
+            "recent": {
+              "straight": 266,
+              "turns": 266,
+              "fp": 7,
+              "tp": 56,
+              "false_rate": 0.02631578947368421,
+              "recall": 0.19444444444444445
+            },
+            "both": {
+              "straight": 251,
+              "turns": 254,
+              "fp": 6,
+              "tp": 47,
+              "false_rate": 0.02390438247011952,
+              "recall": 0.16319444444444445
+            }
+          },
+          "major_lost": {
+            "n": 95,
+            "pixels": 4965,
+            "shared": 2601,
+            "always": {
+              "straight": 95,
+              "turns": 95,
+              "fp": 20,
+              "tp": 94,
+              "false_rate": 0.21052631578947367,
+              "recall": 0.9894736842105263
+            },
+            "recent": {
+              "straight": 92,
+              "turns": 92,
+              "fp": 18,
+              "tp": 92,
+              "false_rate": 0.1956521739130435,
+              "recall": 0.968421052631579
+            },
+            "both": {
+              "straight": 67,
+              "turns": 87,
+              "fp": 3,
+              "tp": 87,
+              "false_rate": 0.04477611940298507,
+              "recall": 0.9157894736842105
+            }
+          },
+          "major_intact": {
+            "n": 60,
+            "pixels": 2605,
+            "shared": 2605,
+            "always": {
+              "straight": 60,
+              "turns": 60,
+              "fp": 1,
+              "tp": 59,
+              "false_rate": 0.016666666666666666,
+              "recall": 0.9833333333333333
+            },
+            "recent": {
+              "straight": 58,
+              "turns": 58,
+              "fp": 1,
+              "tp": 58,
+              "false_rate": 0.017241379310344827,
+              "recall": 0.9666666666666667
+            },
+            "both": {
+              "straight": 57,
+              "turns": 53,
+              "fp": 1,
+              "tp": 53,
+              "false_rate": 0.017543859649122806,
+              "recall": 0.8833333333333333
+            }
+          }
+        }
+      },
+      "by_speed": {
+        "clear": {
+          "1": {
+            "visible": {
+              "n": 211,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 211,
+                "turns": 211,
+                "fp": 5,
+                "tp": 90,
+                "false_rate": 0.023696682464454975,
+                "recall": 0.4265402843601896
+              },
+              "recent": {
+                "straight": 207,
+                "turns": 207,
+                "fp": 3,
+                "tp": 88,
+                "false_rate": 0.014492753623188406,
+                "recall": 0.41706161137440756
+              },
+              "both": {
+                "straight": 202,
+                "turns": 201,
+                "fp": 3,
+                "tp": 83,
+                "false_rate": 0.01485148514851485,
+                "recall": 0.3933649289099526
+              }
+            },
+            "exact": {
+              "n": 88,
+              "pixels": 4999,
+              "shared": 4999,
+              "always": {
+                "straight": 88,
+                "turns": 88,
+                "fp": 2,
+                "tp": 88,
+                "false_rate": 0.022727272727272728,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 87,
+                "turns": 87,
+                "fp": 1,
+                "tp": 87,
+                "false_rate": 0.011494252873563218,
+                "recall": 0.9886363636363636
+              },
+              "both": {
+                "straight": 85,
+                "turns": 83,
+                "fp": 1,
+                "tp": 83,
+                "false_rate": 0.011764705882352941,
+                "recall": 0.9431818181818182
+              }
+            },
+            "background": {
+              "n": 173,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 173,
+                "turns": 173,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 173,
+                "turns": 173,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 173,
+                "turns": 173,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 183,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 183,
+                "turns": 183,
+                "fp": 5,
+                "tp": 97,
+                "false_rate": 0.0273224043715847,
+                "recall": 0.5300546448087432
+              },
+              "recent": {
+                "straight": 170,
+                "turns": 170,
+                "fp": 3,
+                "tp": 92,
+                "false_rate": 0.01764705882352941,
+                "recall": 0.5027322404371585
+              },
+              "both": {
+                "straight": 162,
+                "turns": 163,
+                "fp": 3,
+                "tp": 87,
+                "false_rate": 0.018518518518518517,
+                "recall": 0.47540983606557374
+              }
+            },
+            "exact": {
+              "n": 95,
+              "pixels": 5041,
+              "shared": 5041,
+              "always": {
+                "straight": 95,
+                "turns": 95,
+                "fp": 2,
+                "tp": 95,
+                "false_rate": 0.021052631578947368,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 91,
+                "turns": 91,
+                "fp": 0,
+                "tp": 91,
+                "false_rate": 0.0,
+                "recall": 0.9578947368421052
+              },
+              "both": {
+                "straight": 88,
+                "turns": 87,
+                "fp": 0,
+                "tp": 87,
+                "false_rate": 0.0,
+                "recall": 0.9157894736842105
+              }
+            },
+            "background": {
+              "n": 201,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 201,
+                "turns": 201,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004975124378109453,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 201,
+                "turns": 201,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004975124378109453,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 199,
+                "turns": 201,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 183,
+              "pixels": 6336,
+              "shared": 6336,
+              "always": {
+                "straight": 183,
+                "turns": 183,
+                "fp": 4,
+                "tp": 99,
+                "false_rate": 0.02185792349726776,
+                "recall": 0.5409836065573771
+              },
+              "recent": {
+                "straight": 175,
+                "turns": 175,
+                "fp": 0,
+                "tp": 93,
+                "false_rate": 0.0,
+                "recall": 0.5081967213114754
+              },
+              "both": {
+                "straight": 169,
+                "turns": 168,
+                "fp": 0,
+                "tp": 88,
+                "false_rate": 0.0,
+                "recall": 0.4808743169398907
+              }
+            },
+            "exact": {
+              "n": 96,
+              "pixels": 5097,
+              "shared": 5097,
+              "always": {
+                "straight": 96,
+                "turns": 96,
+                "fp": 2,
+                "tp": 96,
+                "false_rate": 0.020833333333333332,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 92,
+                "turns": 92,
+                "fp": 0,
+                "tp": 92,
+                "false_rate": 0.0,
+                "recall": 0.9583333333333334
+              },
+              "both": {
+                "straight": 87,
+                "turns": 88,
+                "fp": 0,
+                "tp": 88,
+                "false_rate": 0.0,
+                "recall": 0.9166666666666666
+              }
+            },
+            "background": {
+              "n": 201,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 201,
+                "turns": 201,
+                "fp": 6,
+                "tp": 0,
+                "false_rate": 0.029850746268656716,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 200,
+                "turns": 200,
+                "fp": 5,
+                "tp": 0,
+                "false_rate": 0.025,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 193,
+                "turns": 199,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.0051813471502590676,
+                "recall": 0.0
+              }
+            }
+          }
+        },
+        "bar": {
+          "1": {
+            "visible": {
+              "n": 211,
+              "pixels": 4736,
+              "shared": 4096,
+              "always": {
+                "straight": 211,
+                "turns": 211,
+                "fp": 6,
+                "tp": 90,
+                "false_rate": 0.02843601895734597,
+                "recall": 0.4265402843601896
+              },
+              "recent": {
+                "straight": 206,
+                "turns": 206,
+                "fp": 3,
+                "tp": 87,
+                "false_rate": 0.014563106796116505,
+                "recall": 0.41232227488151657
+              },
+              "both": {
+                "straight": 201,
+                "turns": 199,
+                "fp": 3,
+                "tp": 81,
+                "false_rate": 0.014925373134328358,
+                "recall": 0.38388625592417064
+              }
+            },
+            "exact": {
+              "n": 86,
+              "pixels": 3532,
+              "shared": 2966,
+              "always": {
+                "straight": 86,
+                "turns": 86,
+                "fp": 2,
+                "tp": 86,
+                "false_rate": 0.023255813953488372,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 85,
+                "turns": 85,
+                "fp": 1,
+                "tp": 85,
+                "false_rate": 0.011764705882352941,
+                "recall": 0.9883720930232558
+              },
+              "both": {
+                "straight": 83,
+                "turns": 81,
+                "fp": 1,
+                "tp": 81,
+                "false_rate": 0.012048192771084338,
+                "recall": 0.9418604651162791
+              }
+            },
+            "background": {
+              "n": 173,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 173,
+                "turns": 173,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 173,
+                "turns": 173,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 173,
+                "turns": 173,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "2": {
+            "visible": {
+              "n": 183,
+              "pixels": 4736,
+              "shared": 3456,
+              "always": {
+                "straight": 183,
+                "turns": 183,
+                "fp": 28,
+                "tp": 98,
+                "false_rate": 0.15300546448087432,
+                "recall": 0.5355191256830601
+              },
+              "recent": {
+                "straight": 157,
+                "turns": 157,
+                "fp": 13,
+                "tp": 77,
+                "false_rate": 0.08280254777070063,
+                "recall": 0.4207650273224044
+              },
+              "both": {
+                "straight": 136,
+                "turns": 150,
+                "fp": 4,
+                "tp": 72,
+                "false_rate": 0.029411764705882353,
+                "recall": 0.39344262295081966
+              }
+            },
+            "exact": {
+              "n": 87,
+              "pixels": 3470,
+              "shared": 2490,
+              "always": {
+                "straight": 87,
+                "turns": 87,
+                "fp": 13,
+                "tp": 87,
+                "false_rate": 0.14942528735632185,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 74,
+                "turns": 74,
+                "fp": 7,
+                "tp": 74,
+                "false_rate": 0.0945945945945946,
+                "recall": 0.8505747126436781
+              },
+              "both": {
+                "straight": 60,
+                "turns": 71,
+                "fp": 0,
+                "tp": 71,
+                "false_rate": 0.0,
+                "recall": 0.8160919540229885
+              }
+            },
+            "background": {
+              "n": 201,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 201,
+                "turns": 201,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004975124378109453,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 201,
+                "turns": 201,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.004975124378109453,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 199,
+                "turns": 201,
+                "fp": 0,
+                "tp": 0,
+                "false_rate": 0.0,
+                "recall": 0.0
+              }
+            }
+          },
+          "3": {
+            "visible": {
+              "n": 183,
+              "pixels": 4736,
+              "shared": 2816,
+              "always": {
+                "straight": 183,
+                "turns": 183,
+                "fp": 41,
+                "tp": 96,
+                "false_rate": 0.22404371584699453,
+                "recall": 0.5245901639344263
+              },
+              "recent": {
+                "straight": 148,
+                "turns": 148,
+                "fp": 15,
+                "tp": 64,
+                "false_rate": 0.10135135135135136,
+                "recall": 0.34972677595628415
+              },
+              "both": {
+                "straight": 129,
+                "turns": 138,
+                "fp": 4,
+                "tp": 55,
+                "false_rate": 0.031007751937984496,
+                "recall": 0.3005464480874317
+              }
+            },
+            "exact": {
+              "n": 75,
+              "pixels": 3206,
+              "shared": 1785,
+              "always": {
+                "straight": 75,
+                "turns": 75,
+                "fp": 18,
+                "tp": 75,
+                "false_rate": 0.24,
+                "recall": 1.0
+              },
+              "recent": {
+                "straight": 61,
+                "turns": 61,
+                "fp": 12,
+                "tp": 61,
+                "false_rate": 0.19672131147540983,
+                "recall": 0.8133333333333334
+              },
+              "both": {
+                "straight": 45,
+                "turns": 54,
+                "fp": 3,
+                "tp": 54,
+                "false_rate": 0.06666666666666667,
+                "recall": 0.72
+              }
+            },
+            "background": {
+              "n": 201,
+              "pixels": 0,
+              "shared": 0,
+              "always": {
+                "straight": 201,
+                "turns": 201,
+                "fp": 6,
+                "tp": 0,
+                "false_rate": 0.029850746268656716,
+                "recall": 0.0
+              },
+              "recent": {
+                "straight": 200,
+                "turns": 200,
+                "fp": 5,
+                "tp": 0,
+                "false_rate": 0.025,
+                "recall": 0.0
+              },
+              "both": {
+                "straight": 193,
+                "turns": 199,
+                "fp": 1,
+                "tp": 0,
+                "false_rate": 0.0051813471502590676,
+                "recall": 0.0
+              }
+            }
+          }
+        }
+      },
+      "success": false
+    }
+  ],
+  "count": 0,
+  "passed": false
+}

@@ -14,7 +14,7 @@ SEARCH = np.asarray(OFFSETS)
 ARMS = ("fixed", "follow", "opposite")
 
 
-def match(previous, current, positions, exclude=None):
+def match(previous, current, positions, exclude=None, *, with_margin=False):
     """Integer backward motion; coordinates are top left corners."""
     windows = np.lib.stride_tricks.sliding_window_view
     ref = windows(current, (8, 8))[tuple(positions.T)]
@@ -28,7 +28,14 @@ def match(previous, current, positions, exclude=None):
         masked = (diff*diff*keep).sum((2, 3))/np.maximum(n, 1)
         masked[n < 16] = np.inf
         cost = np.where((n >= 16).any(1)[:, None], masked, cost)
-    return SEARCH[cost.argmin(1)]
+    best = SEARCH[cost.argmin(1)]
+    if not with_margin:
+        return best
+    if exclude is not None:
+        raise ValueError("Margins require the full candidate set")
+    first, second = np.partition(cost, 1, axis=1)[:, :2].T
+    margin = np.divide(second-first, second, out=np.zeros(len(best)), where=second > 0)
+    return best, margin
 
 
 def alerts(a, b, c, masks=()):
