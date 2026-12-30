@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E18t (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E18z (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -162,10 +162,12 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 [Bilan après la PR 130](BILAN-E17m.md) : privilégier une comparaison de bout en bout entre mouvement, apparence et combinaison. E17n et E18a sont exécutés. Les seuils de coût de l’abstention sont rétrospectifs.
 
-- Dernier résultat revu : E18o–t locaux, 30 décembre 2026. E18j–n fusionnés (PR 135).
+- Dernier résultat revu : E18u–z locaux, 30 décembre 2026. E18o–t fusionnés (PR 136).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
 - [E18j–n](E18j-m.md) · [rotation](E18n.md) · [rapport](../reports/e18j_local_summary.json). Le positif manque les objets sombres. Le seuil 70 rejette la bande et le faible contraste. Sur les bouteilles avec mains, au mieux 2/8, deux contrôles vides invalidés après inspection. La fenêtre locale passe de 60/60 sur motifs alignés à 19/30 sur motifs stables décalés de la grille, 0/30 après rotation (abstentions). Garder les témoins, aucun changement par défaut. Phase 1 ouverte.
 - [E18o–r](E18o-r.md) · [rapport o–s](../reports/e18o_local_summary.json). Le recadrage récupère les deux lots de petits objets sur masques propres. Huit symétries réussissent les quarts de tour mais perdent les distinctions d'orientation et échouent aux angles intermédiaires bruités. Coût du score ×7,25 face au miroir.
 - [Tapis E18s](E18s.md) · [E18t](E18t.md) · [rapport](../reports/e18t_local_summary.json). Au mieux 2/6 sur le premier lot. Moyenne pondérée 6/6 contre 2/6 mi-hauteur sur vues adjacentes, sensible au seuil. Aucune promotion. Phase 1 ouverte.
-- E18u proposé. Geler les trois estimateurs verticaux et les confronter à une autre scène annotée, y compris les dégradations par objet et la prévision. Pour l'apparence, séparer bruit et angle sur motifs appariés avant toute nouvelle transformation. Réserver un croisement réel sans avantage de voie. E1v-k reste à confirmer.
+- [E18u–v](E18u-v.md) · [rapport](../reports/e18u_local_summary.json). Le gain de hauteur E18t ne se transfère pas aux voitures. Garder la mi-hauteur. D4 perd déjà à 30° et 45° sans bruit.
+- [E18w–x](E18w-x.md) · [rapport](../reports/e18w_local_summary.json). Trois couronnes × douze secteurs, 60/60 sur vagues à rotations et tailles variables, 0/60 si seuls les coins distinguent les cibles. [E18y–z](E18y-z.md) · [rapport](../reports/e18y_local_summary.json). Polaire 23 puis 19 bonnes décisions sur 60 contre D4 26 puis 20 sur extraits vidéo tournés. Sur trois paires réelles stables, égalité avec ordre x. Conserver les deux comme témoins expérimentaux, aucune promotion.
+- E19a proposé, toujours phase 1. Clore les variantes sur ces lots. Rechercher une scène nouvelle avec inversion réelle de l'ordre x et une scène témoin sans inversion. Annoter avant scores, distinguer localisation automatique et centres manuels, suivre les erreurs et la couverture face à la position et au mouvement. Si aucun croisement exploitable, consigner le manque sans assimiler un montage à une vidéo naturelle. E1v-k reste à confirmer.

@@ -1,0 +1,540 @@
+{
+  "paired": {
+    "1081": {
+      "center_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_02": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_02": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "abstain": 1,
+          "correct": 1
+        }
+      },
+      "center_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_12": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_12": {
+        "d4": {
+          "correct": 1,
+          "abstain": 1
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "center_13": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_13": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_23": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_23": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      }
+    },
+    "1082": {
+      "center_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_02": {
+        "d4": {
+          "correct": 1,
+          "abstain": 1
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_02": {
+        "d4": {
+          "correct": 1,
+          "abstain": 1
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "center_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_12": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_12": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "center_13": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_13": {
+        "d4": {
+          "correct": 1,
+          "abstain": 1
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_23": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_23": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      }
+    },
+    "1083": {
+      "center_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_02": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_02": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "abstain": 1,
+          "correct": 1
+        }
+      },
+      "center_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_12": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_12": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "center_13": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_13": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_23": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_23": {
+        "d4": {
+          "correct": 1,
+          "abstain": 1
+        },
+        "polar": {
+          "correct": 1,
+          "abstain": 1
+        }
+      }
+    },
+    "1084": {
+      "center_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_02": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_02": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "center_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_12": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_12": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "center_13": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "correct": 1,
+          "abstain": 1
+        }
+      },
+      "offset_13": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_23": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "correct": 1,
+          "abstain": 1
+        }
+      },
+      "offset_23": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      }
+    },
+    "1085": {
+      "center_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_01": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_02": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_02": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "center_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_03": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_12": {
+        "d4": {
+          "correct": 1,
+          "abstain": 1
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "offset_12": {
+        "d4": {
+          "correct": 1,
+          "abstain": 1
+        },
+        "polar": {
+          "correct": 2
+        }
+      },
+      "center_13": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "offset_13": {
+        "d4": {
+          "correct": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      },
+      "center_23": {
+        "d4": {
+          "abstain": 1,
+          "correct": 1
+        },
+        "polar": {
+          "abstain": 1,
+          "correct": 1
+        }
+      },
+      "offset_23": {
+        "d4": {
+          "abstain": 2
+        },
+        "polar": {
+          "abstain": 2
+        }
+      }
+    }
+  },
+  "real": {
+    "first": {
+      "d4": 0,
+      "polar": 0
+    },
+    "second": {
+      "d4": 0,
+      "polar": 0
+    },
+    "cars": {
+      "d4": 0,
+      "polar": 0
+    }
+  },
+  "resources": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "cpu_s": 1.0038891529999998,
+    "python_peak_kib": 33012,
+    "ffmpeg_cpu_s": 0.470047,
+    "ffmpeg_peak_kib": 40884
+  }
+}

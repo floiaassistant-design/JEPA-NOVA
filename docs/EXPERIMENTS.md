@@ -8565,3 +8565,62 @@ E18q passe. D4 s'abstient sur les 60 paires identiques et les 60 paires de jumea
 La médiane passe le critère principal, pas celui de préférence à la moyenne. À 12 px le résultat change pour un seul centre près du seuil. Les coordonnées sont manuelles et approximatives. Le gain sur le brocoli masque une dégradation pour le chou-fleur. Pas de validation indépendante ni d'usage par défaut.
 
 **Ressources.** Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6, zéro paramètre entraîné. Une passe o–s puis t, 7,943 + 0,035 s CPU Python, 0,254 + 0,350 s FFmpeg. Pics séparés maximaux Python 33 800 Kio et FFmpeg 41 524 Kio. Trois passes o–s dont une après mutualisation du décodage, deux t, scores identiques hors ressources, environ 24,01 s CPU cumulé des bancs hors imports, tests et CI. Pas de mesure électrique. Suite E18u proposée dans KNOWLEDGE.
+
+## 30 décembre 2026 • E18u–z, transfert et limites des symétries
+
+[Plan u–v](E18u-v.md) · [Mesures u–v](../reports/e18u_local_summary.json) · [Plan w–x](E18w-x.md) · [Mesures w–x](../reports/e18w_local_summary.json) · [Plan y–z](E18y-z.md) · [Mesures y–z](../reports/e18y_local_summary.json)
+
+### E18u • Échec des deux remplacements
+
+Succès à 12 px sur six vues, puis erreurs moyennes en pixels dans l'ordre des objets. Sur le boulon, six vues complètes et quatre prévisions. Sur les voitures, quatre vues complètes, puis fusion des deux régions en 32 et 33. Trois prévisions sur quatre disponibles, dont celle de 32, calculée avant la perte. Les deux estimateurs pondérés échouent aux critères. Même sur le boulon où la moyenne améliore la hauteur, elle augmente légèrement l'erreur de prévision. L'écart de 0,08 px est inférieur à la précision des annotations.
+
+| Scène et calcul | Succès | Hauteur absolue | Maintien | Vitesse |
+|---|---:|---:|---:|---:|
+| Boulon, mi-hauteur |6|1,67|20,56|4,03|
+| Boulon, moyenne |6|1,17|20,57|4,11|
+| Boulon, médiane |6|3,17|20,91|5,58|
+| Voitures, mi-hauteur |3|5,25 / 5,00|4,71 / 15,87|5,70 / 14,59|
+| Voitures, moyenne |0|11,25 / 12,25|4,66 / 23,00|10,60 / 20,81|
+| Voitures, médiane |0|12,25 / 14,50|5,38 / 24,92|11,50 / 22,34|
+
+La scène des voitures est connue, l'encodage et la référence diffèrent de E18e. Ne pas comparer directement aux scores MP4. Conserver la mi-hauteur comme témoin. Une correction verticale ne sépare pas les régions fusionnées.
+
+### E18v • Effet de l'angle
+
+Bonnes décisions D4 sur 60, angles 0°, 15°, 30°, 45°, 90° dans cet ordre. Sans bruit 60, 48, 4, 8, 60. Avec bruit 60, 48, 4, 7, 60. Une erreur à 45° par condition, autres échecs par abstention. Hypothèse soutenue à 30° et 45° pour cette seule amplitude de bruit. La perte existe déjà sans bruit. Pas de conclusion sur des images naturelles.
+
+### E18w–x • Tours de cercle
+
+Bonnes décisions / erreurs / abstentions. Cinq graines de douze essais par ligne, géométries et textures appariées entre méthodes. Aucune perte de détection. Les mêmes motifs sont réutilisés entre angles.
+
+| Lot | Grille D4 | Polaire |
+|---|---:|---:|
+| w 0° |60/0/0|60/0/0|
+| w 15° |51/0/9|60/0/0|
+| w 30° |2/1/57|60/0/0|
+| w 45° |2/0/58|60/0/0|
+| w 90° |60/0/0|60/0/0|
+| w identiques |0/0/60|0/0/60|
+| w jumeaux tournés |0/0/60|0/0/60|
+| x angles indépendants |27/0/33|60/0/0|
+| x angles et taille variables |28/0/32|60/0/0|
+| x coins distinctifs |60/0/0|0/0/60|
+
+Critères principaux w et x atteints sur les vagues binaires. Le disque ignore les coins, donc perte totale sur ce contrôle. Il ne faut pas interpréter le succès sur les vagues comme une invariance générale. Les deux méthodes conservent 36 valeurs par objet. Sur 1 200 vues et 600 paires, 628 et 82 ms CPU pour extraire et comparer D4, 439 et 27 ms pour le polaire avec index réutilisés. Temps du code NumPy, ordre fixe, détection exclue. Les transformations temporaires et le cache ont aussi un coût mémoire.
+
+### E18y–z • Le gain ne se transfère pas aux quatre extraits
+
+Bonnes associations sur dix par paire, toutes les autres décisions sont des abstentions. Numéros des extraits 0 pomme, 1 brocoli, 2 chou-fleur, 3 orange.
+
+| Méthode | 01 | 02 | 03 | 12 | 13 | 23 | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| D4 centré |0|5|0|9|8|4|26/60|
+| Polaire centré |0|10|0|10|1|2|23/60|
+| D4 décalé |0|5|0|8|6|1|20/60|
+| Polaire décalé |0|8|0|10|0|1|19/60|
+
+E18y échoue dans les deux conditions. Les répétitions ne représentent que quatre textures recadrées incluant du fond. Les mouvements et contrastes sont artificiels. Le témoin ordre x atteint 30/60, avec 30 erreurs. Aucune justification pour remplacer la grille. E18z satisfait seulement le critère de non-régression sur trois comparaisons réelles, D4 et polaire 3/3, comme l'ordre x. Aucune permutation effective, aucun avantage démontré. Ces décisions ne garantissent pas la précision des centres.
+
+### Coût et décision
+
+Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Une passe complète des trois bancs 11,11 s CPU Python et 0,97 s CPU FFmpeg. Pics RSS séparés sur les passes publiées 33 012 et 43 204 Kio. Deux exécutions u–v, trois w–x dont une après ajout du fond réel optionnel, deux y–z, résultats identiques hors ressources. Total mesuré 30,84 s CPU hors imports, tests et CI, zéro paramètre entraîné. Aucune énergie mesurée. Phase 1 ouverte. Clore les variantes de hauteur et d'orientation sur ces lots. Voir KNOWLEDGE pour E19a.
