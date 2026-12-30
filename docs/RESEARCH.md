@@ -4855,3 +4855,54 @@ au meilleur bras fixe sur l'ensemble des pas et ≤2 % sur virages
 (moyenne des rapports par cellule contre chacun des bras). Temps
 ≤2 fois les capteurs. Succès si ≥4/5 et CPU total ≤30 s hors imports.
 Ne pas retoucher le seuil après observation. Pas de vidéo réelle.
+
+
+### E15i — mémoire de qualité, 30 décembre 2026
+
+Hypothèse : une moyenne causale des détails diagonaux approche
+E15h à coût réduit lorsque le bruit change. Poids et seuils E15h
+figés (93011–93015), tests 96041–96045, neuf cellules E15h.
+96 flux par cellule, prévisions aux indices 47 à 94 inclus.
+Trois segments de 16 décisions, alternance σ=0,12 et 0,40,
+moitié des flux par sens initial. Image 46 au bruit initial.
+Mesure courante : moyenne absolue des 36 détails diagonaux Haar
+divisée par sqrt(2/π). État initial sur image 46 puis moyenne
+exponentielle de poids courant 0,5. Fusion si état <0,20.
+Aucune date de changement en entrée. Comparer aux deux bras fixes,
+E15h et mesure courante seule. Mesurer MSE latente globale, par
+bruit et sur virages, rang, taux de choix correct selon le seuil
+de bruit simulé, délai jusqu'au premier choix attendu (0 immédiat,
+16 si absent) et stabilité des trois premiers choix attendus
+consécutifs. Le choix attendu ne garantit pas l'erreur minimale.
+
+CPU apparié sur la première cellule, 96 × 48 prévisions en lot,
+un échauffement, médiane de cinq passages en ordre tournant.
+Mesurer séparément la sélection avec prédiction et la chaîne
+depuis pixels bruités et observations capteurs jusqu'au latent
+prédit (correction E14u comprise, simulation et calibration exclues).
+Comparer aux capteurs et à E15h. Par graine, gains moyens sur
+les neuf cellules ≥0,3 % face aux capteurs, positifs face à la
+fusion, perte ≤0,3 % face à E15h. Délai moyen ≤2 décisions par
+sens, prédiction avec sélection au moins deux fois plus rapide
+qu'E15h et chaîne complète ≤1,20 fois celle des capteurs.
+Succès si ≥4/5 et CPU hors imports ≤45 s. Aucun réglage après essai.
+
+
+### E15j — utilité propre de la mémoire, 30 décembre 2026
+
+E15i ne distingue presque pas mémoire et estimation instantanée.
+Hypothèse : près du seuil, la mémoire aide suffisamment pour
+compenser son retard. Même protocole et mêmes poids, sans retoucher
+le seuil, sauf tests 97051–97055, bruit 0,17 / 0,23 et chronométrage.
+Comparer les mêmes cinq variantes. Sur la première cellule de
+chaque graine, chaîne complète E15i pour capteurs, estimation
+instantanée et mémoire. Après échauffement, douze blocs alternant
+les six permutations deux fois. Médiane des rapports au sein des
+blocs, conserver les temps bruts. Pas de sélection de la meilleure
+exécution. Rejouer pour mesurer la variabilité.
+
+Par graine : gain latent mémoire ≥0,1 % face à l'instantané, positif
+face aux deux bras fixes, perte sur virages ≤0,5 % face à l'instantané.
+Délai moyen ≤2 décisions par sens. Coût ≤1,20 fois les capteurs
+et ≤1,10 fois l'instantané. Succès si ≥4/5 et CPU hors imports ≤45 s.
+Si la mémoire échoue, ne pas l'adopter ni régler son poids ici.

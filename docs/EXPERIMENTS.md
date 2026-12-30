@@ -7450,3 +7450,63 @@ l'implémentation NumPy et le lot choisi, pas le système complet ni
 l'énergie consommée. Bruit constant par flux, objet unique simulé.
 
 E15i proposé : amortir l'estimation du bruit sur plusieurs pas par flux, avec un état causal et sans médiane par image. Tester des changements de bruit en cours de séquence sur de nouvelles graines. Chronométrer aussi la chaîne complète et mesurer le retard de bascule. Conserver le prédicteur compact à mouvement issu des capteurs comme référence, ne pas promouvoir E15f ou E15h.
+
+
+### E15i — mémoire de qualité, 30 décembre 2026
+
+[Protocole](https://github.com/floiaassistant-design/JEPA-NOVA/blob/61412af0f4e183ce097493bbbbbd7c4b813028a7/docs/E15i.md) · [rapport](../reports/e15i_local_summary.json) · [rejeu](../reports/e15i_timing_replay.json).
+E15i et j : Python 3.12.16 et NumPy 2.3.5, OPENBLAS_NUM_THREADS=1
+et OMP_NUM_THREADS=1. Les cinq jeux de poids des bras compacts
+sont reconstitués par graine, sans adaptation aux nouveaux flux.
+Deux prédicteurs de 864 coefficients et projections de mouvement
+de 4 et 8 coefficients, un état scalaire supplémentaire par flux.
+Moyennes uniformes des gains par cellule puis par graine ± écart
+type échantillon. Les rejoués conservent temps et critères, les
+métriques par cellule sont identiques aux premières exécutions.
+65 tests locaux. La décision utilise le passé et le présent.
+Test de remplacement du futur sur images et mesures. Simulations
+uniquement. Le temps CPU en lot n'est pas une latence en ligne.
+
+`python nova_memory15.py` : 17,347 s CPU hors imports, pic RSS
+157 192 Kio. Première exécution 2/5, seconde 4/5. Seul le critère
+de temps complet varie. Ne pas conclure à un succès stable.
+Gain latent de la mémoire face aux capteurs +0,403 ± 0,023 %,
+face à la fusion +1,751 ± 0,093 %, face à E15h +0,023 ± 0,009 %,
+face au calcul instantané −0,009 ± 0,005 %. Choix conforme au seuil
+simulé 97,38 % avec mémoire contre 100 % à l'arrondi sans mémoire.
+Délai moyen de premier choix conforme après retour au clair 1,25
+décision et après dégradation 0,006 décision. La mesure simplifiée
+suffit sur ces niveaux bien séparés.
+
+Médianes des rapports par graine : sélection et prédiction 3,75 fois
+plus rapides que E15h (3,99 au rejeu), chaîne complète 1,48 fois
+plus rapide (1,37 au rejeu). Coût complet face aux capteurs ×1,25
+puis ×1,10 pour un plafond de 1,20. Les bras partent de pixels
+et capteurs simulés, sans rendu ni calibration. Le bras capteurs
+utilise l'image courante sans calculer sa vitesse visuelle.
+
+### E15j — près du seuil, 30 décembre 2026
+
+[Protocole après E15i](https://github.com/floiaassistant-design/JEPA-NOVA/blob/3a0060ab17f1a21bc69861205c127c3f46512c01/docs/E15j.md) · [rapport](../reports/e15j_local_summary.json) · [rejeu](../reports/e15j_timing_replay.json).
+`python nova_memory15.py --near` : 16,820 s CPU hors imports,
+pic RSS 158 348 Kio. Échec 0/5 aux deux passages. Tous échouent
+sur le gain face à l'instantané, certains aussi sur le temps.
+Gain latent moyen +0,033 ± 0,013 % face à l'instantané (seuil
++0,1 %), +0,272 ± 0,051 % face aux capteurs et +0,185 ± 0,025 %
+face à la fusion. Virages : +0,012 ± 0,017 % face à l'instantané.
+
+| Sélection | Accord au seuil | Délai clair | Délai dégradé |
+|---|---:|---:|---:|
+| Médiane E15h | 84,67 % | 0,62 | 0,70 |
+| Instantanée | 87,80 % | 0,11 | 0,16 |
+| Mémoire | 94,84 % | 0,72 | 0,61 |
+
+Les délais sont en décisions jusqu'au premier choix conforme.
+Le score stable des fichiers est le délai jusqu'au début d'une
+série de trois choix conformes, plafonné à 16 si absente.
+Coût complet médian apparié face aux capteurs ×1,12 puis ×1,11,
+face à l'instantané ×1,04 puis ×1,04. L'accord avec le seuil
+de bruit n'est pas l'optimalité pour l'erreur future. Conserver
+le bras capteurs compact, sans activer la mémoire.
+
+E16a proposé : préparer un banc de prévision visuelle sur des vidéos réelles indépendantes, avec provenance, licence et séparation par source vérifiées. Mesurer d'abord persistance et vitesse visuelle constante. Les cinq capteurs simulés ne sont pas disponibles sur une vidéo ordinaire. Ne pas les reconstruire à partir du futur ni présenter un changement de tâche comme une validation E15. Suspendre les réglages de sélection E15 sur la tache unique.

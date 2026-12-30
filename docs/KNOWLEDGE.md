@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 30 décembre 2026, jusqu'à E15h (mesure locale) inclus.**
+**Dernière revue documentaire : 30 décembre 2026, jusqu'à E15j (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -65,6 +65,8 @@ Statuts : **mesuré** = résultat dans le protocole indiqué ; **rejeté** = cri
 | E15f, [rapport](../reports/e15f_local_summary.json) | Direct 5/5, gain latent 1,63 % face aux capteurs. | Couche ×2,5, transfert à vérifier. |
 | E15g, [rapport](../reports/e15g_local_summary.json) | 0/5. Gain nominal 1,57 %, perte 11,58 % à bruit fort. | Couche directe plus coûteuse, écartée par défaut. |
 | E15h, [rapport](../reports/e15h_local_summary.json) | 0/5. Gain 0,66 % sur les capteurs, coût ×7,51. | Sélection par paire trop coûteuse. |
+| E15i, [rapport](../reports/e15i_local_summary.json) | 2/5 puis 4/5, coût instable. | Pas de gain propre de mémoire à bruit très contrasté. |
+| E15j, [rapport](../reports/e15j_local_summary.json) | 0/5 deux fois, gain de 0,033 % face à l’instantané. | Meilleur accord au seuil, gain prédictif insuffisant. |
 
 ## 3. Registre anti-répétition (décisions à respecter)
 
@@ -115,7 +117,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 ## 6. Dernier état de reprise
 
-- Dernier résultat revu : E15h local, 30 décembre 2026. E15d–f fusionnés (PR 112).
+- Dernier résultat revu : E15j local, 30 décembre 2026. E15g/h fusionnés (PR 113).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
-- Prochaine piste : E15i proposé : amortir l'estimation du bruit sur plusieurs pas par flux, avec un état causal et sans médiane par image. Tester des changements de bruit en cours de séquence sur de nouvelles graines. Chronométrer aussi la chaîne complète et mesurer le retard de bascule. Conserver le prédicteur compact à mouvement issu des capteurs comme référence, ne pas promouvoir E15f ou E15h.
+- Prochaine piste : E16a proposé : préparer un banc de prévision visuelle sur des vidéos réelles indépendantes, avec provenance, licence et séparation par source vérifiées. Mesurer d'abord persistance et vitesse visuelle constante. Les cinq capteurs simulés ne sont pas disponibles sur une vidéo ordinaire. Ne pas les reconstruire à partir du futur ni présenter un changement de tâche comme une validation E15. Suspendre les réglages de sélection E15 sur la tache unique.
