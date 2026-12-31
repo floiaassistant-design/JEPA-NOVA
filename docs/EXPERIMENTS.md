@@ -8679,3 +8679,54 @@ Maintenir la phase 1. Conserver la médiane et la vitesse comme témoins quand l
 ### E19i • Borne haute de localisation
 
 [Plan](E19i.md) · [Rapport](../reports/e19i_local_summary.json). Huit vues uniques, 20 centres distincts et 27 propositions. Même avec choix optimal des régions par les annotations et sans rejet des vues encombrées, 1, 2, 3 et 5 centres couverts à 8, 12, 16 et 24 px contre 0, 0, 1 et 1 pour la grille de même budget. Aucune vue entièrement couverte à 12 px. Critère de 75 % manqué (10 %). La sélection seule ne peut pas suffire. Les centres des régions de mouvement ne correspondent pas nécessairement aux repères sur les torses. Ce résultat porte sur cette définition de la cible. Deux lectures du rapport identiques, 0,038 s CPU Python et 23 644 Kio sur la passe publiée, sans vidéo.
+
+## 31 décembre 2026 • E19j–t, localisation de torses visibles
+
+[Plans j–m](E19j-m.md) · [n–p](E19n-p.md) · [q–r](E19q-r.md) · [s](E19s.md) · [t](E19t.md). [Reproduction et rapports](VISUAL.md).
+
+Un succès de couverture signifie qu'un candidat est à 12 px au plus du centre manuel. L'appariement optimal utilise chaque candidat une fois. Sauf pour le premier pic, ces comptes ne signifient pas que le système sait choisir la cible. Les vidéos sont courtes, les annotations approximatives et les vues d'un même extrait corrélées. Pas de graines pour ces calculs déterministes.
+
+### E19j–m • Différences entre images
+
+[Rapport](../reports/e19j_local_summary.json). Les 16 translations artificielles sont récupérées exactement. Sur huit vues réelles, six translations nulles et deux de 1 px. L'écart plafonné sur points réservés passe de 6,27 à 5,83 niveaux, la fraction active moyenne de 10,61 à 9,53 %. Ces translations ne sont pas une vérité terrain de mouvement de caméra. Avec toutes les régions, 3/20 après alignement (29 propositions) contre 2/20 (27). À budget égal de 27, les deux donnent 2/20. E19j échoue au critère de localisation.
+
+E19k, les boîtes occupent en moyenne 31,65 % de l'image. Elles contiennent 17/20 points, mais seulement 12 peuvent recevoir chacun une boîte distincte. En laissant libre la hauteur des centres on passe à 4/20, contre 10/20 en laissant libre l'abscisse. Ces diagnostics ne sont pas des prédictions. L'hypothèse verticale est rejetée. Les boîtes larges englobent parfois plusieurs cibles.
+
+E19l, à plafond identique, pics de masse bruts, alignés et grille donnent chacun 0/20 à 12 px, même à huit propositions par vue. E19m, 0/9 pour chaque méthode sur les trois vues du nouveau couloir, y compris les régions, avec sept propositions brutes au total. Les pics alignés à huit atteignent seulement 2/9 à 24 px. Aucun changement de détecteur.
+
+### E19n–p • Score supervisé à faible coût
+
+[Rapport](../reports/e19n_local_summary.json). Chaque source de développement est exclue à tour de rôle. Les témoins utilisent les mêmes plafonds de huit. Le contrôle réajusté inclut les images évaluées et ne mesure aucune généralisation.
+
+| Vidéo | Centres | Complet | Sans mouvement | Étiquettes décalées | Positions moyennes | Réajusté |
+|---|---:|---:|---:|---:|---:|---:|
+| Couloir H |4|2|1|0|0|4|
+| Foule P |10|0|0|0|0|8|
+| Magasin S |6|0|0|0|0|0|
+| Pause W |9|0|0|1|2|1|
+| Total |29|2|1|1|2|13|
+| Classe K |12|0|0|0|3|—|
+| Duo D |6|0|0|0|0|—|
+
+Développement à 8/12/16/24 px, complet 1/2/4/5, réajusté 9/13/19/21. Grille et mouvement seuls à 12 px, 0/29. E19n et o échouent, bénéfice du mouvement de seulement un centre. E19p échoue aussi, 0/18 hors développement pour les deux variantes, contre 1/18 pour le mouvement et 3/18 pour les positions moyennes. Changement de taille et de posture, peu de scènes, étiquettes incomplètes, aucune attribution unique. Régression ajustée par statistiques pondérées, standardisation pondérée intégrée aux coefficients. Le filtre 16×16 est approché par pondération séparable 1:2:1 des moyennes de cellules de 8 px, pas une intégration exacte des demi-cellules. Le modèle complet contient 126 coefficients, la variante statique 101.
+
+### E19q–s • Apprentissage sur la première vue
+
+[Rapport q–r](../reports/e19q_local_summary.json) · [Rapport s](../reports/e19s_local_summary.json). Onze vues ultérieures et 30 points. Les 17 points proches sont à ≤12 px d'au moins un repère initial, indépendamment de l'identité. Les 13 autres sont éloignés.
+
+| Méthode | Jusqu'à huit | Proches / éloignés | Budget des points initiaux | Distance moyenne au plus proche à budget égal |
+|---|---:|---:|---:|---:|
+| Maintien |17|17 / 0|17|24,25 px|
+| Hors source |1|0 / 1|0|83,65 px|
+| Première vue seule |17|11 / 6|13|48,08 px|
+| Première vue ajoutée au modèle global |6|5 / 1|5|66,28 px|
+
+Maintien inchangé sans remplissage. E19q et r échouent. Par vidéo D,H,K,P,S,W, les succès du modèle local à huit sont 4,1,6,3,2,1 contre 4,0,8,3,0,2 au maintien. La distance au plus proche ne pénalise pas deux cibles utilisant le même point.
+
+E19s atteint le critère exploratoire. En conservant les positions initiales puis en complétant par les pics locaux, 22/30 dont cinq éloignés, contre 18 avec le modèle hors source et 17 avec la grille. Chaque combinaison émet 88 propositions. À 8/12/16/24 px, combinaison locale 17/22/23/24. Cette combinaison a été décidée sur le même lot.
+
+### E19t • Transfert à des scènes mobiles
+
+[Rapport](../reports/e19t_local_summary.json). Une seule cible annotée en image 7 de chaque source, puis six vues par source. Extraits hors E19j–s mais connus en E18b. Aucune mise à jour. Succès à 8/12/16/24 px pour le premier pic local, les huit pics et la combinaison, identiques : atelier 5/6/6/6, table 0/2/3/6. À 12 px, maintien, maintien + grille et maintien + mouvement donnent zéro. La combinaison échoue au critère de gain. Le premier pic seul donne 8/12, piste intéressante mais fragile. Près de la table il répète (396,132) sur quatre vues consécutives, décalé des annotations. Comparer à un gabarit simple et mesurer la prévision sur des trajectoires inédites avant intégration.
+
+**Ressources.** Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Deux passes de chacun des cinq bancs : environ 18,87 s CPU cumulées Python et FFmpeg, hors imports, tests et CI. Pics RSS séparés maximaux 78 192 Kio Python et 70 000 Kio FFmpeg. Scores et propositions identiques hors ressources. Aucun poids sauvegardé, aucune mesure électrique. Les temps de résolution des systèmes linéaires excluent la construction des statistiques. Le coût total inclut plusieurs décodages des mêmes sources. Phase 1 ouverte, aucun changement de Tracker, aucun apprentissage JEPA revendiqué.

@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 31 décembre 2026, jusqu'à E19i (mesure locale) inclus.**
+**Dernière revue documentaire : 31 décembre 2026, jusqu'à E19t (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -162,7 +162,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 [Bilan après la PR 130](BILAN-E17m.md) : privilégier une comparaison de bout en bout entre mouvement, apparence et combinaison. E17n et E18a sont exécutés. Les seuils de coût de l’abstention sont rétrospectifs.
 
-- Dernier résultat revu : E19a–i locaux, 31 décembre 2026. E18u–z fusionnés (PR 137).
+- Dernier résultat revu : E19j–t locaux, 31 décembre 2026. E19a–i fusionnés (PR 138).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
 - [E18j–n](E18j-m.md) · [rotation](E18n.md) · [rapport](../reports/e18j_local_summary.json). Le positif manque les objets sombres. Le seuil 70 rejette la bande et le faible contraste. Sur les bouteilles avec mains, au mieux 2/8, deux contrôles vides invalidés après inspection. La fenêtre locale passe de 60/60 sur motifs alignés à 19/30 sur motifs stables décalés de la grille, 0/30 après rotation (abstentions). Garder les témoins, aucun changement par défaut. Phase 1 ouverte.
@@ -172,4 +172,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 - [E18w–x](E18w-x.md) · [rapport](../reports/e18w_local_summary.json). Trois couronnes × douze secteurs, 60/60 sur vagues à rotations et tailles variables, 0/60 si seuls les coins distinguent les cibles. [E18y–z](E18y-z.md) · [rapport](../reports/e18y_local_summary.json). Polaire 23 puis 19 bonnes décisions sur 60 contre D4 26 puis 20 sur extraits vidéo tournés. Sur trois paires réelles stables, égalité avec ordre x. Conserver les deux comme témoins expérimentaux, aucune promotion.
 - [E19a–d](E19a-d.md) · [e–g](E19e-g.md) · [h](E19h.md). [Résultats détaillés](EXPERIMENTS.md). Trois inversions réelles et trois témoins corrélés. Centres manuels, vitesse et médiane RGB 6/6. Sous décalage, luminance de la médiane aussi bonne que RGB. Détection stricte 0/6 épisodes, suivi local adaptatif 1/6 au retour. Recherche globale couleur + mouvement 0/6 à 12 px et 2/6 à 16 px. Aucune promotion.
 - [E19i](E19i.md) · [rapport](../reports/e19i_local_summary.json). Même appariement optimal à 12 px, 2/20 centres couverts sur huit vues uniques pour 27 propositions. Améliorer la localisation avant la sélection.
-- E19j proposé. Mesurer séparément la dérive de caméra et le décalage entre centre de région et torse. Comparer les propositions à budget égal sur le développement, puis réserver une scène nouvelle. Ne pas modifier les signatures sur ces six épisodes. Phase 1 ouverte. E1v-k reste à confirmer.
+- [E19j–m](E19j-m.md) · [rapport](../reports/e19j_local_summary.json). À budget égal compensation 2/20 comme brut, maxima de masse 0/20. Les régions englobent souvent plusieurs cibles. Ne pas ajuster la hauteur seule.
+- [E19n–p](E19n-p.md) · [rapport](../reports/e19n_local_summary.json). Ridge supervisée 126 coefficients, 13/29 sur vues apprises contre 2/29 hors source puis 0/18 sur deux autres scènes. Échec de généralisation.
+- [E19q–r](E19q-r.md), [s](E19s.md), [t](E19t.md) · [journal](EXPERIMENTS.md). Première vue annotée seule + maintien 22/30 à huit propositions sur développement. Gain non confirmé sur deux extraits mobiles, le premier pic local suffit pour 8/12 (6/6 et 2/6). Aucun changement par défaut.
+- E19u proposé. Tester le premier pic local contre gabarits simples après une seule annotation sur des trajectoires inédites, avec suivi et prévision à budget égal. Distinguer maintien, pertes, dérive et dépendance au décor. Phase 1 ouverte. E1v-k reste à confirmer.

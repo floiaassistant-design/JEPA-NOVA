@@ -190,3 +190,19 @@ python -m unittest discover -s tests -p test_cross19.py
 [Rapport a](../reports/e19a_local_summary.json) · [e](../reports/e19e_local_summary.json) · [h](../reports/e19h_local_summary.json). Le deuxième banc reprend les quatre épisodes initiaux et ajoute le magasin. Dans manual, 1 inverse l'ordre x, 0 le conserve et null signifie abstention. Dans automatic, une association n'est évaluée que si les deux vues passent le contrôle de localisation. Dans search et tracking les distances sont en pixels dans l'ordre des pistes au départ. Les coordonnées de référence ne sont jamais fournies au suivi après l'amorce. Les tests unitaires n'ont pas besoin des vidéos.
 
 Pour [E19i](E19i.md), exécuter `python nova_recall19.py` depuis la racine. Le calcul relit directement le rapport E19e sans décoder de vidéo. Le maximum utilise les annotations et ne constitue pas un détecteur.
+
+## Localisation et adaptation supervisée • E19j–t
+
+Préparer les trois médias E19a–h et les cinq GIF Intel IoT DevKit supplémentaires [pause](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/face-demographics-walking-and-pause.gif), [classe](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/classroom.gif), [duo](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/head-pose-face-detection-female-and-male.gif), [atelier](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/worker-zone-detection.gif) et [table](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/one-by-one-person-detection.gif), [CC BY 4.0](https://github.com/intel-iot-devkit/sample-videos/blob/master/LICENSE). Conserver noms et extensions. Aucun média requis pour les tests unitaires. Les bancs relisent les rapports versionnés nécessaires sans écraser les résultats.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_localize19.py > replay19j.json
+python nova_propose19.py > replay19n.json
+python nova_adapt19.py > replay19q.json
+python nova_union19.py > replay19s.json
+python nova_mobile19.py > replay19t.json
+python -m unittest discover -s tests -p test_localize19.py
+```
+
+[Rapports j](../reports/e19j_local_summary.json) · [n](../reports/e19n_local_summary.json) · [q](../reports/e19q_local_summary.json) · [s](../reports/e19s_local_summary.json) · [t](../reports/e19t_local_summary.json). Les compteurs hits sont des nombres de centres couverts par appariement optimal. Seul top de E19t sélectionne le premier pic unique. refit de E19n est un diagnostic sur les données vues. Les scripts sont des bancs expérimentaux, sans ajout au Tracker.

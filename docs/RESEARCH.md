@@ -5784,3 +5784,7 @@ E18h n'améliore pas le compte. Une ombre peut assombrir plusieurs canaux à la 
 [Deux inversions et deux témoins](E19a-d.md), puis [transfert en magasin et recherche](E19e-g.md), puis [suivi local](E19h.md). Chaque plan a été déposé avant son calcul. Le magasin a été inspecté avant sélection, réservé aux scores e–g et déjà utilisé dans une autre tâche E18b. Le contrôle h est exploratoire sur épisodes vus. [Journal](EXPERIMENTS.md). Aucune supériorité démontrée face aux témoins simples. La prochaine question porte sur la génération de candidats, en séparant rappel des régions et association.
 
 [E19i](E19i.md) répond à cette question sur les propositions stockées. Le rappel maximal est faible. Pour E19j, séparer mouvement de caméra, différence temporelle et alignement entre région et repère de torse. Garder les épisodes de développement distincts de toute nouvelle validation.
+
+## 31 décembre 2026 • E19j–t
+
+[Alignement et régions](E19j-m.md), [régression supervisée](E19n-p.md), [adaptation locale](E19q-r.md), [complémentarité](E19s.md), [transfert mobile](E19t.md). Chaque plan a été fixé avant sa série. Les résultats négatifs sont conservés dans le [journal](EXPERIMENTS.md). E19s est une analyse exploratoire, E19t ne confirme pas le gain de la combinaison. E19u proposé : comparer le premier pic après un seul clic aux gabarits fixes et adaptatifs, avec le même accès aux images et une prévision à horizon fixé. Ne pas confondre localisation conditionnée et détection automatique.

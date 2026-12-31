@@ -1,0 +1,7 @@
+# E19q–r • Une vue annotée de la scène aide-t-elle ?
+
+Après les scores E19n–p. Diagnostic de spécialisation sur les mêmes images. Aucune revendication de transfert indépendant. Première vue annotée de chaque source utilisée pour ajuster, toutes les suivantes de cette source évaluées sans mise à jour. Pas d'identité supposée entre vues. Dans P et S, l'ensemble des cibles annotées varie.
+
+E19q. Comparer à huit propositions le modèle complet gelé hors source d'E19n–p, une régression identique apprise sur la seule première vue locale et l'ajout de cette vue aux données hors source, au même poids par pixel avant pondération. En K et D conserver H,P,S,W comme base, sans transfert entre K et D. Témoin de répétition : mêmes centres que la première vue, sans remplissage. Pour chaque adaptation, exiger au moins trois succès de plus que le modèle gelé et un avantage strict sur le maintien à 12 px. Rapporter séparément les vidéos et les cibles proches (≤12 px) ou loin de tout point de la première vue.
+
+E19r. À budget égal au nombre de points initiaux, comparer les premiers pics du modèle global enrichi et du modèle local au maintien exact. Évaluer aussi la distance au candidat le plus proche par cible (sans contrainte d'unicité pour cette seule distance), et la couverture injective à 12 px. Pour préférer une variante, exiger une meilleure couverture et une distance moyenne inférieure au maintien. Limite, scènes avec peu de déplacement favorables à la position. Aucun réglage après calcul.
