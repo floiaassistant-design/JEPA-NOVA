@@ -219,3 +219,16 @@ python -m unittest discover -s tests -p test_track19.py
 ```
 
 [Rapport u–x](../reports/e19u_local_summary.json) · [Rapport y–z](../reports/e19y_local_summary.json). Dans les deux bancs, temps 0 = point initial. clean = flux continu, gap = interruption et panel = distracteur ajouté. Dans le premier, ridge cherche sur toute l'image et local sur les voisins. Dans le second, fast calcule uniquement les caractéristiques nécessaires au modèle local. Les dictionnaires future et forecast sont indexés par instant prédit. Le banc simule un accès causal aux images stockées. Le Tracker principal reste inchangé.
+
+## E20a–h • Alerte de perte, suivi et prédiction
+
+Placer à la racine les quatre GIF de [E20a–d](E20a-d.md), worker-zone-detection.gif et one-by-one-person-detection.gif. Pour le transfert [E20h](E20h.md), fournir fruit-and-vegetable-detection.gif, person-bicycle-car-detection.gif et palace.mp4 selon [E19u](E19u-x.md). Empreintes contrôlées dans nova_cross19.py, FFmpeg 7.1.6 pour la mesure. Lancer séparément depuis la racine.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_loss20.py > /tmp/e20a.json
+python nova_range20.py > /tmp/e20e.json
+python nova_range20.py --transfer > /tmp/e20h.json
+```
+
+[Rapport a–d](../reports/e20a_local_summary.json) · [e–g](../reports/e20e_local_summary.json) · [h](../reports/e20h_local_summary.json). Comparer cases hors temps et mémoire. L, F, R, C désignent vis, pomme, bouteille, voiture rouge. A et B sont les témoins E19t. Trace par image après amorce, ordre t, x, y puis deux cosinus (adaptatif, initial) pour a–d ou erreur absolue moyenne pour e–h (null pour la référence adaptative). Le suffixe 2 du premier banc indique la confirmation sur deux images, celui des variantes gray et rgb indique le pas spatial dans le second banc. track conserve toutes les positions, gate applique le filtre. delay vaut null si aucune absence signalée pendant une absence ou si présence continue. hold_velocity_px donne les erreurs moyennes des deux prévisions, maintien puis vitesse. Pondérer par points pour agréger. Le suivi interne continue pendant chaque abstention. Aucun média requis pour les tests unitaires.

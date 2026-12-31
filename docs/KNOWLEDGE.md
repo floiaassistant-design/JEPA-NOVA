@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 31 décembre 2026, jusqu'à E19z (mesure locale) inclus.**
+**Dernière revue documentaire : 31 décembre 2026, jusqu'à E20h (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -177,4 +177,6 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 - [E19q–r](E19q-r.md), [s](E19s.md), [t](E19t.md) · [journal](EXPERIMENTS.md). Première vue annotée seule + maintien 22/30 à huit propositions sur développement. Gain non confirmé sur deux extraits mobiles, le premier pic local suffit pour 8/12 (6/6 et 2/6). Aucun changement par défaut.
 - [E19u–x](E19u-x.md) · [rapport](../reports/e19u_local_summary.json). Après une annotation, ridge globale 16/18 contre 15/18 grille fixe à 12 px, mais erreur moyenne 13,95 px contre 8,53 pour le gris adaptatif. La recherche globale se trompe face au distracteur. Reprise après interruption simulée 7/9 contre 6/9 au mieux pour les gabarits.
 - [E19y–z](E19y-z.md) · [rapport](../reports/e19y_local_summary.json). Extraction locale accélérée, 325/325 positions inchangées et environ 85 % de CPU en moins contre le calcul intégral local. Le gris adaptatif reste nettement plus léger. Médiane des pentes rejetée.
-- E20a proposé, toujours phase 1. Tester une indication de perte et l'abstention lors de sorties réelles du champ avec témoin de présence, puis sur source réservée. Mesurer fausses alertes, retard, erreurs et coût face au gabarit adaptatif et au maintien. Ne pas ajuster les seuils sur E19u. E1v-k reste à confirmer.
+- Plan historique E20a proposé, toujours phase 1. Tester une indication de perte et l'abstention lors de sorties réelles du champ avec témoin de présence, puis sur source réservée. Mesurer fausses alertes, retard, erreurs et coût face au gabarit adaptatif et au maintien. Ne pas ajuster les seuils sur E19u. E1v-k reste à confirmer.
+- [E20a–d](E20a-d.md), [e–g](E20e-g.md), [h](E20h.md) · [journal](EXPERIMENTS.md) · [transfert](../reports/e20h_local_summary.json). Le cosinus initial à deux images détecte 12/12 absences du transfert E20c mais alerte 22/29 fois avant la sortie de la bouteille. À budget de candidats constant, étendre la portée fait passer la vis de 0 à 4/4. RVB large détecte 29/32 absences sur quatre sorties déjà consultées puis 0/10 sur le chou-fleur. Prédiction linéaire surtout utile sur tapis. Ne pas adopter ce filtre.
+- E20i proposé en phase 1. Comparer le centre au pourtour pour mesurer le contraste propre à la cible dès l'amorce et pendant le suivi. Distinguer une amorce inutilisable, la perte de localisation et l'absence. Réserver une autre scène avant tout réglage, garder les témoins et comparer aussi hors tapis. E1v-k reste à confirmer.
