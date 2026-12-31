@@ -46,3 +46,11 @@ class CrossingTests(unittest.TestCase):
         for mode in ('median','grid'):
             track = ColorTrack(frame,[24,24],mode)
             np.testing.assert_array_equal(track.step(frame),[24,24])
+
+    def test_injective_coverage(self):
+        from nova_recall19 import coverage, grid
+        targets = np.array([[0,0],[2,0]])
+        self.assertEqual(coverage(targets, np.array([[1,0]]), 1), 1)
+        self.assertEqual(coverage(targets, np.array([[1,0],[0,0]]), 1), 2)
+        for n in range(10):
+            self.assertEqual(grid(n).shape, (n,2))
