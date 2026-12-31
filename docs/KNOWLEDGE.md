@@ -1,6 +1,6 @@
 # Mémoire scientifique — JEPA-NOVA
 
-**Dernière revue documentaire : 31 décembre 2026, jusqu'à E19t (mesure locale) inclus.**
+**Dernière revue documentaire : 31 décembre 2026, jusqu'à E19z (mesure locale) inclus.**
 Source de cette synthèse : [journal](EXPERIMENTS.md) (blob `82f168068476daf70774c817d6afe9a9b1237cbe`, 6 404 lignes lors de la revue E14a), [protocoles](RESEARCH.md), [rapports](../reports/) et [README](../README.md). Synthèse sélective par familles, non exhaustive essai par essai ; E14b mesuré localement, sans reproduction CI de ses scores. Le journal et les rapports font foi en cas de divergence.
 
 ## 1. Objectif et état réel
@@ -162,7 +162,7 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 
 [Bilan après la PR 130](BILAN-E17m.md) : privilégier une comparaison de bout en bout entre mouvement, apparence et combinaison. E17n et E18a sont exécutés. Les seuils de coût de l’abstention sont rétrospectifs.
 
-- Dernier résultat revu : E19j–t locaux, 31 décembre 2026. E19a–i fusionnés (PR 138).
+- Dernier résultat revu : E19u–z locaux, 31 décembre 2026. E19j–t fusionnés (PR 139).
 - E13 clos ; E12s réel suspendu.
 - Références à garder : audio avec repli, mouvement local léger, rythme simple comme témoin, masses 50/50 sur le banc E11.
 - [E18j–n](E18j-m.md) · [rotation](E18n.md) · [rapport](../reports/e18j_local_summary.json). Le positif manque les objets sombres. Le seuil 70 rejette la bande et le faible contraste. Sur les bouteilles avec mains, au mieux 2/8, deux contrôles vides invalidés après inspection. La fenêtre locale passe de 60/60 sur motifs alignés à 19/30 sur motifs stables décalés de la grille, 0/30 après rotation (abstentions). Garder les témoins, aucun changement par défaut. Phase 1 ouverte.
@@ -175,4 +175,6 @@ Ce sont des **propositions**, pas des résultats acquis ; vérifier les dernièr
 - [E19j–m](E19j-m.md) · [rapport](../reports/e19j_local_summary.json). À budget égal compensation 2/20 comme brut, maxima de masse 0/20. Les régions englobent souvent plusieurs cibles. Ne pas ajuster la hauteur seule.
 - [E19n–p](E19n-p.md) · [rapport](../reports/e19n_local_summary.json). Ridge supervisée 126 coefficients, 13/29 sur vues apprises contre 2/29 hors source puis 0/18 sur deux autres scènes. Échec de généralisation.
 - [E19q–r](E19q-r.md), [s](E19s.md), [t](E19t.md) · [journal](EXPERIMENTS.md). Première vue annotée seule + maintien 22/30 à huit propositions sur développement. Gain non confirmé sur deux extraits mobiles, le premier pic local suffit pour 8/12 (6/6 et 2/6). Aucun changement par défaut.
-- E19u proposé. Tester le premier pic local contre gabarits simples après une seule annotation sur des trajectoires inédites, avec suivi et prévision à budget égal. Distinguer maintien, pertes, dérive et dépendance au décor. Phase 1 ouverte. E1v-k reste à confirmer.
+- [E19u–x](E19u-x.md) · [rapport](../reports/e19u_local_summary.json). Après une annotation, ridge globale 16/18 contre 15/18 grille fixe à 12 px, mais erreur moyenne 13,95 px contre 8,53 pour le gris adaptatif. La recherche globale se trompe face au distracteur. Reprise après interruption simulée 7/9 contre 6/9 au mieux pour les gabarits.
+- [E19y–z](E19y-z.md) · [rapport](../reports/e19y_local_summary.json). Extraction locale accélérée, 325/325 positions inchangées et environ 85 % de CPU en moins contre le calcul intégral local. Le gris adaptatif reste nettement plus léger. Médiane des pentes rejetée.
+- E20a proposé, toujours phase 1. Tester une indication de perte et l'abstention lors de sorties réelles du champ avec témoin de présence, puis sur source réservée. Mesurer fausses alertes, retard, erreurs et coût face au gabarit adaptatif et au maintien. Ne pas ajuster les seuils sur E19u. E1v-k reste à confirmer.

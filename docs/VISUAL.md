@@ -206,3 +206,16 @@ python -m unittest discover -s tests -p test_localize19.py
 ```
 
 [Rapports j](../reports/e19j_local_summary.json) · [n](../reports/e19n_local_summary.json) · [q](../reports/e19q_local_summary.json) · [s](../reports/e19s_local_summary.json) · [t](../reports/e19t_local_summary.json). Les compteurs hits sont des nombres de centres couverts par appariement optimal. Seul top de E19t sélectionne le premier pic unique. refit de E19n est un diagnostic sur les données vues. Les scripts sont des bancs expérimentaux, sans ajout au Tracker.
+
+## Suivi initialisé et prévision • E19u–z
+
+Utiliser palace.mp4, worker-zone-detection.gif et one-by-one-person-detection.gif des séries précédentes, plus [person-bicycle-car-detection.gif](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/person-bicycle-car-detection.gif) (Intel IoT DevKit, CC BY 4.0). Même environnement Linux et empreintes contrôlées. Les rapports publiés ne sont pas écrasés.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_track19.py > replay19u.json
+python nova_fast19.py > replay19y.json
+python -m unittest discover -s tests -p test_track19.py
+```
+
+[Rapport u–x](../reports/e19u_local_summary.json) · [Rapport y–z](../reports/e19y_local_summary.json). Dans les deux bancs, temps 0 = point initial. clean = flux continu, gap = interruption et panel = distracteur ajouté. Dans le premier, ridge cherche sur toute l'image et local sur les voisins. Dans le second, fast calcule uniquement les caractéristiques nécessaires au modèle local. Les dictionnaires future et forecast sont indexés par instant prédit. Le banc simule un accès causal aux images stockées. Le Tracker principal reste inchangé.
