@@ -17,6 +17,8 @@ from nova_texture18 import gray
 from nova_visual import mirror_scores, motion_choice
 
 SOURCES = {
+    'W': ('face-demographics-walking-and-pause.gif',
+          '6483ce22b1228ecc48f89b591cb99c09ba24e1468bdda5fbfebaae9bcca59dc8'),
     'S': ('store-aisle-detection.gif',
           '8f29af471b7df06c4eda38b72c22a86ee4779dfeff91c750b4f8087441ddb4d3'),
     'P': ('palace.mp4', '4bbe5bf11fe8967b28a900fd2add4949aba89b62076eaa03d0c55cdf7dd41397'),
