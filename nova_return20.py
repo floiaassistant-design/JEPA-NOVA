@@ -37,15 +37,18 @@ def inward(prev, point):
                 and abs(point[1]-prev[1]) <= 40)
 
 
-def replay(ids, start, due, trace):
+def replay(ids, start, due, trace, verified=None):
     previous = None
     seen = returned = False
+    prev_id = None
     rows = []
     for t,i in enumerate(ids,start):
         support,point = trace[i]
         if t >= due:
             seen |= point is not None
-            returned |= inward(previous,point)
+            if inward(previous,point):
+                returned |= verified is None or verified[prev_id,i]
+            prev_id = i
             previous = point
         alarm = t >= due and support < .10
         rows.append((alarm,alarm and not seen,alarm and not returned,returned))

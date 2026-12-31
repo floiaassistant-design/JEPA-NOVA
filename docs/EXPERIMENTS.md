@@ -8859,6 +8859,31 @@ L'annulation principale échoue sur la vis (5/10), la pomme (7/10), la bouteille
 | Chou-fleur |87|89|−2|10/10|12/12|
 | Haut bleu |11|17|−6|6/6|7/12|
 
-À la première alerte, la voiture, les deux aliments et le haut sont encore partiellement visibles, la vis en limite de champ laisse une trace ambiguë. La bouteille de gauche est déjà sortie à la confirmation. Le décompte primaire excluait 48 images de transition dont 21 avec alerte. Sur les cinq arrêts tardifs admissibles, 50/60 alertes déduites de la persistance. Le score de 47/48 porte sur des images corrélées de six sorties, il ne mesure ni précision temporelle ni capacité de réapparition. Critères rejetés. Aucune intégration par défaut.
+À la première alerte, la voiture, les deux aliments et le haut sont encore partiellement visibles, la vis en limite de champ laisse une trace ambiguë. La bouteille de gauche est déjà sortie à la confirmation. Le décompte primaire excluait 48 images de transition dont 21 avec alerte. Sur les cinq arrêts tardifs admissibles, 52/60 alertes déduites de la persistance. Le score de 47/48 porte sur des images corrélées de six sorties, il ne mesure ni précision temporelle ni capacité de réapparition. Critères rejetés. Aucune intégration par défaut.
 
 **Ressources.** [Reproduction](VISUAL.md), CPU Python 3.12.16 et NumPy 2.3.5, FFmpeg 7.1.6. Aucun poids entraîné ni tirage aléatoire. Deux exécutions identiques par banc hors ressources. Un passage, CPU Python + FFmpeg en secondes, i 0,956 + 8,164 dont 0,471 de suivi et vérification, l 0,554 + 1,858, n 0,060 + 1,090, o 0,001 + 0. RSS maximal observé séparément 36 168 et 61 868 Kio. Les temps de relecture de traces ne mesurent pas une inférence autonome. E20p devra mesurer la visibilité résiduelle jusqu'au bord et tester le retour de la cible. Phase 1 ouverte.
+
+## 31 décembre 2026 • E20p–w, visibilité résiduelle et rentrée
+
+**Rectificatif E20o.** Les [mesures originales](../reports/e20o_local_summary.json) donnent 12 + 12 + 9 + 12 + 7 = 52 fausses alertes sur 60, et non 50. Somme corrigée dans le journal, la mémoire et le rappel du plan p. Aucun seuil, score individuel ou verdict changé.
+
+**E20p–r** · [plan](E20p-r.md) · [rapport](../reports/e20p_local_summary.json). Les six échéances sont reproduites. Les huit autres pistes restent sans prévision. Nombre d'images déclarées absentes, donc une valeur basse est souhaitée sur les arrêts, inversions et présences. Transitions conservées séparément.
+
+| Vérification | Absences /48 | Présences /294 | Transitions /48 | Arrêts /60 | Inversions tardives /60 | Retour complet /105 | Pomme absente, suite /37 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Persistance |47|0|21|52|52|105|37|
+| Changement |45|0|4|0|45|77|28|
+| Couleur |35|0|8|0|29|50|33|
+| Jointe |41|0|9|0|40|74|33|
+
+E20p échoue malgré moins d'alarmes en transition. La règle jointe détecte vis 10/10, pomme 10/10, bouteille 9/10, voiture 2/2, chou-fleur 10/10, haut bleu 0/6. Le repli sur la couleur près du bord confond le haut et le fond. Le changement seul perd une des deux images de la voiture. E20q réussit sur arrêts et réagit pendant cinq traversées inverses sur six après une absence détectée. Elle perd ensuite la cible revenue à l'intérieur. Les cinq arrêts répètent des pixels identiques, sans bruit ni variations d'éclairage. E20r échoue de peu, 33/37 soit 89,2 %, seuil 90 %.
+
+**E20s** · [plan](E20s-u.md) · [rapport](../reports/e20s_local_summary.json). La première correspondance suffit pour supprimer toutes les alertes au retour mais ne laisse que 22/48 absences détectées. Exiger un mouvement intérieur conserve les 41/48 et 33/37, aucune alerte sur les arrêts, 1/60 sur les inversions tardives et 1/105 après retour complet. Six déclenchements sur les six retours inversés, quatre sur les cinq inversions tardives. Les deux erreurs restantes concernent la vis. Critère relatif satisfait. Le haut bleu a un déclenchement au retour complet sans alarme préalable, donc aucune preuve de récupération pour lui. Réutilisation des mêmes images à rebours. La levée définitive ne teste pas une seconde sortie.
+
+**E20t–u.** Dans la région du gilet jaune, toujours visible accepte 16/16 présences et les 9 masquages, l'erreur moyenne rejette tout. La fraction colorée accepte 6/7 et 9/9 présences, rejette les 4 et 5 images masquées, réagit à 277 et 315. Elle répond aussi sur 24/25 images de la région concurrente. La visibilité locale est mesurable, l'identité reste indéterminée. Sur le nouveau témoin M, les deux tests d'apparence acceptent 61/61 images du tissu et 0/61 du mur. Aucun déplacement hors champ sur M.
+
+**E20v** · [plan](E20v.md) · [rapport](../reports/e20v_local_summary.json). Les trois entrées en temps direct avec symétrie spatiale sont signalées à t3, t4 et t59. La première correspondance accepte deux leurres sur quatre et la direction seule un sur quatre. Le passage du brocoli déclenche un faux retour du chou-fleur à t19, avec des candidats dans le décor clair. Critère rejeté.
+
+**E20w** · [plan](E20w.md) · [rapport](../reports/e20w_local_summary.json). Sur le faux retour t18–19, erreur moyenne 0,1875 sans déplacement contre 0,4444 avec déplacement. Le contrôle élimine ce déclenchement. Bilan 3/3 et 0/4, mêmes instants positifs, 41/48 et 33/37 absences, 0/60, 1/60 et 1/105 alertes sur les trois montages. Critères locaux satisfaits sur les cas ayant motivé la correction. Les images d'amorce sont postérieures aux entrées dans le film source. Aucune mesure indépendante de réidentification, aucune séquence continue avec sortie puis rentrée réelle de la même cible. Le prototype par défaut reste inchangé.
+
+**Ressources.** [Reproduction](VISUAL.md). Déterministe sans entraînement, Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Deux passages identiques hors ressources pour chacun des quatre bancs. CPU Python + FFmpeg en secondes par passage, p 0,662 + 8,816, s 0,643 + 5,339, v 0,169 + 2,322, w 0,158 + 2,295. Pics séparés 37 040 et 62 612 Kio. Les temps comprennent relectures et montages, sans prétention de débit en production. E20x devra évaluer une rentrée naturelle avec distracteur et erreur de position. Phase 1 ouverte.

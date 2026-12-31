@@ -79,14 +79,14 @@ def episode(key, source, case, reference):
     frames = decode(source, range(start, stop+1))
     model = Forecast(start, next(frames)[1], path[0])
     rows, supports = {}, {}
-    tail = {}
+    confirmation = None
     for t, rgb in frames:
         active = model.step(t,rgb)
         if model.border:
             supports[t] = model.border.support(rgb)
         rows[t] = alarms(active, supports.get(t,[0]*3))
         if model.event and t == model.event[0]+1:
-            tail['confirmation'] = t
+            confirmation = t
     output = dict(visible=totals([rows[t] for t in range(start+1,last+1)]))
     if first is None:
         if model.event:
@@ -105,7 +105,7 @@ def episode(key, source, case, reference):
                   trace=[[t,*supports[t]] for t in range(start,stop+1)])
     if stop > end:
         output['extension'] = totals([rows[t] for t in range(end+1,stop+1)])
-    cut = tail['confirmation']
+    cut = confirmation
     if cut < first:
         for mode in ('freeze','reverse'):
             ids = [cut if mode=='freeze' else max(start,cut-j) for j in range(1,13)]

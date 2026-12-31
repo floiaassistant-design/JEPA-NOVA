@@ -246,3 +246,17 @@ python nova_audit20.py > /tmp/e20o.json
 ```
 
 [Rapport i](../reports/e20i_local_summary.json) · [l](../reports/e20l_local_summary.json) · [n](../reports/e20n_local_summary.json) · [o](../reports/e20o_local_summary.json). i enregistre t, x, y, A, D et état. Compteurs omis si nuls, delay null sans détection en absence. l lit i et redécode les préfixes des témoins, n lit i et l et décode les paires de vérification. Dans n, null indique aucune prévision, side 0 à 3 correspond à gauche, droite, haut, bas. moves donne le déplacement normal estimé sans puis avec recherche tangentielle. o lit n, late_stop_alerts null pour la bouteille déjà absente. Aucune vidéo nécessaire aux tests unitaires. Les bancs expérimentaux laissent le suivi du prototype inchangé.
+
+## E20p–w • Visibilité et retour
+
+Reprendre les sources E20i–o, ajouter [le témoin Intel M](E20s-u.md). Les médias sont vérifiés par empreinte. Exécuter depuis la racine sans écraser les références. Chaque banc lit les rapports publiés des étapes antérieures. Comparer les clés cases, hors ressources.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_border20.py > /tmp/e20p.json
+python nova_return20.py > /tmp/e20s.json
+python nova_entry20.py > /tmp/e20v.json
+python nova_motion20.py > /tmp/e20w.json
+```
+
+[Rapport p](../reports/e20p_local_summary.json) · [s](../reports/e20s_local_summary.json) · [v](../reports/e20v_local_summary.json) · [w](../reports/e20w_local_summary.json). p recalcule les prévisions en flux, vérifie n, enregistre t et fractions changement, couleur, intersection avec repli. La relecture des images antérieures au déclenchement sert aux montages uniquement. s exploite p, n et i. Les blocs de zone donnent les réponses positives dans l'ordre toujours visible, erreur moyenne et fraction de couleur, région cible puis témoin. v relit n et i. w relit p, n, s et v. Les lignes de coûts sont dans l'ordre image initiale, suivante, erreur sans déplacement, erreur avec déplacement. Une ligne en ordre temporel décroissant concerne le retour simulé. Ces audits stockent des mesures intermédiaires pour tester plusieurs scénarios, leur RSS inclut le décodage et les caches. Les tests unitaires ne nécessitent aucun média.
