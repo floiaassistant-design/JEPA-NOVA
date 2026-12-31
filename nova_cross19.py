@@ -17,6 +17,8 @@ from nova_texture18 import gray
 from nova_visual import mirror_scores, motion_choice
 
 SOURCES = {
+    'M': ('head-pose-face-detection-male.gif',
+          '0484de9f8f4eac5ada77313629a6cd258da4d065ade887a0633029b7ccb0ff89'),
     'U': ('people-detection.gif',
           'fa63d51a370464652cb902f73de8940292c8b4561c595b92fe252ad23be0f1d9'),
     'J': ('head-pose-face-detection-female.gif',
