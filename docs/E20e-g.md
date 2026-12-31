@@ -1,0 +1,9 @@
+# E20e–g • Apparence absolue et portée, plan du 31 décembre 2026
+
+À la suite de [E20a–d](E20a-d.md), la vis avance d'environ 30 px par image au-delà du rayon 20 et la ligne horizontale derrière la pomme reste corrélée après disparition. Tester la portée à nombre de candidats constant et conserver la luminosité absolue. Même protocole et mêmes annotations, tous les clips sont désormais exploratoires. Aucun nouveau seuil après calcul.
+
+- E20e. Gabarit initial fixe, centres à ±20 pas 2 ou ±40 pas 4, au plus 441 candidats complets, même phase autour du dernier centre. Erreur absolue moyenne sur les 12×12 échantillons usuels en gris puis RVB. Départager à distance minimale. La portée étendue doit gagner au moins deux points sur la vis à 12 px sans perdre plus d'un bon point sur les autres pistes cumulées, séparément par représentation.
+- E20f. Alerte après deux erreurs consécutives >25,5 sur 255 (10 % de la dynamique), reprise immédiate, sans rétroaction. RVB large candidat principal. Exiger les critères pratiques de E20c sur chaque sortie, ceux de E20d sur les témoins. Comparer à gris large pour isoler l'effet couleur sur la pomme. Vérifier si l'amorce est uniforme et conserver même ces échecs.
+- E20g. Prédiction causale aux mêmes points, depuis l'amorce puis le contrôle précédent. Comparer maintien de la dernière position et extrapolation du déplacement sur le dernier intervalle entre contrôles (première prédiction identique). Mesurer sur toutes les positions internes sans filtrer. Exiger une erreur euclidienne moyenne inférieure au maintien à la fois sur les sorties et sur les témoins pour RVB large. Comparer aussi au gris adaptatif de E20a.
+
+Mesurer CPU hors décodage par variante, ressources totales, répéter les scores déterministes. Une seule amorce par séquence, aucun paramètre appris hors gabarit. Les moyennes portent sur les points, sans supposer leur indépendance.

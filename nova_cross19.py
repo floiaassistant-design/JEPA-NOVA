@@ -17,6 +17,14 @@ from nova_texture18 import gray
 from nova_visual import mirror_scores, motion_choice
 
 SOURCES = {
+    'L': ('bolt-multi-size-detection.gif',
+          'dc3e3da2afbecb50ef0e221051fb41d523fa989b9052c214df3d5c801dee2e0a'),
+    'F': ('fruit-and-vegetable-detection.gif',
+          'e4cd631701146c47a012edf4376a8e9911fec1978b928cc9693ec77ad9ab7a18'),
+    'R': ('bottle-detection.gif',
+          'd003be4816d05126098fbbb0a1c310d4e097c31de0bd09a0a03bd245ad8dab18'),
+    'C': ('car-detection.gif',
+          'a3e66f56569cd1ccf772e87052643c6fa034d3a039b416142fffa3c57ed65489'),
     'V': ('person-bicycle-car-detection.gif',
           'be7f06d3b268fa3d0906f52faef80d14a4788da7a6825197667f474e26caf246'),
     'A': ('worker-zone-detection.gif',
