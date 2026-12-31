@@ -232,3 +232,17 @@ python nova_range20.py --transfer > /tmp/e20h.json
 ```
 
 [Rapport a–d](../reports/e20a_local_summary.json) · [e–g](../reports/e20e_local_summary.json) · [h](../reports/e20h_local_summary.json). Comparer cases hors temps et mémoire. L, F, R, C désignent vis, pomme, bouteille, voiture rouge. A et B sont les témoins E19t. Trace par image après amorce, ordre t, x, y puis deux cosinus (adaptatif, initial) pour a–d ou erreur absolue moyenne pour e–h (null pour la référence adaptative). Le suffixe 2 du premier banc indique la confirmation sur deux images, celui des variantes gray et rgb indique le pas spatial dans le second banc. track conserve toutes les positions, gate applique le filtre. delay vaut null si aucune absence signalée pendant une absence ou si présence continue. hold_velocity_px donne les erreurs moyennes des deux prévisions, maintien puis vitesse. Pondérer par points pour agréger. Le suivi interne continue pendant chaque abstention. Aucun média requis pour les tests unitaires.
+
+## E20i–o • Vérification de position et sortie du champ
+
+Utiliser les sources E20a–h et les trois GIF de [E20k](E20i-k.md). Même décodage, indices depuis zéro. U désigne le haut bleu, J le coin d'un vêtement et S le bonnet. À la racine, comparer chaque clé cases au rapport publié. Les analyses en aval lisent les rapports publiés pour figer les trajectoires.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_context20.py > /tmp/e20i.json
+python nova_exit20.py > /tmp/e20l.json
+python nova_confirm20.py > /tmp/e20n.json
+python nova_audit20.py > /tmp/e20o.json
+```
+
+[Rapport i](../reports/e20i_local_summary.json) · [l](../reports/e20l_local_summary.json) · [n](../reports/e20n_local_summary.json) · [o](../reports/e20o_local_summary.json). i enregistre t, x, y, A, D et état. Compteurs omis si nuls, delay null sans détection en absence. l lit i et redécode les préfixes des témoins, n lit i et l et décode les paires de vérification. Dans n, null indique aucune prévision, side 0 à 3 correspond à gauche, droite, haut, bas. moves donne le déplacement normal estimé sans puis avec recherche tangentielle. o lit n, late_stop_alerts null pour la bouteille déjà absente. Aucune vidéo nécessaire aux tests unitaires. Les bancs expérimentaux laissent le suivi du prototype inchangé.
