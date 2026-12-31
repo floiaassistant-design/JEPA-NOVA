@@ -8730,3 +8730,50 @@ E19s atteint le critère exploratoire. En conservant les positions initiales pui
 [Rapport](../reports/e19t_local_summary.json). Une seule cible annotée en image 7 de chaque source, puis six vues par source. Extraits hors E19j–s mais connus en E18b. Aucune mise à jour. Succès à 8/12/16/24 px pour le premier pic local, les huit pics et la combinaison, identiques : atelier 5/6/6/6, table 0/2/3/6. À 12 px, maintien, maintien + grille et maintien + mouvement donnent zéro. La combinaison échoue au critère de gain. Le premier pic seul donne 8/12, piste intéressante mais fragile. Près de la table il répète (396,132) sur quatre vues consécutives, décalé des annotations. Comparer à un gabarit simple et mesurer la prévision sur des trajectoires inédites avant intégration.
 
 **Ressources.** Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Deux passes de chacun des cinq bancs : environ 18,87 s CPU cumulées Python et FFmpeg, hors imports, tests et CI. Pics RSS séparés maximaux 78 192 Kio Python et 70 000 Kio FFmpeg. Scores et propositions identiques hors ressources. Aucun poids sauvegardé, aucune mesure électrique. Les temps de résolution des systèmes linéaires excluent la construction des statistiques. Le coût total inclut plusieurs décodages des mêmes sources. Phase 1 ouverte, aucun changement de Tracker, aucun apprentissage JEPA revendiqué.
+
+## 31 décembre 2026 • E19u–z, localisation et prévision après une annotation
+
+[Protocole u–x](E19u-x.md) · [Données u–x](../reports/e19u_local_summary.json) · [Protocole y–z](E19y-z.md) · [Données y–z](../reports/e19y_local_summary.json)
+
+### E19u • Comparaison à accès identique
+
+Les douze positions de la ridge globale sur A et B reproduisent E19t (8 succès contre 6 pour chacun des gabarits). Le reste porte sur trois autres trajectoires fixées avant mesure. Gilet et sac partagent les mêmes images. La voiture change de direction. Les sources étaient connues et les centres approximatifs. Une seule annotation initiale par trajectoire, 24 images suivantes, une mesure toutes les quatre. Les coûts diffèrent malgré le même flux.
+
+| Méthode | Gilet / sac / voiture à 12 px | Succès à 8 / 12 / 16 / 24 px sur 18 | Erreur moyenne | Dernier point moyen |
+|---|---:|---:|---:|---:|
+| Maintien initial |2 / 3 / 0|3 / 5 / 7 / 12|42,02|65,89|
+| Gris fixe |5 / 5 / 2|11 / 12 / 15 / 16|10,43|23,03|
+| Gris adaptatif |6 / 6 / 2|11 / 14 / 16 / 18|8,53|11,16|
+| Grille fixe |6 / 5 / 4|11 / 15 / 16 / 17|9,64|21,80|
+| Grille adaptative |4 / 6 / 3|9 / 13 / 16 / 18|9,31|10,32|
+| Ridge globale |5 / 6 / 5|7 / 16 / 17 / 17|13,95|9,76|
+| Ridge locale |5 / 6 / 5|7 / 16 / 17 / 17|10,00|9,76|
+
+Critère de supériorité rejeté. Une réussite de plus que la grille fixe à 12 px, mais seulement 7 à 8 px et davantage d'erreur moyenne. Le modèle global confond la cible du gilet à +16, (228,212) au lieu de (124,173), seule erreur >48 px des suiveurs hors maintien. Le modèle local atténue cette erreur. Les gabarits n'utilisent pas les six images antérieures disponibles, la ridge compare à t−6. Aucun contrôle d'identité autonome.
+
+### E19v–x • Prévision, rupture et distracteur
+
+Erreur moyenne en pixels sur 15 prévisions à +4 (maintien du dernier centre → vitesse constante), puis succès sur les neuf vues à partir de +16 en continu et avec interruption simulée.
+
+| Méthode | Maintien → vitesse | Continu → coupure |
+|---|---:|---:|
+| Gris fixe |12,32 → 13,31|5 → 5|
+| Gris adaptatif |13,36 → 12,44|6 → 6|
+| Grille fixe |12,62 → 13,01|7 → 5|
+| Grille adaptative |15,20 → 14,02|7 → 6|
+| Ridge globale |20,63 → 35,37|8 → 7|
+| Ridge locale |15,87 → 20,47|8 → 6|
+
+E19v échoue. Le point aberrant détériore deux prévisions successives de la ridge globale. E19w passe de justesse, 7/9 après coupure contre 6/9 au mieux pour les gabarits, perte d'un succès face au flux continu. Très peu de cas. E19x échoue pour la ridge globale : à +24 la voiture passe de (100,92) à (636,196) dans le panneau. Aucun changement pour les autres suiveurs sur ces trois pistes. Sur B, les deux variantes ridge changent quatre sorties, le contexte de droite peut atteindre le panneau à x=432. Le montage teste une distraction artificielle et ne simule pas un changement de fond derrière l'objet.
+
+### E19y • Calcul limité à la fenêtre locale
+
+Sur cinq trajectoires et trois régimes, 325/325 positions exactement identiques à la ridge locale intégrale, y compris les pas non annotés. Contrôle unitaire supplémentaire sur les caractéristiques au bord et au centre. Temps CPU cumulé (apprentissage initial inclus, décodage exclu) de 8,901 à 1,341 s puis de 8,830 à 1,311 s au second passage. Réduction de 84,9 % puis 85,2 %. Le gabarit gris adaptatif prend 0,178 puis 0,177 s. Garder la version accélérée pour les comparaisons locales, environ 7,5 fois plus coûteuse que ce témoin. Aucun gain attribué à la recherche globale. La généralisation de la fonction features aux dimensions multiples de huit conserve les opérations d'E19n sur le format initial.
+
+### E19z • Prévision robuste
+
+La médiane des pentes échoue pour la ridge locale. Erreur moyenne 22,84 px contre 20,47 en vitesse simple et 15,87 en maintien. Par trajectoire, vitesse simple → robuste : gilet 33,53 → 40,17, sac 8,42 → 6,90, voiture 19,47 → 21,46. Sur la ridge globale 35,37 → 37,33. Sur le gabarit adaptatif 12,44 → 12,13 en moyenne mais deux pistes sur trois régressent. Pas de remplacement. Diagnostic après consultation des scores u–x.
+
+### Ressources et décision
+
+Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Deux exécutions de chacun des deux bancs, positions et erreurs reproduites à l'identique. Environ 87,31 s CPU cumulées Python et FFmpeg, hors imports, tests et CI. Pics RSS séparés maximaux 75 316 Kio pour Python et 75 316 Kio pour les processus enfants, sans addition. Les bancs conservent les images décodées pour les comparaisons et ne mesurent pas la mémoire minimale en flux. Pas de mesure électrique. Régression supervisée à 126 coefficients par amorce, aucune mise à jour après initialisation pour la ridge. Aucun entraînement JEPA. Ne pas promouvoir le modèle global, ne pas ajuster de nouvelles variantes aux trois pistes. Phase 1 ouverte.

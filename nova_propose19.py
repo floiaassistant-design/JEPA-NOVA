@@ -29,13 +29,14 @@ def features(frame, mask):
     dy = np.abs(np.diff(mono,axis=0,prepend=mono[:1]))
     maps = np.stack((mono,dx,dy,np.ptp(frame,axis=2),mask))
     # Pool 8x8, then pair adjacent cells symmetrically around each candidate.
-    cells = maps.reshape(5,45,8,80,8).mean((2,4))
+    h,w = mask.shape
+    cells = maps.reshape(5,h//8,8,w//8,8).mean((2,4))
     padded = np.pad(cells,((0,0),(5,5),(5,5)),mode='edge')
     # A 16-pixel box centred on a cell spans half a cell at each end.
     smooth = (padded[:,:-2]+2*padded[:,1:-1]+padded[:,2:])/4
     smooth = (smooth[:,:,:-2]+2*smooth[:,:,1:-1]+smooth[:,:,2:])/4
     blocks = np.lib.stride_tricks.sliding_window_view(smooth,(9,9),axis=(1,2))
-    return blocks[:,:,:,::2,::2].transpose(1,2,0,3,4).reshape(len(XY),125)
+    return blocks[:,:,:,::2,::2].transpose(1,2,0,3,4).reshape((h//8)*(w//8),125)
 
 
 def heat(points):

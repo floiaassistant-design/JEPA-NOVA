@@ -5788,3 +5788,7 @@ E18h n'améliore pas le compte. Une ombre peut assombrir plusieurs canaux à la 
 ## 31 décembre 2026 • E19j–t
 
 [Alignement et régions](E19j-m.md), [régression supervisée](E19n-p.md), [adaptation locale](E19q-r.md), [complémentarité](E19s.md), [transfert mobile](E19t.md). Chaque plan a été fixé avant sa série. Les résultats négatifs sont conservés dans le [journal](EXPERIMENTS.md). E19s est une analyse exploratoire, E19t ne confirme pas le gain de la combinaison. E19u proposé : comparer le premier pic après un seul clic aux gabarits fixes et adaptatifs, avec le même accès aux images et une prévision à horizon fixé. Ne pas confondre localisation conditionnée et détection automatique.
+
+## 31 décembre 2026 • E19u–z
+
+[Comparaison à une annotation](E19u-x.md) définie avant scores, puis [optimisation et extrapolation](E19y-z.md) après examen des erreurs. [Journal](EXPERIMENTS.md). La restriction de calcul à la fenêtre préserve les positions locales. Le succès au rayon de 12 pixels ne suffit pas pour choisir un prédicteur. Garder le suivi gris adaptatif, le maintien et la vitesse comme références. E20a proposé en phase 1 : mesurer le coût et la valeur d'une indication de perte de piste ou d'abstention en présence d'une disparition réelle, avec cas sans disparition et vidéo réservée. Aucune décision basée sur les coordonnées futures.
