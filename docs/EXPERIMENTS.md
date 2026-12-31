@@ -8777,3 +8777,44 @@ La médiane des pentes échoue pour la ridge locale. Erreur moyenne 22,84 px con
 ### Ressources et décision
 
 Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Deux exécutions de chacun des deux bancs, positions et erreurs reproduites à l'identique. Environ 87,31 s CPU cumulées Python et FFmpeg, hors imports, tests et CI. Pics RSS séparés maximaux 75 316 Kio pour Python et 75 316 Kio pour les processus enfants, sans addition. Les bancs conservent les images décodées pour les comparaisons et ne mesurent pas la mémoire minimale en flux. Pas de mesure électrique. Régression supervisée à 126 coefficients par amorce, aucune mise à jour après initialisation pour la ridge. Aucun entraînement JEPA. Ne pas promouvoir le modèle global, ne pas ajuster de nouvelles variantes aux trois pistes. Phase 1 ouverte.
+
+## 31 décembre 2026 • E20a–h, quand faut-il se taire ?
+
+**E20a–d** · [plan](E20a-d.md) · [mesures](../reports/e20a_local_summary.json). Sur chaque ligne, absences détectées et alertes en présence. Les intervalles de sortie partielle sont parcourus sans entrer dans ces comptes.
+
+| Cible | Adaptatif simple | Initial simple | Adaptatif confirmé | Initial confirmé |
+|---|---|---|---|---|
+| Vis |0/10, 2/16|10/10, 15/16|0/10, 1/16|10/10, 13/16|
+| Pomme |0/10, 0/23|0/10, 0/23|0/10, 0/23|0/10, 0/23|
+| Bouteille |4/10, 0/29|10/10, 23/29|3/10, 0/29|10/10, 22/29|
+| Voiture rouge |2/2, 0/8|2/2, 0/8|2/2, 0/8|2/2, 0/8|
+| A, présence |0/24|0/24|0/24|0/24|
+| B, présence |3/24|24/24|2/24|23/24|
+
+E20a et b échouent. La confirmation réduit les fausses alertes de l'amorce de 15 à 13 sur 39, rappel 10/20. E20c, retard zéro sur les deux sorties avec l'amorce confirmée, mais alerte déjà fréquente sur la bouteille. E20d conserve les six points justes de A et supprime les six erreurs de B, au prix d'une alerte quasi permanente sur B où le gabarit gris initial est uniforme. Les deux objectifs divergent. Le maintien initial réussit 2/24 points au total, le suivi adaptatif 11/24, tous deux manquent les 32 absences. Toujours absent refuse les 124 présences. Le cosinus initial reste proche de 0,81 après le départ de la pomme, compatible avec une confusion avec la ligne du tapis.
+
+**E20e–g** · [plan](E20e-g.md) · [mesures](../reports/e20e_local_summary.json). Réemploi exploratoire après analyse. Bons points à 12 px avant filtre, puis absences signalées sur 32 et fausses alertes sur 124 présences.
+
+| Modèle | Vis | Pomme | Bouteille | Rouge | A | B | Absences | Fausses alertes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gris adaptatif sans filtre |0|1|2|2|6|0|0|0|
+| Gris ±20 |0|1|0|2|6|0|27|15|
+| Gris ±40 |4|3|0|1|6|0|27|0|
+| RVB ±20 |0|1|0|2|6|0|31|15|
+| RVB ±40 |4|3|0|2|6|1|29|1|
+
+E20e satisfait en gris et RVB, même plafond de 441 candidats, pas doublé, effectif réel variable aux bords. E20f rejeté. RVB large signale 10/10 sur la pomme contre 8/10 en gris, 10/10 sur la vis et 2/2 sur la voiture dès la première absence. Sur la bouteille seulement 7/10, retard trois images, aucun des trois points correct. Sur A une bonne position supprimée et sur B cinq erreurs émises. Le filtre laisse passer 15 bonnes positions sur les 16 obtenues. E20g satisfait en moyenne. Sur les 12 points des sorties, RVB large passe de 83,63 à 35,95 px avec extrapolation, contre 144,59 à 118,35 pour le gris adaptatif. Sur les 12 points témoins, 24,64 à 23,83 contre 25,46 à 25,15. Dégradation sur B et sur la bouteille.
+
+**E20h** · [plan](E20h.md) · [mesures](../reports/e20h_local_summary.json). RVB large après filtre contre gris adaptatif brut, puis erreur prédictive RVB en px.
+
+| Cible | Bons points RVB | Gris adaptatif | Alertes en présence | Maintien | Vitesse |
+|---|---:|---:|---:|---:|---:|
+| Chou-fleur |1/3|1/3|0/17|102,7|44,0|
+| Orange |3/3|0/3|0/15|111,4|42,5|
+| Gilet |6/6|6/6|0/24|9,9|10,1|
+| Sac |5/6|6/6|4/24|4,5|6,9|
+| Voiture grise |2/6|2/6|1/24|25,3|22,1|
+
+17/24 contre 15/24, mais les quatre variantes à erreur absolue manquent les dix images sans chou-fleur. Le sac dépasse aussi 10 % de fausses alertes. L'extrapolation réduit l'erreur de 36,67 à 20,58 px sur les 24 points, surtout grâce au tapis. Les deux objets du tapis partagent le décor, les autres scènes étaient déjà connues. Une seule nouvelle sortie, points manuels approximatifs, images corrélées, aucune estimation fiable d'un taux en population.
+
+**Coût et décision.** [Reproduction](VISUAL.md), Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Aucun entraînement statistique ni graine, gabarit absolu de 144 ou 432 valeurs int16. Deux exécutions identiques par banc hors ressources. CPU Python + FFmpeg en secondes sur un passage, 0,239 + 2,043 puis 0,664 + 2,302 puis 0,613 + 4,285. Pics RSS séparés au plus 36 076 et 62 320 Kio. Sur e–g, mises à jour seules RVB large 0,136 s contre 0,073 s adaptatif, hors conversion et décodage. Aucun changement par défaut. E20i devra séparer contraste avec le décor et qualité de localisation. Phase 1 ouverte, aucun apprentissage JEPA intégré démontré.

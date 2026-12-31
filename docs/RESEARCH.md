@@ -5792,3 +5792,7 @@ E18h n'améliore pas le compte. Une ombre peut assombrir plusieurs canaux à la 
 ## 31 décembre 2026 • E19u–z
 
 [Comparaison à une annotation](E19u-x.md) définie avant scores, puis [optimisation et extrapolation](E19y-z.md) après examen des erreurs. [Journal](EXPERIMENTS.md). La restriction de calcul à la fenêtre préserve les positions locales. Le succès au rayon de 12 pixels ne suffit pas pour choisir un prédicteur. Garder le suivi gris adaptatif, le maintien et la vitesse comme références. E20a proposé en phase 1 : mesurer le coût et la valeur d'une indication de perte de piste ou d'abstention en présence d'une disparition réelle, avec cas sans disparition et vidéo réservée. Aucune décision basée sur les coordonnées futures.
+
+## 31 décembre 2026 • E20a–h, phase 1
+
+Plans successifs enregistrés avant leurs mesures. [E20a–d](E20a-d.md) sépare absence et dérive, [E20e–g](E20e-g.md) change la portée et l'apparence après les échecs du cosinus, [E20h](E20h.md) vérifie le transfert sans réglage supplémentaire. [Journal](EXPERIMENTS.md) et [reproduction](VISUAL.md). Le seuil absolu ne suffit pas face au fond clair. Pour E20i, tester si le contraste centre/pourtour permet de refuser une localisation ambiguë, en comptant les amorces refusées comme pertes de couverture. Comparer à l'erreur absolue seule à couverture comparable sur développement puis figer avant nouvelle scène. Aucune modification du prototype par défaut.

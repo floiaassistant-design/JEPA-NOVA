@@ -1,4 +1,5 @@
 """E20e-g. Fixed-budget absolute appearance baselines and forecasts."""
+import argparse
 import json
 import time
 
@@ -51,11 +52,24 @@ def forecast(rows, labels, initial):
     return np.mean(errors, axis=0).tolist()
 
 
-def run():
+def transfer():
+    from nova_track19 import CASES as tracks
+
+    yield 'cauliflower', 'F', (65, 82, 89, 98, 5,
+                               [(470,230),(365,230),(255,230),(142,230)])
+    yield 'orange', 'F', (85, 100, None, 100, 5,
+                          [(490,230),(377,230),(265,230),(150,230)])
+    for key in ('vest', 'bag', 'car'):
+        source, start, points = tracks[key]
+        yield key, source, (start, start+24, None, start+24, 4, points)
+
+
+def run(held_out=False):
     output, cpu = {}, {}
-    for key, (start, last, first, end, stride, points) in CASES.items():
+    cases = transfer() if held_out else ((k, k, case) for k, case in CASES.items())
+    for key, source, (start, last, first, end, stride, points) in cases:
         labels = {start+i*stride: p for i, p in enumerate(points) if i}
-        stream = decode(key, range(start, end+1))
+        stream = decode(source, range(start, end+1))
         rgb = next(stream)[1]
         mono = gray(rgb)
         models = {name+str(step): AbsoluteTrack(frame, points[0], step)
@@ -74,10 +88,10 @@ def run():
                 traces[m][t] = row
         output[key] = {}
         for m, rows in traces.items():
-            template = models[m].model if m == 'adaptive' else models[m].template
             data = evaluate(rows, last, first, labels, points[0])
             del data['methods']['hold']
             if m != 'adaptive':
+                template = models[m].template
                 data['uniform'] = bool(np.all(template == template[0,0]))
             data['hold_velocity_px'] = forecast(rows, labels, points[0])
             data['trace'] = [[t, *p, cost] for t, (p, cost, _) in rows.items()]
@@ -87,6 +101,8 @@ def run():
 
 if __name__ == '__main__':
     tic = time.process_time()
-    cases, cpu = run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--transfer', action='store_true')
+    cases, cpu = run(parser.parse_args().transfer)
     print(json.dumps(dict(cases=cases, step_cpu_s=cpu, resources=resources(tic)),
                      allow_nan=False))
