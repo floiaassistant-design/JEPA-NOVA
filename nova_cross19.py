@@ -17,6 +17,8 @@ from nova_texture18 import gray
 from nova_visual import mirror_scores, motion_choice
 
 SOURCES = {
+    'S': ('store-aisle-detection.gif',
+          '8f29af471b7df06c4eda38b72c22a86ee4779dfeff91c750b4f8087441ddb4d3'),
     'P': ('palace.mp4', '4bbe5bf11fe8967b28a900fd2add4949aba89b62076eaa03d0c55cdf7dd41397'),
     'H': ('face-demographics-walking.gif',
           'd85689169bdf1735b75c31b5cdf985f25a3fa92a6448e25f529f655002f22b3c')
@@ -143,7 +145,7 @@ def tracking(mono, times, truth):
     return out
 
 
-def run(episodes=EPISODES):
+def run(episodes=EPISODES, extra=None):
     output = {}
     for source in sorted({v[0] for v in episodes.values()}):
         selected = {k:v for k,v in episodes.items() if v[0]==source}
@@ -160,6 +162,8 @@ def run(episodes=EPISODES):
                                jitter={s:jitter(rgb,times,truth,s) for s in range(1901,1906)},
                                automatic=automatic(rgb,times,truth),
                                tracking=tracking(mono,times,truth))
+            if extra is not None:
+                output[key].update(extra(rgb,times,truth))
     return output
 
 
