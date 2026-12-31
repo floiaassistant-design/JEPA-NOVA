@@ -17,6 +17,8 @@ from nova_texture18 import gray
 from nova_visual import mirror_scores, motion_choice
 
 SOURCES = {
+    'V': ('person-bicycle-car-detection.gif',
+          'be7f06d3b268fa3d0906f52faef80d14a4788da7a6825197667f474e26caf246'),
     'A': ('worker-zone-detection.gif',
           '258a1df000dfdb488f2992ecc02ed262e7ecf03f638c3f5d1736b26718783447'),
     'B': ('one-by-one-person-detection.gif',
