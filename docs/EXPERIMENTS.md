@@ -8818,3 +8818,47 @@ E20e satisfait en gris et RVB, même plafond de 441 candidats, pas doublé, effe
 17/24 contre 15/24, mais les quatre variantes à erreur absolue manquent les dix images sans chou-fleur. Le sac dépasse aussi 10 % de fausses alertes. L'extrapolation réduit l'erreur de 36,67 à 20,58 px sur les 24 points, surtout grâce au tapis. Les deux objets du tapis partagent le décor, les autres scènes étaient déjà connues. Une seule nouvelle sortie, points manuels approximatifs, images corrélées, aucune estimation fiable d'un taux en population.
 
 **Coût et décision.** [Reproduction](VISUAL.md), Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Aucun entraînement statistique ni graine, gabarit absolu de 144 ou 432 valeurs int16. Deux exécutions identiques par banc hors ressources. CPU Python + FFmpeg en secondes sur un passage, 0,239 + 2,043 puis 0,664 + 2,302 puis 0,613 + 4,285. Pics RSS séparés au plus 36 076 et 62 320 Kio. Sur e–g, mises à jour seules RVB large 0,136 s contre 0,073 s adaptatif, hors conversion et décodage. Aucun changement par défaut. E20i devra séparer contraste avec le décor et qualité de localisation. Phase 1 ouverte, aucun apprentissage JEPA intégré démontré.
+
+## 31 décembre 2026 • E20i–o, prévoir une sortie et vérifier une absence
+
+**E20i–k** · [plan](E20i-k.md) · [rapport](../reports/e20i_local_summary.json). Les 308 positions et coûts historiques RVB large sont reproduits exactement. À 36 points conservés sur 48, A laisse 11 erreurs, D en laisse 9 et max(A,D) en laisse 10. Hors tapis, respectivement 10, 7 et 8 sur 29 conservés parmi 39. Le gain exigé du maximum échoue sur le total. Aucune des 14 amorces ne franchit le seuil de fragilité, donc ce mécanisme reste non évalué sur cas positif.
+
+| Lot et règle | Absences signalées | Fausses absences | Incertitudes en présence | Bons / mauvais points émis |
+|---|---:|---:|---:|---:|
+| Onze pistes, A |29/42|6/228|0|32 / 13|
+| Maximum |29/42|32/228|0|28 / 10|
+| Bord seul |41/42|16/228|0|30 / 14|
+| Trois états |29/42|0/228|32|28 / 10|
+| Trois pistes réservées, A |0/6|9/66|0|10 / 1|
+| Maximum |0/6|10/66|0|10 / 1|
+| Bord seul |6/6|6/66|0|9 / 1|
+| Trois états |0/6|0/66|10|10 / 1|
+
+E20j et k rejetés. Trois états continue à émettre les 13 positions manquées en absence sur les onze pistes et les six sur le haut bleu. Le bord seul signale déjà l'absence pendant les six images positives du haut bleu. L'incertitude sur le bonnet coûte une bonne localisation par rapport au suivi brut. Les pistes J et S ne comportent aucune absence.
+
+**E20l–m** · [plan](E20l-m.md) · [rapport](../reports/e20l_local_summary.json). Sur 14 pistes désormais connues, toutes les positions restent internes au même suivi. Préfixes des montages identiques aux originaux.
+
+| Règle | Absences | Fausses absences | Bons / mauvais émis | Fausses alertes sur montages |
+|---|---:|---:|---:|---:|
+| Bord seul |47/48|22/294|39 / 15|48/144|
+| Prévision persistante |47/48|0/294|45 / 16|38/144|
+| Annulation au retour |24/48|0/294|45 / 16|27/144|
+
+L'annulation principale échoue sur la vis (5/10), la pomme (7/10), la bouteille (2/10) et le haut bleu (0/6). Le suivi peut retourner vers l'intérieur après avoir perdu la cible. La persistance échoue sur quatre montages, arrêt et retour de la vis et du haut bleu. Les quatre autres cibles ne sollicitent pas le bord dans ces montages.
+
+**E20n** · [plan](E20n.md) · [rapport](../reports/e20n_local_summary.json). Les six premières prévisions sont confirmées. La recherche tangentielle donne les mêmes décisions. Aucune prévision sur les huit témoins continus. Les alertes sur les montages E20m passent de 38 à 16/144, les deux montages du haut bleu échouent encore (8/12 chacun). Sur les arrêts et retours au déclenchement, 116/144 deviennent 0/144. Les six cibles sont encore au moins partiellement visibles au déclenchement, la bouteille est réduite à un fragment au bord supérieur. Les deux montages de la vis sont partagés avec E20m. Un arrêt exactement au déclenchement fournit une copie identique, contrôle artificiel favorable. Aucun gain prouvé sur des arrêts naturels.
+
+**E20o** · [plan](E20o.md) · [rapport](../reports/e20o_local_summary.json). Indices des images, le signe négatif signifie une alerte en avance sur la première absence certaine. Décalages par rapport aux annotations conservatrices, pas à une vérité physique parfaite.
+
+| Cible | Alerte | Absence certaine | Écart | Images absentes signalées | Alertes si arrêt après confirmation |
+|---|---:|---:|---:|---:|---:|
+| Vis |23|24|−1|10/10|12/12|
+| Pomme |33|34|−1|10/10|12/12|
+| Bouteille |36|35|+1|9/10|exclue|
+| Voiture rouge |49|60|−11|2/2|9/12|
+| Chou-fleur |87|89|−2|10/10|12/12|
+| Haut bleu |11|17|−6|6/6|7/12|
+
+À la première alerte, la voiture, les deux aliments et le haut sont encore partiellement visibles, la vis en limite de champ laisse une trace ambiguë. La bouteille de gauche est déjà sortie à la confirmation. Le décompte primaire excluait 48 images de transition dont 21 avec alerte. Sur les cinq arrêts tardifs admissibles, 50/60 alertes déduites de la persistance. Le score de 47/48 porte sur des images corrélées de six sorties, il ne mesure ni précision temporelle ni capacité de réapparition. Critères rejetés. Aucune intégration par défaut.
+
+**Ressources.** [Reproduction](VISUAL.md), CPU Python 3.12.16 et NumPy 2.3.5, FFmpeg 7.1.6. Aucun poids entraîné ni tirage aléatoire. Deux exécutions identiques par banc hors ressources. Un passage, CPU Python + FFmpeg en secondes, i 0,956 + 8,164 dont 0,471 de suivi et vérification, l 0,554 + 1,858, n 0,060 + 1,090, o 0,001 + 0. RSS maximal observé séparément 36 168 et 61 868 Kio. Les temps de relecture de traces ne mesurent pas une inférence autonome. E20p devra mesurer la visibilité résiduelle jusqu'au bord et tester le retour de la cible. Phase 1 ouverte.

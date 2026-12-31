@@ -1,0 +1,66 @@
+{
+  "cases": {
+    "L": {
+      "confirmation": 22,
+      "due": 23,
+      "absent_from": 24,
+      "offset": -1,
+      "transition_frames": 2,
+      "transition_alerts": 1,
+      "late_stop_alerts": 12
+    },
+    "F": {
+      "confirmation": 32,
+      "due": 33,
+      "absent_from": 34,
+      "offset": -1,
+      "transition_frames": 4,
+      "transition_alerts": 1,
+      "late_stop_alerts": 12
+    },
+    "R": {
+      "confirmation": 35,
+      "due": 36,
+      "absent_from": 35,
+      "offset": 1,
+      "transition_frames": 5,
+      "transition_alerts": 0,
+      "late_stop_alerts": null
+    },
+    "C": {
+      "confirmation": 45,
+      "due": 49,
+      "absent_from": 60,
+      "offset": -11,
+      "transition_frames": 21,
+      "transition_alerts": 11,
+      "late_stop_alerts": 9
+    },
+    "cauliflower": {
+      "confirmation": 86,
+      "due": 87,
+      "absent_from": 89,
+      "offset": -2,
+      "transition_frames": 6,
+      "transition_alerts": 2,
+      "late_stop_alerts": 12
+    },
+    "U": {
+      "confirmation": 5,
+      "due": 11,
+      "absent_from": 17,
+      "offset": -6,
+      "transition_frames": 10,
+      "transition_alerts": 6,
+      "late_stop_alerts": 7
+    }
+  },
+  "resources": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "cpu_s": 0.0008030799999999838,
+    "python_peak_kib": 23652,
+    "ffmpeg_cpu_s": 0.0,
+    "ffmpeg_peak_kib": 0
+  }
+}
