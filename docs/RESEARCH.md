@@ -5778,3 +5778,9 @@ E18h n'améliore pas le compte. Une ombre peut assombrir plusieurs canaux à la 
 ## 30 décembre 2026 • E18u–z
 
 [Hauteur et bruit](E18u-v.md), [polaire](E18w-x.md) et [contre-épreuves](E18y-z.md). Chaque plan a été enregistré avant sa série. E18v motive w, x expose la perte des coins et y change la famille de textures. Aucun changement de seuil, aucune promotion. [Résultats et coûts](EXPERIMENTS.md). Éviter de retester ces lots pour sélectionner des variantes. Le prochain essai doit porter sur une association réellement ambiguë avec protocole indépendant.
+
+## 31 décembre 2026 • E19a–h
+
+[Deux inversions et deux témoins](E19a-d.md), puis [transfert en magasin et recherche](E19e-g.md), puis [suivi local](E19h.md). Chaque plan a été déposé avant son calcul. Le magasin a été inspecté avant sélection, réservé aux scores e–g et déjà utilisé dans une autre tâche E18b. Le contrôle h est exploratoire sur épisodes vus. [Journal](EXPERIMENTS.md). Aucune supériorité démontrée face aux témoins simples. La prochaine question porte sur la génération de candidats, en séparant rappel des régions et association.
+
+[E19i](E19i.md) répond à cette question sur les propositions stockées. Le rappel maximal est faible. Pour E19j, séparer mouvement de caméra, différence temporelle et alignement entre région et repère de torse. Garder les épisodes de développement distincts de toute nouvelle validation.

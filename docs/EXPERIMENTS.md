@@ -8624,3 +8624,58 @@ E18y échoue dans les deux conditions. Les répétitions ne représentent que qu
 ### Coût et décision
 
 Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Une passe complète des trois bancs 11,11 s CPU Python et 0,97 s CPU FFmpeg. Pics RSS séparés sur les passes publiées 33 012 et 43 204 Kio. Deux exécutions u–v, trois w–x dont une après ajout du fond réel optionnel, deux y–z, résultats identiques hors ressources. Total mesuré 30,84 s CPU hors imports, tests et CI, zéro paramètre entraîné. Aucune énergie mesurée. Phase 1 ouverte. Clore les variantes de hauteur et d'orientation sur ces lots. Voir KNOWLEDGE pour E19a.
+
+## 31 décembre 2026 • E19a–h, trois inversions réelles et trois témoins
+
+[Plan a–d](E19a-d.md) · [Rapport initial](../reports/e19a_local_summary.json) · [Plan e–g](E19e-g.md) · [Rapport six épisodes](../reports/e19e_local_summary.json) · [Plan h](E19h.md) · [Rapport de suivi](../reports/e19h_local_summary.json)
+
+### E19a–b et E19e–f • Association sur points fournis
+
+Les quatre premiers épisodes incluent deux inversions filmées dans une foule, un témoin dans le même plan et un autre dans un couloir. Puis une inversion partielle et un témoin en magasin. Mêmes vêtements réutilisés, pas six scènes indépendantes. Les deux positions du départ sont déjà appariées à l'amorce pour le témoin vitesse. Au retour les positions sont triées par x, sans étiquette. Les 360 perturbations représentent six épisodes répétés chacun 60 fois (cinq graines), jamais 360 événements.
+
+| Association | Bonnes sur 4 initiales | Bonnes sur 2 magasin | Décalage de 8 px, bonnes / erreurs / abstentions |
+|---|---:|---:|---:|
+| Ordre x |2|1|180 / 180 / 0|
+| Position |2|2|240 / 120 / 0|
+| Vitesse |4|2|337 / 23 / 0|
+| Miroir |3|1|50 / 0 / 310|
+| D4 |2|0|41 / 0 / 319|
+| Polaire |2|2|60 / 3 / 297|
+| Médiane RGB forcée |4|2|360 / 0 / 0|
+
+Sur points exacts, toutes les non-réponses des trois signatures sont des abstentions. Sans abstention les trois atteignent 6/6 puis respectivement 297, 284 et 248 succès sous perturbation. E19a échoue au critère de supériorité sur la vitesse, déjà au plafond. E19b, la médiane RGB passe, la vitesse descend à 53/60 sur C2, les signatures sélectives ne passent pas. E19e confirme 60/60 sur C3 et T3 pour RGB, contre 47 et 57 pour la vitesse. E19f échoue : la luminance de la médiane et les proportions de canaux donnent également 240/240 puis 120/120. Le choix de vêtements distincts et les biais de cadrage peuvent suffire. Le test ne démontre ni l'utilité spécifique des trois canaux ni une reconnaissance générale.
+
+### E19c–d • Localisation sans centres de retour
+
+Différence à six images sans fond vide, 0/8 vues d'épisodes réussies au départ ou retour sur le lot initial (0/6 vues uniques), puis 0/4 en magasin (0/2 uniques). Aucune paire entièrement disponible. De une à sept régions, présence de tiers, référence occupée, pas de compensation caméra. Impossible d'attribuer l'échec à une seule cause. Le critère strict de deux régions ne mesure pas un rappel multi-objet.
+
+LocalTrack initialisé à l'amorce sur les quatre premiers épisodes : 0/4 paires au retour pour le gabarit fixe, 1/4 pour l'adaptatif (couloir). Erreur moyenne à +6 images, maintien puis vitesse, 63,09 → 69,87 px fixe et 88,98 → 100,99 px adaptatif. Critère de préférence adaptative rejeté. Avec positions et identités manuelles au départ et au retour, 18,86 → 5,74 px. Ces derniers chiffres sont un diagnostic privilégié, pas une performance automatique. Sur les six épisodes, la version adaptative garde seulement 1/6 et le diagnostic manuel passe de 17,67 à 8,58 px. Le suivi continu dispose des images intermédiaires.
+
+### E19g–h • Recherche et dérive
+
+Nombre de paires dont les deux pistes sont correctes au retour sur six épisodes, seuil principal 12 px. Recherche sur image entière avec amorce et départ fournis, puis suivi local à partir de la seule amorce. Ces budgets d'information diffèrent.
+
+| Méthode | 8 | 12 | 16 | 24 |
+|---|---:|---:|---:|---:|
+| Maintien du départ |0|0|0|0|
+| Vitesse exacte non bornée |0|1|1|3|
+| Grille de recherche, RGB |0|0|1|2|
+| Grille de recherche, mouvement |0|0|1|3|
+| Grille de recherche, somme |0|0|2|2|
+| Suivi local fixe gris |0|0|0|0|
+| Suivi local médiane RGB |0|0|0|0|
+| Suivi local grille RGB |0|0|1|1|
+
+E19g échoue. La somme atteint une erreur maximale de 12,0416 px sur C1 et T1, au-delà de 12 mais sans signification au centième de pixel vu les annotations. Une même piste grise est comptée deux fois. Aucun succès de la somme en magasin même à 24 px. Les six recherches complètes coûtent environ 31 ms CPU cumulées hors décodage, sans réglage de pondération.
+
+E19h échoue également. Au seuil de 12 px, gris fixe 5/12 pistes, médiane 0/12, grille RGB 5/12. Aucune collision à moins de 24 px au retour. Erreurs moyennes maintien → extrapolation en pixels de 58,67 → 68,31, 103,27 → 117,84 et 45,54 → 56,34 respectivement. La grille réduit l'erreur face au gris mais sa propre extrapolation dégrade le maintien. Les images intermédiaires seules ne préviennent pas la dérive. Moyennes sensibles aux échecs extrêmes et aux pistes partagées.
+
+### Coût et décision
+
+Linux Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Banc a–d 0,66 s CPU Python et 2,59 s FFmpeg. Banc e–g incluant la reprise des quatre épisodes 0,91 et 2,19 s. Banc h 0,81 et 5,17 s. Deux exécutions de chacun, environ 23,82 s CPU cumulées hors imports, tests et CI. Pics RSS séparés maximaux 52 080 Kio Python et 62 532 Kio FFmpeg. Zéro entraînement. Scores et positions identiques entre répétitions, y compris les résultats communs entre bancs. Aucun calcul de consommation électrique. Les annotations sont manuelles et les épisodes trop peu nombreux et corrélés pour estimer un taux de réussite en population.
+
+Maintenir la phase 1. Conserver la médiane et la vitesse comme témoins quand les régions sont fournies. Aucun changement de Tracker. Priorité à la disponibilité et à la qualité des régions avant toute nouvelle signature.
+
+### E19i • Borne haute de localisation
+
+[Plan](E19i.md) · [Rapport](../reports/e19i_local_summary.json). Huit vues uniques, 20 centres distincts et 27 propositions. Même avec choix optimal des régions par les annotations et sans rejet des vues encombrées, 1, 2, 3 et 5 centres couverts à 8, 12, 16 et 24 px contre 0, 0, 1 et 1 pour la grille de même budget. Aucune vue entièrement couverte à 12 px. Critère de 75 % manqué (10 %). La sélection seule ne peut pas suffire. Les centres des régions de mouvement ne correspondent pas nécessairement aux repères sur les torses. Ce résultat porte sur cette définition de la cible. Deux lectures du rapport identiques, 0,038 s CPU Python et 23 644 Kio sur la passe publiée, sans vidéo.

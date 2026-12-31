@@ -171,3 +171,22 @@ python -m unittest discover -s tests -p test_polar18.py
 ```
 
 [Rapport u–v](../reports/e18u_local_summary.json) · [w–x](../reports/e18w_local_summary.json) · [y–z](../reports/e18y_local_summary.json). Compteur absent = zéro. En w–x les graines 881–885 désignent w et 981–985 x. Les durées de timings sont en ns, views et pairs sont des comptes. En z, 0 garde l'ordre x, 1 inverse, null indique une abstention. Aucun changement du Tracker.
+
+## Croisements réels • E19a–h
+
+Linux, Python, NumPy et FFmpeg comme précédemment. Placer les sources publiques à la racine en conservant les noms et extensions. Les scripts contrôlent les SHA-256 avant décodage. Aucun média inclus.
+
+- [palace.mp4](https://github.com/FoundationVision/ByteTrack/blob/main/videos/palace.mp4), démonstration ByteTrack, voir [provenance et limites](E19a-d.md).
+- [face-demographics-walking.gif](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/face-demographics-walking.gif) et [store-aisle-detection.gif](https://github.com/intel-iot-devkit/sample-videos/blob/master/preview/store-aisle-detection.gif), Intel IoT DevKit, CC BY 4.0.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_cross19.py > replay19a.json
+python nova_search19.py > replay19e.json
+python nova_follow19.py > replay19h.json
+python -m unittest discover -s tests -p test_cross19.py
+```
+
+[Rapport a](../reports/e19a_local_summary.json) · [e](../reports/e19e_local_summary.json) · [h](../reports/e19h_local_summary.json). Le deuxième banc reprend les quatre épisodes initiaux et ajoute le magasin. Dans manual, 1 inverse l'ordre x, 0 le conserve et null signifie abstention. Dans automatic, une association n'est évaluée que si les deux vues passent le contrôle de localisation. Dans search et tracking les distances sont en pixels dans l'ordre des pistes au départ. Les coordonnées de référence ne sont jamais fournies au suivi après l'amorce. Les tests unitaires n'ont pas besoin des vidéos.
+
+Pour [E19i](E19i.md), exécuter `python nova_recall19.py` depuis la racine. Le calcul relit directement le rapport E19e sans décoder de vidéo. Le maximum utilise les annotations et ne constitue pas un détecteur.
