@@ -260,3 +260,15 @@ python nova_motion20.py > /tmp/e20w.json
 ```
 
 [Rapport p](../reports/e20p_local_summary.json) · [s](../reports/e20s_local_summary.json) · [v](../reports/e20v_local_summary.json) · [w](../reports/e20w_local_summary.json). p recalcule les prévisions en flux, vérifie n, enregistre t et fractions changement, couleur, intersection avec repli. La relecture des images antérieures au déclenchement sert aux montages uniquement. s exploite p, n et i. Les blocs de zone donnent les réponses positives dans l'ordre toujours visible, erreur moyenne et fraction de couleur, région cible puis témoin. v relit n et i. w relit p, n, s et v. Les lignes de coûts sont dans l'ordre image initiale, suivante, erreur sans déplacement, erreur avec déplacement. Une ligne en ordre temporel décroissant concerne le retour simulé. Ces audits stockent des mesures intermédiaires pour tester plusieurs scénarios, leur RSS inclut le décodage et les caches. Les tests unitaires ne nécessitent aucun média.
+
+## E20x–z et E21a–b • Une rentrée naturelle en flux continu
+
+Placer à la racine dans bedroom/ les JPEG 00114.jpg à 00169.jpg du [répertoire public de la séquence](https://github.com/facebookresearch/sam2/tree/main/notebooks/videos/bedroom). Empreinte globale et annotations dans [le protocole](E20x-z.md). Aucun modèle SAM ni poids requis. Pour le contrôle de concordance du premier banc, garder les six extraits de sortie E20p (GIF Intel de la vis, des fruits, de la bouteille, de la voiture et du haut bleu, deux sorties sur les fruits) et le rapport w du dépôt. Le second banc ne lit que les JPEG. Aucune image nécessaire aux tests unitaires.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python nova_natural20.py > /tmp/e20x.json
+python nova_rank21.py > /tmp/e21a.json
+```
+
+[Rapport x](../reports/e20x_local_summary.json) · [rapport a](../reports/e21a_local_summary.json). Comparer scene et, le cas échéant, regression hors ressources. LiveExit reçoit un point initial, puis des images RVB consécutives 640×360 non modifiées par l'appelant. Chaque pas renvoie les alertes et le candidat éventuel. hits conserve les premières décisions, verified désigne la règle E20w. Le candidat brut ne suffit pas à établir un retour. Les deux recherches de diagnostic y reçoivent le bord et une date d'absence, indépendamment de LiveExit. Elles ne pilotent jamais ses sorties. Les distances après rentrée sont dans l'ordre cible puis leurre. Dans E21a, narrow et wide désignent les grilles limitée et étendue, rival le meilleur coût à au moins 48 pixels du minimum. Les deux bancs restent expérimentaux.

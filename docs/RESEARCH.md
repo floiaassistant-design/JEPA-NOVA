@@ -5804,3 +5804,9 @@ Plans enregistrés successivement avant mesures. [E20i–k](E20i-k.md) vérifie 
 ## 31 décembre 2026 • E20p–w, phase 1
 
 Plans successifs et résultats consultables dans [le journal](EXPERIMENTS.md). [E20p–r](E20p-r.md) teste la présence à l'échéance, [E20s–u](E20s-u.md) le mouvement vers l'intérieur et la visibilité sous occultation, [E20v](E20v.md) sépare les images d'entrée et de sortie, [E20w](E20w.md) confronte le déplacement à une hypothèse immobile. La somme E20o est corrigée à partir des cinq lignes originales. Les arrêts, retours inversés et entrées réfléchies sont des contrôles construits. Les régions fixes de palace et du nouvel extrait Intel ne valident pas la reprise du suivi. Maintenir les règles inchangées jusqu'à un essai sur séquence indépendante avec identité annotée et retour par le bord. [Reproduction](VISUAL.md).
+
+## 1er janvier 2027 • E20x–z et E21a–b, phase 1
+
+[Plan de transfert](E20x-z.md) fixé après annotation visuelle et avant scores. Évaluer l'assemblage sans traces hors ligne puis isoler les erreurs en fournissant des informations privilégiées. [Diagnostic de rang](E21a-b.md) défini après E20z et avant ses propres mesures. Même extrait, sans portée confirmatoire. [Journal](EXPERIMENTS.md) · [reproduction](VISUAL.md).
+
+Le point préféré par le gabarit peut être loin des deux manches. Ne plus ajuster sur cette vidéo. Pour E21c, tester l'hypothèse que la fenêtre carrée mêle trop le tissu et son environnement. Conserver le même nombre de candidats et d'échantillons, distinguer la partie centrale des voisins, comparer à la distance RVB pleine et au simple maintien, exiger un gain de localisation sans davantage de fausses rentrées. Prévoir des déplacements verticaux et des leurres. Une expérience sur une seule rentrée ne valide pas la phase 1.
