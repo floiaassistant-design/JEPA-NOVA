@@ -8887,3 +8887,28 @@ E20p échoue malgré moins d'alarmes en transition. La règle jointe détecte vi
 **E20w** · [plan](E20w.md) · [rapport](../reports/e20w_local_summary.json). Sur le faux retour t18–19, erreur moyenne 0,1875 sans déplacement contre 0,4444 avec déplacement. Le contrôle élimine ce déclenchement. Bilan 3/3 et 0/4, mêmes instants positifs, 41/48 et 33/37 absences, 0/60, 1/60 et 1/105 alertes sur les trois montages. Critères locaux satisfaits sur les cas ayant motivé la correction. Les images d'amorce sont postérieures aux entrées dans le film source. Aucune mesure indépendante de réidentification, aucune séquence continue avec sortie puis rentrée réelle de la même cible. Le prototype par défaut reste inchangé.
 
 **Ressources.** [Reproduction](VISUAL.md). Déterministe sans entraînement, Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Deux passages identiques hors ressources pour chacun des quatre bancs. CPU Python + FFmpeg en secondes par passage, p 0,662 + 8,816, s 0,643 + 5,339, v 0,169 + 2,322, w 0,158 + 2,295. Pics séparés 37 040 et 62 612 Kio. Les temps comprennent relectures et montages, sans prétention de débit en production. E20x devra évaluer une rentrée naturelle avec distracteur et erreur de position. Phase 1 ouverte.
+
+## 1er janvier 2027 • Rentrée naturelle avec deux manches semblables
+
+**E20x** · [plan et source](E20x-z.md) · [mesures](../reports/e20x_local_summary.json). Film inédit pour le banc, repère distal d'une manche, 56 images consécutives dont l'amorce. Huit images de sortie partielle ou ambiguë et treize de rentrée partielle ou ambiguë. La personne reste en partie visible. Le nouvel assemblage en flux reproduit les décomptes E20w sur les six sorties connues (10, 10, 9, 2, 10, 0) et la même absence de déclenchement de retour sur celles-ci. Contrôle de concordance des totaux et événements, sans comparaison de chaque pixel.
+
+| Règle | Présence avant /11 | Sortie partielle /8 | Absence /17 | Rentrée partielle /13 | Présence finale /6 |
+|---|---:|---:|---:|---:|---:|
+| Alertes persistantes |0|4|17|13|6|
+| Alertes après contrôle de bande |0|0|9|5|1|
+| Alertes après vérification E20w |0|0|9|5|1|
+
+Prévision à 118 vers la gauche, confirmée pour 130. Le contrôle de bande réduit les fausses absences finales mais manque huit absences. Ni le premier candidat, ni le mouvement, ni sa vérification ne donnent de retour. La première erreur de localisation après récupération est donc indisponible. Le suivi RVB forcé réussit 4/5 avant, erreur moyenne 8,94 px, puis 0/6 et 226,18 px. Le maintien donne 0/5 et 0/6 avec 30,39 et 89,14 px. L'absence de confusion déclarée ne mesure pas une capacité d'identification quand le système ne répond jamais.
+
+**E20y–z.** Avec le vrai bord et la date 134, aucun retour et 0/6 candidat correct aux deux hauteurs fournies. Aux deux centres annotés, la distance RVB préfère la bonne manche 6/6 et la couleur moyenne aussi 6/6, aucune égalité. À 25,5, aucune acceptation de la cible par la distance RVB et 3/6 par la moyenne, aucun leurre accepté. Les deux critères conjoints échouent. Centres exacts fournis uniquement à ces diagnostics, bornés à x ≥ 24.
+
+**E21a–b** · [plan](E21a-b.md) · [mesures](../reports/e21a_local_summary.json). Analyse exploratoire du même film. Le meilleur point sans seuil est évalué sur les six présences finales.
+
+| Grille | Candidats par image | Cible accessible à 12 px | Bon point | Sur le leurre | Erreur moyenne |
+|---|---:|---:|---:|---:|---:|
+| Locale |675|3/6|0/6|0/6|97,02 px|
+| Toute hauteur |2 133|6/6|1/6|0/6|47,72 px|
+
+À 164 le meilleur point large est à 12,37 px, légèrement au-delà du critère, à 165 à 8,06 px puis à plus de 53 px sur les quatre suivants. La grille large modifie aussi la phase verticale d'un pixel. Aucun retour validé par le mouvement sur la grille large, même sans seuil. Le meilleur coût de présence est inférieur à celui d'absence sur 96/102 paires en local et 102/102 en large. Ces paires partagent les mêmes 23 images, excluent les transitions et ne sont pas indépendantes. Cette séparation rétrospective ne donne ni position fiable ni seuil transférable. Critères rejetés, arrêt des réglages sur cet extrait.
+
+**Coût et limites.** [Exécution](VISUAL.md), Python 3.12.16, NumPy 2.3.5, FFmpeg 7.1.6. Aucun poids entraîné ni tirage aléatoire. Deux exécutions identiques hors ressources. Sur un passage CPU Python et FFmpeg, 1,230 + 5,728 s pour E20x–z avec les six contrôles, 0,514 + 1,124 s pour E21a–b. Pas de LiveExit seuls 0,130 s pour 55 images après amorce, hors décodage et initialisation. Pics RSS séparés 30 464 et 67 228 Kio. Annotations manuelles approximatives, une seule rentrée, vêtement déformable. Aucun changement de comportement par défaut. E21c sur d'autres films, phase 1 ouverte.
